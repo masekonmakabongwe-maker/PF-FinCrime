@@ -1,0 +1,116 @@
+{
+  "$schema": "Raw internal KYC vault record. The KYC Profile Agent reads this and produces a structured summary.",
+
+  "$contract": {
+    "input_shape": "Raw vault record with all customer-static fields + nested change-history",
+    "agent_must_produce": "Cleaned-up structured.kyc payload with declared fields + changesSinceLastReview[]",
+    "agent_judgement": "For this customer: stable self-employed building contractor with no material profile changes. Adverse media in a separate agent will surface the risk."
+  },
+
+  "vaultRecord": {
+    "customerId": "CB-19384726",
+    "customerType": "INDIVIDUAL",
+    "recordVersion": 11,
+    "lastModifiedAt": "DAY-T-1095d",
+
+    "personalIdentity": {
+      "title": "Mr",
+      "firstName": "[customer 2 first name]",
+      "lastName": "[customer 2 last name]",
+      "dateOfBirth": "1973-XX-XX",
+      "ageBand": "50-55",
+      "primaryNationality": "British",
+      "additionalNationalities": [],
+      "nationalIdRefs": [
+        { "type": "UK passport", "lastVerified": "DAY-T-4380d" }
+      ]
+    },
+
+    "addressHistory": [
+      {
+        "addressType": "RESIDENTIAL_PRIMARY",
+        "line1": "Unit 7, Highmoor Industrial Estate",
+        "city": "Reading",
+        "postcode": "RG2 0NB",
+        "country": "UK",
+        "effectiveFrom": "DAY-T-3650d",
+        "effectiveTo": null,
+        "verifiedAt": "DAY-T-1095d",
+        "note": "Address is also business trading address"
+      }
+    ],
+
+    "occupationHistory": [
+      {
+        "declaredOccupation": "Self-employed building contractor",
+        "declaredEmployer": "Self (Holloway Building Services)",
+        "tradingName": "Holloway Building Services",
+        "declaredIncomeBand": "£60,000 – £70,000",
+        "declaredIncomeAmount": 65000,
+        "effectiveFrom": "DAY-T-4380d",
+        "effectiveTo": "DAY-T-1095d"
+      },
+      {
+        "declaredOccupation": "Self-employed building contractor",
+        "declaredEmployer": "Self (Holloway Building Services)",
+        "tradingName": "Holloway Building Services",
+        "declaredIncomeBand": "£65,000 – £75,000",
+        "declaredIncomeAmount": 68000,
+        "effectiveFrom": "DAY-T-1095d",
+        "effectiveTo": null
+      }
+    ],
+
+    "wealthDeclarations": [
+      {
+        "declaredNetWorth": 185000,
+        "declaredSourceOfWealth": "Self-employed contracting income",
+        "effectiveFrom": "DAY-T-1095d",
+        "effectiveTo": null,
+        "supportingNotes": "Includes business van + tools (~£25K), modest savings (~£20K), primary residence equity (~£140K)"
+      }
+    ],
+
+    "productHoldings": [
+      { "productCode": "BUSINESS_CA", "openedAt": "DAY-T-4380d", "status": "active" },
+      { "productCode": "RETAIL_CA", "openedAt": "DAY-T-4380d", "status": "active" },
+      { "productCode": "BUSINESS_LOAN", "openedAt": "DAY-T-1825d", "status": "active" }
+    ],
+
+    "vulnerabilityFlags": {
+      "powerOfAttorney": false,
+      "soleAccountHolder": false,
+      "priorVulnerabilityFlag": false,
+      "registeredVulnerableContactPreferences": false,
+      "lastReviewedAt": "DAY-T-1095d"
+    },
+
+    "consentToVoiceContact": true,
+    "preferredContactChannel": "PHONE_OUTBOUND",
+
+    "reviewHistory": [
+      {
+        "reviewType": "onboarding",
+        "reviewDate": "DAY-T-4380d",
+        "outcome": "low-risk",
+        "rating": "Low"
+      },
+      {
+        "reviewType": "periodic",
+        "reviewDate": "DAY-T-1825d",
+        "outcome": "rated-up-to-medium",
+        "rating": "Medium",
+        "notes": "Self-employed cash-handling business — standard mid-risk tier"
+      },
+      {
+        "reviewType": "periodic",
+        "reviewDate": "DAY-T-1095d",
+        "outcome": "rating-retained",
+        "rating": "Medium",
+        "notes": "No material changes; rating retained at Medium"
+      }
+    ],
+
+    "knownAssociates": []
+  }
+}

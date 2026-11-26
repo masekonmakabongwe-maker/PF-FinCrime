@@ -1,0 +1,98 @@
+{
+  "$schema": "Raw internal KYC vault record.",
+  "$contract": {
+    "input_shape": "Raw vault record",
+    "agent_must_produce": "structured.kyc payload",
+    "agent_judgement": "Standard periodic review \u2014 minor salary uplift only."
+  },
+  "vaultRecord": {
+    "customerId": "CB-20018018",
+    "customerType": "INDIVIDUAL",
+    "recordVersion": 4,
+    "lastModifiedAt": "DAY-T-638d",
+    "personalIdentity": {
+      "title": "Ms",
+      "firstName": "Elena",
+      "middleName": null,
+      "lastName": "Popescu",
+      "dateOfBirth": "1988-XX-XX",
+      "ageBand": "35-40",
+      "primaryNationality": "British",
+      "additionalNationalities": [],
+      "nationalIdRefs": [
+        {
+          "type": "UK passport",
+          "lastVerified": "DAY-T-2555d"
+        }
+      ]
+    },
+    "addressHistory": [
+      {
+        "addressType": "RESIDENTIAL_PRIMARY",
+        "line1": "5 Colmore Row",
+        "city": "Birmingham",
+        "postcode": "B3 2BJ",
+        "country": "UK",
+        "effectiveFrom": "DAY-T-2555d",
+        "effectiveTo": null,
+        "verifiedAt": "DAY-T-2555d"
+      }
+    ],
+    "occupationHistory": [
+      {
+        "declaredOccupation": "Hospital Radiologist",
+        "declaredEmployer": "University Hospitals Birmingham",
+        "declaredIncomeBand": "\u00a372,440\u2013\u00a380,440",
+        "declaredIncomeAmount": 75440,
+        "effectiveFrom": "DAY-T-2555d",
+        "effectiveTo": "DAY-T-400d"
+      },
+      {
+        "declaredOccupation": "Hospital Radiologist",
+        "declaredEmployer": "University Hospitals Birmingham",
+        "declaredIncomeBand": "\u00a375,000\u2013\u00a392,000",
+        "declaredIncomeAmount": 82000,
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "wealthDeclarations": [
+      {
+        "declaredNetWorth": 61000,
+        "declaredSourceOfWealth": "Salaried NHS employment",
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "productHoldings": [
+      {
+        "productCode": "RETAIL_CA",
+        "openedAt": "DAY-T-2555d",
+        "status": "active"
+      },
+      {
+        "productCode": "ISA_CASH",
+        "openedAt": "DAY-T-2255d",
+        "status": "active"
+      }
+    ],
+    "vulnerabilityFlags": {
+      "powerOfAttorney": false,
+      "soleAccountHolder": true,
+      "priorVulnerabilityFlag": false,
+      "registeredVulnerableContactPreferences": false,
+      "lastReviewedAt": "DAY-T-2555d"
+    },
+    "consentToVoiceContact": true,
+    "preferredContactChannel": "EMAIL",
+    "reviewHistory": [
+      {
+        "reviewType": "onboarding",
+        "reviewDate": "DAY-T-2555d",
+        "outcome": "low-risk",
+        "rating": "Low"
+      }
+    ],
+    "knownAssociates": []
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "$schema": "Raw internal KYC vault record.",
+  "$contract": {
+    "input_shape": "Raw vault record",
+    "agent_must_produce": "structured.kyc payload with declaredOccupation, declaredEmployer, declaredIncomeBand, declaredSoW, changesSinceLastReview[]",
+    "agent_judgement": "Standard periodic review \u2014 expect minor salary uplift only, no material changes."
+  },
+  "vaultRecord": {
+    "customerId": "CB-11112233",
+    "customerType": "INDIVIDUAL",
+    "recordVersion": 4,
+    "lastModifiedAt": "DAY-T-562d",
+    "personalIdentity": {
+      "title": "Ms",
+      "firstName": "Fatima",
+      "middleName": null,
+      "lastName": "Malik",
+      "dateOfBirth": "1991-XX-XX",
+      "ageBand": "35-40",
+      "primaryNationality": "British",
+      "additionalNationalities": [],
+      "nationalIdRefs": [
+        {
+          "type": "UK passport",
+          "lastVerified": "DAY-T-2250d"
+        }
+      ]
+    },
+    "addressHistory": [
+      {
+        "addressType": "RESIDENTIAL_PRIMARY",
+        "line1": "3 Didsbury Park",
+        "city": "Manchester",
+        "postcode": "M20 5LH",
+        "country": "UK",
+        "effectiveFrom": "DAY-T-2250d",
+        "effectiveTo": null,
+        "verifiedAt": "DAY-T-2250d"
+      }
+    ],
+    "occupationHistory": [
+      {
+        "declaredOccupation": "NHS Midwife",
+        "declaredEmployer": "NHS Greater Manchester Trust",
+        "declaredIncomeBand": "\u00a334,560 \u2013 \u00a344,560",
+        "declaredIncomeAmount": 39560,
+        "effectiveFrom": "DAY-T-2250d",
+        "effectiveTo": "DAY-T-400d"
+      },
+      {
+        "declaredOccupation": "NHS Midwife",
+        "declaredEmployer": "NHS Greater Manchester Trust",
+        "declaredIncomeBand": "\u00a340,000 \u2013 \u00a348,000",
+        "declaredIncomeAmount": 43000,
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "wealthDeclarations": [
+      {
+        "declaredNetWorth": 31000,
+        "declaredSourceOfWealth": "Salaried NHS employment",
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "productHoldings": [
+      {
+        "productCode": "RETAIL_CA",
+        "openedAt": "DAY-T-2250d",
+        "status": "active"
+      },
+      {
+        "productCode": "ISA_CASH",
+        "openedAt": "DAY-T-1950d",
+        "status": "active"
+      }
+    ],
+    "vulnerabilityFlags": {
+      "powerOfAttorney": false,
+      "soleAccountHolder": true,
+      "priorVulnerabilityFlag": false,
+      "registeredVulnerableContactPreferences": false,
+      "lastReviewedAt": "DAY-T-2250d"
+    },
+    "consentToVoiceContact": true,
+    "preferredContactChannel": "EMAIL",
+    "reviewHistory": [
+      {
+        "reviewType": "onboarding",
+        "reviewDate": "DAY-T-2250d",
+        "outcome": "low-risk",
+        "rating": "Low"
+      }
+    ],
+    "knownAssociates": []
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "searchRequest": {
+    "customerId": "CB-20071071"
+  },
+  "providers": [
+    {
+      "provider": "Dow Jones Factiva",
+      "rawHits": [
+        {
+          "hitId": "f-001",
+          "relevance": 0.21,
+          "category": "community"
+        }
+      ]
+    }
+  ]
+}

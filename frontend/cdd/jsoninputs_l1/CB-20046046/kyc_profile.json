@@ -1,0 +1,98 @@
+{
+  "$schema": "Raw internal KYC vault record.",
+  "$contract": {
+    "input_shape": "Raw vault record",
+    "agent_must_produce": "structured.kyc payload",
+    "agent_judgement": "Standard periodic review \u2014 minor salary uplift only."
+  },
+  "vaultRecord": {
+    "customerId": "CB-20046046",
+    "customerType": "INDIVIDUAL",
+    "recordVersion": 4,
+    "lastModifiedAt": "DAY-T-136d",
+    "personalIdentity": {
+      "title": "Ms",
+      "firstName": "Saoirse",
+      "middleName": null,
+      "lastName": "Murphy",
+      "dateOfBirth": "2003-XX-XX",
+      "ageBand": "20-25",
+      "primaryNationality": "British",
+      "additionalNationalities": [],
+      "nationalIdRefs": [
+        {
+          "type": "UK passport",
+          "lastVerified": "DAY-T-545d"
+        }
+      ]
+    },
+    "addressHistory": [
+      {
+        "addressType": "RESIDENTIAL_PRIMARY",
+        "line1": "9 Donegall Square",
+        "city": "Belfast",
+        "postcode": "BT1 5JA",
+        "country": "UK",
+        "effectiveFrom": "DAY-T-545d",
+        "effectiveTo": null,
+        "verifiedAt": "DAY-T-545d"
+      }
+    ],
+    "occupationHistory": [
+      {
+        "declaredOccupation": "Junior Accountant",
+        "declaredEmployer": "Deloitte UK",
+        "declaredIncomeBand": "\u00a323,680\u2013\u00a331,680",
+        "declaredIncomeAmount": 26680,
+        "effectiveFrom": "DAY-T-545d",
+        "effectiveTo": "DAY-T-400d"
+      },
+      {
+        "declaredOccupation": "Junior Accountant",
+        "declaredEmployer": "Deloitte UK",
+        "declaredIncomeBand": "\u00a326,000\u2013\u00a333,000",
+        "declaredIncomeAmount": 29000,
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "wealthDeclarations": [
+      {
+        "declaredNetWorth": 6500,
+        "declaredSourceOfWealth": "Salaried employment",
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "productHoldings": [
+      {
+        "productCode": "RETAIL_CA",
+        "openedAt": "DAY-T-545d",
+        "status": "active"
+      },
+      {
+        "productCode": "ISA_CASH",
+        "openedAt": "DAY-T-245d",
+        "status": "active"
+      }
+    ],
+    "vulnerabilityFlags": {
+      "powerOfAttorney": false,
+      "soleAccountHolder": true,
+      "priorVulnerabilityFlag": false,
+      "registeredVulnerableContactPreferences": false,
+      "lastReviewedAt": "DAY-T-545d"
+    },
+    "consentToVoiceContact": true,
+    "preferredContactChannel": "EMAIL",
+    "reviewHistory": [
+      {
+        "reviewType": "onboarding",
+        "reviewDate": "DAY-T-545d",
+        "outcome": "low-risk",
+        "rating": "Low"
+      }
+    ],
+    "knownAssociates": []
+  }
+}

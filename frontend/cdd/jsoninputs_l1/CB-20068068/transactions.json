@@ -1,0 +1,267 @@
+{
+  "$schema": "Raw transaction list.",
+  "$contract": {
+    "agent_judgement": "Clean salaried profile. Expected: anomalies[] empty."
+  },
+  "customerId": "CB-20068068",
+  "windowStart": "DAY-T-365d",
+  "windowEnd": "DAY-T-0d",
+  "currentBalance": 11690,
+  "openingBalance": 8350,
+  "priorPeriodTotals": {
+    "inflows12m": 20020,
+    "outflows12m": 19019
+  },
+  "transactions": [
+    {
+      "txnId": "txn-8068-001",
+      "date": "DAY-T-358d",
+      "type": "credit",
+      "amount": 3667,
+      "channel": "salary",
+      "counterparty": "Retired",
+      "country": "GB",
+      "narrative": "Salary Mar-Apr"
+    },
+    {
+      "txnId": "txn-8068-002",
+      "date": "DAY-T-340d",
+      "type": "debit",
+      "amount": 1210,
+      "channel": "wire-domestic",
+      "counterparty": "Property Mgmt",
+      "country": "GB",
+      "narrative": "Rent Mar-Apr"
+    },
+    {
+      "txnId": "txn-8068-003",
+      "date": "DAY-T-328d",
+      "type": "debit",
+      "amount": 147,
+      "channel": "card",
+      "counterparty": "Tesco + Sainsburys",
+      "country": "GB",
+      "narrative": "Groceries Mar-Apr"
+    },
+    {
+      "txnId": "txn-8068-004",
+      "date": "DAY-T-318d",
+      "type": "debit",
+      "amount": 73,
+      "channel": "card",
+      "counterparty": "Utilities + transport",
+      "country": "GB",
+      "narrative": "Bills Mar-Apr"
+    },
+    {
+      "txnId": "txn-8068-005",
+      "date": "DAY-T-285d",
+      "type": "credit",
+      "amount": 3667,
+      "channel": "salary",
+      "counterparty": "Retired",
+      "country": "GB",
+      "narrative": "Salary May-Jun"
+    },
+    {
+      "txnId": "txn-8068-006",
+      "date": "DAY-T-270d",
+      "type": "debit",
+      "amount": 1210,
+      "channel": "wire-domestic",
+      "counterparty": "Property Mgmt",
+      "country": "GB",
+      "narrative": "Rent May-Jun"
+    },
+    {
+      "txnId": "txn-8068-007",
+      "date": "DAY-T-258d",
+      "type": "debit",
+      "amount": 147,
+      "channel": "card",
+      "counterparty": "Tesco + Sainsburys",
+      "country": "GB",
+      "narrative": "Groceries May-Jun"
+    },
+    {
+      "txnId": "txn-8068-008",
+      "date": "DAY-T-248d",
+      "type": "debit",
+      "amount": 73,
+      "channel": "card",
+      "counterparty": "Utilities + transport",
+      "country": "GB",
+      "narrative": "Bills May-Jun"
+    },
+    {
+      "txnId": "txn-8068-009",
+      "date": "DAY-T-215d",
+      "type": "credit",
+      "amount": 3667,
+      "channel": "salary",
+      "counterparty": "Retired",
+      "country": "GB",
+      "narrative": "Salary Jul-Aug"
+    },
+    {
+      "txnId": "txn-8068-010",
+      "date": "DAY-T-200d",
+      "type": "debit",
+      "amount": 1210,
+      "channel": "wire-domestic",
+      "counterparty": "Property Mgmt",
+      "country": "GB",
+      "narrative": "Rent Jul-Aug"
+    },
+    {
+      "txnId": "txn-8068-011",
+      "date": "DAY-T-188d",
+      "type": "debit",
+      "amount": 147,
+      "channel": "card",
+      "counterparty": "Tesco + Sainsburys",
+      "country": "GB",
+      "narrative": "Groceries Jul-Aug"
+    },
+    {
+      "txnId": "txn-8068-012",
+      "date": "DAY-T-178d",
+      "type": "debit",
+      "amount": 73,
+      "channel": "card",
+      "counterparty": "Utilities + transport",
+      "country": "GB",
+      "narrative": "Bills Jul-Aug"
+    },
+    {
+      "txnId": "txn-8068-013",
+      "date": "DAY-T-150d",
+      "type": "credit",
+      "amount": 3667,
+      "channel": "salary",
+      "counterparty": "Retired",
+      "country": "GB",
+      "narrative": "Salary Sep-Oct"
+    },
+    {
+      "txnId": "txn-8068-014",
+      "date": "DAY-T-135d",
+      "type": "debit",
+      "amount": 1210,
+      "channel": "wire-domestic",
+      "counterparty": "Property Mgmt",
+      "country": "GB",
+      "narrative": "Rent Sep-Oct"
+    },
+    {
+      "txnId": "txn-8068-015",
+      "date": "DAY-T-123d",
+      "type": "debit",
+      "amount": 147,
+      "channel": "card",
+      "counterparty": "Tesco + Sainsburys",
+      "country": "GB",
+      "narrative": "Groceries Sep-Oct"
+    },
+    {
+      "txnId": "txn-8068-016",
+      "date": "DAY-T-113d",
+      "type": "debit",
+      "amount": 73,
+      "channel": "card",
+      "counterparty": "Utilities + transport",
+      "country": "GB",
+      "narrative": "Bills Sep-Oct"
+    },
+    {
+      "txnId": "txn-8068-017",
+      "date": "DAY-T-90d",
+      "type": "credit",
+      "amount": 3667,
+      "channel": "salary",
+      "counterparty": "Retired",
+      "country": "GB",
+      "narrative": "Salary Nov-Dec"
+    },
+    {
+      "txnId": "txn-8068-018",
+      "date": "DAY-T-75d",
+      "type": "debit",
+      "amount": 1210,
+      "channel": "wire-domestic",
+      "counterparty": "Property Mgmt",
+      "country": "GB",
+      "narrative": "Rent Nov-Dec"
+    },
+    {
+      "txnId": "txn-8068-019",
+      "date": "DAY-T-63d",
+      "type": "debit",
+      "amount": 147,
+      "channel": "card",
+      "counterparty": "Tesco + Sainsburys",
+      "country": "GB",
+      "narrative": "Groceries Nov-Dec"
+    },
+    {
+      "txnId": "txn-8068-020",
+      "date": "DAY-T-53d",
+      "type": "debit",
+      "amount": 73,
+      "channel": "card",
+      "counterparty": "Utilities + transport",
+      "country": "GB",
+      "narrative": "Bills Nov-Dec"
+    },
+    {
+      "txnId": "txn-8068-021",
+      "date": "DAY-T-30d",
+      "type": "credit",
+      "amount": 3667,
+      "channel": "salary",
+      "counterparty": "Retired",
+      "country": "GB",
+      "narrative": "Salary Jan-Feb"
+    },
+    {
+      "txnId": "txn-8068-022",
+      "date": "DAY-T-25d",
+      "type": "debit",
+      "amount": 1210,
+      "channel": "wire-domestic",
+      "counterparty": "Property Mgmt",
+      "country": "GB",
+      "narrative": "Rent Jan-Feb"
+    },
+    {
+      "txnId": "txn-8068-023",
+      "date": "DAY-T-13d",
+      "type": "debit",
+      "amount": 147,
+      "channel": "card",
+      "counterparty": "Tesco + Sainsburys",
+      "country": "GB",
+      "narrative": "Groceries Jan-Feb"
+    },
+    {
+      "txnId": "txn-8068-024",
+      "date": "DAY-T-3d",
+      "type": "debit",
+      "amount": 73,
+      "channel": "card",
+      "counterparty": "Utilities + transport",
+      "country": "GB",
+      "narrative": "Bills Jan-Feb"
+    },
+    {
+      "txnId": "txn-8068-099",
+      "date": "DAY-T-55d",
+      "type": "debit",
+      "amount": 880,
+      "channel": "wire-domestic",
+      "counterparty": "ISA / Savings",
+      "country": "GB",
+      "narrative": "Annual savings"
+    }
+  ]
+}

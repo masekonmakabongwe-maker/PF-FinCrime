@@ -1,0 +1,133 @@
+# PF FinCrime: handover for the live agent connection
+
+Written 26 Nov 2026 for Maseko. Setup is in `SETUP.md`. The full data contract is in
+`docs/PF_Fincrime_Pipeline-Contract.md` (in this zip).
+
+## Where things stand
+
+The card-fraud product runs end to end in mock mode for South Africa (PQR Bank, 20 cases):
+
+- the six stages, all human gates and the permission rules;
+- the case page tabs: agent work by stage, forensic timeline, money trail, obligations, communication;
+- money trail requests by real email, replies read from the mailbox, confirm or reject;
+- the customer thread by email, and the obligations centre;
+- Intelligence (syndicates across cases) and the admin console.
+
+Every screen reads only the database. No screen knows whether an output came from a mock or a live agent.
+
+## Live agents: AGENT_MODE=live (wired 26 Nov 2026)
+
+With `AGENT_MODE=live` in `backend/.env`, Start case, gate approval and Rerun call the Purple Fabric agents.
+Runs are written to `agent_runs`; mock runs stay in `demo_case_runs`, so switching the mode switches the table.
+
+Every agent gets three text inputs, sent as multipart text fields in this order:
+
+| Field | Value |
+|---|---|
+| `case_id` | the case reference shown in the UI for the selected case, for example `CASE-PQR-51204` |
+| `region_code` | from the login: the country of the bank the user is signed in to. ZA = `AFR-SA`, IN = `APAC-IN`, GB = `EUR-UK` |
+| `bank_name` | from the same login: `PQR Bank Ltd` (AFR-SA), `ABC Bank Ltd` (APAC-IN), `XYZ Bank plc` (EUR-UK) |
+
+| Stage | Agent | Asset id |
+|---|---|---|
+| 1 | Case Intake | `3ff6e3c5-c76e-442c-b68b-79b2e822aa2c` |
+| 1 | Recognition Check | `5727508e-0929-4088-b19e-e7c48c92ad1a` |
+| 2 | Fraud Assessment | `dfdc6929-6d80-4e35-8fd7-192ec8c0c96b` |
+| 3 | Transaction Classification | `611da703-2f5a-47c5-b22a-45e99675ecc6` |
+| 3 | Funds Trace | `11b7f92d-73cd-4eb6-957c-620a5c42dd5f` |
+| 4 | Shadow Credit | `564811a6-d015-40ba-b40d-6742a4e66e59` |
+| 5 | Chargeback Preparation | `e7ce0688-837b-4887-a3b4-1879e514687c` |
+| 5 | Recall & Repatriation | `eae35c96-82f7-4032-83cf-e73e7ab5c327` |
+| 6 | Obligation Check | `0f2063fa-fb80-4389-8e9f-c9a957adbe98` |
+
+Where it lives:
+
+| File | What it does |
+|---|---|
+| `backend/app/services/purple_fabric.py` | `ASSET_IDS`, `LOGIN_REGIONS`, `BANKS`, `case_inputs`, `invoke_with_inputs`, `parse_output`. One asset id can be overridden with `PURPLEFABRIC_ASSET_<AGENT>` in `.env` |
+| `backend/app/services/pipeline.py` | `queue_stage`, `rerun` and `_finish_live`: one queued row per live agent, agents called one after another in chain order, the result written to the row (`output`, `output_text`, `citations`, `pf_trace_id`) |
+| `backend/app/routers/cases.py` | Start, gate and rerun no longer answer 501 in live mode |
+
+Rules in live mode:
+
+- **One agent at a time.** The agents of a stage run in chain order and each waits for the one before it
+  (Recognition Check waits for Case Intake). A waiting agent shows "Queued"; its timer starts when it starts.
+  The same order and timing apply in mock mode.
+- A stage awaits its gate only when every live agent of the stage has succeeded.
+- A failed agent gets `status='failed'` with the Purple Fabric error. The agents after it in the stage are not run
+  (shown as "Not run"), and the case is stopped. Rerun the failed agent from its card: the agents that were waiting
+  on it then run by themselves, and the stage awaits its gate. An agent cannot be rerun ahead of the one it depends on.
+- **Opening a case starts it.** A case that has not started begins Case Intake as soon as it is opened
+  (one try per case per session; the Start case button remains as a fallback). Each start spends one case run.
+- An output that is not a JSON object is kept in `output_text` only. The fields in the table below are then missing.
+- Rows left running by a backend restart are marked failed after 15 minutes so they can be rerun.
+- **Document Generator has no live agent yet.** Stage 6 runs Obligation Check only, so documents are not generated.
+  When its asset exists, add it to `LIVE_AGENTS` in `purple_fabric.py`.
+- `heal` stays mock only.
+
+Not yet checked against the real agents: the three field names and the shape of each agent's output.
+
+Keep these steps when a stage finishes, because other features depend on them:
+
+1. `_copy_facts(case_id, agent_key, output)` copies the classification and the recommended refund into `cases`. It also syncs obligations after stage 6.
+2. Set `cases.stage_status = 'awaiting_gate'` once every agent of the stage has succeeded.
+3. Call `intel.extract_case(case)`. Intelligence reads parties from the funds-trace hops.
+
+## Output fields the screens depend on
+
+Use the mock outputs in `db/mock/SA-00x_stages.json` as the reference shape for every agent. They pass
+`python scripts/make_mock_stages.py --all --check`. The fields below are read directly by code beyond the agent cards:
+
+| Agent | Fields read | Used by |
+|---|---|---|
+| recognition-check | `earlyExit`, `recognitionResult` (`match` means the customer made the payments) | stage path, customer thread |
+| fraud-assessment | a succeeded run sets the case classification to fraud | case list, timeline |
+| funds-trace | `nodes[]` (`id`, `label`, `type`, `institution`, `accountRef`); `hops[]` (`hopId`, `fromNode`, `toNode`, `toType`, `amount`, `currency`, `at`, `authRefs`, `institution`, `accountRef`, `heldAtTrace`, `recommendedAction`, `windowClosesAt`, `knownSoFar`, `sourceTable`, `recordId`) | money trail, communication, Intelligence |
+| recall-and-repatriation | `requests[]` with `hopId`, `action`, `windowClosesAt` | money trail actions and deadlines |
+| shadow-credit | `recommendation.refundAmount` | gate 4 limits, recommended refund |
+| obligation-check, document-generator | see contract section 4.2 | obligations tab and centre, gate 6 |
+| case-intake | customer and case facts | customer thread drafts |
+
+`fromNode` and `toNode` matter: the money trail uses them to work out how much is still at each bank. A desk
+cannot confirm holding more than reached it minus what it passed on.
+
+## Not done yet (outside the agent connection)
+
+- **India and UK** have 5 cases each with data loaded but no mock outputs. In mock mode they cannot be started.
+  Live agents would produce their outputs. The mock generator (`scripts/make_mock_stages.py`) writes South African rules only.
+- **Recovery desk** and **Performance** in the fraud menu are locked and not built.
+- **Email** runs on a test Gmail with a sandbox. Counterparty Bank A's desk and the customer thread go to real test
+  mailboxes; everything else goes to the sandbox. Production needs a bank mailbox or a mail provider.
+- The Intelligence Copilot, the reply reader and the party extraction are rule-based, not agents.
+
+## Not in this zip
+
+`backend/.env` and `frontend/.env` hold the database and mail passwords. Ask Milan for them; the `.env.example`
+files list every setting.
+
+## How agent output is shown (26 Nov 2026)
+
+Agent output is never shown as JSON. `frontend/src/lib/agentPlain.js` turns every output into plain English:
+codes become words, amounts carry the case currency, times are the bank's local time as recorded, table names
+become source names, and policy citations become small reference tags.
+
+- **Agent card:** a one-line finding, a short summary and up to four key facts (`summariseAgent`).
+- **Full output:** one layout per agent (`renderAgentReport`): recommendation, key numbers, the agent's own
+  sections, then contradictions, missing evidence, policy questions, your decision and the safeguards.
+- **Fields the layout does not know** are listed under "Other details" in the same plain form, so a field an
+  agent adds later is still shown and never dropped.
+- **Source records** in the timeline and document drawers use the same rules (`renderRecord`).
+
+Styles are in `frontend/src/styles/agent-report.css` and use the theme variables (light and dark).
+Checked against the 74 outputs in `PF_Fincrime_Agent_Outputs_24.11.2026.xlsx` (SA, IN and UK personas) and the mock outputs.
+
+## Money trail on live cases (26 Nov 2026)
+
+The live Funds Trace agent answers per payment (`items[]`, `counterparties[]`, `onwardMovement[]`), not with the
+`nodes[]` and `hops[]` the money trail reads. `backend/app/services/trace_shape.py` converts the live answer:
+one hop per place the money reached (payments to the same account are one hop), plus one hop for money that
+moved on. Hop ids come from the agent's own counterparty references, so requests stay attached between runs.
+The money trail and Intelligence both read through it; mock outputs pass through unchanged.
+
+Not converted yet: a recall window. The live agents report no recovery window for recalls (they raise it as a
+policy question), so recall hops show no countdown until the agents supply one.

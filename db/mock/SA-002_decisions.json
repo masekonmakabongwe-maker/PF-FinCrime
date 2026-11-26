@@ -1,0 +1,45 @@
+[
+ {
+  "stage": 1,
+  "action": "approve",
+  "rationale": "Scope confirmed from the call note and the payment records; containment at intake evidenced.",
+  "decided_role": "case_handler"
+ },
+ {
+  "stage": 2,
+  "action": "approve",
+  "rationale": "Classification malware-trojanised-banking-app confirmed; containment tier card-and-profile actioned.",
+  "decided_role": "case_handler"
+ },
+ {
+  "stage": 3,
+  "action": "approve",
+  "rationale": "Recovery routes confirmed: not-recoverable; 3 hop(s), potentially recoverable ZAR 135,500.",
+  "decided_role": "case_handler"
+ },
+ {
+  "stage": 4,
+  "action": "escalate",
+  "rationale": "Refund of ZAR 135,500 is above the handler limit of ZAR 25,000; escalated for senior approval.",
+  "decided_role": "case_handler"
+ },
+ {
+  "stage": 4,
+  "action": "approve",
+  "rationale": "Provisional refund of ZAR 135,500 approved: no gross negligence, approvals came from the compromised device.",
+  "decided_role": "senior_case_handler",
+  "decided_refund": 135500
+ },
+ {
+  "stage": 5,
+  "action": "approve",
+  "rationale": "No chargeback route; recall and hold requests released for sending.",
+  "decided_role": "case_handler"
+ },
+ {
+  "stage": 6,
+  "action": "approve",
+  "rationale": "Obligations confirmed; section 29 report assigned to the AML compliance officer, customer letter held until filed. Documents released for human review; case decided.",
+  "decided_role": "client_admin"
+ }
+]

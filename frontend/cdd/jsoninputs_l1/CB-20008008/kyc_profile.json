@@ -1,0 +1,98 @@
+{
+  "$schema": "Raw internal KYC vault record.",
+  "$contract": {
+    "input_shape": "Raw vault record",
+    "agent_must_produce": "structured.kyc payload",
+    "agent_judgement": "Standard periodic review \u2014 minor salary uplift only."
+  },
+  "vaultRecord": {
+    "customerId": "CB-20008008",
+    "customerType": "INDIVIDUAL",
+    "recordVersion": 4,
+    "lastModifiedAt": "DAY-T-486d",
+    "personalIdentity": {
+      "title": "Ms",
+      "firstName": "Priya",
+      "middleName": null,
+      "lastName": "Patel",
+      "dateOfBirth": "1993-XX-XX",
+      "ageBand": "30-35",
+      "primaryNationality": "British",
+      "additionalNationalities": [],
+      "nationalIdRefs": [
+        {
+          "type": "UK passport",
+          "lastVerified": "DAY-T-1945d"
+        }
+      ]
+    },
+    "addressHistory": [
+      {
+        "addressType": "RESIDENTIAL_PRIMARY",
+        "line1": "9 Deansgate",
+        "city": "Manchester",
+        "postcode": "M3 2GP",
+        "country": "UK",
+        "effectiveFrom": "DAY-T-1945d",
+        "effectiveTo": null,
+        "verifiedAt": "DAY-T-1945d"
+      }
+    ],
+    "occupationHistory": [
+      {
+        "declaredOccupation": "Clinical Psychologist",
+        "declaredEmployer": "Manchester NHS Foundation Trust",
+        "declaredIncomeBand": "\u00a350,360\u2013\u00a358,360",
+        "declaredIncomeAmount": 53360,
+        "effectiveFrom": "DAY-T-1945d",
+        "effectiveTo": "DAY-T-400d"
+      },
+      {
+        "declaredOccupation": "Clinical Psychologist",
+        "declaredEmployer": "Manchester NHS Foundation Trust",
+        "declaredIncomeBand": "\u00a354,000\u2013\u00a364,000",
+        "declaredIncomeAmount": 58000,
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "wealthDeclarations": [
+      {
+        "declaredNetWorth": 44000,
+        "declaredSourceOfWealth": "Salaried NHS employment",
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "productHoldings": [
+      {
+        "productCode": "RETAIL_CA",
+        "openedAt": "DAY-T-1945d",
+        "status": "active"
+      },
+      {
+        "productCode": "ISA_CASH",
+        "openedAt": "DAY-T-1645d",
+        "status": "active"
+      }
+    ],
+    "vulnerabilityFlags": {
+      "powerOfAttorney": false,
+      "soleAccountHolder": true,
+      "priorVulnerabilityFlag": false,
+      "registeredVulnerableContactPreferences": false,
+      "lastReviewedAt": "DAY-T-1945d"
+    },
+    "consentToVoiceContact": true,
+    "preferredContactChannel": "EMAIL",
+    "reviewHistory": [
+      {
+        "reviewType": "onboarding",
+        "reviewDate": "DAY-T-1945d",
+        "outcome": "low-risk",
+        "rating": "Low"
+      }
+    ],
+    "knownAssociates": []
+  }
+}

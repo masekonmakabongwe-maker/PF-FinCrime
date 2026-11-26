@@ -1,0 +1,47 @@
+{
+  "$schema": "Raw Companies House API response. UK Companies House public API returns officer search results with appointment history per company. Customer's UK directorships are zero — but cross-jurisdictional registry hits (Nigeria) flagged for cross-reference. Agent reasons over what's NEW vs prior review baseline.",
+
+  "$contract": {
+    "input_shape": "officerSearch (UK) + crossJurisdictionalHits (out-of-scope registries flagged for awareness)",
+    "agent_must_decide": "Identify NEW directorships since prior CDD review. Flag distressed-company associations. Surface cross-jurisdictional appointments for risk-scoring even though they're not on UK Companies House.",
+    "expected_output_shape": "structured.companiesHouse with directorships[], pscDeclarations[], newAppointmentsSinceLastReview[], distressedCompanies[], crossJurisdictionalNotes[]"
+  },
+
+  "searchRequest": {
+    "customerId": "CB-48271905",
+    "customerName": "[customer 3]",
+    "queryTimestamp": "DAY1-T+2s",
+    "priorReviewBaselineDate": "DAY-T-1460d"
+  },
+
+  "ukCompaniesHouse": {
+    "officerSearchHits": 0,
+    "directorships": [],
+    "pscDeclarations": [],
+    "providerNote": "No officer matches in UK Companies House for this customer."
+  },
+
+  "crossJurisdictionalSignals": {
+    "$note": "Companies House Agent flags non-UK registry hits picked up via cross-reference with PEP/Adverse-Media data feeds and customer's transaction counterparties. These are NOT from UK Companies House but the agent surfaces them because they're directly material to a CDD review.",
+    "hits": [
+      {
+        "registry": "Corporate Affairs Commission of Nigeria (cross-reference, not authoritative)",
+        "companyName": "Lagos Capital Advisory",
+        "registeredCountry": "NG",
+        "customerRole": "Non-executive director",
+        "appointedAt": "DAY-T-425d",
+        "newSinceLastReview": true,
+        "providerNote": "Cross-referenced from Adverse Media open-web hit + transaction counterparty match. Not from UK Companies House — flagged for analyst attention."
+      },
+      {
+        "registry": "Corporate Affairs Commission of Nigeria (cross-reference, not authoritative)",
+        "companyName": "Sahara Energy Partners",
+        "registeredCountry": "NG",
+        "customerRole": "Non-executive director",
+        "appointedAt": "DAY-T-180d",
+        "newSinceLastReview": true,
+        "providerNote": "Cross-referenced from transaction counterparty. Not from UK Companies House — flagged for analyst attention."
+      }
+    ]
+  }
+}

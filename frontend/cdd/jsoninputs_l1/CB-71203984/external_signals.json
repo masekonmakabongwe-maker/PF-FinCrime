@@ -1,0 +1,56 @@
+{
+  "$schema": "Raw external public-record query results.",
+
+  "$contract": {
+    "input_shape": "electoralRoll, landRegistry, offshoreLeaks each with rawHits[]",
+    "agent_must_decide": "Address consistency, wealth-claim consistency, leak-dataset presence.",
+    "expected_output_shape": "structured.externalSignals with declaredAddressMatch=true, mortgage-free home at Land Registry"
+  },
+
+  "queryRequest": {
+    "customerId": "CB-71203984",
+    "customerName": "[customer 4]",
+    "declaredAddress": "12 Oakdene Road, Sevenoaks TN13 3JU",
+    "declaredNetWorth": 480000,
+    "queryTimestamp": "DAY1-T+3s"
+  },
+
+  "electoralRoll": {
+    "provider": "Commercial electoral roll provider",
+    "queryRef": "er-CB-71203984-001",
+    "rawHits": [
+      {
+        "matchScore": 0.96,
+        "name": "[customer 4]",
+        "registeredAddress": "12 Oakdene Road, Sevenoaks TN13 3JU",
+        "rollYear": 2026,
+        "providerNote": "High-confidence match. Long-tenure registration (25+ years at same address)."
+      }
+    ]
+  },
+
+  "landRegistry": {
+    "provider": "HM Land Registry public API",
+    "queryRef": "lr-CB-71203984-001",
+    "rawHits": [
+      {
+        "titleNumber": "[mock-title-SVK-71203]",
+        "propertyType": "residential",
+        "address": "12 Oakdene Road, Sevenoaks TN13 3JU",
+        "estimatedValue": 480000,
+        "registeredOwner": "[customer 4]",
+        "acquisitionDate": "DAY-T-9125d",
+        "mortgageStatus": "discharged",
+        "providerNote": "Single residential property, mortgage discharged. Value matches declared net worth basis."
+      }
+    ]
+  },
+
+  "offshoreLeaks": {
+    "provider": "ICIJ Offshore Leaks aggregator",
+    "queryRef": "icij-CB-71203984-001",
+    "datasetsChecked": ["ICIJ Offshore Leaks", "Panama Papers", "Pandora Papers", "Paradise Papers"],
+    "rawHits": [],
+    "providerNote": "No matches across leak datasets."
+  }
+}

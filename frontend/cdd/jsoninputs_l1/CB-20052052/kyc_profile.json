@@ -1,0 +1,98 @@
+{
+  "$schema": "Raw internal KYC vault record.",
+  "$contract": {
+    "input_shape": "Raw vault record",
+    "agent_must_produce": "structured.kyc payload",
+    "agent_judgement": "Standard periodic review \u2014 minor salary uplift only."
+  },
+  "vaultRecord": {
+    "customerId": "CB-20052052",
+    "customerType": "INDIVIDUAL",
+    "recordVersion": 4,
+    "lastModifiedAt": "DAY-T-356d",
+    "personalIdentity": {
+      "title": "Ms",
+      "firstName": "Lucy",
+      "middleName": null,
+      "lastName": "Palmer",
+      "dateOfBirth": "1996-XX-XX",
+      "ageBand": "30-35",
+      "primaryNationality": "British",
+      "additionalNationalities": [],
+      "nationalIdRefs": [
+        {
+          "type": "UK passport",
+          "lastVerified": "DAY-T-1425d"
+        }
+      ]
+    },
+    "addressHistory": [
+      {
+        "addressType": "RESIDENTIAL_PRIMARY",
+        "line1": "5 Hills Road",
+        "city": "Cambridge",
+        "postcode": "CB2 1GE",
+        "country": "UK",
+        "effectiveFrom": "DAY-T-1425d",
+        "effectiveTo": null,
+        "verifiedAt": "DAY-T-1425d"
+      }
+    ],
+    "occupationHistory": [
+      {
+        "declaredOccupation": "Research Nurse",
+        "declaredEmployer": "Cambridge University NHS",
+        "declaredIncomeBand": "\u00a332,880\u2013\u00a340,880",
+        "declaredIncomeAmount": 35880,
+        "effectiveFrom": "DAY-T-1425d",
+        "effectiveTo": "DAY-T-400d"
+      },
+      {
+        "declaredOccupation": "Research Nurse",
+        "declaredEmployer": "Cambridge University NHS",
+        "declaredIncomeBand": "\u00a335,000\u2013\u00a344,000",
+        "declaredIncomeAmount": 39000,
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "wealthDeclarations": [
+      {
+        "declaredNetWorth": 16000,
+        "declaredSourceOfWealth": "Salaried NHS employment",
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "productHoldings": [
+      {
+        "productCode": "RETAIL_CA",
+        "openedAt": "DAY-T-1425d",
+        "status": "active"
+      },
+      {
+        "productCode": "ISA_CASH",
+        "openedAt": "DAY-T-1125d",
+        "status": "active"
+      }
+    ],
+    "vulnerabilityFlags": {
+      "powerOfAttorney": false,
+      "soleAccountHolder": true,
+      "priorVulnerabilityFlag": false,
+      "registeredVulnerableContactPreferences": false,
+      "lastReviewedAt": "DAY-T-1425d"
+    },
+    "consentToVoiceContact": true,
+    "preferredContactChannel": "EMAIL",
+    "reviewHistory": [
+      {
+        "reviewType": "onboarding",
+        "reviewDate": "DAY-T-1425d",
+        "outcome": "low-risk",
+        "rating": "Low"
+      }
+    ],
+    "knownAssociates": []
+  }
+}

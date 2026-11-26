@@ -1,0 +1,1757 @@
+[
+ {
+  "persona_id": "ZA-BF-10",
+  "case_reference": "CASE-PQR-50148",
+  "stage": 1,
+  "screen_key": "gate-1-confirm-intake",
+  "agent_key": "case-intake",
+  "attempt": 1,
+  "status": "succeeded",
+  "output": {
+   "agent": "case-intake",
+   "alert": {
+    "model": "CNP-velocity-merchant-novelty-v4.2",
+    "score": 0.93
+   },
+   "queue": "Retail Card Fraud - High",
+   "status": "completed",
+   "caseRef": "CASE-PQR-50148",
+   "channel": "inbound-telephone-24hr-fraud-line",
+   "urgency": {
+    "level": "high",
+    "reason": "The two approved disputed card transactions occurred within 48 minutes of the report, so a time-sensitive counterparty recovery review remains open; sequencing must follow recovery windows rather than value under CFP-8.7."
+   },
+   "bankName": "PQR Bank Ltd",
+   "controls": {
+    "recoveryActionSent": false,
+    "customerMessageSent": false,
+    "liabilityDecisionMadeHere": false,
+    "fraudClassificationMadeHere": false
+   },
+   "customer": {
+    "cardType": "debit",
+    "fullName": "Siyabonga Mthembu",
+    "language": "English",
+    "cardToken": "TOKEN-PQR-CF-50148-2049",
+    "cardEnding": "2049",
+    "preferredName": "Siyabonga",
+    "verifiedContact": "+27 ** *** 9402"
+   },
+   "caseScope": {
+    "scopeTotal": {
+     "amount": 31300,
+     "currency": "ZAR"
+    },
+    "railsPresent": [
+     "scheme-card"
+    ],
+    "excludedItems": [
+     {
+      "reason": "Declined attempt with no debit; customer does not dispute it.",
+      "transactionRef": "AUTH-50148-03"
+     }
+    ],
+    "includedItems": [
+     {
+      "rail": "scheme-card",
+      "amount": 12400,
+      "currency": "ZAR",
+      "railName": "Visa",
+      "sourceRef": "card_authorisations",
+      "transactionRef": "AUTH-50148-01"
+     },
+     {
+      "rail": "scheme-card",
+      "amount": 18900,
+      "currency": "ZAR",
+      "railName": "Visa",
+      "sourceRef": "card_authorisations",
+      "transactionRef": "AUTH-50148-02"
+     }
+    ]
+   },
+   "humanGate": {
+    "gateId": "gate-1-confirm-intake",
+    "status": "awaiting-review",
+    "decision": null,
+    "required": true,
+    "requiredRole": "case-handler",
+    "externalActionTaken": false
+   },
+   "policyGaps": [],
+   "regionCode": "AFR-SA",
+   "customerRef": "PQR-CF-50148",
+   "materialGaps": [
+    "AUTH-50148-01 and AUTH-50148-02 are approved authorisations, but posting and settlement are not confirmed.",
+    "The reported SMS message or device capture has not been collected; the contact note only records the customer's description and advice to retain it.",
+    "Profile and channel containment beyond the completed card block is not evidenced; the contact note says further account-access or profile-containment review is pending.",
+    "Counterparty destination and any onward movement of funds are not evidenced.",
+    "The two approved card transactions have different authentication data: AUTH-50148-01 has ECI 07 and 3DS Not attempted, while AUTH-50148-02 has ECI 05 and 3DS Attempted; Transaction Classification must assess each item separately.",
+    "The exact time and transaction reference for the customer's reported legitimate card use that afternoon are not stated."
+   ],
+   "caseCreatedAt": "2026-10-11T21:02:00+02:00",
+   "customerNeeds": {
+    "updateRequirement": "within 24 hours",
+    "contactRequirement": "English; primary channel Mobile voice; +27 ** *** 9402."
+   },
+   "reportedEvent": {
+    "reportType": "unauthorised-card-payments",
+    "knownTimeline": [
+     "2026-10-11 (afternoon; exact time not stated): Customer reported using the card and expecting a delivery. [source: contact_notes]",
+     "2026-10-11T19:42:00+02:00: Customer reported receiving an SMS stating 'PQR Bank: Card ending 2049 blocked - suspicious activity. Reactivate now: pqr-secure-verify.example'; he said it appeared in the same SMS thread as earlier genuine PQR Bank alerts and looked genuine. [source: contact_notes]",
+     "2026-10-11T19:51:00+02:00: Customer reported opening the link and entering card number, expiry and CVV on a page that looked like PQR Bank. [source: contact_notes]",
+     "2026-10-11T20:14:00+02:00: AUTH-50148-01, 12400 ZAR, TECHZONE ONLINE, descriptor TECHZONE*ONL DBN ZA, status Approved. [source: card_authorisations]",
+     "2026-10-11T20:26:00+02:00: AUTH-50148-02, 18900 ZAR, GAMEHUB DIGITAL, descriptor GHUB*DIGITAL ZA, status Approved. [source: card_authorisations]",
+     "2026-10-11T20:31:00+02:00: AUTH-50148-03, 22000 ZAR, ELECTRO MART ONLINE, descriptor ELECTROMART*ZA, status Declined. [source: card_authorisations]",
+     "2026-10-11T20:38:00+02:00: Customer reported first noticing alerts for the two approved transactions and the declined attempt. [source: contact_notes]",
+     "2026-10-11T20:39:00+02:00: Customer called the inbound 24-hour fraud line about two card transactions he said he did not make; he stated that his phone was working normally. [source: contact_notes]",
+     "2026-10-11T21:02:00+02:00: Customer requested an update within 24 hours. [source: contact_notes]"
+    ],
+    "reportedCount": 2,
+    "reportedTotal": {
+     "amount": 31300,
+     "currency": "ZAR"
+    },
+    "customerPosition": "Reported facts: The customer stated that he did not make or authorise AUTH-50148-01 for 12400 ZAR at TECHZONE*ONL DBN ZA or AUTH-50148-02 for 18900 ZAR at GHUB*DIGITAL ZA. He stated that he has never bought from either merchant and expects no electronics or digital-games order. He does not dispute AUTH-50148-03 for 22000 ZAR because it was declined and did not debit the account. He described using the card earlier that afternoon for an expected delivery. He stated that he entered card number, expiry and CVV on the website, but did not enter app user name, app password or PIN. He was not asked to approve anything in the app, no OTP was mentioned, and he stated that calls and messages on his phone were working normally.",
+    "compromiseDisclosure": {
+     "otpMentioned": false,
+     "firstContactAt": "2026-10-11T19:42:00+02:00",
+     "customerActionAt": "2026-10-11T19:51:00+02:00",
+     "inAppApprovalMade": false,
+     "informationEntered": [
+      "card number",
+      "expiry",
+      "CVV"
+     ],
+     "firstContactChannel": "SMS",
+     "phoneWorkingNormally": true,
+     "informationNotProvided": [
+      "app user name",
+      "app password",
+      "PIN"
+     ]
+    },
+    "provisionalHypothesis": "Customer described entering card number, expiry and CVV on an unverified website before two unrecognised card payments."
+   },
+   "vulnerability": {
+    "flagged": false,
+    "flagRecord": null,
+    "indicators": [],
+    "humanAcknowledgementRequired": false
+   },
+   "contradictions": [],
+   "recommendation": {
+    "action": "confirm-case-scope-and-continue",
+    "reason": "The customer, disputed items, card rail and total scope are clear for this retail reported card-payment case under CFP-1.1 and CFP-1.3; the remaining gaps are downstream evidence needs and do not prevent intake scoping."
+   },
+   "completenessScore": "high",
+   "regionIntakeFlags": null,
+   "containmentAlreadyCompleted": [
+    {
+     "action": "card-block",
+     "sourceRef": "CALL-50148-20261102",
+     "completedAt": "2026-10-11T20:44:00+02:00"
+    },
+    {
+     "action": "replacement-card-order",
+     "sourceRef": "CALL-50148-20261102",
+     "completedAt": "2026-10-11T20:58:00+02:00"
+    }
+   ],
+   "applicability": "applicable",
+   "keyEvents": [
+    {
+     "at": "2026-10-11T19:42:00+02:00",
+     "sourceTable": "contact_notes.running_note",
+     "recordId": "CALL-50148-20261102#2",
+     "lane": "Contact",
+     "title": "Phishing SMS received, posing as the bank",
+     "reason": "First contact with the fraudster; it sets the start of the compromise window."
+    },
+    {
+     "at": "2026-10-11T19:51:00+02:00",
+     "sourceTable": "contact_notes.running_note",
+     "recordId": "CALL-50148-20261102#3",
+     "lane": "Contact",
+     "title": "Card number, expiry and CVV entered on the fake page",
+     "reason": "The moment the card data left the customer; no app credentials, PIN or OTP were given."
+    },
+    {
+     "at": "2026-10-11T20:14:00+02:00",
+     "sourceTable": "card_authorisations",
+     "recordId": "AUTH-50148-01",
+     "lane": "Payment",
+     "title": "Disputed authorisation AUTH-50148-01 · TECHZONE ONLINE · ZAR 12,400",
+     "reason": "ECI 07, 3DS not attempted, no CAVV: liability turns on this authentication data."
+    },
+    {
+     "at": "2026-10-11T20:26:00+02:00",
+     "sourceTable": "card_authorisations",
+     "recordId": "AUTH-50148-02",
+     "lane": "Payment",
+     "title": "Disputed authorisation AUTH-50148-02 · GAMEHUB DIGITAL · ZAR 18,900",
+     "reason": "ECI 05, 3DS attempted, no CAVV: liability turns on this authentication data."
+    },
+    {
+     "at": "2026-10-11T20:37:00+02:00",
+     "sourceTable": "profile_events",
+     "recordId": "PE-016",
+     "lane": "Profile",
+     "title": "Bank sends transaction alerts (Push + SMS) · Delivered",
+     "reason": "The bank's first notice to the customer; the gap to the report measures the customer's response."
+    },
+    {
+     "at": "2026-10-11T20:39:00+02:00",
+     "sourceTable": "contact_notes",
+     "recordId": "CALL-50148-20261102",
+     "lane": "Contact",
+     "title": "Customer calls the 24-hour fraud line",
+     "reason": "Report time: the regulatory clocks and the 'reported promptly' test start here."
+    },
+    {
+     "at": "2026-10-11T20:44:00+02:00",
+     "sourceTable": "profile_events",
+     "recordId": "PE-020",
+     "lane": "Card",
+     "title": "Card blocked during the call",
+     "reason": "Containment done at intake; later authorisations cannot succeed."
+    }
+   ]
+  },
+  "output_text": "Case Intake scoped 2 disputed item(s) totalling ZAR 31,300 for Siyabonga Mthembu (card ending 2049), excluded 1, urgency high, vulnerability not flagged; containment already done: card-block, replacement-card-order. 6 evidence gaps and 7 key events recorded. Recommendation: confirm-case-scope-and-continue.",
+  "citations": [
+   {
+    "claim": "Phishing SMS received, posing as the bank",
+    "source": "contact_notes.running_note",
+    "location": "CALL-50148-20261102#2"
+   },
+   {
+    "claim": "Card number, expiry and CVV entered on the fake page",
+    "source": "contact_notes.running_note",
+    "location": "CALL-50148-20261102#3"
+   },
+   {
+    "claim": "Disputed authorisation AUTH-50148-01 · TECHZONE ONLINE · ZAR 12,400",
+    "source": "card_authorisations",
+    "location": "AUTH-50148-01"
+   },
+   {
+    "claim": "Disputed authorisation AUTH-50148-02 · GAMEHUB DIGITAL · ZAR 18,900",
+    "source": "card_authorisations",
+    "location": "AUTH-50148-02"
+   },
+   {
+    "claim": "Bank sends transaction alerts (Push + SMS) · Delivered",
+    "source": "profile_events",
+    "location": "PE-016"
+   },
+   {
+    "claim": "Customer calls the 24-hour fraud line",
+    "source": "contact_notes",
+    "location": "CALL-50148-20261102"
+   },
+   {
+    "claim": "Card blocked during the call",
+    "source": "profile_events",
+    "location": "PE-020"
+   }
+  ],
+  "model": "mock (real intake output + keyEvents)",
+  "seconds": 6
+ },
+ {
+  "persona_id": "ZA-BF-10",
+  "case_reference": "CASE-PQR-50148",
+  "stage": 1,
+  "screen_key": "gate-1-confirm-intake",
+  "agent_key": "recognition-check",
+  "attempt": 1,
+  "status": "succeeded",
+  "output": {
+   "agent": "recognition-check",
+   "status": "completed",
+   "caseRef": "CASE-PQR-50148",
+   "regionCode": "AFR-SA",
+   "customerRef": "PQR-CF-50148",
+   "applicability": "applicable",
+   "recommendation": {
+    "action": "continue-to-fraud-assessment",
+    "reason": "Every disputed item is outside the customer's own pattern and denied on the call; nothing is the customer's own spend."
+   },
+   "materialGaps": [],
+   "humanGate": {
+    "gateId": "gate-1-confirm-intake",
+    "status": "awaiting-review",
+    "required": true,
+    "requiredRole": "case-handler"
+   },
+   "recognitionResult": "no-match",
+   "confidence": {
+    "level": "high",
+    "basis": "190 statement rows, 8 active mandates and the merchant descriptors were compared with each disputed item; no prior relationship was found for any of them."
+   },
+   "historyWindow": {
+    "from": "2025-10-12",
+    "to": "2026-10-11",
+    "transactionRowsReviewed": 190
+   },
+   "merchantChecks": [
+    {
+     "transactionRef": "AUTH-50148-01",
+     "merchant": "TECHZONE ONLINE",
+     "descriptor": "TECHZONE*ONL DBN ZA",
+     "priorRelationship": false,
+     "mandate": null,
+     "customerDenies": true,
+     "reason": "No history with the counterparty, no mandate, amount far above the customer's normal spend on that channel, and the customer denies it.",
+     "valueComparedWithPriorMaximum": {
+      "disputedAmount": 12400,
+      "priorMaximum": 2012.39,
+      "currency": "ZAR",
+      "exceedsPriorMaximum": true,
+      "basis": "largest card debit in the 12-month statement"
+     }
+    },
+    {
+     "transactionRef": "AUTH-50148-02",
+     "merchant": "GAMEHUB DIGITAL",
+     "descriptor": "GHUB*DIGITAL ZA",
+     "priorRelationship": false,
+     "mandate": null,
+     "customerDenies": true,
+     "reason": "No history with the counterparty, no mandate, amount far above the customer's normal spend on that channel, and the customer denies it.",
+     "valueComparedWithPriorMaximum": {
+      "disputedAmount": 18900,
+      "priorMaximum": 2012.39,
+      "currency": "ZAR",
+      "exceedsPriorMaximum": true,
+      "basis": "largest card debit in the 12-month statement"
+     }
+    }
+   ],
+   "baseline": {
+    "statementRows": 190,
+    "windowStart": "2025-10-12",
+    "windowEnd": "2026-10-11",
+    "largestCardPurchase": 2012.39,
+    "largestEftDebit": 9500.0,
+    "largestOnlinePurchase": 0,
+    "activeMandates": 8,
+    "usualChannels": [
+     "Card POS"
+    ],
+    "priorFraudDisputes12m": 0
+   },
+   "items": [
+    {
+     "transactionRef": "AUTH-50148-01",
+     "amount": 12400,
+     "currency": "ZAR",
+     "merchant": "TECHZONE ONLINE",
+     "descriptor": "TECHZONE*ONL DBN ZA",
+     "result": "not-recognised",
+     "recognised": false,
+     "reason": "No history with the counterparty, no mandate, amount far above the customer's normal spend on that channel, and the customer denies it.",
+     "checks": [
+      {
+       "check": "counterparty in 12-month statement",
+       "result": "never seen",
+       "ok": true
+      },
+      {
+       "check": "recurring mandate with this counterparty",
+       "result": "none",
+       "ok": true
+      },
+      {
+       "check": "amount against largest prior debit on the same channel",
+       "result": "ZAR 12,400 vs ZAR 2,012.39",
+       "ok": true
+      },
+      {
+       "check": "channel against the customer's pattern",
+       "result": "E-commerce CNP · customer's card channels: Card POS · online card purchases in 12 months: 0",
+       "ok": true
+      },
+      {
+       "check": "customer statement on the call",
+       "result": "No",
+       "ok": true
+      }
+     ],
+     "evidence": [
+      {
+       "sourceTable": "card_authorisations",
+       "recordId": "AUTH-50148-01",
+       "fact": "TECHZONE*ONL DBN ZA · E-commerce CNP"
+      },
+      {
+       "sourceTable": "statement_history_12m",
+       "recordId": "TOKEN-PQR-CF-50148-2049",
+       "fact": "190 rows, 0 with TECHZONE ONLINE, largest card purchase ZAR 2,012.39"
+      },
+      {
+       "sourceTable": "contact_notes",
+       "recordId": "CALL-50148-20261102",
+       "fact": "customer statement: No"
+      }
+     ]
+    },
+    {
+     "transactionRef": "AUTH-50148-02",
+     "amount": 18900,
+     "currency": "ZAR",
+     "merchant": "GAMEHUB DIGITAL",
+     "descriptor": "GHUB*DIGITAL ZA",
+     "result": "not-recognised",
+     "recognised": false,
+     "reason": "No history with the counterparty, no mandate, amount far above the customer's normal spend on that channel, and the customer denies it.",
+     "checks": [
+      {
+       "check": "counterparty in 12-month statement",
+       "result": "never seen",
+       "ok": true
+      },
+      {
+       "check": "recurring mandate with this counterparty",
+       "result": "none",
+       "ok": true
+      },
+      {
+       "check": "amount against largest prior debit on the same channel",
+       "result": "ZAR 18,900 vs ZAR 2,012.39",
+       "ok": true
+      },
+      {
+       "check": "channel against the customer's pattern",
+       "result": "E-commerce CNP · customer's card channels: Card POS · online card purchases in 12 months: 0",
+       "ok": true
+      },
+      {
+       "check": "customer statement on the call",
+       "result": "No",
+       "ok": true
+      }
+     ],
+     "evidence": [
+      {
+       "sourceTable": "card_authorisations",
+       "recordId": "AUTH-50148-02",
+       "fact": "GHUB*DIGITAL ZA · E-commerce CNP"
+      },
+      {
+       "sourceTable": "statement_history_12m",
+       "recordId": "TOKEN-PQR-CF-50148-2049",
+       "fact": "190 rows, 0 with GAMEHUB DIGITAL, largest card purchase ZAR 2,012.39"
+      },
+      {
+       "sourceTable": "contact_notes",
+       "recordId": "CALL-50148-20261102",
+       "fact": "customer statement: No"
+      }
+     ]
+    },
+    {
+     "transactionRef": "AUTH-50148-03",
+     "amount": 22000,
+     "currency": "ZAR",
+     "merchant": "ELECTRO MART ONLINE",
+     "result": "excluded",
+     "recognised": null,
+     "reason": "Declined, never debited; the customer does not dispute it.",
+     "checks": [],
+     "evidence": [
+      {
+       "sourceTable": "card_authorisations",
+       "recordId": "AUTH-50148-03",
+       "fact": "status Declined, response 51"
+      }
+     ]
+    }
+   ],
+   "recognisedCount": 0,
+   "notRecognisedCount": 2,
+   "earlyExit": false,
+   "earlyExitReason": null,
+   "completenessScore": "high"
+  },
+  "output_text": "Recognition Check compared each disputed item with 190 statement rows (2025-10-12 to 2026-10-11), 8 active mandates and the merchant descriptors: 0 recognised, 2 not recognised, result no-match, early exit false. Every disputed item is outside the customer's own pattern and denied on the call; nothing is the customer's own spend.",
+  "citations": [
+   {
+    "claim": "No history with the counterparty, no mandate, amount far above the customer's normal spend on that channel, and the customer denies it.",
+    "source": "card_authorisations",
+    "location": "AUTH-50148-01"
+   },
+   {
+    "claim": "No history with the counterparty, no mandate, amount far above the customer's normal spend on that channel, and the customer denies it.",
+    "source": "statement_history_12m",
+    "location": "TOKEN-PQR-CF-50148-2049"
+   },
+   {
+    "claim": "No history with the counterparty, no mandate, amount far above the customer's normal spend on that channel, and the customer denies it.",
+    "source": "contact_notes",
+    "location": "CALL-50148-20261102"
+   },
+   {
+    "claim": "No history with the counterparty, no mandate, amount far above the customer's normal spend on that channel, and the customer denies it.",
+    "source": "card_authorisations",
+    "location": "AUTH-50148-02"
+   },
+   {
+    "claim": "No history with the counterparty, no mandate, amount far above the customer's normal spend on that channel, and the customer denies it.",
+    "source": "statement_history_12m",
+    "location": "TOKEN-PQR-CF-50148-2049"
+   },
+   {
+    "claim": "No history with the counterparty, no mandate, amount far above the customer's normal spend on that channel, and the customer denies it.",
+    "source": "contact_notes",
+    "location": "CALL-50148-20261102"
+   },
+   {
+    "claim": "Declined, never debited; the customer does not dispute it.",
+    "source": "card_authorisations",
+    "location": "AUTH-50148-03"
+   }
+  ],
+  "model": "mock (rules over the bundle)",
+  "seconds": 5
+ },
+ {
+  "persona_id": "ZA-BF-10",
+  "case_reference": "CASE-PQR-50148",
+  "stage": 2,
+  "screen_key": "gate-2-confirm-fraud-assessment",
+  "agent_key": "fraud-assessment",
+  "attempt": 1,
+  "status": "succeeded",
+  "output": {
+   "agent": "fraud-assessment",
+   "status": "completed",
+   "caseRef": "CASE-PQR-50148",
+   "regionCode": "AFR-SA",
+   "customerRef": "PQR-CF-50148",
+   "applicability": "applicable",
+   "recommendation": {
+    "action": "confirm-fraud-classification-and-card-only-containment",
+    "reason": "The evidence supports a phishing-led card-details compromise followed by unauthorised card-not-present use, bounded to the card; profile containment is not needed."
+   },
+   "materialGaps": [],
+   "humanGate": {
+    "gateId": "gate-2-confirm-fraud-assessment",
+    "status": "awaiting-review",
+    "required": true,
+    "requiredRole": "case-handler"
+   },
+   "classification": {
+    "fraudType": "phishing-card-details-compromise",
+    "channel": "e-commerce-card-not-present",
+    "method": "SMS phishing link to a cloned bank page"
+   },
+   "compromiseExtent": {
+    "label": "card credentials",
+    "plainEnglish": "The card number, expiry and CVV were captured on a phishing page. There is no sign that the banking profile, the registered device, the mobile number or any beneficiary or limit was touched.",
+    "basis": "Contact note statements; profile log 2026-10-08 to 2026-10-11 shows only known-device logins."
+   },
+   "containment": {
+    "tier": "card-only",
+    "recommendedActions": [
+     {
+      "action": "card-block",
+      "status": "already-completed"
+     },
+     {
+      "action": "card-reissue",
+      "status": "already-completed"
+     },
+     {
+      "action": "customer-advice-keep-sms-do-not-revisit-link",
+      "status": "already-completed"
+     },
+     {
+      "action": "phishing-domain-takedown-request",
+      "status": "recommended"
+     }
+    ]
+   },
+   "containmentTier": "card-only",
+   "bankControlAssessment": "No bank control failure is evidenced. The alerts went out at 20:37 for payments at 20:14 and 20:26 and the customer called at 20:39; the card was blocked at 20:44. The spoofed SMS landing in the genuine alert thread is a telco-side sender-ID weakness, not a bank control.",
+   "criminalReportIndicator": {
+    "indicated": false,
+    "reason": "Phishing with card-only use through merchants; no mule account or organised movement is evidenced at this stage."
+   },
+   "keyEvents": [
+    {
+     "at": "2026-10-11T19:42:00+02:00",
+     "sourceTable": "contact_notes.running_note",
+     "recordId": "CALL-50148-20261102#2",
+     "lane": "Contact",
+     "title": "SMS posing as the bank arrives in the genuine alert thread",
+     "reason": "The lure; the customer describes it as looking genuine because of the thread it appeared in."
+    },
+    {
+     "at": "2026-10-11T19:51:00+02:00",
+     "sourceTable": "contact_notes.running_note",
+     "recordId": "CALL-50148-20261102#3",
+     "lane": "Contact",
+     "title": "Card number, expiry and CVV entered on the fake page",
+     "reason": "Only card data was given; no app credentials, PIN or OTP, which bounds the compromise to the card."
+    },
+    {
+     "at": "2026-10-11T20:14:00+02:00",
+     "sourceTable": "card_authorisations",
+     "recordId": "AUTH-50148-01",
+     "lane": "Payment",
+     "title": "First card-not-present use AUTH-50148-01 20:14, 23 minutes after the data was entered",
+     "reason": "Keyed e-commerce with ECI 07: consistent with stolen card data, not with a compromised device."
+    },
+    {
+     "at": "2026-10-11T20:14:00+02:00",
+     "sourceTable": "device_ip_log",
+     "recordId": "DIP-50148-01",
+     "lane": "Device",
+     "title": "Payment keyed from an unknown browser (Chrome 127 / Windows 11, ZA)",
+     "reason": "Not the customer's device: his only registered device is DEV-SM-9402 and the log shows no OTP or 3DS challenge for the payment."
+    },
+    {
+     "at": "2026-10-11T20:37:00+02:00",
+     "sourceTable": "profile_events",
+     "recordId": "PE-016",
+     "lane": "Profile",
+     "title": "Alerts delivered to the customer's own device",
+     "reason": "The profile log shows 0 unknown-device events and 0 password resets: the profile was not touched."
+    }
+   ],
+   "customerAccount": {
+    "consistent": true,
+    "basis": "The customer's statements on the call match the payment and profile records at every point checked."
+   }
+  },
+  "output_text": "Fraud Assessment classified the case as phishing-card-details-compromise on the e-commerce-card-not-present channel; compromise extent: card credentials. 5 key events prove the method. Containment tier card-only; 1 further actions recommended. Criminal report indicator: no. No bank control failure is evidenced. The alerts went out at 20:37 for payments at 20:14 and 20:26 and the customer called at 20:39; the card was blocked at 20:44. The spoofed SMS landing in the genuine alert thread is a telco-side sender-ID weakness, not a bank control.",
+  "citations": [
+   {
+    "claim": "SMS posing as the bank arrives in the genuine alert thread",
+    "source": "contact_notes.running_note",
+    "location": "CALL-50148-20261102#2"
+   },
+   {
+    "claim": "Card number, expiry and CVV entered on the fake page",
+    "source": "contact_notes.running_note",
+    "location": "CALL-50148-20261102#3"
+   },
+   {
+    "claim": "First card-not-present use AUTH-50148-01 20:14, 23 minutes after the data was entered",
+    "source": "card_authorisations",
+    "location": "AUTH-50148-01"
+   },
+   {
+    "claim": "Payment keyed from an unknown browser (Chrome 127 / Windows 11, ZA)",
+    "source": "device_ip_log",
+    "location": "DIP-50148-01"
+   },
+   {
+    "claim": "Alerts delivered to the customer's own device",
+    "source": "profile_events",
+    "location": "PE-016"
+   }
+  ],
+  "model": "mock (rules over the bundle)",
+  "seconds": 7
+ },
+ {
+  "persona_id": "ZA-BF-10",
+  "case_reference": "CASE-PQR-50148",
+  "stage": 3,
+  "screen_key": "gate-3-confirm-recovery-routes",
+  "agent_key": "transaction-classification",
+  "attempt": 1,
+  "status": "succeeded",
+  "output": {
+   "agent": "transaction-classification",
+   "status": "completed",
+   "caseRef": "CASE-PQR-50148",
+   "regionCode": "AFR-SA",
+   "customerRef": "PQR-CF-50148",
+   "applicability": "applicable",
+   "recommendation": {
+    "action": "confirm-2-visa-10.4-routes",
+    "reason": "Both approved disputed card items are Visa card-not-present with no valid authentication position that shifts liability to the issuer; all fall within the 120-day Visa 10.4 window from processing date."
+   },
+   "materialGaps": [],
+   "humanGate": {
+    "gateId": "gate-3-confirm-recovery-routes",
+    "status": "awaiting-review",
+    "required": true,
+    "requiredRole": "case-handler"
+   },
+   "rail": "Visa card scheme",
+   "condition": "Visa 10.4",
+   "summary": {
+    "schemeCondition": "Visa 10.4",
+    "route": "recoverable",
+    "recoverableCount": 2,
+    "itemCount": 2,
+    "recoverableTotal": 31300
+   },
+   "items": [
+    {
+     "transactionRef": "AUTH-50148-01",
+     "merchant": "TECHZONE ONLINE",
+     "amount": 12400,
+     "currency": "ZAR",
+     "rail": "Visa card scheme",
+     "processingDate": "2026-10-11",
+     "eciPresented": "07",
+     "threeDSStatus": "Not attempted",
+     "cavvPresent": false,
+     "entryMode": "Keyed (card-not-present)",
+     "arn": "74829550148000112233445",
+     "plainEnglish": "This was a Visa online card payment with no 3-D Secure authentication. There is a scheme fraud route against the merchant's acquirer, so the item is recoverable under Visa 10.4 if filed in time.",
+     "recoverability": {
+      "route": "recoverable",
+      "schemeCondition": "Visa 10.4",
+      "filingDeadline": "2027-02-08",
+      "basis": "processing date plus 120 days"
+     }
+    },
+    {
+     "transactionRef": "AUTH-50148-02",
+     "merchant": "GAMEHUB DIGITAL",
+     "amount": 18900,
+     "currency": "ZAR",
+     "rail": "Visa card scheme",
+     "processingDate": "2026-10-11",
+     "eciPresented": "05",
+     "threeDSStatus": "Attempted",
+     "cavvPresent": false,
+     "entryMode": "Keyed (card-not-present)",
+     "arn": "74829550148000112233446",
+     "plainEnglish": "This online Visa payment claims authentication (ECI 05) but the record has no CAVV. The authentication claim is unsupported, liability does not shift to the issuer and the Visa 10.4 fraud route remains open.",
+     "recoverability": {
+      "route": "recoverable",
+      "schemeCondition": "Visa 10.4",
+      "filingDeadline": "2027-02-08",
+      "basis": "processing date plus 120 days"
+     }
+    }
+   ]
+  },
+  "output_text": "Transaction Classification reviewed 2 item(s) on Visa card scheme: 2 with a Visa 10.4 route (ZAR 31,300), overall route recoverable. AUTH-50148-01: ECI 07, 3DS Not attempted, CAVV absent, route recoverable, file by 2027-02-08. AUTH-50148-02: ECI 05, 3DS Attempted, CAVV absent, route recoverable, file by 2027-02-08.",
+  "citations": [
+   {
+    "claim": "AUTH-50148-01 ECI 07, CAVV absent: recoverable",
+    "source": "card_authorisations",
+    "location": "AUTH-50148-01"
+   },
+   {
+    "claim": "AUTH-50148-02 ECI 05, CAVV absent: recoverable",
+    "source": "card_authorisations",
+    "location": "AUTH-50148-02"
+   }
+  ],
+  "model": "mock (rules over the bundle)",
+  "seconds": 4
+ },
+ {
+  "persona_id": "ZA-BF-10",
+  "case_reference": "CASE-PQR-50148",
+  "stage": 3,
+  "screen_key": "gate-3-confirm-recovery-routes",
+  "agent_key": "funds-trace",
+  "attempt": 1,
+  "status": "succeeded",
+  "output": {
+   "agent": "funds-trace",
+   "status": "completed",
+   "caseRef": "CASE-PQR-50148",
+   "regionCode": "AFR-SA",
+   "customerRef": "PQR-CF-50148",
+   "applicability": "applicable",
+   "recommendation": {
+    "action": "use-scheme-disputes-and-parallel-acquirer-correspondence",
+    "reason": "Both disputed items are traceable through the Visa card scheme to identified merchant endpoints with ARNs present; the evidenced recovery route is Visa 10.4 (filing by 2027-02-08) with parallel acquirer correspondence once the acquirer identity is obtained."
+   },
+   "materialGaps": [],
+   "humanGate": {
+    "gateId": "gate-3-confirm-recovery-routes",
+    "status": "awaiting-review",
+    "required": true,
+    "requiredRole": "case-handler"
+   },
+   "recoveryPosition": {
+    "potentiallyRecoverable": 31300,
+    "currency": "ZAR",
+    "disputedTotal": 31300,
+    "heldOrRestrictable": null,
+    "viaChargeback": 31300,
+    "viaRecall": 0,
+    "viaCaspHold": 0,
+    "confirmedGone": null,
+    "unknown": 0
+   },
+   "items": [
+    {
+     "transactionRef": "AUTH-50148-01",
+     "arn": "74829550148000112233445",
+     "amount": 12400,
+     "currency": "ZAR",
+     "movementPath": [
+      "PQR Bank Ltd issuer account",
+      "Visa card scheme",
+      "acquirer not identified",
+      "TECHZONE ONLINE"
+     ],
+     "hopId": "H-1"
+    },
+    {
+     "transactionRef": "AUTH-50148-02",
+     "arn": "74829550148000112233446",
+     "amount": 18900,
+     "currency": "ZAR",
+     "movementPath": [
+      "PQR Bank Ltd issuer account",
+      "Visa card scheme",
+      "acquirer not identified",
+      "GAMEHUB DIGITAL"
+     ],
+     "hopId": "H-2"
+    }
+   ],
+   "counterparties": [
+    {
+     "name": "TECHZONE ONLINE",
+     "type": "merchant",
+     "institution": "acquirer not identified",
+     "accountRef": null,
+     "safpsListing": false
+    },
+    {
+     "name": "GAMEHUB DIGITAL",
+     "type": "merchant",
+     "institution": "acquirer not identified",
+     "accountRef": null,
+     "safpsListing": false
+    }
+   ],
+   "timeCriticalityRanking": [
+    {
+     "counterpartyRef": "H-1",
+     "rank": 1,
+     "counterparty": "TECHZONE ONLINE",
+     "reason": "Visa 10.4 filing window closes 2027-02-08; no shorter operational window is evidenced."
+    },
+    {
+     "counterpartyRef": "H-2",
+     "rank": 2,
+     "counterparty": "GAMEHUB DIGITAL",
+     "reason": "Visa 10.4 filing window closes 2027-02-08; no shorter operational window is evidenced."
+    }
+   ],
+   "hops": [
+    {
+     "hopId": "H-1",
+     "fromNode": "N-CUST",
+     "toNode": "N-M1",
+     "toType": "merchant",
+     "amount": 12400,
+     "currency": "ZAR",
+     "at": "2026-10-11T20:14:00+02:00",
+     "authRefs": [
+      "AUTH-50148-01"
+     ],
+     "institution": "acquirer not identified",
+     "accountRef": null,
+     "knownSoFar": true,
+     "heldAtTrace": null,
+     "recommendedAction": "chargeback",
+     "windowClosesAt": "2027-02-08",
+     "sourceTable": "card_authorisations",
+     "recordId": "AUTH-50148-01",
+     "observations": [],
+     "databaseHits": [],
+     "basis": "ARN present; scheme route"
+    },
+    {
+     "hopId": "H-2",
+     "fromNode": "N-CUST",
+     "toNode": "N-M2",
+     "toType": "merchant",
+     "amount": 18900,
+     "currency": "ZAR",
+     "at": "2026-10-11T20:26:00+02:00",
+     "authRefs": [
+      "AUTH-50148-02"
+     ],
+     "institution": "acquirer not identified",
+     "accountRef": null,
+     "knownSoFar": true,
+     "heldAtTrace": null,
+     "recommendedAction": "chargeback",
+     "windowClosesAt": "2027-02-08",
+     "sourceTable": "card_authorisations",
+     "recordId": "AUTH-50148-02",
+     "observations": [],
+     "databaseHits": [],
+     "basis": "ARN present; scheme route"
+    }
+   ],
+   "nodes": [
+    {
+     "id": "N-CUST",
+     "label": "Siyabonga Mthembu · Gold cheque account ACCT-50148-CHK",
+     "type": "customer",
+     "institution": "PQR Bank Ltd"
+    },
+    {
+     "id": "N-M1",
+     "label": "TECHZONE ONLINE · acquirer not identified",
+     "type": "merchant",
+     "institution": "acquirer not identified"
+    },
+    {
+     "id": "N-M2",
+     "label": "GAMEHUB DIGITAL · acquirer not identified",
+     "type": "merchant",
+     "institution": "acquirer not identified"
+    }
+   ],
+   "schemeReports": [
+    {
+     "reportRef": "VFR-PQR-50148",
+     "reportedAt": "2026-10-11T21:48:00+02:00",
+     "authRefs": [
+      "AUTH-50148-01",
+      "AUTH-50148-02"
+     ],
+     "status": "Filed"
+    }
+   ]
+  },
+  "output_text": "Funds Trace mapped 2 hop(s) across 2 counterparties: potentially recoverable ZAR 31,300 of ZAR 31,300 (chargeback ZAR 31,300, recall ZAR 0, CASP hold ZAR 0). H-1: ZAR 12,400 to acquirer not identified (merchant), chargeback by 2027-02-08. H-2: ZAR 18,900 to acquirer not identified (merchant), chargeback by 2027-02-08. Both disputed items are traceable through the Visa card scheme to identified merchant endpoints with ARNs present; the evidenced recovery route is Visa 10.4 (filing by 2027-02-08) with parallel acquirer correspondence once the acquirer identity is obtained.",
+  "citations": [
+   {
+    "claim": "H-1 ZAR 12,400 to acquirer not identified, chargeback",
+    "source": "card_authorisations",
+    "location": "AUTH-50148-01"
+   },
+   {
+    "claim": "H-2 ZAR 18,900 to acquirer not identified, chargeback",
+    "source": "card_authorisations",
+    "location": "AUTH-50148-02"
+   }
+  ],
+  "model": "mock (rules over the bundle)",
+  "seconds": 6
+ },
+ {
+  "persona_id": "ZA-BF-10",
+  "case_reference": "CASE-PQR-50148",
+  "stage": 4,
+  "screen_key": "gate-4-customer-position",
+  "agent_key": "shadow-credit",
+  "attempt": 1,
+  "status": "succeeded",
+  "output": {
+   "agent": "shadow-credit",
+   "status": "completed",
+   "caseRef": "CASE-PQR-50148",
+   "regionCode": "AFR-SA",
+   "customerRef": "PQR-CF-50148",
+   "applicability": "applicable",
+   "recommendation": {
+    "decision": "Approve Provisional Refund",
+    "refundAmount": 31300,
+    "currency": "ZAR",
+    "action": "approve-provisional-refund",
+    "reason": "Provisional refund of the full disputed total ZAR 31,300 is recommended. The customer was deceived by an SMS that appeared inside the genuine bank alert thread and disclosed card data once; being deceived by a convincing impersonation is not gross negligence, and a single disclosure is not automatically gross negligence."
+   },
+   "materialGaps": [],
+   "humanGate": {
+    "gateId": "gate-4-customer-position",
+    "status": "awaiting-review",
+    "required": true,
+    "requiredRole": "senior-case-handler"
+   },
+   "eligibilityAssessment": {
+    "eligible": true,
+    "grossNegligenceExclusionEngaged": false,
+    "grossNegligenceReason": "The customer was deceived by an SMS that appeared inside the genuine bank alert thread and disclosed card data once; being deceived by a convincing impersonation is not gross negligence, and a single disclosure is not automatically gross negligence.",
+    "reportedPromptly": true,
+    "reportedPromptlyBasis": "Reported 20:39 on 2026-10-11; first disputed payment 20:14 on 2026-10-11."
+   },
+   "counterArgument": {
+    "position": "The customer entered full card details on a phishing site shortly before the transactions, and one authorisation presents ECI 05, which could be argued to weaken provisional restoration.",
+    "response": "Deception by a convincing impersonation does not engage the exclusion without more. For the ECI 05 item there is no CAVV, so the authentication claim is unsupported; scheme-facing authentication data is not proof that the customer authorised the payment."
+   },
+   "valueAndAuthority": {
+    "policyBand": 2,
+    "approvalRole": "fraud-manager",
+    "handlerLimit": 25000,
+    "currency": "ZAR",
+    "basis": "Disputed total ZAR 31,300 exceeds the handler limit of ZAR 25,000."
+   },
+   "exclusions": [],
+   "refundItems": [
+    {
+     "transactionRef": "AUTH-50148-01",
+     "amount": 12400,
+     "currency": "ZAR"
+    },
+    {
+     "transactionRef": "AUTH-50148-02",
+     "amount": 18900,
+     "currency": "ZAR"
+    }
+   ],
+   "vulnerabilityProvision": {
+    "applies": false,
+    "indicators": [],
+    "handling": null
+   }
+  },
+  "output_text": "Shadow Credit recommends approve provisional refund of ZAR 31,300: eligible, gross negligence exclusion not engaged, reported promptly. Policy band 2, approval role fraud-manager (Disputed total ZAR 31,300 exceeds the handler limit of ZAR 25,000.). Counter-argument considered: The customer entered full card details on a phishing site shortly before the transactions, and one authorisation presents ECI 05, which could be argued to weaken provisional restoration.",
+  "citations": [
+   {
+    "claim": "refund item AUTH-50148-01 ZAR 12,400",
+    "source": "cases",
+    "location": "CASE-PQR-50148"
+   },
+   {
+    "claim": "refund item AUTH-50148-02 ZAR 18,900",
+    "source": "cases",
+    "location": "CASE-PQR-50148"
+   }
+  ],
+  "model": "mock (rules over the bundle)",
+  "seconds": 5
+ },
+ {
+  "persona_id": "ZA-BF-10",
+  "case_reference": "CASE-PQR-50148",
+  "stage": 5,
+  "screen_key": "gate-5-send-recovery-actions",
+  "agent_key": "chargeback-preparation",
+  "attempt": 1,
+  "status": "succeeded",
+  "output": {
+   "agent": "chargeback-preparation",
+   "status": "completed",
+   "caseRef": "CASE-PQR-50148",
+   "regionCode": "AFR-SA",
+   "customerRef": "PQR-CF-50148",
+   "applicability": "applicable",
+   "recommendation": {
+    "action": "approve-and-submit-2-chargebacks-and-2-merchant-acquirer-notifications",
+    "reason": "2 recoverable Visa 10.4 card-not-present items totalling ZAR 31,300 have complete preparation packs; filing deadline 2027-02-08 (119 days). Shadow Credit's provisional refund does not change the pack content."
+   },
+   "materialGaps": [],
+   "humanGate": {
+    "gateId": "gate-5-send-recovery-actions",
+    "status": "awaiting-review",
+    "required": true,
+    "requiredRole": "case-handler"
+   },
+   "summary": {
+    "chargebackCount": 2,
+    "chargebackTotal": {
+     "amount": 31300,
+     "currency": "ZAR"
+    }
+   },
+   "chargebacks": [
+    {
+     "chargebackRef": "CB-50148-01",
+     "transactionRef": "AUTH-50148-01",
+     "merchant": "TECHZONE ONLINE",
+     "descriptor": "TECHZONE*ONL DBN ZA",
+     "amount": 12400,
+     "currency": "ZAR",
+     "arn": "74829550148000112233445",
+     "scheme": "Visa",
+     "condition": "10.4",
+     "conditionName": "Other Fraud: Card-Absent Environment",
+     "packStatus": "prepared-not-submitted",
+     "processingDate": "2026-10-11",
+     "filingDeadline": "2027-02-08",
+     "daysRemainingAtPreparation": 119,
+     "evidencePack": [
+      "Authorisation record AUTH-50148-01 (ARN 74829550148000112233445, ECI 07, 3DS Not attempted)",
+      "Contact note CALL-50148-20261102 with the customer's denial",
+      "Cardholder statement that the transaction was not authorised",
+      "Card block confirmation 2026-10-11T20:44:00+02:00",
+      "12-month statement showing no prior relationship with TECHZONE ONLINE",
+      "Fraud Assessment classification (stage 2)",
+      "Visa fraud report VFR-PQR-50148 filed 2026-10-11T21:48:00+02:00"
+     ],
+     "hopId": "H-1"
+    },
+    {
+     "chargebackRef": "CB-50148-02",
+     "transactionRef": "AUTH-50148-02",
+     "merchant": "GAMEHUB DIGITAL",
+     "descriptor": "GHUB*DIGITAL ZA",
+     "amount": 18900,
+     "currency": "ZAR",
+     "arn": "74829550148000112233446",
+     "scheme": "Visa",
+     "condition": "10.4",
+     "conditionName": "Other Fraud: Card-Absent Environment",
+     "packStatus": "prepared-not-submitted",
+     "processingDate": "2026-10-11",
+     "filingDeadline": "2027-02-08",
+     "daysRemainingAtPreparation": 119,
+     "evidencePack": [
+      "Authorisation record AUTH-50148-02 (ARN 74829550148000112233446, ECI 05, 3DS Attempted)",
+      "Contact note CALL-50148-20261102 with the customer's denial",
+      "Cardholder statement that the transaction was not authorised",
+      "Card block confirmation 2026-10-11T20:44:00+02:00",
+      "12-month statement showing no prior relationship with GAMEHUB DIGITAL",
+      "Fraud Assessment classification (stage 2)",
+      "Visa fraud report VFR-PQR-50148 filed 2026-10-11T21:48:00+02:00"
+     ],
+     "hopId": "H-2"
+    }
+   ]
+  },
+  "output_text": "Chargeback Preparation drafted 2 Visa 10.4 pack(s) totalling ZAR 31,300: CB-50148-01 TECHZONE ONLINE ZAR 12,400, file by 2027-02-08 (119 days), 7 evidence items; CB-50148-02 GAMEHUB DIGITAL ZAR 18,900, file by 2027-02-08 (119 days), 7 evidence items. Packs are prepared, not submitted.",
+  "citations": [
+   {
+    "claim": "CB-50148-01 ZAR 12,400 file by 2027-02-08",
+    "source": "card_authorisations",
+    "location": "AUTH-50148-01"
+   },
+   {
+    "claim": "CB-50148-02 ZAR 18,900 file by 2027-02-08",
+    "source": "card_authorisations",
+    "location": "AUTH-50148-02"
+   }
+  ],
+  "model": "mock (rules over the bundle)",
+  "seconds": 5
+ },
+ {
+  "persona_id": "ZA-BF-10",
+  "case_reference": "CASE-PQR-50148",
+  "stage": 5,
+  "screen_key": "gate-5-send-recovery-actions",
+  "agent_key": "recall-and-repatriation",
+  "attempt": 1,
+  "status": "succeeded",
+  "output": {
+   "agent": "recall-and-repatriation",
+   "status": "completed",
+   "caseRef": "CASE-PQR-50148",
+   "regionCode": "AFR-SA",
+   "customerRef": "PQR-CF-50148",
+   "applicability": "not-applicable",
+   "recommendation": {
+    "action": "take-no-recall-action",
+    "reason": "Recovery proceeds through the prepared Visa 10.4 chargeback route; opening recall items would duplicate it."
+   },
+   "materialGaps": [],
+   "humanGate": {
+    "gateId": "gate-5-send-recovery-actions",
+    "status": "awaiting-review",
+    "required": true,
+    "requiredRole": "case-handler"
+   },
+   "reason": "All disputed items travelled on Visa card-scheme rails to merchant endpoints and the recovery route is fully covered by Chargeback Preparation. No recall, CASP hold or counterparty bank request is needed.",
+   "recoveryPosition": {
+    "potentiallyRecoverable": 0,
+    "currency": "ZAR"
+   },
+   "routeOwner": "chargeback-preparation",
+   "recallItems": [],
+   "caspHoldRequests": [],
+   "counterpartyBankRequests": [],
+   "blockingActionsOnFNB": [],
+   "requests": [],
+   "replies": []
+  },
+  "output_text": "Recall and Repatriation has nothing to send: All disputed items travelled on Visa card-scheme rails to merchant endpoints and the recovery route is fully covered by Chargeback Preparation. No recall, CASP hold or counterparty bank request is needed.",
+  "citations": [],
+  "model": "mock (rules over the bundle)",
+  "seconds": 6
+ },
+ {
+  "persona_id": "ZA-BF-10",
+  "case_reference": "CASE-PQR-50148",
+  "stage": 6,
+  "screen_key": "gate-6-confirm-obligations-and-documents",
+  "agent_key": "obligation-check",
+  "attempt": 1,
+  "status": "succeeded",
+  "output": {
+   "agent": "obligation-check",
+   "status": "completed",
+   "caseRef": "CASE-PQR-50148",
+   "regionCode": "AFR-SA",
+   "customerRef": "PQR-CF-50148",
+   "applicability": "applicable",
+   "recommendation": {
+    "action": "proceed-to-gate-6-human-review",
+    "reason": "0 instruments owed, 1 to verify, 3 not owed, 2 not in force. No statutory report is owed on the current facts; the customer letter can be sent after the gate."
+   },
+   "materialGaps": [],
+   "humanGate": {
+    "gateId": "gate-6-confirm-obligations-and-documents",
+    "status": "awaiting-review",
+    "required": true,
+    "requiredRole": "senior-case-handler"
+   },
+   "summary": {
+    "owed": 0,
+    "verifyFirst": 1,
+    "notOwed": 3,
+    "notInForce": 2
+   },
+   "jurisdiction": {
+    "country": "South Africa",
+    "regionCode": "AFR-SA"
+   },
+   "determinedAt": "2026-10-11T21:02:00+02:00",
+   "obligations": [
+    {
+     "instrument": "FIC Act section 29 suspicious and unusual transaction report",
+     "code": "FIC-S29",
+     "status": "not-owed",
+     "reason": "The case is a card-details compromise with merchant endpoints only; no mule account, SAFPS hit or onward layering is evidenced, so the section 29 grounds are not met on the current facts, subject to AML officer confirmation.",
+     "owner": "aml compliance officer",
+     "deadline": null,
+     "humanRole": "aml-compliance-officer"
+    },
+    {
+     "instrument": "Cybercrimes Act section 54 reporting duty",
+     "code": "CYBER-S54",
+     "status": "not-in-force",
+     "reason": "Section 54 of the Cybercrimes Act has not been brought into force; no statutory reporting duty or 72-hour deadline arises from it on the decision date.",
+     "owner": null,
+     "deadline": null,
+     "humanRole": null
+    },
+    {
+     "instrument": "Joint Standard 2 of 2024 material cyber incident notification",
+     "code": "JS2-2024",
+     "status": "not-owed",
+     "reason": "A single customer's loss with no compromise of the bank's own systems is not a material cyber incident; the notification threshold is not met unless systemic indicators emerge.",
+     "owner": "information security",
+     "deadline": null,
+     "humanRole": "chief-information-security-officer"
+    },
+    {
+     "instrument": "National Financial Ombud Scheme Rules complaint handling",
+     "code": "NFO",
+     "status": "not-in-force",
+     "reason": "No complaint has been lodged with the National Financial Ombud; the Scheme Rules' response timeframes do not run. Internal complaint handling and the written determination letter apply instead.",
+     "owner": "case handler",
+     "deadline": null,
+     "humanRole": "case-handler"
+    },
+    {
+     "instrument": "POPIA section 71 automated decision-making",
+     "code": "POPIA-S71",
+     "status": "not-owed",
+     "reason": "Every consequential decision in this chain passes a human gate; no decision with legal or substantial effect is taken solely by automated means.",
+     "owner": "case handler",
+     "deadline": null,
+     "humanRole": null
+    },
+    {
+     "instrument": "Voluntary SAPS criminal complaint",
+     "code": "SAPS-VOL",
+     "status": "verify-first",
+     "reason": "A voluntary SAPS complaint may help evidence preservation; it is not a statutory duty and remains a human decision.",
+     "owner": "case handler",
+     "deadline": null,
+     "humanRole": "case-handler"
+    }
+   ],
+   "instruments": [
+    {
+     "code": "FIC-S29",
+     "name": "FIC Act section 29 suspicious and unusual transaction report",
+     "owed": "no",
+     "deadlineAt": null,
+     "reason": "The case is a card-details compromise with merchant endpoints only; no mule account, SAFPS hit or onward layering is evidenced, so the section 29 grounds are not met on the current facts, subject to AML officer confirmation.",
+     "signerRole": "aml-compliance-officer",
+     "tippingOffRisk": false
+    },
+    {
+     "code": "CYBER-S54",
+     "name": "Cybercrimes Act section 54 reporting duty",
+     "owed": "no",
+     "deadlineAt": null,
+     "reason": "Section 54 of the Cybercrimes Act has not been brought into force; no statutory reporting duty or 72-hour deadline arises from it on the decision date.",
+     "signerRole": null,
+     "tippingOffRisk": false
+    },
+    {
+     "code": "JS2-2024",
+     "name": "Joint Standard 2 of 2024 material cyber incident notification",
+     "owed": "no",
+     "deadlineAt": null,
+     "reason": "A single customer's loss with no compromise of the bank's own systems is not a material cyber incident; the notification threshold is not met unless systemic indicators emerge.",
+     "signerRole": "chief-information-security-officer",
+     "tippingOffRisk": false
+    },
+    {
+     "code": "NFO",
+     "name": "National Financial Ombud Scheme Rules complaint handling",
+     "owed": "no",
+     "deadlineAt": null,
+     "reason": "No complaint has been lodged with the National Financial Ombud; the Scheme Rules' response timeframes do not run. Internal complaint handling and the written determination letter apply instead.",
+     "signerRole": "case-handler",
+     "tippingOffRisk": false
+    },
+    {
+     "code": "POPIA-S71",
+     "name": "POPIA section 71 automated decision-making",
+     "owed": "no",
+     "deadlineAt": null,
+     "reason": "Every consequential decision in this chain passes a human gate; no decision with legal or substantial effect is taken solely by automated means.",
+     "signerRole": null,
+     "tippingOffRisk": false
+    },
+    {
+     "code": "SAPS-VOL",
+     "name": "Voluntary SAPS criminal complaint",
+     "owed": "verify",
+     "deadlineAt": null,
+     "reason": "A voluntary SAPS complaint may help evidence preservation; it is not a statutory duty and remains a human decision.",
+     "signerRole": "case-handler",
+     "tippingOffRisk": false
+    }
+   ],
+   "communicationRestriction": {
+    "tippingOff": false,
+    "active": false,
+    "reason": "No report is owed, so no communication restriction applies.",
+    "basis": null
+   },
+   "voluntaryCriminalComplaint": {
+    "status": "pending-human-decision",
+    "reason": "A voluntary SAPS complaint may help evidence preservation; it is not a statutory duty and remains a human decision.",
+    "humanDecisionRequired": true
+   },
+   "openEscalations": [
+    "AML compliance officer confirmation of the section 29 assessment before the case closes.",
+    "Joint Standard 2 reassessment if systemic indicators emerge."
+   ]
+  },
+  "output_text": "Obligation Check assessed 6 South African instruments: 0 owed, 1 verify first, 3 not owed, 2 not in force. FIC-S29 no; CYBER-S54 no; JS2-2024 no; NFO no; POPIA-S71 no; SAPS-VOL verify. Tipping-off restriction not active. Voluntary SAPS complaint pending a human decision.",
+  "citations": [
+   {
+    "claim": "FIC-S29 no",
+    "source": "counterparty_chain",
+    "location": "CASE-PQR-50148"
+   },
+   {
+    "claim": "CYBER-S54 no",
+    "source": "cases",
+    "location": "CASE-PQR-50148"
+   },
+   {
+    "claim": "JS2-2024 no",
+    "source": "cases",
+    "location": "CASE-PQR-50148"
+   },
+   {
+    "claim": "NFO no",
+    "source": "cases",
+    "location": "CASE-PQR-50148"
+   },
+   {
+    "claim": "POPIA-S71 no",
+    "source": "cases",
+    "location": "CASE-PQR-50148"
+   },
+   {
+    "claim": "SAPS-VOL verify",
+    "source": "cases",
+    "location": "CASE-PQR-50148"
+   }
+  ],
+  "model": "mock (rules over the bundle)",
+  "seconds": 5
+ },
+ {
+  "persona_id": "ZA-BF-10",
+  "case_reference": "CASE-PQR-50148",
+  "stage": 6,
+  "screen_key": "gate-6-confirm-obligations-and-documents",
+  "agent_key": "document-generator",
+  "attempt": 1,
+  "status": "succeeded",
+  "output": {
+   "agent": "document-generator",
+   "status": "completed",
+   "caseRef": "CASE-PQR-50148",
+   "regionCode": "AFR-SA",
+   "customerRef": "PQR-CF-50148",
+   "applicability": "applicable",
+   "recommendation": {
+    "action": "review-6-documents-and-hold-1",
+    "reason": "7 documents drafted from the case facts: 6 ready for human review, 1 blocked (DT-02 voluntary saps complaint is pending-human-decision)."
+   },
+   "materialGaps": [],
+   "humanGate": {
+    "gateId": "gate-6-confirm-obligations-and-documents",
+    "status": "awaiting-review",
+    "required": true,
+    "requiredRole": "senior-case-handler"
+   },
+   "summary": {
+    "documentCount": 7,
+    "readyCount": 6,
+    "blockedCount": 1
+   },
+   "documents": [
+    {
+     "documentRef": "DOC-50148-01",
+     "template": {
+      "id": "DT-09",
+      "name": "internal-case-file"
+     },
+     "title": "Internal case file",
+     "status": "ready-for-human-review",
+     "instrumentCode": null,
+     "basis": "internal fraud policy",
+     "bindings": [
+      {
+       "field": "customerDescriptor",
+       "value": "Siyabonga Mthembu; card ending 2049; verified contact +27 ** *** 9402"
+      },
+      {
+       "field": "customerReportDate",
+       "value": "2026-10-11T20:39:00+02:00"
+      },
+      {
+       "field": "disputedTotal",
+       "value": "ZAR 31,300"
+      },
+      {
+       "field": "disputedItemSchedule",
+       "value": "AUTH-50148-01 | TECHZONE ONLINE | ZAR 12,400 | 2026-10-11T20:14:00+02:00 | ARN 74829550148000112233445; AUTH-50148-02 | GAMEHUB DIGITAL | ZAR 18,900 | 2026-10-11T20:26:00+02:00 | ARN 74829550148000112233446"
+      },
+      {
+       "field": "containmentActions",
+       "value": "card-block at 20:44, replacement-card-order at 20:58"
+      },
+      {
+       "field": "provisionalRefundRecommendation",
+       "value": "approve-provisional-refund"
+      },
+      {
+       "field": "recoverableAmount",
+       "value": "ZAR 31,300"
+      }
+     ],
+     "blockReasons": [],
+     "bodyMarkdown": "# Internal case file CASE-PQR-50148\n\n**Customer:** Siyabonga Mthembu, Retail - Gold, card ending 2049.  \n**Reported:** 2026-10-11T20:39:00+02:00 on the inbound 24-hour fraud line.  \n**Disputed:** 2 item(s), ZAR 31,300.\n\n| Ref | Counterparty | Amount | At |\n|---|---|---|---|\n| AUTH-50148-01 | TECHZONE ONLINE | ZAR 12,400 | 2026-10-11T20:14:00+02:00 |\n| AUTH-50148-02 | GAMEHUB DIGITAL | ZAR 18,900 | 2026-10-11T20:26:00+02:00 |\n\n**Classification (stage 2):** phishing-card-details-compromise; an SMS impersonating the bank led the customer to a cloned page where card data was captured.  \n**Containment:** card-block at 20:44, replacement-card-order at 20:58.  \n**Recovery:** Both disputed items are traceable through the Visa card scheme to identified merchant endpoints with ARNs present; the evidenced recovery route is Visa 10.4 (filing by 2027-02-08) with parallel acquirer correspondence once the acquirer identity is obtained.  \n**Customer position (stage 4):** Approve Provisional Refund of ZAR 31,300, policy band 2.  \n",
+     "facts": [
+      {
+       "placeholder": "customerName",
+       "sourceTable": "customers",
+       "recordId": "PQR-CF-50148"
+      },
+      {
+       "placeholder": "cardEnding",
+       "sourceTable": "accounts_cards",
+       "recordId": "ACCT-50148-CHK"
+      },
+      {
+       "placeholder": "reportedAt",
+       "sourceTable": "contact_notes",
+       "recordId": "CALL-50148-20261102"
+      },
+      {
+       "placeholder": "item:AUTH-50148-01",
+       "sourceTable": "card_authorisations",
+       "recordId": "AUTH-50148-01"
+      },
+      {
+       "placeholder": "item:AUTH-50148-02",
+       "sourceTable": "card_authorisations",
+       "recordId": "AUTH-50148-02"
+      },
+      {
+       "placeholder": "classification",
+       "sourceTable": "profile_events",
+       "recordId": "PE-001"
+      }
+     ],
+     "missingFields": [],
+     "deadlineAt": null
+    },
+    {
+     "documentRef": "DOC-50148-02",
+     "template": {
+      "id": "DT-14",
+      "name": "acquirer-merchant-fraud-notification"
+     },
+     "title": "Acquirer/merchant fraud notification - TECHZONE ONLINE",
+     "status": "ready-for-human-review",
+     "instrumentCode": null,
+     "basis": "Visa Core Rules 10.4",
+     "bindings": [],
+     "blockReasons": [],
+     "bodyMarkdown": "# Fraud notification · TECHZONE ONLINE\n\nTo the acquirer of TECHZONE ONLINE (TECHZONE*ONL DBN ZA). PQR Bank Ltd gives notice that authorisation AUTH-50148-01 for ZAR 12,400 on 2026-10-11 (ARN 74829550148000112233445) was not authorised by the cardholder. A Visa 10.4 dispute is being filed. Please preserve order, delivery and IP records and suspend any pending fulfilment. Reference CASE-PQR-50148.",
+     "facts": [
+      {
+       "placeholder": "arn",
+       "sourceTable": "card_authorisations",
+       "recordId": "AUTH-50148-01"
+      },
+      {
+       "placeholder": "merchant",
+       "sourceTable": "card_authorisations",
+       "recordId": "AUTH-50148-01"
+      }
+     ],
+     "missingFields": [
+      "acquirer identity"
+     ],
+     "deadlineAt": "2027-02-08"
+    },
+    {
+     "documentRef": "DOC-50148-03",
+     "template": {
+      "id": "DT-15",
+      "name": "chargeback-cover-evidence-index"
+     },
+     "title": "Chargeback cover and evidence index - AUTH-50148-01",
+     "status": "ready-for-human-review",
+     "instrumentCode": null,
+     "basis": "Visa Core Rules 10.4",
+     "bindings": [],
+     "blockReasons": [],
+     "bodyMarkdown": "# Chargeback cover · CB-50148-01\n\n**Scheme / condition:** Visa 10.4 (Other Fraud: Card-Absent Environment).  \n**Transaction:** AUTH-50148-01, TECHZONE ONLINE, ZAR 12,400, processed 2026-10-11, ARN 74829550148000112233445, ECI 07.  \n**Filing deadline:** 2027-02-08 (119 days at preparation).\n\n**Evidence index**\n1. Authorisation record AUTH-50148-01 (ARN 74829550148000112233445, ECI 07, 3DS Not attempted)\n2. Contact note CALL-50148-20261102 with the customer's denial\n3. Cardholder statement that the transaction was not authorised\n4. Card block confirmation 2026-10-11T20:44:00+02:00\n5. 12-month statement showing no prior relationship with TECHZONE ONLINE\n6. Fraud Assessment classification (stage 2)\n7. Visa fraud report VFR-PQR-50148 filed 2026-10-11T21:48:00+02:00",
+     "facts": [
+      {
+       "placeholder": "arn",
+       "sourceTable": "card_authorisations",
+       "recordId": "AUTH-50148-01"
+      },
+      {
+       "placeholder": "denial",
+       "sourceTable": "contact_notes",
+       "recordId": "CALL-50148-20261102"
+      }
+     ],
+     "missingFields": [],
+     "deadlineAt": "2027-02-08"
+    },
+    {
+     "documentRef": "DOC-50148-04",
+     "template": {
+      "id": "DT-14",
+      "name": "acquirer-merchant-fraud-notification"
+     },
+     "title": "Acquirer/merchant fraud notification - GAMEHUB DIGITAL",
+     "status": "ready-for-human-review",
+     "instrumentCode": null,
+     "basis": "Visa Core Rules 10.4",
+     "bindings": [],
+     "blockReasons": [],
+     "bodyMarkdown": "# Fraud notification · GAMEHUB DIGITAL\n\nTo the acquirer of GAMEHUB DIGITAL (GHUB*DIGITAL ZA). PQR Bank Ltd gives notice that authorisation AUTH-50148-02 for ZAR 18,900 on 2026-10-11 (ARN 74829550148000112233446) was not authorised by the cardholder. A Visa 10.4 dispute is being filed. Please preserve order, delivery and IP records and suspend any pending fulfilment. Reference CASE-PQR-50148.",
+     "facts": [
+      {
+       "placeholder": "arn",
+       "sourceTable": "card_authorisations",
+       "recordId": "AUTH-50148-02"
+      },
+      {
+       "placeholder": "merchant",
+       "sourceTable": "card_authorisations",
+       "recordId": "AUTH-50148-02"
+      }
+     ],
+     "missingFields": [
+      "acquirer identity"
+     ],
+     "deadlineAt": "2027-02-08"
+    },
+    {
+     "documentRef": "DOC-50148-05",
+     "template": {
+      "id": "DT-15",
+      "name": "chargeback-cover-evidence-index"
+     },
+     "title": "Chargeback cover and evidence index - AUTH-50148-02",
+     "status": "ready-for-human-review",
+     "instrumentCode": null,
+     "basis": "Visa Core Rules 10.4",
+     "bindings": [],
+     "blockReasons": [],
+     "bodyMarkdown": "# Chargeback cover · CB-50148-02\n\n**Scheme / condition:** Visa 10.4 (Other Fraud: Card-Absent Environment).  \n**Transaction:** AUTH-50148-02, GAMEHUB DIGITAL, ZAR 18,900, processed 2026-10-11, ARN 74829550148000112233446, ECI 05.  \n**Filing deadline:** 2027-02-08 (119 days at preparation).\n\n**Evidence index**\n1. Authorisation record AUTH-50148-02 (ARN 74829550148000112233446, ECI 05, 3DS Attempted)\n2. Contact note CALL-50148-20261102 with the customer's denial\n3. Cardholder statement that the transaction was not authorised\n4. Card block confirmation 2026-10-11T20:44:00+02:00\n5. 12-month statement showing no prior relationship with GAMEHUB DIGITAL\n6. Fraud Assessment classification (stage 2)\n7. Visa fraud report VFR-PQR-50148 filed 2026-10-11T21:48:00+02:00",
+     "facts": [
+      {
+       "placeholder": "arn",
+       "sourceTable": "card_authorisations",
+       "recordId": "AUTH-50148-02"
+      },
+      {
+       "placeholder": "denial",
+       "sourceTable": "contact_notes",
+       "recordId": "CALL-50148-20261102"
+      }
+     ],
+     "missingFields": [],
+     "deadlineAt": "2027-02-08"
+    },
+    {
+     "documentRef": "DOC-50148-06",
+     "template": {
+      "id": "DT-02",
+      "name": "saps-voluntary-criminal-complaint"
+     },
+     "title": "Voluntary SAPS criminal complaint affidavit draft",
+     "status": "blocked",
+     "instrumentCode": "SAPS-VOL",
+     "basis": null,
+     "bindings": [
+      {
+       "field": "customerDescriptor",
+       "value": "Siyabonga Mthembu"
+      },
+      {
+       "field": "customerReportDate",
+       "value": "2026-10-11T20:39:00+02:00"
+      },
+      {
+       "field": "transactionSchedule",
+       "value": "AUTH-50148-01 | TECHZONE ONLINE | ZAR 12,400 | 2026-10-11T20:14:00+02:00 | ARN 74829550148000112233445; AUTH-50148-02 | GAMEHUB DIGITAL | ZAR 18,900 | 2026-10-11T20:26:00+02:00 | ARN 74829550148000112233446"
+      },
+      {
+       "field": "incidentOpeningSentence",
+       "value": "On 2026-10-11 2 payment(s) totalling ZAR 31,300 were made from the customer's account without authority."
+      },
+      {
+       "field": "incidentMethodSentences",
+       "value": "An SMS impersonating the bank led the customer to a cloned page where card data was captured."
+      }
+     ],
+     "blockReasons": [
+      "Voluntary SAPS complaint is pending-human-decision in Obligation Check; the affidavit may only be proposed until a person decides to lodge it."
+     ],
+     "bodyMarkdown": "# Affidavit (draft) · CASE-PQR-50148\n\nI, Siyabonga Mthembu, of Durban, state that on 2026-10-11 the following payments were made from my gold cheque account without my knowledge or consent: AUTH-50148-01 ZAR 12,400 to TECHZONE ONLINE; AUTH-50148-02 ZAR 18,900 to GAMEHUB DIGITAL. An SMS impersonating the bank led the customer to a cloned page where card data was captured. I reported the matter to PQR Bank Ltd at 20:39 on 2026-10-11.",
+     "facts": [
+      {
+       "placeholder": "customerName",
+       "sourceTable": "customers",
+       "recordId": "PQR-CF-50148"
+      },
+      {
+       "placeholder": "cardEnding",
+       "sourceTable": "accounts_cards",
+       "recordId": "ACCT-50148-CHK"
+      },
+      {
+       "placeholder": "reportedAt",
+       "sourceTable": "contact_notes",
+       "recordId": "CALL-50148-20261102"
+      },
+      {
+       "placeholder": "item:AUTH-50148-01",
+       "sourceTable": "card_authorisations",
+       "recordId": "AUTH-50148-01"
+      },
+      {
+       "placeholder": "item:AUTH-50148-02",
+       "sourceTable": "card_authorisations",
+       "recordId": "AUTH-50148-02"
+      }
+     ],
+     "missingFields": [
+      "SAPS station",
+      "CAS number",
+      "deponent signature"
+     ],
+     "deadlineAt": null
+    },
+    {
+     "documentRef": "DOC-50148-07",
+     "template": {
+      "id": "DT-11",
+      "name": "customer-outcome-letter"
+     },
+     "title": "Customer outcome letter and written determination",
+     "status": "ready-for-human-review",
+     "instrumentCode": "NFO",
+     "basis": "internal complaint handling; NFO referral wording",
+     "bindings": [],
+     "blockReasons": [],
+     "bodyMarkdown": "# Letter to Siyabonga Mthembu\n\nDear Siyabonga,\n\nThank you for reporting the payments on your card ending 2049 on 2026-10-11. We have reviewed AUTH-50148-01 (ZAR 12,400, TECHZONE ONLINE), AUTH-50148-02 (ZAR 18,900, GAMEHUB DIGITAL) and are satisfied that you did not authorise them.\n\nWe are refunding ZAR 31,300 to your account provisionally while we pursue recovery. Your replacement card is on its way. If you are not satisfied with this determination you may refer the matter to the National Financial Ombud.\n\nYours sincerely,  \nFraud operations, PQR Bank Ltd",
+     "facts": [
+      {
+       "placeholder": "customerName",
+       "sourceTable": "customers",
+       "recordId": "PQR-CF-50148"
+      },
+      {
+       "placeholder": "cardEnding",
+       "sourceTable": "accounts_cards",
+       "recordId": "ACCT-50148-CHK"
+      },
+      {
+       "placeholder": "reportedAt",
+       "sourceTable": "contact_notes",
+       "recordId": "CALL-50148-20261102"
+      },
+      {
+       "placeholder": "item:AUTH-50148-01",
+       "sourceTable": "card_authorisations",
+       "recordId": "AUTH-50148-01"
+      },
+      {
+       "placeholder": "item:AUTH-50148-02",
+       "sourceTable": "card_authorisations",
+       "recordId": "AUTH-50148-02"
+      }
+     ],
+     "missingFields": [],
+     "deadlineAt": null
+    }
+   ]
+  },
+  "output_text": "Document Generator drafted 7 documents (6 ready for human review, 1 blocked): DT-09 Internal case file [ready-for-human-review]; DT-14 Acquirer/merchant fraud notification - TECHZONE ONLINE [ready-for-human-review]; DT-15 Chargeback cover and evidence index - AUTH-50148-01 [ready-for-human-review]; DT-14 Acquirer/merchant fraud notification - GAMEHUB DIGITAL [ready-for-human-review]; DT-15 Chargeback cover and evidence index - AUTH-50148-02 [ready-for-human-review]; DT-02 Voluntary SAPS criminal complaint affidavit draft [blocked]; DT-11 Customer outcome letter and written determination [ready-for-human-review].",
+  "citations": [
+   {
+    "claim": "Internal case file",
+    "source": "customers",
+    "location": "PQR-CF-50148"
+   },
+   {
+    "claim": "Acquirer/merchant fraud notification - TECHZONE ONLINE",
+    "source": "card_authorisations",
+    "location": "AUTH-50148-01"
+   },
+   {
+    "claim": "Chargeback cover and evidence index - AUTH-50148-01",
+    "source": "card_authorisations",
+    "location": "AUTH-50148-01"
+   },
+   {
+    "claim": "Acquirer/merchant fraud notification - GAMEHUB DIGITAL",
+    "source": "card_authorisations",
+    "location": "AUTH-50148-02"
+   },
+   {
+    "claim": "Chargeback cover and evidence index - AUTH-50148-02",
+    "source": "card_authorisations",
+    "location": "AUTH-50148-02"
+   },
+   {
+    "claim": "Voluntary SAPS criminal complaint affidavit draft",
+    "source": "customers",
+    "location": "PQR-CF-50148"
+   },
+   {
+    "claim": "Customer outcome letter and written determination",
+    "source": "customers",
+    "location": "PQR-CF-50148"
+   }
+  ],
+  "model": "mock (rules over the bundle)",
+  "seconds": 8
+ }
+]

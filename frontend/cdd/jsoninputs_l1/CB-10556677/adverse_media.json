@@ -1,0 +1,42 @@
+{
+  "$schema": "Raw adverse media corpus search.",
+  "$contract": {
+    "agent_must_decide": "Filter hits below 0.7 relevance.",
+    "expected_outcome": "No hits above threshold \u2014 CLEAR."
+  },
+  "searchRequest": {
+    "customerId": "CB-10556677",
+    "customerName": "Sophie Green",
+    "windowYears": 5,
+    "relevanceThreshold": 0.7,
+    "queryTimestamp": "DAY1-T+2s"
+  },
+  "providers": [
+    {
+      "provider": "Dow Jones Factiva",
+      "queryRef": "factiva-CB-10556677-001",
+      "rawHits": [
+        {
+          "hitId": "fact-CB-10556677-001",
+          "title": "Local community news \u2014 name match",
+          "publication": "Local Newspaper",
+          "publishedDate": "DAY-T-300d",
+          "relevance": 0.28,
+          "snippet": "Common name match \u2014 different individual.",
+          "category": "community",
+          "providerNote": "Different individual, same common name."
+        }
+      ]
+    },
+    {
+      "provider": "LexisNexis",
+      "queryRef": "lexn-CB-10556677-001",
+      "rawHits": []
+    },
+    {
+      "provider": "open-web",
+      "queryRef": "web-CB-10556677-001",
+      "rawHits": []
+    }
+  ]
+}

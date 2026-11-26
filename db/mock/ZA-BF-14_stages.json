@@ -1,0 +1,368 @@
+[
+ {
+  "persona_id": "ZA-BF-14",
+  "case_reference": "CASE-PQR-50191",
+  "stage": 1,
+  "screen_key": "gate-1-confirm-intake",
+  "agent_key": "case-intake",
+  "attempt": 1,
+  "status": "succeeded",
+  "output": {
+   "agent": "case-intake",
+   "status": "completed",
+   "caseRef": "CASE-PQR-50191",
+   "regionCode": "AFR-SA",
+   "customerRef": "PQR-CF-50191",
+   "bankName": "PQR Bank Ltd",
+   "queue": "Card Transaction Enquiry",
+   "channel": "inbound-telephone-customer-service",
+   "caseCreatedAt": "2026-10-16T10:06:00+02:00",
+   "applicability": "applicable",
+   "alert": {
+    "model": null,
+    "score": null
+   },
+   "customer": {
+    "fullName": "Anele Dube",
+    "preferredName": "Anele",
+    "cardEnding": "1507",
+    "cardType": "debit",
+    "cardToken": "TOKEN-PQR-CF-50191-1507",
+    "verifiedContact": "+27 ** *** 1507",
+    "language": "English"
+   },
+   "reportedEvent": {
+    "reportType": "unauthorised-card-payments",
+    "reportedTotal": {
+     "amount": 449,
+     "currency": "ZAR"
+    },
+    "reportedCount": 1,
+    "customerPosition": "The customer stated that she did not recognise the descriptor, that her card is in her possession and that she does not want it blocked. Asked 'Do you recognise DLB*SPCPT ZA R449 on 1 Nov?': No. Asked 'Is your card in your possession?': Yes. Asked 'Do you want the card blocked?': No. Asked 'Do you recall a gym or fitness membership?': Not at first - recognised it when shown the finding.",
+    "compromiseDisclosure": {
+     "otpMentioned": false,
+     "inAppApprovalMade": false,
+     "phoneWorkingNormally": true,
+     "informationEntered": [],
+     "informationNotProvided": [],
+     "firstContactChannel": null,
+     "firstContactAt": null,
+     "customerActionAt": null
+    },
+    "knownTimeline": [
+     "2025-10-24T00:00:00+02:00: Mandate MND-DLB-00441 created with DirectLedger Billing (DLB) for FitHub Wellness Sea Point. [source: mandate_register]",
+     "2026-08-29T00:00:00+02:00: Rate change notice sent: ZAR 349 to ZAR 449. [source: mandate_register]",
+     "2026-09-29T02:14:00+02:00: Disputed authorisation AUTH-50191-01 · DirectLedger Billing (FitHub Wellness Sea Point) · ZAR 449. [source: card_authorisations]",
+     "2026-10-16T10:05:00+02:00: Customer calls the customer service line. [source: contact_notes]",
+     "2026-10-16T10:12:00+02:00: Customer recognised the gym membership when shown the finding. [source: contact_notes.running_note]"
+    ],
+    "provisionalHypothesis": "Customer did not recognise a recurring debit descriptor; an active fitness-membership mandate with the same aggregator exists on the card."
+   },
+   "caseScope": {
+    "includedItems": [
+     {
+      "transactionRef": "AUTH-50191-01",
+      "amount": 449,
+      "currency": "ZAR",
+      "rail": "scheme-card",
+      "railName": "Visa",
+      "sourceRef": "card_authorisations"
+     }
+    ],
+    "excludedItems": [],
+    "scopeTotal": {
+     "amount": 449,
+     "currency": "ZAR"
+    },
+    "railsPresent": [
+     "scheme-card"
+    ]
+   },
+   "containmentAlreadyCompleted": [],
+   "urgency": {
+    "level": "low",
+    "reason": "Single low-value recurring debit; the card is in the customer's possession, no block requested and no compromise described."
+   },
+   "vulnerability": {
+    "flagged": false,
+    "indicators": [],
+    "humanAcknowledgementRequired": false
+   },
+   "customerNeeds": {
+    "updateRequirement": null,
+    "contactRequirement": "English; primary channel Mobile voice; +27 ** *** 1507."
+   },
+   "materialGaps": [],
+   "contradictions": [],
+   "completenessScore": "high",
+   "recommendation": {
+    "action": "confirm-case-scope-and-continue",
+    "reason": "1 disputed item totalling ZAR 449 on scheme-card are identified from the call note and the payment records; the recognition check should run before any fraud handling."
+   },
+   "humanGate": {
+    "gateId": "gate-1-confirm-intake",
+    "status": "awaiting-review",
+    "required": true,
+    "requiredRole": "case-handler"
+   },
+   "keyEvents": [
+    {
+     "at": "2025-10-24T00:00:00+02:00",
+     "sourceTable": "mandate_register",
+     "recordId": "MND-DLB-00441",
+     "lane": "Mandate",
+     "title": "Mandate MND-DLB-00441 created with DirectLedger Billing (DLB) for FitHub Wellness Sea Point",
+     "reason": "An active credential-on-file mandate exists for the descriptor the customer did not recognise."
+    },
+    {
+     "at": "2026-08-29T00:00:00+02:00",
+     "sourceTable": "mandate_register",
+     "recordId": "MND-DLB-00441",
+     "lane": "Mandate",
+     "title": "Rate change notice sent: ZAR 349 to ZAR 449",
+     "reason": "Explains why the amount differs from the eleven earlier debits."
+    },
+    {
+     "at": "2026-09-29T02:14:00+02:00",
+     "sourceTable": "card_authorisations",
+     "recordId": "AUTH-50191-01",
+     "lane": "Payment",
+     "title": "Disputed authorisation AUTH-50191-01 · DirectLedger Billing (FitHub Wellness Sea Point) · ZAR 449",
+     "reason": "ECI 07, 3DS not applicable (recurring), no CAVV: liability turns on this authentication data."
+    },
+    {
+     "at": "2026-10-16T10:05:00+02:00",
+     "sourceTable": "contact_notes",
+     "recordId": "CALL-50191-20261118",
+     "lane": "Contact",
+     "title": "Customer calls the customer service line",
+     "reason": "Report time: the regulatory clocks and the 'reported promptly' test start here."
+    },
+    {
+     "at": "2026-10-16T10:12:00+02:00",
+     "sourceTable": "contact_notes.running_note",
+     "recordId": "CALL-50191-20261118#3",
+     "lane": "Contact",
+     "title": "Customer recognised the gym membership when shown the finding",
+     "reason": "Ends the dispute; the customer asked for the recurring payment to be cancelled instead."
+    }
+   ]
+  },
+  "output_text": "Case Intake scoped 1 disputed item(s) totalling ZAR 449 for Anele Dube (card ending 1507), excluded 0, urgency low, vulnerability not flagged; containment already done: none. 0 evidence gaps and 5 key events recorded. Recommendation: confirm-case-scope-and-continue.",
+  "citations": [
+   {
+    "claim": "Mandate MND-DLB-00441 created with DirectLedger Billing (DLB) for FitHub Wellness Sea Point",
+    "source": "mandate_register",
+    "location": "MND-DLB-00441"
+   },
+   {
+    "claim": "Rate change notice sent: ZAR 349 to ZAR 449",
+    "source": "mandate_register",
+    "location": "MND-DLB-00441"
+   },
+   {
+    "claim": "Disputed authorisation AUTH-50191-01 · DirectLedger Billing (FitHub Wellness Sea Point) · ZAR 449",
+    "source": "card_authorisations",
+    "location": "AUTH-50191-01"
+   },
+   {
+    "claim": "Customer calls the customer service line",
+    "source": "contact_notes",
+    "location": "CALL-50191-20261118"
+   },
+   {
+    "claim": "Customer recognised the gym membership when shown the finding",
+    "source": "contact_notes.running_note",
+    "location": "CALL-50191-20261118#3"
+   }
+  ],
+  "model": "mock (rules over the bundle)",
+  "seconds": 6
+ },
+ {
+  "persona_id": "ZA-BF-14",
+  "case_reference": "CASE-PQR-50191",
+  "stage": 1,
+  "screen_key": "gate-1-confirm-intake",
+  "agent_key": "recognition-check",
+  "attempt": 1,
+  "status": "succeeded",
+  "output": {
+   "agent": "recognition-check",
+   "status": "completed",
+   "caseRef": "CASE-PQR-50191",
+   "regionCode": "AFR-SA",
+   "customerRef": "PQR-CF-50191",
+   "applicability": "applicable",
+   "recommendation": {
+    "action": "deflect-recognised-recurring-payment",
+    "reason": "The disputed debit is the customer's own FitHub Wellness Sea Point membership billed through DirectLedger Billing (DLB); the customer confirmed it on the call and asked for the mandate to be cancelled. No fraud handling is needed."
+   },
+   "materialGaps": [],
+   "humanGate": {
+    "gateId": "gate-1-confirm-intake",
+    "status": "awaiting-review",
+    "required": true,
+    "requiredRole": "case-handler"
+   },
+   "recognitionResult": "match",
+   "confidence": {
+    "level": "high",
+    "basis": "Active mandate plus 6 corroborating records; descriptor resolved through the acquirer registry; customer confirmation on the call."
+   },
+   "historyWindow": {
+    "from": "2025-10-17",
+    "to": "2026-10-16",
+    "transactionRowsReviewed": 129
+   },
+   "merchantChecks": [
+    {
+     "transactionRef": "AUTH-50191-01",
+     "merchant": "DirectLedger Billing (FitHub Wellness Sea Point)",
+     "descriptor": "DLB*SPCPT ZA",
+     "priorRelationship": true,
+     "mandate": "MND-DLB-00441",
+     "customerDenies": true,
+     "reason": "Active mandate MND-DLB-00441 with DirectLedger Billing for fitness membership; 12 prior debits under the same descriptor at ZAR 349 and now ZAR 449; the customer recognised the membership when the finding was shown.",
+     "valueComparedWithPriorMaximum": {
+      "disputedAmount": 449,
+      "priorMaximum": 4314.41,
+      "currency": "ZAR",
+      "exceedsPriorMaximum": false,
+      "basis": "largest card debit in the 12-month statement"
+     }
+    }
+   ],
+   "baseline": {
+    "statementRows": 129,
+    "windowStart": "2025-10-17",
+    "windowEnd": "2026-10-16",
+    "largestCardPurchase": 4314.41,
+    "largestEftDebit": 7800.0,
+    "largestOnlinePurchase": 449.0,
+    "activeMandates": 5,
+    "usualChannels": [
+     "Card POS",
+     "Card recurring"
+    ],
+    "priorFraudDisputes12m": 0
+   },
+   "items": [
+    {
+     "transactionRef": "AUTH-50191-01",
+     "amount": 449,
+     "currency": "ZAR",
+     "merchant": "DirectLedger Billing (FitHub Wellness Sea Point)",
+     "descriptor": "DLB*SPCPT ZA",
+     "result": "recognised",
+     "recognised": true,
+     "reason": "Active mandate MND-DLB-00441 with DirectLedger Billing for fitness membership; 12 prior debits under the same descriptor at ZAR 349 and now ZAR 449; the customer recognised the membership when the finding was shown.",
+     "checks": [
+      {
+       "check": "counterparty in 12-month statement",
+       "result": "12 occurrences",
+       "ok": false
+      },
+      {
+       "check": "recurring mandate with this counterparty",
+       "result": "MND-DLB-00441",
+       "ok": false
+      },
+      {
+       "check": "amount against largest prior debit on the same channel",
+       "result": "ZAR 449 vs ZAR 4,314.41",
+       "ok": false
+      },
+      {
+       "check": "channel against the customer's pattern",
+       "result": "Recurring (merchant-initiated) · customer's card channels: Card POS, Card recurring · online card purchases in 12 months: 0",
+       "ok": false
+      },
+      {
+       "check": "customer statement on the call",
+       "result": "No",
+       "ok": true
+      },
+      {
+       "check": "amount change explained by the mandate register",
+       "result": "ZAR 449 from 2026-09-29; notice 2026-08-29 by email to customer address on file",
+       "ok": true
+      }
+     ],
+     "evidence": [
+      {
+       "sourceTable": "card_authorisations",
+       "recordId": "AUTH-50191-01",
+       "fact": "DLB*SPCPT ZA · Recurring (merchant-initiated)"
+      },
+      {
+       "sourceTable": "statement_history_12m",
+       "recordId": "TOKEN-PQR-CF-50191-1507",
+       "fact": "129 rows, 12 with DirectLedger Billing (FitHub Wellness Sea Point), largest card purchase ZAR 4,314.41"
+      },
+      {
+       "sourceTable": "contact_notes",
+       "recordId": "CALL-50191-20261118",
+       "fact": "customer statement: No"
+      },
+      {
+       "sourceTable": "mandate_register",
+       "recordId": "MND-DLB-00441",
+       "fact": "MND-DLB-00441 FitHub Wellness Sea Point via DirectLedger Billing (DLB), monthly on day 1, amount ZAR 349 to ZAR 449 from 2026-09-29, notice sent 2026-08-29"
+      },
+      {
+       "sourceTable": "merchant_descriptor_map",
+       "recordId": "merchant_descriptor_map-1",
+       "fact": "DLB*SPCPT ZA = FitHub Wellness Sea Point (DirectLedger Billing (DLB)), MCC 7997, acquirer descriptor registry"
+      },
+      {
+       "sourceTable": "recurring_mandates",
+       "recordId": "MND-DLB-00441",
+       "fact": "Fitness membership, monthly, day 1, 12 occurrences, active"
+      }
+     ]
+    }
+   ],
+   "recognisedCount": 1,
+   "notRecognisedCount": 0,
+   "earlyExit": true,
+   "earlyExitReason": "recognised-recurring-mandate",
+   "completenessScore": "high"
+  },
+  "output_text": "Recognition Check compared each disputed item with 129 statement rows (2025-10-17 to 2026-10-16), 5 active mandates and the merchant descriptors: 1 recognised, 0 not recognised, result match, early exit true. The disputed debit is the customer's own FitHub Wellness Sea Point membership billed through DirectLedger Billing (DLB); the customer confirmed it on the call and asked for the mandate to be cancelled. No fraud handling is needed.",
+  "citations": [
+   {
+    "claim": "Active mandate MND-DLB-00441 with DirectLedger Billing for fitness membership; 12 prior debits under the same descriptor at ZAR 349 and now ZAR 449; the customer recognised the membership when the finding was shown.",
+    "source": "card_authorisations",
+    "location": "AUTH-50191-01"
+   },
+   {
+    "claim": "Active mandate MND-DLB-00441 with DirectLedger Billing for fitness membership; 12 prior debits under the same descriptor at ZAR 349 and now ZAR 449; the customer recognised the membership when the finding was shown.",
+    "source": "statement_history_12m",
+    "location": "TOKEN-PQR-CF-50191-1507"
+   },
+   {
+    "claim": "Active mandate MND-DLB-00441 with DirectLedger Billing for fitness membership; 12 prior debits under the same descriptor at ZAR 349 and now ZAR 449; the customer recognised the membership when the finding was shown.",
+    "source": "contact_notes",
+    "location": "CALL-50191-20261118"
+   },
+   {
+    "claim": "Active mandate MND-DLB-00441 with DirectLedger Billing for fitness membership; 12 prior debits under the same descriptor at ZAR 349 and now ZAR 449; the customer recognised the membership when the finding was shown.",
+    "source": "mandate_register",
+    "location": "MND-DLB-00441"
+   },
+   {
+    "claim": "Active mandate MND-DLB-00441 with DirectLedger Billing for fitness membership; 12 prior debits under the same descriptor at ZAR 349 and now ZAR 449; the customer recognised the membership when the finding was shown.",
+    "source": "merchant_descriptor_map",
+    "location": "merchant_descriptor_map-1"
+   },
+   {
+    "claim": "Active mandate MND-DLB-00441 with DirectLedger Billing for fitness membership; 12 prior debits under the same descriptor at ZAR 349 and now ZAR 449; the customer recognised the membership when the finding was shown.",
+    "source": "recurring_mandates",
+    "location": "MND-DLB-00441"
+   }
+  ],
+  "model": "mock (rules over the bundle)",
+  "seconds": 5
+ }
+]

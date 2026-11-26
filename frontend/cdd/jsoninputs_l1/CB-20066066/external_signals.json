@@ -1,0 +1,17 @@
+{
+  "searchRequest": {
+    "customerId": "CB-20066066"
+  },
+  "electoralRoll": {
+    "status": "CONFIRMED",
+    "registeredAddress": "7 Royal Avenue, Belfast"
+  },
+  "landRegistry": {
+    "propertiesFound": 0
+  },
+  "icijLeaks": {
+    "matches": [],
+    "result": "CLEAR"
+  },
+  "inconsistenciesDetected": []
+}

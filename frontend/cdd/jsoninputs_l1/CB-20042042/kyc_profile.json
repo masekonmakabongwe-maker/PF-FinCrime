@@ -1,0 +1,98 @@
+{
+  "$schema": "Raw internal KYC vault record.",
+  "$contract": {
+    "input_shape": "Raw vault record",
+    "agent_must_produce": "structured.kyc payload",
+    "agent_judgement": "Standard periodic review \u2014 minor salary uplift only."
+  },
+  "vaultRecord": {
+    "customerId": "CB-20042042",
+    "customerType": "INDIVIDUAL",
+    "recordVersion": 4,
+    "lastModifiedAt": "DAY-T-1566d",
+    "personalIdentity": {
+      "title": "Ms",
+      "firstName": "Rhiannon",
+      "middleName": null,
+      "lastName": "Jones",
+      "dateOfBirth": "1974-XX-XX",
+      "ageBand": "50-55",
+      "primaryNationality": "British",
+      "additionalNationalities": [],
+      "nationalIdRefs": [
+        {
+          "type": "UK passport",
+          "lastVerified": "DAY-T-6265d"
+        }
+      ]
+    },
+    "addressHistory": [
+      {
+        "addressType": "RESIDENTIAL_PRIMARY",
+        "line1": "16 High Street",
+        "city": "Swansea",
+        "postcode": "SA1 1NU",
+        "country": "UK",
+        "effectiveFrom": "DAY-T-6265d",
+        "effectiveTo": null,
+        "verifiedAt": "DAY-T-6265d"
+      }
+    ],
+    "occupationHistory": [
+      {
+        "declaredOccupation": "District Nurse",
+        "declaredEmployer": "NHS Wales",
+        "declaredIncomeBand": "\u00a340,240\u2013\u00a348,240",
+        "declaredIncomeAmount": 43240,
+        "effectiveFrom": "DAY-T-6265d",
+        "effectiveTo": "DAY-T-400d"
+      },
+      {
+        "declaredOccupation": "District Nurse",
+        "declaredEmployer": "NHS Wales",
+        "declaredIncomeBand": "\u00a343,000\u2013\u00a353,000",
+        "declaredIncomeAmount": 47000,
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "wealthDeclarations": [
+      {
+        "declaredNetWorth": 119000,
+        "declaredSourceOfWealth": "Salaried NHS + pension",
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "productHoldings": [
+      {
+        "productCode": "RETAIL_CA",
+        "openedAt": "DAY-T-6265d",
+        "status": "active"
+      },
+      {
+        "productCode": "ISA_CASH",
+        "openedAt": "DAY-T-5965d",
+        "status": "active"
+      }
+    ],
+    "vulnerabilityFlags": {
+      "powerOfAttorney": false,
+      "soleAccountHolder": true,
+      "priorVulnerabilityFlag": false,
+      "registeredVulnerableContactPreferences": false,
+      "lastReviewedAt": "DAY-T-6265d"
+    },
+    "consentToVoiceContact": true,
+    "preferredContactChannel": "EMAIL",
+    "reviewHistory": [
+      {
+        "reviewType": "onboarding",
+        "reviewDate": "DAY-T-6265d",
+        "outcome": "low-risk",
+        "rating": "Low"
+      }
+    ],
+    "knownAssociates": []
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "$schema": "Raw internal KYC vault record.",
+  "$contract": {
+    "agent_judgement": "Standard periodic \u2014 minor salary uplift only."
+  },
+  "vaultRecord": {
+    "customerId": "CB-20038038",
+    "customerType": "INDIVIDUAL",
+    "recordVersion": 4,
+    "lastModifiedAt": "DAY-T-273d",
+    "personalIdentity": {
+      "firstName": "Holly",
+      "lastName": "Matthews",
+      "dateOfBirth": "1998-XX-XX",
+      "ageBand": "25-30",
+      "primaryNationality": "British",
+      "additionalNationalities": [],
+      "nationalIdRefs": [
+        {
+          "type": "UK passport",
+          "lastVerified": "DAY-T-1095d"
+        }
+      ]
+    },
+    "addressHistory": [
+      {
+        "addressType": "RESIDENTIAL_PRIMARY",
+        "line1": "11 City Road",
+        "city": "Cardiff",
+        "postcode": "CF24 3DL",
+        "country": "UK",
+        "effectiveFrom": "DAY-T-1095d",
+        "effectiveTo": null
+      }
+    ],
+    "occupationHistory": [
+      {
+        "declaredOccupation": "Veterinary Nurse",
+        "declaredEmployer": "PDSA Animal Charity",
+        "declaredIncomeBand": "\u00a326,000\u2013\u00a333,000",
+        "declaredIncomeAmount": 29000,
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "wealthDeclarations": [
+      {
+        "declaredNetWorth": 11000,
+        "declaredSourceOfWealth": "Salaried employment",
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "productHoldings": [
+      {
+        "productCode": "RETAIL_CA",
+        "openedAt": "DAY-T-1095d",
+        "status": "active"
+      }
+    ],
+    "vulnerabilityFlags": {
+      "powerOfAttorney": false,
+      "soleAccountHolder": true,
+      "priorVulnerabilityFlag": false
+    },
+    "consentToVoiceContact": true,
+    "preferredContactChannel": "EMAIL",
+    "reviewHistory": [
+      {
+        "reviewType": "onboarding",
+        "reviewDate": "DAY-T-1095d",
+        "outcome": "low-risk",
+        "rating": "Low"
+      }
+    ],
+    "knownAssociates": []
+  }
+}

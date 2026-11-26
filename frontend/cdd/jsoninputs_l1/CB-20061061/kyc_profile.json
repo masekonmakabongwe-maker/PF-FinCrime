@@ -1,0 +1,98 @@
+{
+  "$schema": "Raw internal KYC vault record.",
+  "$contract": {
+    "input_shape": "Raw vault record",
+    "agent_must_produce": "structured.kyc payload",
+    "agent_judgement": "Standard periodic review \u2014 minor salary uplift only."
+  },
+  "vaultRecord": {
+    "customerId": "CB-20061061",
+    "customerType": "INDIVIDUAL",
+    "recordVersion": 4,
+    "lastModifiedAt": "DAY-T-106d",
+    "personalIdentity": {
+      "title": "Mr",
+      "firstName": "Oisin",
+      "middleName": null,
+      "lastName": "McCarthy",
+      "dateOfBirth": "2004-XX-XX",
+      "ageBand": "20-25",
+      "primaryNationality": "British",
+      "additionalNationalities": [],
+      "nationalIdRefs": [
+        {
+          "type": "UK passport",
+          "lastVerified": "DAY-T-425d"
+        }
+      ]
+    },
+    "addressHistory": [
+      {
+        "addressType": "RESIDENTIAL_PRIMARY",
+        "line1": "3 Bishopsgate",
+        "city": "London",
+        "postcode": "EC2M 3AA",
+        "country": "UK",
+        "effectiveFrom": "DAY-T-425d",
+        "effectiveTo": null,
+        "verifiedAt": "DAY-T-425d"
+      }
+    ],
+    "occupationHistory": [
+      {
+        "declaredOccupation": "Apprentice Electrician",
+        "declaredEmployer": "EDF Energy",
+        "declaredIncomeBand": "\u00a319,080\u2013\u00a327,080",
+        "declaredIncomeAmount": 22080,
+        "effectiveFrom": "DAY-T-425d",
+        "effectiveTo": "DAY-T-400d"
+      },
+      {
+        "declaredOccupation": "Apprentice Electrician",
+        "declaredEmployer": "EDF Energy",
+        "declaredIncomeBand": "\u00a322,000\u2013\u00a328,000",
+        "declaredIncomeAmount": 24000,
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "wealthDeclarations": [
+      {
+        "declaredNetWorth": 4500,
+        "declaredSourceOfWealth": "Salaried employment",
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "productHoldings": [
+      {
+        "productCode": "RETAIL_CA",
+        "openedAt": "DAY-T-425d",
+        "status": "active"
+      },
+      {
+        "productCode": "ISA_CASH",
+        "openedAt": "DAY-T-125d",
+        "status": "active"
+      }
+    ],
+    "vulnerabilityFlags": {
+      "powerOfAttorney": false,
+      "soleAccountHolder": true,
+      "priorVulnerabilityFlag": false,
+      "registeredVulnerableContactPreferences": false,
+      "lastReviewedAt": "DAY-T-425d"
+    },
+    "consentToVoiceContact": true,
+    "preferredContactChannel": "EMAIL",
+    "reviewHistory": [
+      {
+        "reviewType": "onboarding",
+        "reviewDate": "DAY-T-425d",
+        "outcome": "low-risk",
+        "rating": "Low"
+      }
+    ],
+    "knownAssociates": []
+  }
+}

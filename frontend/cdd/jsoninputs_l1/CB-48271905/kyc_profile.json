@@ -1,0 +1,124 @@
+{
+  "$schema": "Raw internal KYC vault record. Mirrors a typical bank KYC system record — flat fields, change-history array, free-text notes. The KYC Profile Agent reads this and produces a structured summary highlighting changes since prior review.",
+
+  "$contract": {
+    "input_shape": "Raw vault record with all customer-static fields + nested change-history",
+    "agent_must_produce": "Cleaned-up structured.kyc payload with declaredOccupation, declaredEmployer, declaredIncomeBand, declaredSoW, changesSinceLastReview[] highlighting material changes",
+    "agent_judgement": "Decide which changes are 'material' (e.g. employer + income changes are material; product upgrades typically are not)"
+  },
+
+  "vaultRecord": {
+    "customerId": "CB-48271905",
+    "customerType": "INDIVIDUAL",
+    "recordVersion": 14,
+    "lastModifiedAt": "DAY-T-431d",
+
+    "personalIdentity": {
+      "title": "Ms",
+      "firstName": "[customer 3 first name]",
+      "middleName": null,
+      "lastName": "[customer 3 last name]",
+      "dateOfBirth": "1978-XX-XX",
+      "ageBand": "45-50",
+      "primaryNationality": "British",
+      "additionalNationalities": ["Nigerian"],
+      "nationalIdRefs": [
+        { "type": "UK passport", "lastVerified": "DAY-T-2628d" },
+        { "type": "Nigerian passport (declared on file)", "lastVerified": "DAY-T-2628d" }
+      ]
+    },
+
+    "addressHistory": [
+      {
+        "addressType": "RESIDENTIAL_PRIMARY",
+        "line1": "Flat 14B, Brindley House",
+        "line2": "Canary Wharf",
+        "city": "London",
+        "postcode": "E14 5AB",
+        "country": "UK",
+        "effectiveFrom": "DAY-T-1825d",
+        "effectiveTo": null,
+        "verifiedAt": "DAY-T-1460d"
+      }
+    ],
+
+    "occupationHistory": [
+      {
+        "declaredOccupation": "Investment Analyst",
+        "declaredEmployer": "Sterling Capital Advisors",
+        "declaredIncomeBand": "£90,000 – £105,000",
+        "declaredIncomeAmount": 98000,
+        "effectiveFrom": "DAY-T-2628d",
+        "effectiveTo": "DAY-T-540d"
+      },
+      {
+        "declaredOccupation": "Investment Consultant",
+        "declaredEmployer": "Meridian Advisory Partners Ltd",
+        "declaredIncomeBand": "£150,000 – £180,000",
+        "declaredIncomeAmount": 165000,
+        "effectiveFrom": "DAY-T-540d",
+        "effectiveTo": null
+      }
+    ],
+
+    "wealthDeclarations": [
+      {
+        "declaredNetWorth": 420000,
+        "declaredSourceOfWealth": "Salaried earnings + ISA savings",
+        "effectiveFrom": "DAY-T-2628d",
+        "effectiveTo": "DAY-T-431d"
+      },
+      {
+        "declaredNetWorth": 1100000,
+        "declaredSourceOfWealth": "Consulting income + inherited overseas property",
+        "effectiveFrom": "DAY-T-431d",
+        "effectiveTo": null,
+        "supportingNotes": "Customer self-declared inheritance from late father (former Nigerian state-level public servant). Lagos property valued at NGN 380M (approx £680K)."
+      }
+    ],
+
+    "productHoldings": [
+      { "productCode": "PREMIER_CA", "openedAt": "DAY-T-2628d", "status": "active" },
+      { "productCode": "WEALTH_ISA", "openedAt": "DAY-T-2200d", "status": "active" },
+      { "productCode": "INVESTMENT_ACCT", "openedAt": "DAY-T-1825d", "status": "active" },
+      { "productCode": "MORTGAGE_RESI", "openedAt": "DAY-T-1825d", "status": "active" }
+    ],
+
+    "vulnerabilityFlags": {
+      "powerOfAttorney": false,
+      "soleAccountHolder": true,
+      "priorVulnerabilityFlag": false,
+      "registeredVulnerableContactPreferences": false,
+      "lastReviewedAt": "DAY-T-1460d"
+    },
+
+    "consentToVoiceContact": true,
+    "preferredContactChannel": "PHONE_OUTBOUND",
+
+    "reviewHistory": [
+      {
+        "reviewType": "onboarding",
+        "reviewDate": "DAY-T-2628d",
+        "outcome": "low-risk",
+        "rating": "Low"
+      },
+      {
+        "reviewType": "periodic",
+        "reviewDate": "DAY-T-1460d",
+        "outcome": "rated-up-to-medium",
+        "rating": "Medium",
+        "notes": "Premier segment with international exposure declared. Standard Premier risk uplift applied."
+      }
+    ],
+
+    "knownAssociates": [
+      {
+        "relationship": "Father (declared on inheritance documentation)",
+        "name": "[Father's name]",
+        "status": "Deceased — DAY-T-490d",
+        "occupationDescription": "Former Nigerian state-level public servant (declared on inheritance docs)",
+        "note": "Inheritance referenced in wealth declaration update of DAY-T-431d"
+      }
+    ]
+  }
+}

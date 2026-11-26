@@ -1,0 +1,51 @@
+{
+  "$schema": "Raw transaction list — 25-row representative sample of a 12-month window. Salary credits aggregated to bi-monthly (each ~£27,500 covers 2 months). Lagos-corridor inflows shown as quarterly aggregates. Card spend collapsed to consolidated entries. Agent computes metrics directly from these rows.",
+
+  "$contract": {
+    "input_shape": "Flat list of dated transactions with type, amount, counterparty, country, channel, narrative.",
+    "agent_must_produce": "structured.transactions with computed metrics (inflows12m, outflows12m, avgMonthlyBalance, cashDepositRatio, internationalTransferRatio, newCounterparties, geoCorridors, yoyDeltaPct, anomalies[]).",
+    "agent_judgement": "Identify income-velocity inconsistency (declared income £165K but actual inflows ~£890K), new high-risk-corridor counterparties (Nigeria), behavioural shift vs prior period (+214% YoY)."
+  },
+
+  "customerId": "CB-48271905",
+  "windowStart": "DAY-T-365d",
+  "windowEnd": "DAY-T-0d",
+  "currentBalance": 89400,
+  "openingBalance": 38200,
+
+  "priorPeriodTotals": {
+    "inflows12m": 284000,
+    "outflows12m": 234700,
+    "note": "12-month period prior to current window — for YoY comparison"
+  },
+
+  "samplingNote": "25 rows representing the full 12-month window. Salary credits aggregated to bi-monthly entries (6 entries × £27,500 = £165K, matching declared income). Lagos-corridor inflows aggregated to quarterly. Card spend consolidated.",
+
+  "transactions": [
+    { "txnId": "txn-P3-001", "date": "DAY-T-358d", "type": "credit", "amount": 168000, "channel": "wire-international", "counterparty": "Lagos Capital Advisory", "country": "NG", "narrative": "Q1 advisory fees aggregate" },
+    { "txnId": "txn-P3-002", "date": "DAY-T-340d", "type": "credit", "amount": 27500, "channel": "salary", "counterparty": "Meridian Advisory Partners Ltd", "country": "GB", "narrative": "Salary aggregate Mar-Apr" },
+    { "txnId": "txn-P3-003", "date": "DAY-T-310d", "type": "debit", "amount": 12800, "channel": "wire-international", "counterparty": "Marston Property Mgmt (Lagos)", "country": "NG", "narrative": "Property mgmt fees + repairs" },
+    { "txnId": "txn-P3-004", "date": "DAY-T-300d", "type": "debit", "amount": 8400, "channel": "card", "counterparty": "Various retail", "country": "GB", "narrative": "Card spend Mar-May (consolidated)" },
+    { "txnId": "txn-P3-005", "date": "DAY-T-285d", "type": "credit", "amount": 27500, "channel": "salary", "counterparty": "Meridian Advisory Partners Ltd", "country": "GB", "narrative": "Salary aggregate May-Jun" },
+    { "txnId": "txn-P3-006", "date": "DAY-T-260d", "type": "credit", "amount": 144400, "channel": "wire-international", "counterparty": "Sahara Energy Partners", "country": "NG", "narrative": "Director fees aggregate H1" },
+    { "txnId": "txn-P3-007", "date": "DAY-T-240d", "type": "debit", "amount": 9600, "channel": "wire-international", "counterparty": "Marston Property Mgmt (Lagos)", "country": "NG", "narrative": "Property mgmt fees Q2" },
+    { "txnId": "txn-P3-008", "date": "DAY-T-220d", "type": "debit", "amount": 56400, "channel": "wire-domestic", "counterparty": "HMRC", "country": "GB", "narrative": "Self-assessment + payment on account" },
+    { "txnId": "txn-P3-009", "date": "DAY-T-200d", "type": "credit", "amount": 27500, "channel": "salary", "counterparty": "Meridian Advisory Partners Ltd", "country": "GB", "narrative": "Salary aggregate Jul-Aug" },
+    { "txnId": "txn-P3-010", "date": "DAY-T-185d", "type": "credit", "amount": 224000, "channel": "wire-international", "counterparty": "Lagos Capital Advisory", "country": "NG", "narrative": "Q3 advisory fees + project bonus aggregate" },
+    { "txnId": "txn-P3-011", "date": "DAY-T-170d", "type": "debit", "amount": 24600, "channel": "wire-domestic", "counterparty": "Coutts Wealth", "country": "GB", "narrative": "Investment top-ups H1" },
+    { "txnId": "txn-P3-012", "date": "DAY-T-150d", "type": "credit", "amount": 27500, "channel": "salary", "counterparty": "Meridian Advisory Partners Ltd", "country": "GB", "narrative": "Salary aggregate Sep-Oct" },
+    { "txnId": "txn-P3-013", "date": "DAY-T-135d", "type": "debit", "amount": 14400, "channel": "wire-international", "counterparty": "Marston Property Mgmt (Lagos)", "country": "NG", "narrative": "Property mgmt fees Q3" },
+    { "txnId": "txn-P3-014", "date": "DAY-T-120d", "type": "debit", "amount": 4500, "channel": "card", "counterparty": "British Airways", "country": "GB", "narrative": "BA flights LON-LOS-LON (2 trips)" },
+    { "txnId": "txn-P3-015", "date": "DAY-T-105d", "type": "debit", "amount": 49600, "channel": "wire-domestic", "counterparty": "Marston Mortgages", "country": "GB", "narrative": "Quarterly mortgage payments aggregate" },
+    { "txnId": "txn-P3-016", "date": "DAY-T-95d",  "type": "credit", "amount": 27500, "channel": "salary", "counterparty": "Meridian Advisory Partners Ltd", "country": "GB", "narrative": "Salary aggregate Nov-Dec" },
+    { "txnId": "txn-P3-017", "date": "DAY-T-80d",  "type": "credit", "amount": 168000, "channel": "wire-international", "counterparty": "Sahara Energy Partners", "country": "NG", "narrative": "Director fees aggregate H2" },
+    { "txnId": "txn-P3-018", "date": "DAY-T-65d",  "type": "debit", "amount": 7400, "channel": "card", "counterparty": "Octopus Energy + utilities", "country": "GB", "narrative": "Utilities aggregate" },
+    { "txnId": "txn-P3-019", "date": "DAY-T-55d",  "type": "debit", "amount": 49600, "channel": "wire-domestic", "counterparty": "Marston Mortgages", "country": "GB", "narrative": "Quarterly mortgage payments" },
+    { "txnId": "txn-P3-020", "date": "DAY-T-45d",  "type": "credit", "amount": 27500, "channel": "salary", "counterparty": "Meridian Advisory Partners Ltd", "country": "GB", "narrative": "Salary aggregate Jan-Feb" },
+    { "txnId": "txn-P3-021", "date": "DAY-T-35d",  "type": "credit", "amount": 50100, "channel": "wire-international", "counterparty": "Lagos Capital Advisory", "country": "NG", "narrative": "Q4 advisory fee balance" },
+    { "txnId": "txn-P3-022", "date": "DAY-T-22d",  "type": "debit", "amount": 24800, "channel": "wire-international", "counterparty": "Marston Property Mgmt (Lagos)", "country": "NG", "narrative": "Annual maintenance settlement" },
+    { "txnId": "txn-P3-023", "date": "DAY-T-15d",  "type": "debit", "amount": 18900, "channel": "card", "counterparty": "Various retail", "country": "GB", "narrative": "Card spend Q1 (consolidated)" },
+    { "txnId": "txn-P3-024", "date": "DAY-T-7d",   "type": "debit", "amount": 11200, "channel": "wire-domestic", "counterparty": "Coutts Wealth", "country": "GB", "narrative": "Investment top-up H2" },
+    { "txnId": "txn-P3-025", "date": "DAY-T-3d",   "type": "debit", "amount": 3200, "channel": "card", "counterparty": "Various retail", "country": "GB", "narrative": "Card spend recent" }
+  ]
+}

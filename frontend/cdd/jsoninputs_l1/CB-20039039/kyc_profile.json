@@ -1,0 +1,98 @@
+{
+  "$schema": "Raw internal KYC vault record.",
+  "$contract": {
+    "input_shape": "Raw vault record",
+    "agent_must_produce": "structured.kyc payload",
+    "agent_judgement": "Standard periodic review \u2014 minor salary uplift only."
+  },
+  "vaultRecord": {
+    "customerId": "CB-20039039",
+    "customerType": "INDIVIDUAL",
+    "recordVersion": 4,
+    "lastModifiedAt": "DAY-T-775d",
+    "personalIdentity": {
+      "title": "Ms",
+      "firstName": "Sebastien",
+      "middleName": null,
+      "lastName": "Blanc",
+      "dateOfBirth": "1986-XX-XX",
+      "ageBand": "40-45",
+      "primaryNationality": "British",
+      "additionalNationalities": [],
+      "nationalIdRefs": [
+        {
+          "type": "UK passport",
+          "lastVerified": "DAY-T-3100d"
+        }
+      ]
+    },
+    "addressHistory": [
+      {
+        "addressType": "RESIDENTIAL_PRIMARY",
+        "line1": "18 Piccadilly",
+        "city": "London",
+        "postcode": "W1J 9BR",
+        "country": "UK",
+        "effectiveFrom": "DAY-T-3100d",
+        "effectiveTo": null,
+        "verifiedAt": "DAY-T-3100d"
+      }
+    ],
+    "occupationHistory": [
+      {
+        "declaredOccupation": "Chef de Partie",
+        "declaredEmployer": "The Ritz London",
+        "declaredIncomeBand": "\u00a330,120\u2013\u00a338,120",
+        "declaredIncomeAmount": 33120,
+        "effectiveFrom": "DAY-T-3100d",
+        "effectiveTo": "DAY-T-400d"
+      },
+      {
+        "declaredOccupation": "Chef de Partie",
+        "declaredEmployer": "The Ritz London",
+        "declaredIncomeBand": "\u00a333,000\u2013\u00a340,000",
+        "declaredIncomeAmount": 36000,
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "wealthDeclarations": [
+      {
+        "declaredNetWorth": 18000,
+        "declaredSourceOfWealth": "Salaried employment + tips",
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "productHoldings": [
+      {
+        "productCode": "RETAIL_CA",
+        "openedAt": "DAY-T-3100d",
+        "status": "active"
+      },
+      {
+        "productCode": "ISA_CASH",
+        "openedAt": "DAY-T-2800d",
+        "status": "active"
+      }
+    ],
+    "vulnerabilityFlags": {
+      "powerOfAttorney": false,
+      "soleAccountHolder": true,
+      "priorVulnerabilityFlag": false,
+      "registeredVulnerableContactPreferences": false,
+      "lastReviewedAt": "DAY-T-3100d"
+    },
+    "consentToVoiceContact": true,
+    "preferredContactChannel": "EMAIL",
+    "reviewHistory": [
+      {
+        "reviewType": "onboarding",
+        "reviewDate": "DAY-T-3100d",
+        "outcome": "low-risk",
+        "rating": "Low"
+      }
+    ],
+    "knownAssociates": []
+  }
+}

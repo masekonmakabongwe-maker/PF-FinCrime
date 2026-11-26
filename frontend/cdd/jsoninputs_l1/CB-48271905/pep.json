@@ -1,0 +1,94 @@
+{
+  "$schema": "Raw screening response from PEP / RCA registries. Mirrors the shape returned by Dow Jones RiskCenter and ComplyAdvantage APIs. Each provider returns a list of candidate matches with metadata. The PEP Agent reasons across these candidates: discount false positives using DOB and location cross-references, classify confirmed hits by Tier (1/2/3 PEP, or RCA), produce structured summary.",
+
+  "$contract": {
+    "input_shape": "screeningRequest, providers[] each with rawResponse.candidates[] of varying confidence",
+    "agent_must_decide": "For each candidate: is this a true match for THIS customer (using DOB, address, occupation, known associates)? If yes, what tier? If no, why discounted?",
+    "expected_output_shape": "structured.pep with matches[] (only retained), discounted[] (with reason), tier classifications, sources cited"
+  },
+
+  "screeningRequest": {
+    "customerId": "CB-48271905",
+    "customerName": "[customer 3]",
+    "dateOfBirthYear": 1978,
+    "residentialCountry": "UK",
+    "nationality": "British / Nigerian (dual)",
+    "queryTimestamp": "DAY1-T+1s",
+    "knownAssociates": [
+      "[Father — declared on customer's inheritance documentation as 'former Nigerian state-level public servant']"
+    ]
+  },
+
+  "providers": [
+    {
+      "provider": "Dow Jones RiskCenter",
+      "queryRef": "rc-query-CB-48271905-001",
+      "fuzzyThreshold": 0.85,
+      "rawResponse": {
+        "totalCandidates": 3,
+        "candidates": [
+          {
+            "candidateId": "djrc-cand-44102",
+            "matchScore": 0.71,
+            "matchedName": "[Customer name match — different individual]",
+            "candidateType": "PEP",
+            "candidateTier": "Tier 2 — Foreign senior official",
+            "candidateDob": "1962-08-04",
+            "candidateCountry": "Ghana",
+            "candidateRole": "Ministry of Finance — senior advisor (1998–2007)",
+            "candidateAddress": "Accra, Ghana",
+            "providerNote": "Name match but DOB differs by 16 years. Country of residence Ghana vs customer UK. Below 0.85 threshold (0.71). Likely different individual."
+          },
+          {
+            "candidateId": "djrc-cand-44103",
+            "matchScore": 0.91,
+            "matchedName": "[Father's name — relative of customer]",
+            "candidateType": "RCA",
+            "rcaTargetTier": "Tier 2 — Foreign senior official",
+            "rcaRelationship": "Daughter (declared on customer's inheritance documentation)",
+            "candidateDob": "1948-11-22",
+            "candidateCountry": "Nigeria",
+            "candidateRole": "Lagos State — Commissioner for Works and Infrastructure (1999–2007), retired",
+            "candidateAddress": "Lagos, Nigeria",
+            "candidateStatus": "Deceased — DAY-T-490d",
+            "providerNote": "Strong match (0.91). Cross-reference with customer's declared inheritance documentation suggests RCA Tier 3 classification (daughter of Tier 2 foreign PEP). Confidence: HIGH. Note: candidate is deceased but FATF guidance maintains RCA designation for 12 months post-death; period not yet elapsed (death was DAY-T-490d, designation persists until DAY-T-125d)."
+          },
+          {
+            "candidateId": "djrc-cand-44104",
+            "matchScore": 0.68,
+            "matchedName": "[Different individual, similar name]",
+            "candidateType": "PEP",
+            "candidateTier": "Tier 3 — Junior public official",
+            "candidateDob": "1985-02-19",
+            "candidateCountry": "South Africa",
+            "candidateRole": "Department of Trade — assistant director (2018–present)",
+            "candidateAddress": "Pretoria, South Africa",
+            "providerNote": "Below 0.85 threshold (0.68). Different individual based on DOB and country."
+          }
+        ]
+      }
+    },
+    {
+      "provider": "ComplyAdvantage",
+      "queryRef": "ca-query-CB-48271905-001",
+      "fuzzyThreshold": 0.85,
+      "rawResponse": {
+        "totalCandidates": 1,
+        "candidates": [
+          {
+            "candidateId": "ca-cand-77821",
+            "matchScore": 0.88,
+            "matchedName": "[Father's name — corroborates Dow Jones djrc-cand-44103]",
+            "candidateType": "RCA",
+            "rcaTargetTier": "Tier 2 — Foreign senior official",
+            "rcaRelationship": "Daughter",
+            "candidateDob": "1948-11-22",
+            "candidateCountry": "Nigeria",
+            "candidateRole": "Lagos State — Commissioner for Works and Infrastructure (1999–2007), retired",
+            "providerNote": "Confirms Dow Jones hit. Cross-provider corroboration. Confidence: HIGH."
+          }
+        ]
+      }
+    }
+  ]
+}

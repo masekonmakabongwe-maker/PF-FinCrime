@@ -1,0 +1,179 @@
+{
+ "_meta": {
+  "persona_id": "ZA-BF-11",
+  "supplementary": true,
+  "generated_from": [
+   "accounts_cards",
+   "card_authorisations",
+   "customers",
+   "profile_events"
+  ],
+  "rule": "device_ip_log: one unknown-browser row per disputed authorisation at the authorisation time plus the customer's nearest own login; otp_delivery_log: Not required (ECI 07 / attempted 3DS, no challenge); sca_log: one row per authorisation, no challenge; sms_alert_log: one per approved disputed authorisation at alert_sent_at.",
+  "generated_by": "backend/scripts/make_extra_logs.py",
+  "cloned_from": "SA-001"
+ },
+ "device_ip_log": [
+  {
+   "dip_id": "DIP-50302-01",
+   "ref": "AUTH-50302-01",
+   "timestamp": "2026-10-24T20:14:00+02:00",
+   "device_id": "FP-9C1E44",
+   "device_trust": "Unknown",
+   "ip_address": "41.13.72.9",
+   "ip_country": "ZA",
+   "city": null,
+   "ip_type": "Not matched to any address or device on file",
+   "auth_method": "None (keyed card data, no 3DS challenge)",
+   "context": "Disputed authorisation",
+   "aligned_to": {
+    "sourceTable": "card_authorisations",
+    "recordId": "AUTH-50302-01"
+   },
+   "supplementary": true,
+   "browser": "Chrome 127 / Windows 11"
+  },
+  {
+   "dip_id": "DIP-50302-02",
+   "ref": "AUTH-50302-02",
+   "timestamp": "2026-10-24T20:26:00+02:00",
+   "device_id": "FP-9C1E44",
+   "device_trust": "Unknown",
+   "ip_address": "41.13.72.9",
+   "ip_country": "ZA",
+   "city": null,
+   "ip_type": "Not matched to any address or device on file",
+   "auth_method": "None (keyed card data, no 3DS challenge)",
+   "context": "Disputed authorisation",
+   "aligned_to": {
+    "sourceTable": "card_authorisations",
+    "recordId": "AUTH-50302-02"
+   },
+   "supplementary": true,
+   "browser": "Chrome 127 / Windows 11"
+  },
+  {
+   "dip_id": "DIP-50302-03",
+   "ref": "PE-017",
+   "timestamp": "2026-10-24T20:40:00+02:00",
+   "device_id": "DEV-SC-0816",
+   "device_trust": "Known",
+   "ip_address": null,
+   "ip_country": "ZA",
+   "city": "Pinetown",
+   "ip_type": "Customer's registered device",
+   "auth_method": "Biometric + device binding",
+   "context": "Customer's own login (known device, for comparison)",
+   "aligned_to": {
+    "sourceTable": "profile_events",
+    "recordId": "PE-017"
+   },
+   "supplementary": true
+  }
+ ],
+ "otp_delivery_log": [
+  {
+   "otp_ref": "OTP-50302-01",
+   "auth_ref": "AUTH-50302-01",
+   "timestamp": "2026-10-24T20:14:00+02:00",
+   "sent_at": null,
+   "delivered_to": null,
+   "delivery_status": "Not required",
+   "verified_at": null,
+   "verification_result": "No 3DS challenge issued",
+   "attempts": 0,
+   "verification_client": null,
+   "verification_ip_country": null,
+   "supplementary": true
+  },
+  {
+   "otp_ref": "OTP-50302-02",
+   "auth_ref": "AUTH-50302-02",
+   "timestamp": "2026-10-24T20:26:00+02:00",
+   "sent_at": null,
+   "delivered_to": null,
+   "delivery_status": "Not required",
+   "verified_at": null,
+   "verification_result": "No 3DS challenge issued",
+   "attempts": 0,
+   "verification_client": null,
+   "verification_ip_country": null,
+   "supplementary": true
+  }
+ ],
+ "sca_log": [
+  {
+   "sca_ref": "SCA-50302-01",
+   "auth_ref": "AUTH-50302-01",
+   "timestamp": "2026-10-24T20:14:00+02:00",
+   "three_ds_version": "2.2",
+   "challenge_issued": false,
+   "challenge_method": null,
+   "challenge_device": null,
+   "challenge_result": null,
+   "approved_at": null,
+   "exemption_flag": null,
+   "cavv_present": false,
+   "eci": "07",
+   "three_ds_status": "Not attempted",
+   "supplementary": true
+  },
+  {
+   "sca_ref": "SCA-50302-02",
+   "auth_ref": "AUTH-50302-02",
+   "timestamp": "2026-10-24T20:26:00+02:00",
+   "three_ds_version": "2.2",
+   "challenge_issued": false,
+   "challenge_method": null,
+   "challenge_device": null,
+   "challenge_result": null,
+   "approved_at": null,
+   "exemption_flag": null,
+   "cavv_present": false,
+   "eci": "05",
+   "three_ds_status": "Attempted",
+   "supplementary": true
+  },
+  {
+   "sca_ref": "SCA-50302-03",
+   "auth_ref": "AUTH-50302-03",
+   "timestamp": "2026-10-24T20:31:00+02:00",
+   "three_ds_version": "2.2",
+   "challenge_issued": false,
+   "challenge_method": null,
+   "challenge_device": null,
+   "challenge_result": null,
+   "approved_at": null,
+   "exemption_flag": null,
+   "cavv_present": false,
+   "eci": "07",
+   "three_ds_status": "Not attempted",
+   "supplementary": true
+  }
+ ],
+ "sms_alert_log": [
+  {
+   "alert_id": "ALR-50302-01",
+   "auth_ref": "AUTH-50302-01",
+   "channel": "SMS",
+   "to": "+27 ** *** 0816",
+   "sent_at": "2026-10-24T20:37:00+02:00",
+   "delivered_at": "2026-10-24T20:37:00+02:00",
+   "status": "Delivered",
+   "bank_notification_date": "2026-10-24",
+   "text": "PQR Bank Ltd: R8,750.00 spent on card ending 6180 at TECHZONE ONLINE. Not you? Call our 24x7 fraud line now.",
+   "supplementary": true
+  },
+  {
+   "alert_id": "ALR-50302-02",
+   "auth_ref": "AUTH-50302-02",
+   "channel": "SMS",
+   "to": "+27 ** *** 0816",
+   "sent_at": "2026-10-24T20:37:00+02:00",
+   "delivered_at": "2026-10-24T20:37:00+02:00",
+   "status": "Delivered",
+   "bank_notification_date": "2026-10-24",
+   "text": "PQR Bank Ltd: R31,900.00 spent on card ending 6180 at GAMEHUB DIGITAL. Not you? Call our 24x7 fraud line now.",
+   "supplementary": true
+  }
+ ]
+}

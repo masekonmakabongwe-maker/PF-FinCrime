@@ -1,0 +1,31 @@
+{
+  "$schema": "External signals.",
+  "$contract": {
+    "expected_outcome": "Address confirmed. No offshore. No ICIJ."
+  },
+  "searchRequest": {
+    "customerId": "CB-20003003",
+    "customerName": "Callum Reid"
+  },
+  "electoralRoll": {
+    "status": "CONFIRMED",
+    "registeredAddress": "22 Princes Street, Edinburgh, EH2 2AN",
+    "registeredSince": "DAY-T-1095d"
+  },
+  "landRegistry": {
+    "propertiesFound": 0,
+    "properties": [],
+    "note": "Renter \u2014 consistent with profile."
+  },
+  "icijLeaks": {
+    "checked": [
+      "Panama Papers",
+      "Pandora Papers",
+      "Paradise Papers",
+      "FinCEN Files"
+    ],
+    "matches": [],
+    "result": "CLEAR"
+  },
+  "inconsistenciesDetected": []
+}

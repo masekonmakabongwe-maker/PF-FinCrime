@@ -1,0 +1,147 @@
+{
+ "agent": "recall-and-repatriation",
+ "reason": null,
+ "status": "completed",
+ "caseRef": "CASE-PQR-53042",
+ "summary": {
+  "replyCount": 0,
+  "recallCount": 1,
+  "recallTotal": {
+   "amount": 95000,
+   "currency": "ZAR"
+  },
+  "overdueCount": 0,
+  "fnbActionCount": 0,
+  "outboundApprovalCount": 1,
+  "repatriationRequestCount": 1
+ },
+ "bankName": "PQR Bank Ltd",
+ "controls": {
+  "recallSent": false,
+  "indemnitySent": false,
+  "customerMessageSent": false,
+  "zeroAmountRecallRowCreated": false
+ },
+ "humanGate": {
+  "gateId": "gate-5-send-recovery-actions",
+  "status": "awaiting-review",
+  "decision": null,
+  "required": true,
+  "requiredRole": "fraud-investigator",
+  "externalActionTaken": false
+ },
+ "policyGaps": [
+  "Question: what recovery window governs a recall and repatriation request to another institution. Sections searched: Recovery and counterparty engagement [CFP-SA-8.4] [CFP-SA-8.7]; no window is stated [CFP-SA-10.1] [CFP-SA-10.1.1]."
+ ],
+ "regionCode": "AFR-SA",
+ "routeOwner": null,
+ "customerRef": "PQR-CF-53042",
+ "indemnities": [],
+ "quarantined": [],
+ "recallItems": [
+  {
+   "replyAt": null,
+   "currency": "ZAR",
+   "heldAsOf": "2026-11-10T11:52:00+02:00",
+   "recallRef": "RC-53042-01",
+   "accountRef": "CPB-A-****6203",
+   "amountGone": 0,
+   "amountHeld": 95000,
+   "chaseStatus": "not-scheduled",
+   "replyStatus": "no-reply",
+   "counterparty": "Counterparty Bank A",
+   "dependencies": [],
+   "restrictions": [],
+   "amountMovedOn": 0,
+   "initialRequest": {
+    "sentAt": null,
+    "status": "none-evidenced"
+   },
+   "nextChaseDueAt": null,
+   "counterpartyRef": "CP-2-t-mokoena-savings",
+   "deliveryEvidence": null,
+   "outstandingEvidence": [
+    "No verified reply from Counterparty Bank A confirms the held amount of 95000 ZAR."
+   ],
+   "amountSubjectToRecall": 95000
+  }
+ ],
+ "materialGaps": [
+  "counterparty_replies is absent from the case record.",
+  "No verified reply confirming a held amount is present for Counterparty Bank A.",
+  "No recovery window is stated for the recall to Counterparty Bank A.",
+  "Outbound action OUT-53042-01 has unresolved template fields for DT-SA-10: recipientDesk, secureChannel, transactionSchedule, replyTarget, preparedBy, approverName, approverRole, approvedAt, caseContact.",
+  "The template fields do not make clear which record supplies recipientDesk, secureChannel, replyTarget, preparedBy or caseContact for DT-SA-10."
+ ],
+ "applicability": "applicable",
+ "recommendation": {
+  "action": "initiate-recall-and-repatriation",
+  "reason": "Prepared 1 recall request for 95000 ZAR to Counterparty Bank A for the direct recipient account CPB-A-****6203 under the interbank recall route [CFP-SA-8.1] [CFP-SA-8.4]. No verified counterparty reply confirms the held amount, no recovery window is stated so no chase is scheduled, and no correspondence is quarantined [CFP-SA-8.8]."
+ },
+ "caspHoldRequests": [],
+ "recoveryPosition": {
+  "currency": "ZAR",
+  "returned": 0,
+  "confirmedGone": 0,
+  "heldOrRestrictable": 95000,
+  "potentiallyRecoverable": 143750
+ },
+ "correspondenceFacts": [],
+ "blockingActionsOnFNB": [],
+ "internalRestrictions": [],
+ "counterpartyBankRequests": [
+  {
+   "amount": 95000,
+   "status": "prepared-awaiting-approval",
+   "currency": "ZAR",
+   "recallRef": "RC-53042-01",
+   "recipient": "Counterparty Bank A",
+   "requestRef": "RQ-53042-01",
+   "outboundActionRef": "OUT-53042-01"
+  }
+ ],
+ "outboundAwaitingApproval": [
+  {
+   "type": "recall-request",
+   "priority": "unranked-no-window-evidenced",
+   "template": "DT-SA-10 counterparty-funds-recall-request v4.0",
+   "actionRef": "OUT-53042-01",
+   "recipient": "Counterparty Bank A",
+   "templateRole": "initial-recall-request",
+   "resolvedValues": [
+    {
+     "field": "recipientInstitution",
+     "value": "Counterparty Bank A"
+    },
+    {
+     "field": "registeredEntityName",
+     "value": "PQR Bank Ltd"
+    },
+    {
+     "field": "caseRef",
+     "value": "CASE-PQR-53042"
+    },
+    {
+     "field": "requestRef",
+     "value": "RQ-53042-01"
+    },
+    {
+     "field": "sentAt",
+     "value": "2026-11-26T05:38:26.266376+00:00"
+    },
+    {
+     "field": "disputedValue",
+     "value": "95000 ZAR"
+    },
+    {
+     "field": "beneficiaryRef",
+     "value": "CPB-A-****6203"
+    },
+    {
+     "field": "originatingAccountToken",
+     "value": "ACCT-53042-CHK"
+    }
+   ]
+  }
+ ]
+}

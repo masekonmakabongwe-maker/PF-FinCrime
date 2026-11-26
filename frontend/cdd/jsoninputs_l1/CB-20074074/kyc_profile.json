@@ -1,0 +1,98 @@
+{
+  "$schema": "Raw internal KYC vault record.",
+  "$contract": {
+    "input_shape": "Raw vault record",
+    "agent_must_produce": "structured.kyc payload",
+    "agent_judgement": "Standard periodic review \u2014 minor salary uplift only."
+  },
+  "vaultRecord": {
+    "customerId": "CB-20074074",
+    "customerType": "INDIVIDUAL",
+    "recordVersion": 4,
+    "lastModifiedAt": "DAY-T-903d",
+    "personalIdentity": {
+      "title": "Ms",
+      "firstName": "Ingrid",
+      "middleName": null,
+      "lastName": "Svensson",
+      "dateOfBirth": "1983-XX-XX",
+      "ageBand": "40-45",
+      "primaryNationality": "British",
+      "additionalNationalities": [],
+      "nationalIdRefs": [
+        {
+          "type": "UK passport",
+          "lastVerified": "DAY-T-3615d"
+        }
+      ]
+    },
+    "addressHistory": [
+      {
+        "addressType": "RESIDENTIAL_PRIMARY",
+        "line1": "34 Park Lane",
+        "city": "London",
+        "postcode": "W1K 1JA",
+        "country": "UK",
+        "effectiveFrom": "DAY-T-3615d",
+        "effectiveTo": null,
+        "verifiedAt": "DAY-T-3615d"
+      }
+    ],
+    "occupationHistory": [
+      {
+        "declaredOccupation": "Commercial Director",
+        "declaredEmployer": "Heineken UK",
+        "declaredIncomeBand": "\u00a377,960\u2013\u00a385,960",
+        "declaredIncomeAmount": 80960,
+        "effectiveFrom": "DAY-T-3615d",
+        "effectiveTo": "DAY-T-400d"
+      },
+      {
+        "declaredOccupation": "Commercial Director",
+        "declaredEmployer": "Heineken UK",
+        "declaredIncomeBand": "\u00a380,000\u2013\u00a398,000",
+        "declaredIncomeAmount": 88000,
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "wealthDeclarations": [
+      {
+        "declaredNetWorth": 94000,
+        "declaredSourceOfWealth": "Salaried + bonus",
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "productHoldings": [
+      {
+        "productCode": "RETAIL_CA",
+        "openedAt": "DAY-T-3615d",
+        "status": "active"
+      },
+      {
+        "productCode": "ISA_CASH",
+        "openedAt": "DAY-T-3315d",
+        "status": "active"
+      }
+    ],
+    "vulnerabilityFlags": {
+      "powerOfAttorney": false,
+      "soleAccountHolder": true,
+      "priorVulnerabilityFlag": false,
+      "registeredVulnerableContactPreferences": false,
+      "lastReviewedAt": "DAY-T-3615d"
+    },
+    "consentToVoiceContact": true,
+    "preferredContactChannel": "EMAIL",
+    "reviewHistory": [
+      {
+        "reviewType": "onboarding",
+        "reviewDate": "DAY-T-3615d",
+        "outcome": "low-risk",
+        "rating": "Low"
+      }
+    ],
+    "knownAssociates": []
+  }
+}

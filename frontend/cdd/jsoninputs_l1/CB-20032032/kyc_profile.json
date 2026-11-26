@@ -1,0 +1,98 @@
+{
+  "$schema": "Raw internal KYC vault record.",
+  "$contract": {
+    "input_shape": "Raw vault record",
+    "agent_must_produce": "structured.kyc payload",
+    "agent_judgement": "Standard periodic review \u2014 minor salary uplift only."
+  },
+  "vaultRecord": {
+    "customerId": "CB-20032032",
+    "customerType": "INDIVIDUAL",
+    "recordVersion": 4,
+    "lastModifiedAt": "DAY-T-1421d",
+    "personalIdentity": {
+      "title": "Ms",
+      "firstName": "Siobhan",
+      "middleName": null,
+      "lastName": "Ryan",
+      "dateOfBirth": "1976-XX-XX",
+      "ageBand": "50-55",
+      "primaryNationality": "British",
+      "additionalNationalities": [],
+      "nationalIdRefs": [
+        {
+          "type": "UK passport",
+          "lastVerified": "DAY-T-5685d"
+        }
+      ]
+    },
+    "addressHistory": [
+      {
+        "addressType": "RESIDENTIAL_PRIMARY",
+        "line1": "3 Croft House Lane",
+        "city": "Bradford",
+        "postcode": "BD1 1JL",
+        "country": "UK",
+        "effectiveFrom": "DAY-T-5685d",
+        "effectiveTo": null,
+        "verifiedAt": "DAY-T-5685d"
+      }
+    ],
+    "occupationHistory": [
+      {
+        "declaredOccupation": "Head of HR",
+        "declaredEmployer": "Yorkshire Building Society",
+        "declaredIncomeBand": "\u00a359,560\u2013\u00a367,560",
+        "declaredIncomeAmount": 62560,
+        "effectiveFrom": "DAY-T-5685d",
+        "effectiveTo": "DAY-T-400d"
+      },
+      {
+        "declaredOccupation": "Head of HR",
+        "declaredEmployer": "Yorkshire Building Society",
+        "declaredIncomeBand": "\u00a362,000\u2013\u00a376,000",
+        "declaredIncomeAmount": 68000,
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "wealthDeclarations": [
+      {
+        "declaredNetWorth": 142000,
+        "declaredSourceOfWealth": "Salaried + bonus",
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "productHoldings": [
+      {
+        "productCode": "RETAIL_CA",
+        "openedAt": "DAY-T-5685d",
+        "status": "active"
+      },
+      {
+        "productCode": "ISA_CASH",
+        "openedAt": "DAY-T-5385d",
+        "status": "active"
+      }
+    ],
+    "vulnerabilityFlags": {
+      "powerOfAttorney": false,
+      "soleAccountHolder": true,
+      "priorVulnerabilityFlag": false,
+      "registeredVulnerableContactPreferences": false,
+      "lastReviewedAt": "DAY-T-5685d"
+    },
+    "consentToVoiceContact": true,
+    "preferredContactChannel": "EMAIL",
+    "reviewHistory": [
+      {
+        "reviewType": "onboarding",
+        "reviewDate": "DAY-T-5685d",
+        "outcome": "low-risk",
+        "rating": "Low"
+      }
+    ],
+    "knownAssociates": []
+  }
+}

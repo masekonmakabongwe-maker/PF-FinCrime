@@ -1,0 +1,17 @@
+{
+  "searchRequest": {
+    "customerId": "CB-20038038"
+  },
+  "electoralRoll": {
+    "status": "CONFIRMED",
+    "registeredAddress": "11 City Road, Cardiff"
+  },
+  "landRegistry": {
+    "propertiesFound": 0
+  },
+  "icijLeaks": {
+    "matches": [],
+    "result": "CLEAR"
+  },
+  "inconsistenciesDetected": []
+}

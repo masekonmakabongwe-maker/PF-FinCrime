@@ -1,0 +1,98 @@
+{
+  "$schema": "Raw internal KYC vault record.",
+  "$contract": {
+    "input_shape": "Raw vault record",
+    "agent_must_produce": "structured.kyc payload",
+    "agent_judgement": "Standard periodic review \u2014 minor salary uplift only."
+  },
+  "vaultRecord": {
+    "customerId": "CB-20056056",
+    "customerType": "INDIVIDUAL",
+    "recordVersion": 4,
+    "lastModifiedAt": "DAY-T-1322d",
+    "personalIdentity": {
+      "title": "Ms",
+      "firstName": "Catriona",
+      "middleName": null,
+      "lastName": "Black",
+      "dateOfBirth": "1977-XX-XX",
+      "ageBand": "45-50",
+      "primaryNationality": "British",
+      "additionalNationalities": [],
+      "nationalIdRefs": [
+        {
+          "type": "UK passport",
+          "lastVerified": "DAY-T-5290d"
+        }
+      ]
+    },
+    "addressHistory": [
+      {
+        "addressType": "RESIDENTIAL_PRIMARY",
+        "line1": "33 Lothian Road",
+        "city": "Edinburgh",
+        "postcode": "EH1 2DJ",
+        "country": "UK",
+        "effectiveFrom": "DAY-T-5290d",
+        "effectiveTo": null,
+        "verifiedAt": "DAY-T-5290d"
+      }
+    ],
+    "occupationHistory": [
+      {
+        "declaredOccupation": "Principal Social Worker",
+        "declaredEmployer": "Edinburgh City Council",
+        "declaredIncomeBand": "\u00a350,360\u2013\u00a358,360",
+        "declaredIncomeAmount": 53360,
+        "effectiveFrom": "DAY-T-5290d",
+        "effectiveTo": "DAY-T-400d"
+      },
+      {
+        "declaredOccupation": "Principal Social Worker",
+        "declaredEmployer": "Edinburgh City Council",
+        "declaredIncomeBand": "\u00a353,000\u2013\u00a365,000",
+        "declaredIncomeAmount": 58000,
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "wealthDeclarations": [
+      {
+        "declaredNetWorth": 123000,
+        "declaredSourceOfWealth": "Salaried + pension",
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "productHoldings": [
+      {
+        "productCode": "RETAIL_CA",
+        "openedAt": "DAY-T-5290d",
+        "status": "active"
+      },
+      {
+        "productCode": "ISA_CASH",
+        "openedAt": "DAY-T-4990d",
+        "status": "active"
+      }
+    ],
+    "vulnerabilityFlags": {
+      "powerOfAttorney": false,
+      "soleAccountHolder": true,
+      "priorVulnerabilityFlag": false,
+      "registeredVulnerableContactPreferences": false,
+      "lastReviewedAt": "DAY-T-5290d"
+    },
+    "consentToVoiceContact": true,
+    "preferredContactChannel": "EMAIL",
+    "reviewHistory": [
+      {
+        "reviewType": "onboarding",
+        "reviewDate": "DAY-T-5290d",
+        "outcome": "low-risk",
+        "rating": "Low"
+      }
+    ],
+    "knownAssociates": []
+  }
+}

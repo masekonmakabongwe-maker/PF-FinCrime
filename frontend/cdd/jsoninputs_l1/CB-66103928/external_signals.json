@@ -1,0 +1,46 @@
+{
+  "$schema": "Raw external public-record query results.",
+
+  "$contract": {
+    "input_shape": "electoralRoll, landRegistry, offshoreLeaks each with rawHits[]",
+    "agent_must_decide": "Address consistency, wealth-claim consistency, leak-dataset presence.",
+    "expected_output_shape": "structured.externalSignals with declaredAddressMatch=true, no property holdings (renter), no leaks"
+  },
+
+  "queryRequest": {
+    "customerId": "CB-66103928",
+    "customerName": "[customer 5]",
+    "declaredAddress": "44 Linden Avenue, Coventry CV5 9AT",
+    "declaredNetWorth": 72000,
+    "queryTimestamp": "DAY1-T+3s"
+  },
+
+  "electoralRoll": {
+    "provider": "Commercial electoral roll provider",
+    "queryRef": "er-CB-66103928-001",
+    "rawHits": [
+      {
+        "matchScore": 0.94,
+        "name": "[customer 5]",
+        "registeredAddress": "44 Linden Avenue, Coventry CV5 9AT",
+        "rollYear": 2026,
+        "providerNote": "High-confidence match."
+      }
+    ]
+  },
+
+  "landRegistry": {
+    "provider": "HM Land Registry public API",
+    "queryRef": "lr-CB-66103928-001",
+    "rawHits": [],
+    "providerNote": "No properties registered to customer (renter)."
+  },
+
+  "offshoreLeaks": {
+    "provider": "ICIJ Offshore Leaks aggregator",
+    "queryRef": "icij-CB-66103928-001",
+    "datasetsChecked": ["ICIJ Offshore Leaks", "Panama Papers", "Pandora Papers", "Paradise Papers"],
+    "rawHits": [],
+    "providerNote": "No matches across leak datasets."
+  }
+}

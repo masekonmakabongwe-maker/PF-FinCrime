@@ -1,0 +1,225 @@
+{
+ "_meta": {
+  "persona_id": "ZA-BF-06",
+  "supplementary": true,
+  "generated_from": [
+   "accounts_cards",
+   "card_authorisations",
+   "customers",
+   "mno_feed_log",
+   "non_card_payments",
+   "profile_events"
+  ],
+  "rule": "device_ip_log: the unknown device at each post-swap profile event and the EFT, plus the customer's last own login before the swap; otp_delivery_log: one row per OTP step after the SIM change (password reset, beneficiary add, EFT) delivered to the swapped MSISDN; sca_log: the card leg (no challenge); sms_alert_log: the two transaction alerts after the swap. Anchored on mno_feed_log executed_at / published_to_bank_feed_at.",
+  "generated_by": "backend/scripts/make_extra_logs.py",
+  "cloned_from": "SA-004"
+ },
+ "device_ip_log": [
+  {
+   "dip_id": "DIP-50519-01",
+   "ref": "PE-020",
+   "timestamp": "2026-11-08T09:40:40+02:00",
+   "device_id": "DEV-UNK-7F3A",
+   "device_trust": "Unknown",
+   "ip_address": "102.65.118.40",
+   "ip_country": "ZA",
+   "city": "Johannesburg",
+   "ip_type": "Not matched to any address or device on file",
+   "auth_method": "OTP to registered mobile",
+   "context": "Password reset",
+   "aligned_to": {
+    "sourceTable": "profile_events",
+    "recordId": "PE-020"
+   },
+   "supplementary": true
+  },
+  {
+   "dip_id": "DIP-50519-02",
+   "ref": "PE-021",
+   "timestamp": "2026-11-08T09:41:00+02:00",
+   "device_id": "DEV-UNK-7F3A",
+   "device_trust": "Unknown",
+   "ip_address": "102.65.118.40",
+   "ip_country": "ZA",
+   "city": "Johannesburg",
+   "ip_type": "Not matched to any address or device on file",
+   "auth_method": "New password + OTP",
+   "context": "Login",
+   "aligned_to": {
+    "sourceTable": "profile_events",
+    "recordId": "PE-021"
+   },
+   "supplementary": true
+  },
+  {
+   "dip_id": "DIP-50519-03",
+   "ref": "PE-023",
+   "timestamp": "2026-11-08T10:21:00+02:00",
+   "device_id": "DEV-UNK-7F3A",
+   "device_trust": "Unknown",
+   "ip_address": "102.65.118.40",
+   "ip_country": "ZA",
+   "city": "Johannesburg",
+   "ip_type": "Not matched to any address or device on file",
+   "auth_method": "OTP to registered mobile",
+   "context": "Beneficiary added",
+   "aligned_to": {
+    "sourceTable": "profile_events",
+    "recordId": "PE-023"
+   },
+   "supplementary": true
+  },
+  {
+   "dip_id": "DIP-50519-04",
+   "ref": "EFT-50519-02",
+   "timestamp": "2026-11-08T10:26:00+02:00",
+   "device_id": "DEV-UNK-7F3A",
+   "device_trust": "Unknown",
+   "ip_address": "102.65.118.40",
+   "ip_country": "ZA",
+   "city": "Johannesburg",
+   "ip_type": "Not matched to any address or device on file",
+   "auth_method": "OTP to registered mobile",
+   "context": "EFT payment",
+   "aligned_to": {
+    "sourceTable": "non_card_payments",
+    "recordId": "EFT-50519-02"
+   },
+   "supplementary": true
+  },
+  {
+   "dip_id": "DIP-50519-05",
+   "ref": "PE-016",
+   "timestamp": "2026-11-08T07:55:00+02:00",
+   "device_id": "DEV-JF-9450",
+   "device_trust": "Known",
+   "ip_address": null,
+   "ip_country": "ZA",
+   "city": "Pretoria",
+   "ip_type": "Customer's registered device",
+   "auth_method": "Biometric + device binding",
+   "context": "Customer's own login before the SIM change (known device)",
+   "aligned_to": {
+    "sourceTable": "profile_events",
+    "recordId": "PE-016"
+   },
+   "supplementary": true
+  }
+ ],
+ "otp_delivery_log": [
+  {
+   "otp_ref": "OTP-50519-01",
+   "auth_ref": null,
+   "ref": "PE-020",
+   "step": "Password reset",
+   "sent_at": "2026-11-08T09:40:40+02:00",
+   "delivered_to": "+27 ** *** 9450",
+   "delivery_status": "Delivered",
+   "verified_at": "2026-11-08T09:40:40+02:00",
+   "verification_result": "Verified",
+   "attempts": 1,
+   "verification_client": "DEV-UNK-7F3A / Online banking",
+   "verification_ip_country": "ZA",
+   "note": "Delivered to the MSISDN after the SIM change recorded in mno_feed_log",
+   "supplementary": true,
+   "sim_change": {
+    "executed_at": "2026-11-08T09:20:00+02:00",
+    "published_to_bank_feed_at": "2026-11-08T10:47:00+02:00"
+   }
+  },
+  {
+   "otp_ref": "OTP-50519-02",
+   "auth_ref": null,
+   "ref": "PE-023",
+   "step": "Beneficiary add",
+   "sent_at": "2026-11-08T10:21:00+02:00",
+   "delivered_to": "+27 ** *** 9450",
+   "delivery_status": "Delivered",
+   "verified_at": "2026-11-08T10:21:00+02:00",
+   "verification_result": "Verified",
+   "attempts": 1,
+   "verification_client": "DEV-UNK-7F3A / Online banking",
+   "verification_ip_country": "ZA",
+   "note": "Delivered to the MSISDN after the SIM change recorded in mno_feed_log",
+   "supplementary": true,
+   "sim_change": {
+    "executed_at": "2026-11-08T09:20:00+02:00",
+    "published_to_bank_feed_at": "2026-11-08T10:47:00+02:00"
+   }
+  },
+  {
+   "otp_ref": "OTP-50519-03",
+   "auth_ref": null,
+   "ref": "EFT-50519-02",
+   "step": "EFT payment",
+   "sent_at": "2026-11-08T10:26:00+02:00",
+   "delivered_to": "+27 ** *** 9450",
+   "delivery_status": "Delivered",
+   "verified_at": "2026-11-08T10:26:00+02:00",
+   "verification_result": "Verified",
+   "attempts": 1,
+   "verification_client": "DEV-UNK-7F3A / Online banking",
+   "verification_ip_country": "ZA",
+   "note": "Delivered to the MSISDN after the SIM change recorded in mno_feed_log",
+   "supplementary": true,
+   "sim_change": {
+    "executed_at": "2026-11-08T09:20:00+02:00",
+    "published_to_bank_feed_at": "2026-11-08T10:47:00+02:00"
+   }
+  }
+ ],
+ "sca_log": [
+  {
+   "sca_ref": "SCA-50519-01",
+   "auth_ref": "AUTH-50519-01",
+   "timestamp": "2026-11-08T10:18:00+02:00",
+   "three_ds_version": "2.2",
+   "challenge_issued": false,
+   "challenge_method": null,
+   "challenge_device": null,
+   "challenge_result": null,
+   "approved_at": null,
+   "exemption_flag": null,
+   "cavv_present": false,
+   "eci": "07",
+   "three_ds_status": "Not attempted",
+   "supplementary": true
+  }
+ ],
+ "sms_alert_log": [
+  {
+   "alert_id": "ALR-50519-01",
+   "auth_ref": "AUTH-50519-01",
+   "channel": "SMS",
+   "to": "+27 ** *** 9450",
+   "sent_at": "2026-11-08T10:18:00+02:00",
+   "delivered_at": "2026-11-08T10:18:00+02:00",
+   "status": "Delivered",
+   "bank_notification_date": "2026-11-08",
+   "text": "PQR Bank Ltd: R21,000.00 spent on card ending 9450 at MEGATECH DIRECT. Not you? Call our 24x7 fraud line now.",
+   "supplementary": true,
+   "note": "Delivered to the swapped SIM; customer did not receive",
+   "sim_change": {
+    "executed_at": "2026-11-08T09:20:00+02:00",
+    "published_to_bank_feed_at": "2026-11-08T10:47:00+02:00"
+   }
+  },
+  {
+   "alert_id": "ALR-50519-02",
+   "auth_ref": "EFT-50519-02",
+   "channel": "SMS",
+   "to": "+27 ** *** 9450",
+   "sent_at": "2026-11-08T10:26:00+02:00",
+   "delivered_at": "2026-11-08T10:26:00+02:00",
+   "status": "Delivered",
+   "bank_notification_date": "2026-11-08",
+   "text": "PQR Bank Ltd: R29,900.00 paid to J FOURIE SAVINGS (EFT push) from your account. Not you? Call our 24x7 fraud line now.",
+   "supplementary": true,
+   "note": "Delivered to the swapped SIM; customer did not receive",
+   "sim_change": {
+    "executed_at": "2026-11-08T09:20:00+02:00",
+    "published_to_bank_feed_at": "2026-11-08T10:47:00+02:00"
+   }
+  }
+ ]
+}

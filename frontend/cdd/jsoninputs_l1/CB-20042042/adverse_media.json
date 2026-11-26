@@ -1,0 +1,37 @@
+{
+  "$schema": "Adverse media search.",
+  "$contract": {
+    "expected_outcome": "No hits above threshold."
+  },
+  "searchRequest": {
+    "customerId": "CB-20042042",
+    "customerName": "Rhiannon Jones",
+    "windowYears": 5,
+    "relevanceThreshold": 0.7
+  },
+  "providers": [
+    {
+      "provider": "Dow Jones Factiva",
+      "queryRef": "factiva-CB-20042042-001",
+      "rawHits": [
+        {
+          "hitId": "f-CB-20042042-001",
+          "title": "Community news \u2014 name match",
+          "relevance": 0.24,
+          "category": "community",
+          "providerNote": "Different individual."
+        }
+      ]
+    },
+    {
+      "provider": "LexisNexis",
+      "queryRef": "lexn-CB-20042042-001",
+      "rawHits": []
+    },
+    {
+      "provider": "open-web",
+      "queryRef": "web-CB-20042042-001",
+      "rawHits": []
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "$schema": "Raw internal KYC vault record.",
+  "$contract": {
+    "input_shape": "Raw vault record",
+    "agent_must_produce": "structured.kyc payload",
+    "agent_judgement": "Standard periodic review \u2014 minor salary uplift only."
+  },
+  "vaultRecord": {
+    "customerId": "CB-20029029",
+    "customerType": "INDIVIDUAL",
+    "recordVersion": 4,
+    "lastModifiedAt": "DAY-T-1063d",
+    "personalIdentity": {
+      "title": "Mr",
+      "firstName": "Euan",
+      "middleName": null,
+      "lastName": "Stewart",
+      "dateOfBirth": "1983-XX-XX",
+      "ageBand": "40-45",
+      "primaryNationality": "British",
+      "additionalNationalities": [],
+      "nationalIdRefs": [
+        {
+          "type": "UK passport",
+          "lastVerified": "DAY-T-4255d"
+        }
+      ]
+    },
+    "addressHistory": [
+      {
+        "addressType": "RESIDENTIAL_PRIMARY",
+        "line1": "8 St Vincent Street",
+        "city": "Glasgow",
+        "postcode": "G2 5UG",
+        "country": "UK",
+        "effectiveFrom": "DAY-T-4255d",
+        "effectiveTo": null,
+        "verifiedAt": "DAY-T-4255d"
+      }
+    ],
+    "occupationHistory": [
+      {
+        "declaredOccupation": "Structural Engineer",
+        "declaredEmployer": "Arup Group",
+        "declaredIncomeBand": "\u00a360,480\u2013\u00a368,480",
+        "declaredIncomeAmount": 63480,
+        "effectiveFrom": "DAY-T-4255d",
+        "effectiveTo": "DAY-T-400d"
+      },
+      {
+        "declaredOccupation": "Structural Engineer",
+        "declaredEmployer": "Arup Group",
+        "declaredIncomeBand": "\u00a363,000\u2013\u00a376,000",
+        "declaredIncomeAmount": 69000,
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "wealthDeclarations": [
+      {
+        "declaredNetWorth": 93000,
+        "declaredSourceOfWealth": "Salaried + pension",
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "productHoldings": [
+      {
+        "productCode": "RETAIL_CA",
+        "openedAt": "DAY-T-4255d",
+        "status": "active"
+      },
+      {
+        "productCode": "ISA_CASH",
+        "openedAt": "DAY-T-3955d",
+        "status": "active"
+      }
+    ],
+    "vulnerabilityFlags": {
+      "powerOfAttorney": false,
+      "soleAccountHolder": true,
+      "priorVulnerabilityFlag": false,
+      "registeredVulnerableContactPreferences": false,
+      "lastReviewedAt": "DAY-T-4255d"
+    },
+    "consentToVoiceContact": true,
+    "preferredContactChannel": "EMAIL",
+    "reviewHistory": [
+      {
+        "reviewType": "onboarding",
+        "reviewDate": "DAY-T-4255d",
+        "outcome": "low-risk",
+        "rating": "Low"
+      }
+    ],
+    "knownAssociates": []
+  }
+}

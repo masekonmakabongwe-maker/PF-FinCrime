@@ -1,0 +1,152 @@
+{
+ "agent": "case-intake",
+ "alert": {
+  "model": "CNP-velocity-merchant-novelty-v4.2",
+  "score": 0.93
+ },
+ "queue": "Retail Card Fraud - High",
+ "status": "completed",
+ "caseRef": "CASE-PQR-51204",
+ "channel": "inbound-telephone-24hr-fraud-line",
+ "urgency": {
+  "level": "high",
+  "reason": "The two approved disputed card transactions occurred within 48 minutes of the report, so a time-sensitive counterparty recovery review remains open; sequencing must follow recovery windows rather than value under CFP-8.7."
+ },
+ "bankName": "PQR Bank Ltd",
+ "controls": {
+  "recoveryActionSent": false,
+  "customerMessageSent": false,
+  "liabilityDecisionMadeHere": false,
+  "fraudClassificationMadeHere": false
+ },
+ "customer": {
+  "cardType": "debit",
+  "fullName": "Sipho Ndlovu",
+  "language": "English",
+  "cardToken": "TOKEN-PQR-CF-51204-7314",
+  "cardEnding": "7314",
+  "preferredName": "Sipho",
+  "verifiedContact": "+27 ** *** 4412"
+ },
+ "caseScope": {
+  "scopeTotal": {
+   "amount": 44300,
+   "currency": "ZAR"
+  },
+  "railsPresent": [
+   "scheme-card"
+  ],
+  "excludedItems": [
+   {
+    "reason": "Declined attempt with no debit; customer does not dispute it.",
+    "transactionRef": "AUTH-51204-03"
+   }
+  ],
+  "includedItems": [
+   {
+    "rail": "scheme-card",
+    "amount": 12400,
+    "currency": "ZAR",
+    "railName": "Visa",
+    "sourceRef": "card_authorisations",
+    "transactionRef": "AUTH-51204-01"
+   },
+   {
+    "rail": "scheme-card",
+    "amount": 31900,
+    "currency": "ZAR",
+    "railName": "Visa",
+    "sourceRef": "card_authorisations",
+    "transactionRef": "AUTH-51204-02"
+   }
+  ]
+ },
+ "humanGate": {
+  "gateId": "gate-1-confirm-intake",
+  "status": "awaiting-review",
+  "decision": null,
+  "required": true,
+  "requiredRole": "fraud-investigator",
+  "externalActionTaken": false
+ },
+ "policyGaps": [],
+ "regionCode": "AFR-SA",
+ "customerRef": "PQR-CF-51204",
+ "materialGaps": [
+  "AUTH-51204-01 and AUTH-51204-02 are approved authorisations, but posting and settlement are not confirmed.",
+  "The reported SMS message or device capture has not been collected; the contact note only records the customer's description and advice to retain it.",
+  "Profile and channel containment beyond the completed card block is not evidenced; the contact note says further account-access or profile-containment review is pending.",
+  "Counterparty destination and any onward movement of funds are not evidenced.",
+  "The two approved card transactions have different authentication data: AUTH-51204-01 has ECI 07 and 3DS Not attempted, while AUTH-51204-02 has ECI 05 and 3DS Attempted; Transaction Classification must assess each item separately.",
+  "The exact time and transaction reference for the customer's reported legitimate card use that afternoon are not stated."
+ ],
+ "caseCreatedAt": "2026-11-02T21:02:00+02:00",
+ "customerNeeds": {
+  "updateRequirement": "within 24 hours",
+  "contactRequirement": "English; primary channel Mobile voice; +27 ** *** 4412."
+ },
+ "reportedEvent": {
+  "reportType": "unauthorised-card-payments",
+  "knownTimeline": [
+   "2026-11-02 (afternoon; exact time not stated): Customer reported using the card and expecting a delivery. [source: contact_notes]",
+   "2026-11-02T19:42:00+02:00: Customer reported receiving an SMS stating 'PQR Bank: Card ending 7314 blocked - suspicious activity. Reactivate now: pqr-secure-verify.example'; he said it appeared in the same SMS thread as earlier genuine PQR Bank alerts and looked genuine. [source: contact_notes]",
+   "2026-11-02T19:51:00+02:00: Customer reported opening the link and entering card number, expiry and CVV on a page that looked like PQR Bank. [source: contact_notes]",
+   "2026-11-02T20:14:00+02:00: AUTH-51204-01, 12400 ZAR, TECHZONE ONLINE, descriptor TECHZONE*ONL DBN ZA, status Approved. [source: card_authorisations]",
+   "2026-11-02T20:26:00+02:00: AUTH-51204-02, 31900 ZAR, GAMEHUB DIGITAL, descriptor GHUB*DIGITAL ZA, status Approved. [source: card_authorisations]",
+   "2026-11-02T20:31:00+02:00: AUTH-51204-03, 28000 ZAR, ELECTRO MART ONLINE, descriptor ELECTROMART*ZA, status Declined. [source: card_authorisations]",
+   "2026-11-02T20:38:00+02:00: Customer reported first noticing alerts for the two approved transactions and the declined attempt. [source: contact_notes]",
+   "2026-11-02T20:39:00+02:00: Customer called the inbound 24-hour fraud line about two card transactions he said he did not make; he stated that his phone was working normally. [source: contact_notes]",
+   "2026-11-02T21:02:00+02:00: Customer requested an update within 24 hours. [source: contact_notes]"
+  ],
+  "reportedCount": 2,
+  "reportedTotal": {
+   "amount": 44300,
+   "currency": "ZAR"
+  },
+  "customerPosition": "Reported facts: The customer stated that he did not make or authorise AUTH-51204-01 for 12400 ZAR at TECHZONE*ONL DBN ZA or AUTH-51204-02 for 31900 ZAR at GHUB*DIGITAL ZA. He stated that he has never bought from either merchant and expects no electronics or digital-games order. He does not dispute AUTH-51204-03 for 28000 ZAR because it was declined and did not debit the account. He described using the card earlier that afternoon for an expected delivery. He stated that he entered card number, expiry and CVV on the website, but did not enter app user name, app password or PIN. He was not asked to approve anything in the app, no OTP was mentioned, and he stated that calls and messages on his phone were working normally.",
+  "compromiseDisclosure": {
+   "otpMentioned": false,
+   "firstContactAt": "2026-11-02T19:42:00+02:00",
+   "customerActionAt": "2026-11-02T19:51:00+02:00",
+   "inAppApprovalMade": false,
+   "informationEntered": [
+    "card number",
+    "expiry",
+    "CVV"
+   ],
+   "firstContactChannel": "SMS",
+   "phoneWorkingNormally": true,
+   "informationNotProvided": [
+    "app user name",
+    "app password",
+    "PIN"
+   ]
+  },
+  "provisionalHypothesis": "Customer described entering card number, expiry and CVV on an unverified website before two unrecognised card payments."
+ },
+ "vulnerability": {
+  "flagged": false,
+  "flagRecord": null,
+  "indicators": [],
+  "humanAcknowledgementRequired": false
+ },
+ "contradictions": [],
+ "recommendation": {
+  "action": "confirm-case-scope-and-continue",
+  "reason": "The customer, disputed items, card rail and total scope are clear for this retail reported card-payment case under CFP-1.1 and CFP-1.3; the remaining gaps are downstream evidence needs and do not prevent intake scoping."
+ },
+ "completenessScore": "high",
+ "regionIntakeFlags": null,
+ "containmentAlreadyCompleted": [
+  {
+   "action": "card-block",
+   "sourceRef": "CALL-51204-20261102",
+   "completedAt": "2026-11-02T20:44:00+02:00"
+  },
+  {
+   "action": "replacement-card-order",
+   "sourceRef": "CALL-51204-20261102",
+   "completedAt": "2026-11-02T20:58:00+02:00"
+  }
+ ]
+}

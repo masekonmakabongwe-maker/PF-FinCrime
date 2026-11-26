@@ -1,0 +1,144 @@
+{
+ "agent": "funds-trace",
+ "items": [
+  {
+   "arn": "74829553042000331144551",
+   "amount": 48750,
+   "currency": "ZAR",
+   "movementPath": [
+    "PQR Bank Ltd customer account",
+    "card authorisation AUTH-53042-01 approved for 48750 ZAR at 2026-11-10T10:18:00+02:00 with ARN 74829553042000331144551",
+    "merchant MEGATECH DIRECT",
+    "acquirer identity not supplied in source evidence"
+   ],
+   "recoveryMode": [
+    "scheme dispute",
+    "parallel direct acquirer correspondence"
+   ],
+   "transactionRef": "AUTH-53042-01",
+   "traceConfidence": "high",
+   "heldAmountConfirmed": null,
+   "lastConfirmedEndpoint": "merchant MEGATECH DIRECT",
+   "downstreamMovementKnown": false,
+   "returnedAmountConfirmed": 0
+  },
+  {
+   "arn": null,
+   "amount": 95000,
+   "currency": "ZAR",
+   "movementPath": [
+    "PQR Bank Ltd customer account",
+    "EFT-53042-02 over EFT push completed for 95000 ZAR at 2026-11-10T10:26:00+02:00",
+    "beneficiary T MOKOENA SAVINGS account CPB-A-****6203 at Counterparty Bank A",
+    "95000 ZAR recorded as still held at CPB-A-****6203 as of 2026-11-10T11:52:00+02:00"
+   ],
+   "recoveryMode": [
+    "recall and repatriation"
+   ],
+   "transactionRef": "EFT-53042-02",
+   "traceConfidence": "high",
+   "heldAmountConfirmed": 95000,
+   "lastConfirmedEndpoint": "T MOKOENA SAVINGS account CPB-A-****6203 at Counterparty Bank A",
+   "downstreamMovementKnown": false,
+   "returnedAmountConfirmed": 0
+  }
+ ],
+ "reason": null,
+ "status": "completed",
+ "caseRef": "CASE-PQR-53042",
+ "summary": {
+  "unknownFields": [
+   "acquirer identity for MEGATECH DIRECT",
+   "recovery window for recall and repatriation to Counterparty Bank A"
+  ],
+  "confirmedHeldAmount": 95000,
+  "confirmedReturnedAmount": 0,
+  "internalRestrictionCount": 0,
+  "traceableThroughCardScheme": true,
+  "crossInstitutionRecallCount": 1
+ },
+ "bankName": "PQR Bank Ltd",
+ "controls": {
+  "recallSent": false,
+  "heldAmountInferred": false,
+  "customerMessageSent": false,
+  "unknownAcquirerInvented": false
+ },
+ "humanGate": {
+  "gateId": "gate-3-confirm-recovery-routes",
+  "status": "awaiting-review",
+  "decision": null,
+  "required": true,
+  "sharedWith": [
+   "transaction-classification"
+  ],
+  "requiredRole": "fraud-investigator",
+  "externalActionTaken": false
+ },
+ "policyGaps": [
+  "Question: what recovery window governs a recall and repatriation request to another institution. Sections searched: Recovery and counterparty engagement [CFP-SA-8.4] [CFP-SA-8.7]. No window is stated, so escalate the gap under [CFP-SA-10.1] [CFP-SA-10.1.1]."
+ ],
+ "regionCode": "AFR-SA",
+ "traceScope": {
+  "rail": "card-scheme",
+  "disputedTotal": {
+   "amount": 143750,
+   "currency": "ZAR"
+  },
+  "disputedItemCount": 2,
+  "bankTransferTraceApplicable": true
+ },
+ "customerRef": "PQR-CF-53042",
+ "materialGaps": [
+  "The acquirer is not named for merchant MEGATECH DIRECT.",
+  "No verified counterparty reply is present to corroborate the chain record that 95000 ZAR remained held at Counterparty Bank A as of 2026-11-10T11:52:00+02:00."
+ ],
+ "applicability": "applicable",
+ "counterparties": [
+  {
+   "name": "MEGATECH DIRECT",
+   "type": "merchant",
+   "indicators": [],
+   "acquirerName": null,
+   "identityState": "merchant-known-acquirer-unknown",
+   "recoveryAction": "Merchant and acquirer class target. Scheme dispute and direct acquirer correspondence are available for AUTH-53042-01 because Transaction Classification found the card item recoverable; the acquirer identity is not supplied and must be established before direct correspondence [CFP-SA-8.1] [CFP-SA-8.6].",
+   "counterpartyRef": "CP-1-megatech-direct"
+  },
+  {
+   "name": "T MOKOENA SAVINGS account CPB-A-****6203 at Counterparty Bank A",
+   "type": "bank-account",
+   "indicators": [
+    "Account opened 2026-11-03 (counterparty_chain)",
+    "Beneficiary name mimics the customer name (counterparty_chain)",
+    "SAFPS database listing match (counterparty_chain)"
+   ],
+   "acquirerName": null,
+   "identityState": "fully-identified",
+   "recoveryAction": "Direct recipient from the customer account at another institution; recall request through Counterparty Bank A under the industry repatriation process is the available action [CFP-SA-8.1] [CFP-SA-8.4].",
+   "counterpartyRef": "CP-2-t-mokoena-savings"
+  }
+ ],
+ "onwardMovement": [],
+ "recommendation": {
+  "action": "use-recall-and-repatriation",
+  "reason": "Use recall and repatriation for CP-2-t-mokoena-savings where 95000 ZAR is recorded as held at Counterparty Bank A [CFP-SA-8.1] [CFP-SA-8.4]. Also preserve the card route for CP-1-megatech-direct, namely Visa scheme dispute and direct acquirer correspondence for 48750 ZAR because the card item is classified recoverable [CFP-SA-8.6]. No inbound counterparty replies were supplied, so no correspondence is quarantined [CFP-SA-8.8]."
+ },
+ "reconciliation": {
+  "returnedTotal": 0,
+  "directDebitTotal": 143750,
+  "customerLossTotal": 143750,
+  "unexplainedVariance": 0,
+  "currentKnownPositions": 143750
+ },
+ "recoveryPosition": {
+  "currency": "ZAR",
+  "returned": 0,
+  "unexplained": 0,
+  "confirmedGone": 0,
+  "heldOrRestrictable": 95000,
+  "potentiallyRecoverable": 143750
+ },
+ "excludedMovements": [],
+ "timeCriticalityRanking": [],
+ "quarantinedCorrespondence": []
+}

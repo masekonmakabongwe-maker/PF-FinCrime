@@ -1,0 +1,38 @@
+{
+  "$schema": "Raw PEP/RCA screening response.",
+  "$contract": {
+    "input_shape": "screeningRequest + providers[]",
+    "agent_must_decide": "Any true PEP match?",
+    "expected_outcome": "CLEAR \u2014 no candidates above threshold."
+  },
+  "screeningRequest": {
+    "customerId": "CB-12223344",
+    "customerName": "Stuart Campbell",
+    "residentialCountry": "UK",
+    "nationality": "British",
+    "queryTimestamp": "DAY1-T+1s",
+    "knownAssociates": []
+  },
+  "providers": [
+    {
+      "provider": "Dow Jones RiskCenter",
+      "queryRef": "rc-CB-12223344-001",
+      "fuzzyThreshold": 0.85,
+      "rawResponse": {
+        "totalCandidates": 0,
+        "candidates": [],
+        "noteFromProvider": "No candidates above 0.85 threshold."
+      }
+    },
+    {
+      "provider": "ComplyAdvantage",
+      "queryRef": "ca-CB-12223344-001",
+      "fuzzyThreshold": 0.85,
+      "rawResponse": {
+        "totalCandidates": 0,
+        "candidates": [],
+        "noteFromProvider": "Clean screen across all PEP and RCA registries."
+      }
+    }
+  ]
+}

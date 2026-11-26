@@ -1,0 +1,98 @@
+{
+  "$schema": "Raw internal KYC vault record.",
+  "$contract": {
+    "input_shape": "Raw vault record",
+    "agent_must_produce": "structured.kyc payload with declaredOccupation, declaredEmployer, declaredIncomeBand, declaredSoW, changesSinceLastReview[]",
+    "agent_judgement": "Standard periodic review \u2014 expect minor salary uplift only, no material changes."
+  },
+  "vaultRecord": {
+    "customerId": "CB-12778899",
+    "customerType": "INDIVIDUAL",
+    "recordVersion": 4,
+    "lastModifiedAt": "DAY-T-638d",
+    "personalIdentity": {
+      "title": "Ms",
+      "firstName": "Niamh",
+      "middleName": null,
+      "lastName": "O'Sullivan",
+      "dateOfBirth": "1989-XX-XX",
+      "ageBand": "35-40",
+      "primaryNationality": "British",
+      "additionalNationalities": [],
+      "nationalIdRefs": [
+        {
+          "type": "UK passport",
+          "lastVerified": "DAY-T-2555d"
+        }
+      ]
+    },
+    "addressHistory": [
+      {
+        "addressType": "RESIDENTIAL_PRIMARY",
+        "line1": "26 Chorlton Road",
+        "city": "Manchester",
+        "postcode": "M21 9QH",
+        "country": "UK",
+        "effectiveFrom": "DAY-T-2555d",
+        "effectiveTo": null,
+        "verifiedAt": "DAY-T-2555d"
+      }
+    ],
+    "occupationHistory": [
+      {
+        "declaredOccupation": "Speech & Language Therapist",
+        "declaredEmployer": "NHS Greater Manchester Trust",
+        "declaredIncomeBand": "\u00a336,400 \u2013 \u00a346,400",
+        "declaredIncomeAmount": 41400,
+        "effectiveFrom": "DAY-T-2555d",
+        "effectiveTo": "DAY-T-400d"
+      },
+      {
+        "declaredOccupation": "Speech & Language Therapist",
+        "declaredEmployer": "NHS Greater Manchester Trust",
+        "declaredIncomeBand": "\u00a342,000 \u2013 \u00a350,000",
+        "declaredIncomeAmount": 45000,
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "wealthDeclarations": [
+      {
+        "declaredNetWorth": 52000,
+        "declaredSourceOfWealth": "Salaried NHS employment + H2B ISA matured",
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "productHoldings": [
+      {
+        "productCode": "RETAIL_CA",
+        "openedAt": "DAY-T-2555d",
+        "status": "active"
+      },
+      {
+        "productCode": "ISA_CASH",
+        "openedAt": "DAY-T-2255d",
+        "status": "active"
+      }
+    ],
+    "vulnerabilityFlags": {
+      "powerOfAttorney": false,
+      "soleAccountHolder": true,
+      "priorVulnerabilityFlag": false,
+      "registeredVulnerableContactPreferences": false,
+      "lastReviewedAt": "DAY-T-2555d"
+    },
+    "consentToVoiceContact": true,
+    "preferredContactChannel": "EMAIL",
+    "reviewHistory": [
+      {
+        "reviewType": "onboarding",
+        "reviewDate": "DAY-T-2555d",
+        "outcome": "low-risk",
+        "rating": "Low"
+      }
+    ],
+    "knownAssociates": []
+  }
+}

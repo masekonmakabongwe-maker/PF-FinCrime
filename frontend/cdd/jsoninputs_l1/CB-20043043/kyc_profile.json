@@ -1,0 +1,98 @@
+{
+  "$schema": "Raw internal KYC vault record.",
+  "$contract": {
+    "input_shape": "Raw vault record",
+    "agent_must_produce": "structured.kyc payload",
+    "agent_judgement": "Standard periodic review \u2014 minor salary uplift only."
+  },
+  "vaultRecord": {
+    "customerId": "CB-20043043",
+    "customerType": "INDIVIDUAL",
+    "recordVersion": 4,
+    "lastModifiedAt": "DAY-T-158d",
+    "personalIdentity": {
+      "title": "Mr",
+      "firstName": "Kieran",
+      "middleName": null,
+      "lastName": "Doyle",
+      "dateOfBirth": "2001-XX-XX",
+      "ageBand": "25-30",
+      "primaryNationality": "British",
+      "additionalNationalities": [],
+      "nationalIdRefs": [
+        {
+          "type": "UK passport",
+          "lastVerified": "DAY-T-635d"
+        }
+      ]
+    },
+    "addressHistory": [
+      {
+        "addressType": "RESIDENTIAL_PRIMARY",
+        "line1": "22 Temple Bar",
+        "city": "Dublin",
+        "postcode": "E14 5AB",
+        "country": "UK",
+        "effectiveFrom": "DAY-T-635d",
+        "effectiveTo": null,
+        "verifiedAt": "DAY-T-635d"
+      }
+    ],
+    "occupationHistory": [
+      {
+        "declaredOccupation": "Apprentice Software Engineer",
+        "declaredEmployer": "Accenture UK",
+        "declaredIncomeBand": "\u00a326,440\u2013\u00a334,440",
+        "declaredIncomeAmount": 29440,
+        "effectiveFrom": "DAY-T-635d",
+        "effectiveTo": "DAY-T-400d"
+      },
+      {
+        "declaredOccupation": "Apprentice Software Engineer",
+        "declaredEmployer": "Accenture UK",
+        "declaredIncomeBand": "\u00a328,000\u2013\u00a336,000",
+        "declaredIncomeAmount": 32000,
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "wealthDeclarations": [
+      {
+        "declaredNetWorth": 8000,
+        "declaredSourceOfWealth": "Salaried employment",
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "productHoldings": [
+      {
+        "productCode": "RETAIL_CA",
+        "openedAt": "DAY-T-635d",
+        "status": "active"
+      },
+      {
+        "productCode": "ISA_CASH",
+        "openedAt": "DAY-T-335d",
+        "status": "active"
+      }
+    ],
+    "vulnerabilityFlags": {
+      "powerOfAttorney": false,
+      "soleAccountHolder": true,
+      "priorVulnerabilityFlag": false,
+      "registeredVulnerableContactPreferences": false,
+      "lastReviewedAt": "DAY-T-635d"
+    },
+    "consentToVoiceContact": true,
+    "preferredContactChannel": "EMAIL",
+    "reviewHistory": [
+      {
+        "reviewType": "onboarding",
+        "reviewDate": "DAY-T-635d",
+        "outcome": "low-risk",
+        "rating": "Low"
+      }
+    ],
+    "knownAssociates": []
+  }
+}

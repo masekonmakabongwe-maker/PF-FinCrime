@@ -1,0 +1,33 @@
+{
+  "$schema": "PEP screening.",
+  "$contract": {
+    "expected_outcome": "CLEAR."
+  },
+  "screeningRequest": {
+    "customerId": "CB-20016016",
+    "customerName": "Ayesha Hussain",
+    "residentialCountry": "UK"
+  },
+  "providers": [
+    {
+      "provider": "Dow Jones RiskCenter",
+      "queryRef": "rc-CB-20016016-001",
+      "fuzzyThreshold": 0.85,
+      "rawResponse": {
+        "totalCandidates": 0,
+        "candidates": [],
+        "noteFromProvider": "No candidates above threshold."
+      }
+    },
+    {
+      "provider": "ComplyAdvantage",
+      "queryRef": "ca-CB-20016016-001",
+      "fuzzyThreshold": 0.85,
+      "rawResponse": {
+        "totalCandidates": 0,
+        "candidates": [],
+        "noteFromProvider": "Clean screen."
+      }
+    }
+  ]
+}

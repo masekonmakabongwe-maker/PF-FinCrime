@@ -1,0 +1,133 @@
+{
+ "rail": "Visa card scheme",
+ "agent": "transaction-classification",
+ "items": [
+  {
+   "arn": "74829553042000331144551",
+   "basis": "Rail checked first under [SR-2]. AUTH-53042-01 is a Visa debit card transaction within the Visa scheme scope [SR-1.2]. The channel is e-commerce card absent. The authorisation presents ECI 07 with no CAVV and three-D Secure status Not attempted; ECI 07 means no authentication performed or attempted and requires no authentication data [SR-3.1]. For card absent ECI 07, liability sits with the acquirer and merchant and a dispute route is available [SR-4.2]. Condition 10.4 is selected because it applies to e-commerce and other card-absent environments, with selection on channel first and one condition per transaction [SR-7.1] [SR-7.3.1] [SR-7.3.2]. Visa 10.4 requires cardholder certification and the authorisation record with ARN identifies the transaction [SR-9.1.1] [SR-9.1.2]. The filing window is 120 calendar days measured from transaction processing date; no processing date is present, so the deadline is conservatively computed from the authorisation timestamp under [SR-8.1] [SR-8.3].",
+   "amount": 48750,
+   "channel": "e-commerce-card-not-present",
+   "currency": "ZAR",
+   "merchant": "MEGATECH DIRECT",
+   "descriptor": "MEGATECH*DIRECT ZA",
+   "cavvPresent": false,
+   "processedAt": "2026-11-10T10:18:00+02:00",
+   "eciPresented": "07",
+   "plainEnglish": "This Visa e-commerce item has an available card-absent fraud dispute route under condition 10.4. The filing window is open until 2027-03-10.",
+   "threeDSStatus": "Not attempted",
+   "recoverability": {
+    "basis": null,
+    "route": "Visa dispute",
+    "verdict": "recoverable",
+    "condition": "10.4",
+    "conditionTitle": "Other fraud — card-absent environment",
+    "filingDeadline": "2027-03-10",
+    "filingWindowDays": 120,
+    "deadlineConfidence": "medium",
+    "windowMeasuredFrom": "transaction-processing-date"
+   },
+   "transactionRef": "AUTH-53042-01",
+   "liabilityPosition": {
+    "issuerLiable": false,
+    "ordinaryLiability": "acquirer-and-merchant",
+    "liabilityShiftToIssuer": false
+   },
+   "authenticationFinding": null,
+   "authenticationPosition": "not-authenticated",
+   "requiredSchemeEvidence": [
+    "Cardholder certification of non-participation to be obtained",
+    "Authorisation record AUTH-53042-01 with ARN 74829553042000331144551",
+    "Visa fraud report VFR-PQR-53042 filed at 2026-11-10T13:10:00+02:00"
+   ],
+   "internalSupportingEvidence": [
+    "ECI 07, CAVV absent and three-D Secure status Not attempted as recorded on AUTH-53042-01 (card_authorisations)",
+    "Visa fraud report VFR-PQR-53042 filed for AUTH-53042-01 at 2026-11-10T13:10:00+02:00 (visa_fraud_reports)",
+    "Customer reported the transaction through inbound telephone 24hr fraud line at intake (case-intake)"
+   ]
+  },
+  {
+   "arn": null,
+   "basis": "Rail checked first under [SR-2]. EFT-53042-02 is an EFT push account-to-account payment and did not traverse card scheme rails; it therefore has no ECI, no authentication position, no liability shift and no dispute condition [SR-6.1]. Recovery, if any, runs through interbank recall and repatriation rather than through the card schemes [SR-6.2]. The verdict taxonomy records this as not-recoverable with basis no-scheme-rails [SR-6.3] [SR-10.1]. This does not mean the money is unrecoverable by other means [SR-6.4].",
+   "amount": 95000,
+   "channel": "online-banking",
+   "currency": "ZAR",
+   "merchant": "T MOKOENA SAVINGS",
+   "descriptor": null,
+   "cavvPresent": false,
+   "processedAt": "2026-11-10T10:26:00+02:00",
+   "eciPresented": null,
+   "plainEnglish": "There is no scheme claim against a merchant for this EFT push payment because it did not travel on card scheme rails. The money is not treated as unrecoverable; other recovery routes such as recall and repatriation remain separate.",
+   "threeDSStatus": null,
+   "recoverability": {
+    "basis": "no-scheme-rails",
+    "route": null,
+    "verdict": "not-recoverable",
+    "condition": null,
+    "conditionTitle": null,
+    "filingDeadline": null,
+    "filingWindowDays": null,
+    "deadlineConfidence": null,
+    "windowMeasuredFrom": null
+   },
+   "transactionRef": "EFT-53042-02",
+   "liabilityPosition": {
+    "issuerLiable": false,
+    "ordinaryLiability": "not-applicable-non-scheme-rail",
+    "liabilityShiftToIssuer": false
+   },
+   "authenticationFinding": null,
+   "authenticationPosition": "not-applicable-non-scheme-rail",
+   "requiredSchemeEvidence": [],
+   "internalSupportingEvidence": [
+    "EFT push payment for 95000 ZAR, status Completed, beneficiary account reference CPB-A-****6203 (non_card_payments)"
+   ]
+  }
+ ],
+ "reason": null,
+ "status": "completed",
+ "caseRef": "CASE-PQR-53042",
+ "summary": {
+  "schemeCondition": "Visa 10.4",
+  "recoverableTotal": {
+   "amount": 48750,
+   "currency": "ZAR"
+  },
+  "disputedItemCount": 2,
+  "recoverableItemCount": 1,
+  "verifyFirstItemCount": 0,
+  "notRecoverableItemCount": 1
+ },
+ "bankName": "PQR Bank Ltd",
+ "controls": {
+  "customerMessageSent": false,
+  "eci05ChangedToEci07": false,
+  "schemeClaimSubmitted": false,
+  "finalLiabilityDecisionMadeAutonomously": false
+ },
+ "humanGate": {
+  "gateId": "gate-3-confirm-recovery-routes",
+  "status": "awaiting-review",
+  "decision": null,
+  "required": true,
+  "sharedWith": [
+   "funds-trace"
+  ],
+  "requiredRole": "fraud-investigator",
+  "externalActionTaken": false
+ },
+ "policyGaps": [],
+ "regionCode": "AFR-SA",
+ "customerRef": "PQR-CF-53042",
+ "materialGaps": [
+  "Transaction processing or settlement date is not on the record for AUTH-53042-01; filing deadline was computed from the authorisation timestamp."
+ ],
+ "applicability": "applicable",
+ "excludedItems": [],
+ "recommendation": {
+  "action": "confirm-scheme-dispute-routes",
+  "reason": "There are 2 classified items. 1 is recoverable under Visa 10.4 [SR-7.1] and 1 has no scheme route because it did not traverse scheme rails [SR-6.1]. No item is verify-first, and recovery by other means continues for the item with no scheme route [SR-6.4]."
+ },
+ "questionsToVerify": [
+  "[SR-13] Confirm the exact certification wording Visa requires for 10.4."
+ ]
+}

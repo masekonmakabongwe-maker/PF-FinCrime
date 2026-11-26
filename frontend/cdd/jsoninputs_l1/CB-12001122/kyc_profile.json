@@ -1,0 +1,98 @@
+{
+  "$schema": "Raw internal KYC vault record.",
+  "$contract": {
+    "input_shape": "Raw vault record",
+    "agent_must_produce": "structured.kyc payload with declaredOccupation, declaredEmployer, declaredIncomeBand, declaredSoW, changesSinceLastReview[]",
+    "agent_judgement": "Standard periodic review \u2014 expect minor salary uplift only, no material changes."
+  },
+  "vaultRecord": {
+    "customerId": "CB-12001122",
+    "customerType": "INDIVIDUAL",
+    "recordVersion": 4,
+    "lastModifiedAt": "DAY-T-2052d",
+    "personalIdentity": {
+      "title": "Mr",
+      "firstName": "Aaron",
+      "middleName": null,
+      "lastName": "Griffiths",
+      "dateOfBirth": "1964-XX-XX",
+      "ageBand": "60-65",
+      "primaryNationality": "British",
+      "additionalNationalities": [],
+      "nationalIdRefs": [
+        {
+          "type": "UK passport",
+          "lastVerified": "DAY-T-8210d"
+        }
+      ]
+    },
+    "addressHistory": [
+      {
+        "addressType": "RESIDENTIAL_PRIMARY",
+        "line1": "2 Marine Parade",
+        "city": "Brighton",
+        "postcode": "BN2 1TL",
+        "country": "UK",
+        "effectiveFrom": "DAY-T-8210d",
+        "effectiveTo": null,
+        "verifiedAt": "DAY-T-8210d"
+      }
+    ],
+    "occupationHistory": [
+      {
+        "declaredOccupation": "Retired Police Sergeant",
+        "declaredEmployer": "Retired",
+        "declaredIncomeBand": "\u00a318,920 \u2013 \u00a328,920",
+        "declaredIncomeAmount": 23920,
+        "effectiveFrom": "DAY-T-8210d",
+        "effectiveTo": "DAY-T-400d"
+      },
+      {
+        "declaredOccupation": "Retired Police Sergeant",
+        "declaredEmployer": "Retired",
+        "declaredIncomeBand": "\u00a324,000 \u2013 \u00a330,000",
+        "declaredIncomeAmount": 26000,
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "wealthDeclarations": [
+      {
+        "declaredNetWorth": 210000,
+        "declaredSourceOfWealth": "Police pension + downsized home proceeds",
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "productHoldings": [
+      {
+        "productCode": "RETAIL_CA",
+        "openedAt": "DAY-T-8210d",
+        "status": "active"
+      },
+      {
+        "productCode": "ISA_CASH",
+        "openedAt": "DAY-T-7910d",
+        "status": "active"
+      }
+    ],
+    "vulnerabilityFlags": {
+      "powerOfAttorney": false,
+      "soleAccountHolder": true,
+      "priorVulnerabilityFlag": false,
+      "registeredVulnerableContactPreferences": false,
+      "lastReviewedAt": "DAY-T-8210d"
+    },
+    "consentToVoiceContact": true,
+    "preferredContactChannel": "EMAIL",
+    "reviewHistory": [
+      {
+        "reviewType": "onboarding",
+        "reviewDate": "DAY-T-8210d",
+        "outcome": "low-risk",
+        "rating": "Low"
+      }
+    ],
+    "knownAssociates": []
+  }
+}

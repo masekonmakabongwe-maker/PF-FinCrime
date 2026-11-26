@@ -1,0 +1,12 @@
+{
+  "$schema": "Inbound case trigger. The system reads this when the user triggers a case for this customer. The Trigger Agent consumes it and emits the Case envelope.",
+
+  "caseId": "case-P3-001",
+  "customerId": "CB-48271905",
+  "originType": "scheduled",
+  "originRef": "schedule-2026-Q2-batch-0042-row-204",
+  "originDetail": "4-year periodic refresh cycle for Medium-risk Premier customers",
+  "sarReference": null,
+  "urgencyHint": "normal",
+  "createdAt": "DAY1-T+0s"
+}

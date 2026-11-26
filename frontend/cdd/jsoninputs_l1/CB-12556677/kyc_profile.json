@@ -1,0 +1,98 @@
+{
+  "$schema": "Raw internal KYC vault record.",
+  "$contract": {
+    "input_shape": "Raw vault record",
+    "agent_must_produce": "structured.kyc payload with declaredOccupation, declaredEmployer, declaredIncomeBand, declaredSoW, changesSinceLastReview[]",
+    "agent_judgement": "Standard periodic review \u2014 expect minor salary uplift only, no material changes."
+  },
+  "vaultRecord": {
+    "customerId": "CB-12556677",
+    "customerType": "INDIVIDUAL",
+    "recordVersion": 4,
+    "lastModifiedAt": "DAY-T-151d",
+    "personalIdentity": {
+      "title": "Ms",
+      "firstName": "Chloe",
+      "middleName": null,
+      "lastName": "Edwards",
+      "dateOfBirth": "2001-XX-XX",
+      "ageBand": "25-30",
+      "primaryNationality": "British",
+      "additionalNationalities": [],
+      "nationalIdRefs": [
+        {
+          "type": "UK passport",
+          "lastVerified": "DAY-T-605d"
+        }
+      ]
+    },
+    "addressHistory": [
+      {
+        "addressType": "RESIDENTIAL_PRIMARY",
+        "line1": "9 Burley Road",
+        "city": "Leeds",
+        "postcode": "LS4 2EQ",
+        "country": "UK",
+        "effectiveFrom": "DAY-T-605d",
+        "effectiveTo": null,
+        "verifiedAt": "DAY-T-605d"
+      }
+    ],
+    "occupationHistory": [
+      {
+        "declaredOccupation": "Newly Qualified Nurse",
+        "declaredEmployer": "Leeds Teaching Hospitals NHS Trust",
+        "declaredIncomeBand": "\u00a322,600 \u2013 \u00a332,600",
+        "declaredIncomeAmount": 27600,
+        "effectiveFrom": "DAY-T-605d",
+        "effectiveTo": "DAY-T-400d"
+      },
+      {
+        "declaredOccupation": "Newly Qualified Nurse",
+        "declaredEmployer": "Leeds Teaching Hospitals NHS Trust",
+        "declaredIncomeBand": "\u00a328,000 \u2013 \u00a334,000",
+        "declaredIncomeAmount": 30000,
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "wealthDeclarations": [
+      {
+        "declaredNetWorth": 7000,
+        "declaredSourceOfWealth": "Salaried NHS employment",
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "productHoldings": [
+      {
+        "productCode": "RETAIL_CA",
+        "openedAt": "DAY-T-605d",
+        "status": "active"
+      },
+      {
+        "productCode": "ISA_CASH",
+        "openedAt": "DAY-T-305d",
+        "status": "active"
+      }
+    ],
+    "vulnerabilityFlags": {
+      "powerOfAttorney": false,
+      "soleAccountHolder": true,
+      "priorVulnerabilityFlag": false,
+      "registeredVulnerableContactPreferences": false,
+      "lastReviewedAt": "DAY-T-605d"
+    },
+    "consentToVoiceContact": true,
+    "preferredContactChannel": "EMAIL",
+    "reviewHistory": [
+      {
+        "reviewType": "onboarding",
+        "reviewDate": "DAY-T-605d",
+        "outcome": "low-risk",
+        "rating": "Low"
+      }
+    ],
+    "knownAssociates": []
+  }
+}

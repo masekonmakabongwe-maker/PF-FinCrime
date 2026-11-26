@@ -1,0 +1,39 @@
+[
+ {
+  "stage": 1,
+  "action": "approve",
+  "rationale": "Scope confirmed from the call note and the payment records; containment at intake evidenced.",
+  "decided_role": "case_handler"
+ },
+ {
+  "stage": 2,
+  "action": "approve",
+  "rationale": "Classification phishing-card-details-compromise confirmed; containment tier card-only actioned.",
+  "decided_role": "case_handler"
+ },
+ {
+  "stage": 3,
+  "action": "approve",
+  "rationale": "Recovery routes confirmed: recoverable; 2 hop(s), potentially recoverable ZAR 19,300.",
+  "decided_role": "case_handler"
+ },
+ {
+  "stage": 4,
+  "action": "approve",
+  "rationale": "Provisional refund of ZAR 19,300 approved; phishing deception is not gross negligence. Amount above the handler limit of ZAR 25,000, decided at senior level.",
+  "decided_role": "senior_case_handler",
+  "decided_refund": 19300
+ },
+ {
+  "stage": 5,
+  "action": "approve",
+  "rationale": "Chargeback packs approved for submission. No recall needed.",
+  "decided_role": "case_handler"
+ },
+ {
+  "stage": 6,
+  "action": "approve",
+  "rationale": "Obligations confirmed; no statutory report owed. Documents released for human review; case decided.",
+  "decided_role": "client_admin"
+ }
+]

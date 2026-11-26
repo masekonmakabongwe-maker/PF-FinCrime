@@ -1,0 +1,98 @@
+{
+  "$schema": "Raw internal KYC vault record.",
+  "$contract": {
+    "input_shape": "Raw vault record",
+    "agent_must_produce": "structured.kyc payload",
+    "agent_judgement": "Standard periodic review \u2014 minor salary uplift only."
+  },
+  "vaultRecord": {
+    "customerId": "CB-20024024",
+    "customerType": "INDIVIDUAL",
+    "recordVersion": 4,
+    "lastModifiedAt": "DAY-T-1467d",
+    "personalIdentity": {
+      "title": "Ms",
+      "firstName": "Ellie",
+      "middleName": null,
+      "lastName": "Robinson",
+      "dateOfBirth": "1973-XX-XX",
+      "ageBand": "50-55",
+      "primaryNationality": "British",
+      "additionalNationalities": [],
+      "nationalIdRefs": [
+        {
+          "type": "UK passport",
+          "lastVerified": "DAY-T-5870d"
+        }
+      ]
+    },
+    "addressHistory": [
+      {
+        "addressType": "RESIDENTIAL_PRIMARY",
+        "line1": "6 Market Square",
+        "city": "Cambridge",
+        "postcode": "CB2 3PA",
+        "country": "UK",
+        "effectiveFrom": "DAY-T-5870d",
+        "effectiveTo": null,
+        "verifiedAt": "DAY-T-5870d"
+      }
+    ],
+    "occupationHistory": [
+      {
+        "declaredOccupation": "GP Practice Manager",
+        "declaredEmployer": "NHS England",
+        "declaredIncomeBand": "\u00a342,080\u2013\u00a350,080",
+        "declaredIncomeAmount": 45080,
+        "effectiveFrom": "DAY-T-5870d",
+        "effectiveTo": "DAY-T-400d"
+      },
+      {
+        "declaredOccupation": "GP Practice Manager",
+        "declaredEmployer": "NHS England",
+        "declaredIncomeBand": "\u00a344,000\u2013\u00a354,000",
+        "declaredIncomeAmount": 49000,
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "wealthDeclarations": [
+      {
+        "declaredNetWorth": 118000,
+        "declaredSourceOfWealth": "Salaried + pension",
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "productHoldings": [
+      {
+        "productCode": "RETAIL_CA",
+        "openedAt": "DAY-T-5870d",
+        "status": "active"
+      },
+      {
+        "productCode": "ISA_CASH",
+        "openedAt": "DAY-T-5570d",
+        "status": "active"
+      }
+    ],
+    "vulnerabilityFlags": {
+      "powerOfAttorney": false,
+      "soleAccountHolder": true,
+      "priorVulnerabilityFlag": false,
+      "registeredVulnerableContactPreferences": false,
+      "lastReviewedAt": "DAY-T-5870d"
+    },
+    "consentToVoiceContact": true,
+    "preferredContactChannel": "EMAIL",
+    "reviewHistory": [
+      {
+        "reviewType": "onboarding",
+        "reviewDate": "DAY-T-5870d",
+        "outcome": "low-risk",
+        "rating": "Low"
+      }
+    ],
+    "knownAssociates": []
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "$schema": "Raw internal KYC vault record.",
+  "$contract": {
+    "input_shape": "Raw vault record",
+    "agent_must_produce": "structured.kyc payload",
+    "agent_judgement": "Standard periodic review \u2014 minor salary uplift only."
+  },
+  "vaultRecord": {
+    "customerId": "CB-20055055",
+    "customerType": "INDIVIDUAL",
+    "recordVersion": 4,
+    "lastModifiedAt": "DAY-T-281d",
+    "personalIdentity": {
+      "title": "Mr",
+      "firstName": "Joshua",
+      "middleName": null,
+      "lastName": "Obi",
+      "dateOfBirth": "1998-XX-XX",
+      "ageBand": "25-30",
+      "primaryNationality": "British",
+      "additionalNationalities": [],
+      "nationalIdRefs": [
+        {
+          "type": "UK passport",
+          "lastVerified": "DAY-T-1125d"
+        }
+      ]
+    },
+    "addressHistory": [
+      {
+        "addressType": "RESIDENTIAL_PRIMARY",
+        "line1": "6 Victoria Square",
+        "city": "Birmingham",
+        "postcode": "B1 1BD",
+        "country": "UK",
+        "effectiveFrom": "DAY-T-1125d",
+        "effectiveTo": null,
+        "verifiedAt": "DAY-T-1125d"
+      }
+    ],
+    "occupationHistory": [
+      {
+        "declaredOccupation": "Paramedic Practitioner",
+        "declaredEmployer": "West Midlands Ambulance",
+        "declaredIncomeBand": "\u00a335,640\u2013\u00a343,640",
+        "declaredIncomeAmount": 38640,
+        "effectiveFrom": "DAY-T-1125d",
+        "effectiveTo": "DAY-T-400d"
+      },
+      {
+        "declaredOccupation": "Paramedic Practitioner",
+        "declaredEmployer": "West Midlands Ambulance",
+        "declaredIncomeBand": "\u00a338,000\u2013\u00a347,000",
+        "declaredIncomeAmount": 42000,
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "wealthDeclarations": [
+      {
+        "declaredNetWorth": 14000,
+        "declaredSourceOfWealth": "Salaried employment",
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "productHoldings": [
+      {
+        "productCode": "RETAIL_CA",
+        "openedAt": "DAY-T-1125d",
+        "status": "active"
+      },
+      {
+        "productCode": "ISA_CASH",
+        "openedAt": "DAY-T-825d",
+        "status": "active"
+      }
+    ],
+    "vulnerabilityFlags": {
+      "powerOfAttorney": false,
+      "soleAccountHolder": true,
+      "priorVulnerabilityFlag": false,
+      "registeredVulnerableContactPreferences": false,
+      "lastReviewedAt": "DAY-T-1125d"
+    },
+    "consentToVoiceContact": true,
+    "preferredContactChannel": "EMAIL",
+    "reviewHistory": [
+      {
+        "reviewType": "onboarding",
+        "reviewDate": "DAY-T-1125d",
+        "outcome": "low-risk",
+        "rating": "Low"
+      }
+    ],
+    "knownAssociates": []
+  }
+}

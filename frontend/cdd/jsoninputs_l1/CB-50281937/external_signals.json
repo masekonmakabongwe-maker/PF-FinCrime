@@ -1,0 +1,46 @@
+{
+  "$schema": "Raw external public-record query results — UK electoral roll, HM Land Registry, ICIJ Offshore Leaks.",
+
+  "$contract": {
+    "input_shape": "electoralRoll, landRegistry, offshoreLeaks each with rawHits[]",
+    "agent_must_decide": "Address consistency, wealth-claim consistency, leak-dataset presence.",
+    "expected_output_shape": "structured.externalSignals with electoralRoll, landRegistry, offshoreLeaks, declaredAddressMatch, inconsistenciesDetected[]"
+  },
+
+  "queryRequest": {
+    "customerId": "CB-50281937",
+    "customerName": "[customer 1]",
+    "declaredAddress": "27 Beaufort Road, Bristol BS6 7HJ",
+    "declaredNetWorth": 28000,
+    "queryTimestamp": "DAY1-T+3s"
+  },
+
+  "electoralRoll": {
+    "provider": "Commercial electoral roll provider",
+    "queryRef": "er-CB-50281937-001",
+    "rawHits": [
+      {
+        "matchScore": 0.97,
+        "name": "[customer 1]",
+        "registeredAddress": "27 Beaufort Road, Bristol BS6 7HJ",
+        "rollYear": 2026,
+        "providerNote": "High-confidence match on full name + DOB + address."
+      }
+    ]
+  },
+
+  "landRegistry": {
+    "provider": "HM Land Registry public API",
+    "queryRef": "lr-CB-50281937-001",
+    "rawHits": [],
+    "providerNote": "No properties registered to customer (renter)."
+  },
+
+  "offshoreLeaks": {
+    "provider": "ICIJ Offshore Leaks aggregator",
+    "queryRef": "icij-CB-50281937-001",
+    "datasetsChecked": ["ICIJ Offshore Leaks", "Panama Papers", "Pandora Papers", "Paradise Papers"],
+    "rawHits": [],
+    "providerNote": "No matches across ICIJ aggregated leak datasets."
+  }
+}

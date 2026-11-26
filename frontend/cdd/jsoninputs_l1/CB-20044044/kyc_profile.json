@@ -1,0 +1,98 @@
+{
+  "$schema": "Raw internal KYC vault record.",
+  "$contract": {
+    "input_shape": "Raw vault record",
+    "agent_must_produce": "structured.kyc payload",
+    "agent_judgement": "Standard periodic review \u2014 minor salary uplift only."
+  },
+  "vaultRecord": {
+    "customerId": "CB-20044044",
+    "customerType": "INDIVIDUAL",
+    "recordVersion": 4,
+    "lastModifiedAt": "DAY-T-1117d",
+    "personalIdentity": {
+      "title": "Ms",
+      "firstName": "Nadia",
+      "middleName": null,
+      "lastName": "Ibrahim",
+      "dateOfBirth": "1982-XX-XX",
+      "ageBand": "40-45",
+      "primaryNationality": "British",
+      "additionalNationalities": [],
+      "nationalIdRefs": [
+        {
+          "type": "UK passport",
+          "lastVerified": "DAY-T-4470d"
+        }
+      ]
+    },
+    "addressHistory": [
+      {
+        "addressType": "RESIDENTIAL_PRIMARY",
+        "line1": "5 Rose Street",
+        "city": "Maidstone",
+        "postcode": "ME14 1NJ",
+        "country": "UK",
+        "effectiveFrom": "DAY-T-4470d",
+        "effectiveTo": null,
+        "verifiedAt": "DAY-T-4470d"
+      }
+    ],
+    "occupationHistory": [
+      {
+        "declaredOccupation": "Secondary Head of English",
+        "declaredEmployer": "Kent County Council",
+        "declaredIncomeBand": "\u00a346,680\u2013\u00a354,680",
+        "declaredIncomeAmount": 49680,
+        "effectiveFrom": "DAY-T-4470d",
+        "effectiveTo": "DAY-T-400d"
+      },
+      {
+        "declaredOccupation": "Secondary Head of English",
+        "declaredEmployer": "Kent County Council",
+        "declaredIncomeBand": "\u00a349,000\u2013\u00a360,000",
+        "declaredIncomeAmount": 54000,
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "wealthDeclarations": [
+      {
+        "declaredNetWorth": 97000,
+        "declaredSourceOfWealth": "Salaried + teacher pension",
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "productHoldings": [
+      {
+        "productCode": "RETAIL_CA",
+        "openedAt": "DAY-T-4470d",
+        "status": "active"
+      },
+      {
+        "productCode": "ISA_CASH",
+        "openedAt": "DAY-T-4170d",
+        "status": "active"
+      }
+    ],
+    "vulnerabilityFlags": {
+      "powerOfAttorney": false,
+      "soleAccountHolder": true,
+      "priorVulnerabilityFlag": false,
+      "registeredVulnerableContactPreferences": false,
+      "lastReviewedAt": "DAY-T-4470d"
+    },
+    "consentToVoiceContact": true,
+    "preferredContactChannel": "EMAIL",
+    "reviewHistory": [
+      {
+        "reviewType": "onboarding",
+        "reviewDate": "DAY-T-4470d",
+        "outcome": "low-risk",
+        "rating": "Low"
+      }
+    ],
+    "knownAssociates": []
+  }
+}

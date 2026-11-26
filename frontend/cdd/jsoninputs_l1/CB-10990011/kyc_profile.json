@@ -1,0 +1,98 @@
+{
+  "$schema": "Raw internal KYC vault record.",
+  "$contract": {
+    "input_shape": "Raw vault record",
+    "agent_must_produce": "structured.kyc payload with declaredOccupation, declaredEmployer, declaredIncomeBand, declaredSoW, changesSinceLastReview[]",
+    "agent_judgement": "Standard periodic review \u2014 expect minor salary uplift only, no material changes."
+  },
+  "vaultRecord": {
+    "customerId": "CB-10990011",
+    "customerType": "INDIVIDUAL",
+    "recordVersion": 4,
+    "lastModifiedAt": "DAY-T-410d",
+    "personalIdentity": {
+      "title": "Ms",
+      "firstName": "Amelia",
+      "middleName": null,
+      "lastName": "Watson",
+      "dateOfBirth": "1995-XX-XX",
+      "ageBand": "30-35",
+      "primaryNationality": "British",
+      "additionalNationalities": [],
+      "nationalIdRefs": [
+        {
+          "type": "UK passport",
+          "lastVerified": "DAY-T-1640d"
+        }
+      ]
+    },
+    "addressHistory": [
+      {
+        "addressType": "RESIDENTIAL_PRIMARY",
+        "line1": "71 Chancery Lane",
+        "city": "London",
+        "postcode": "WC2A 1AA",
+        "country": "UK",
+        "effectiveFrom": "DAY-T-1640d",
+        "effectiveTo": null,
+        "verifiedAt": "DAY-T-1640d"
+      }
+    ],
+    "occupationHistory": [
+      {
+        "declaredOccupation": "Junior Solicitor",
+        "declaredEmployer": "Clifford Chance LLP",
+        "declaredIncomeBand": "\u00a345,600 \u2013 \u00a355,600",
+        "declaredIncomeAmount": 50600,
+        "effectiveFrom": "DAY-T-1640d",
+        "effectiveTo": "DAY-T-400d"
+      },
+      {
+        "declaredOccupation": "Junior Solicitor",
+        "declaredEmployer": "Clifford Chance LLP",
+        "declaredIncomeBand": "\u00a350,000 \u2013 \u00a360,000",
+        "declaredIncomeAmount": 55000,
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "wealthDeclarations": [
+      {
+        "declaredNetWorth": 27000,
+        "declaredSourceOfWealth": "Salaried employment",
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "productHoldings": [
+      {
+        "productCode": "RETAIL_CA",
+        "openedAt": "DAY-T-1640d",
+        "status": "active"
+      },
+      {
+        "productCode": "ISA_CASH",
+        "openedAt": "DAY-T-1340d",
+        "status": "active"
+      }
+    ],
+    "vulnerabilityFlags": {
+      "powerOfAttorney": false,
+      "soleAccountHolder": true,
+      "priorVulnerabilityFlag": false,
+      "registeredVulnerableContactPreferences": false,
+      "lastReviewedAt": "DAY-T-1640d"
+    },
+    "consentToVoiceContact": true,
+    "preferredContactChannel": "EMAIL",
+    "reviewHistory": [
+      {
+        "reviewType": "onboarding",
+        "reviewDate": "DAY-T-1640d",
+        "outcome": "low-risk",
+        "rating": "Low"
+      }
+    ],
+    "knownAssociates": []
+  }
+}

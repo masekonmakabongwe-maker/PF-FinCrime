@@ -1,0 +1,98 @@
+{
+  "$schema": "Raw internal KYC vault record.",
+  "$contract": {
+    "input_shape": "Raw vault record",
+    "agent_must_produce": "structured.kyc payload with declaredOccupation, declaredEmployer, declaredIncomeBand, declaredSoW, changesSinceLastReview[]",
+    "agent_judgement": "Standard periodic review \u2014 expect minor salary uplift only, no material changes."
+  },
+  "vaultRecord": {
+    "customerId": "CB-13001122",
+    "customerType": "INDIVIDUAL",
+    "recordVersion": 4,
+    "lastModifiedAt": "DAY-T-1421d",
+    "personalIdentity": {
+      "title": "Mr",
+      "firstName": "Peter",
+      "middleName": null,
+      "lastName": "Nkrumah",
+      "dateOfBirth": "1975-XX-XX",
+      "ageBand": "50-55",
+      "primaryNationality": "British",
+      "additionalNationalities": [],
+      "nationalIdRefs": [
+        {
+          "type": "UK passport",
+          "lastVerified": "DAY-T-5685d"
+        }
+      ]
+    },
+    "addressHistory": [
+      {
+        "addressType": "RESIDENTIAL_PRIMARY",
+        "line1": "11 Friar Gate",
+        "city": "Derby",
+        "postcode": "DE1 1BU",
+        "country": "UK",
+        "effectiveFrom": "DAY-T-5685d",
+        "effectiveTo": null,
+        "verifiedAt": "DAY-T-5685d"
+      }
+    ],
+    "occupationHistory": [
+      {
+        "declaredOccupation": "Maintenance Engineer",
+        "declaredEmployer": "Rolls-Royce plc",
+        "declaredIncomeBand": "\u00a346,520 \u2013 \u00a356,520",
+        "declaredIncomeAmount": 51520,
+        "effectiveFrom": "DAY-T-5685d",
+        "effectiveTo": "DAY-T-400d"
+      },
+      {
+        "declaredOccupation": "Maintenance Engineer",
+        "declaredEmployer": "Rolls-Royce plc",
+        "declaredIncomeBand": "\u00a352,000 \u2013 \u00a362,000",
+        "declaredIncomeAmount": 56000,
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "wealthDeclarations": [
+      {
+        "declaredNetWorth": 118000,
+        "declaredSourceOfWealth": "Salaried employment + works pension",
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "productHoldings": [
+      {
+        "productCode": "RETAIL_CA",
+        "openedAt": "DAY-T-5685d",
+        "status": "active"
+      },
+      {
+        "productCode": "ISA_CASH",
+        "openedAt": "DAY-T-5385d",
+        "status": "active"
+      }
+    ],
+    "vulnerabilityFlags": {
+      "powerOfAttorney": false,
+      "soleAccountHolder": true,
+      "priorVulnerabilityFlag": false,
+      "registeredVulnerableContactPreferences": false,
+      "lastReviewedAt": "DAY-T-5685d"
+    },
+    "consentToVoiceContact": true,
+    "preferredContactChannel": "EMAIL",
+    "reviewHistory": [
+      {
+        "reviewType": "onboarding",
+        "reviewDate": "DAY-T-5685d",
+        "outcome": "low-risk",
+        "rating": "Low"
+      }
+    ],
+    "knownAssociates": []
+  }
+}

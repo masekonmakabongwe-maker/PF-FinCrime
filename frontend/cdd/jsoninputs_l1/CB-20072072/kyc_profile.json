@@ -1,0 +1,98 @@
+{
+  "$schema": "Raw internal KYC vault record.",
+  "$contract": {
+    "input_shape": "Raw vault record",
+    "agent_must_produce": "structured.kyc payload",
+    "agent_judgement": "Standard periodic review \u2014 minor salary uplift only."
+  },
+  "vaultRecord": {
+    "customerId": "CB-20072072",
+    "customerType": "INDIVIDUAL",
+    "recordVersion": 4,
+    "lastModifiedAt": "DAY-T-333d",
+    "personalIdentity": {
+      "title": "Ms",
+      "firstName": "Aaliya",
+      "middleName": null,
+      "lastName": "Shah",
+      "dateOfBirth": "1996-XX-XX",
+      "ageBand": "30-35",
+      "primaryNationality": "British",
+      "additionalNationalities": [],
+      "nationalIdRefs": [
+        {
+          "type": "UK passport",
+          "lastVerified": "DAY-T-1335d"
+        }
+      ]
+    },
+    "addressHistory": [
+      {
+        "addressType": "RESIDENTIAL_PRIMARY",
+        "line1": "4 Middle Temple Lane",
+        "city": "London",
+        "postcode": "EC4Y 9BT",
+        "country": "UK",
+        "effectiveFrom": "DAY-T-1335d",
+        "effectiveTo": null,
+        "verifiedAt": "DAY-T-1335d"
+      }
+    ],
+    "occupationHistory": [
+      {
+        "declaredOccupation": "Junior Barrister",
+        "declaredEmployer": "Middle Temple",
+        "declaredIncomeBand": "\u00a344,840\u2013\u00a352,840",
+        "declaredIncomeAmount": 47840,
+        "effectiveFrom": "DAY-T-1335d",
+        "effectiveTo": "DAY-T-400d"
+      },
+      {
+        "declaredOccupation": "Junior Barrister",
+        "declaredEmployer": "Middle Temple",
+        "declaredIncomeBand": "\u00a347,000\u2013\u00a358,000",
+        "declaredIncomeAmount": 52000,
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "wealthDeclarations": [
+      {
+        "declaredNetWorth": 19000,
+        "declaredSourceOfWealth": "Salaried employment",
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "productHoldings": [
+      {
+        "productCode": "RETAIL_CA",
+        "openedAt": "DAY-T-1335d",
+        "status": "active"
+      },
+      {
+        "productCode": "ISA_CASH",
+        "openedAt": "DAY-T-1035d",
+        "status": "active"
+      }
+    ],
+    "vulnerabilityFlags": {
+      "powerOfAttorney": false,
+      "soleAccountHolder": true,
+      "priorVulnerabilityFlag": false,
+      "registeredVulnerableContactPreferences": false,
+      "lastReviewedAt": "DAY-T-1335d"
+    },
+    "consentToVoiceContact": true,
+    "preferredContactChannel": "EMAIL",
+    "reviewHistory": [
+      {
+        "reviewType": "onboarding",
+        "reviewDate": "DAY-T-1335d",
+        "outcome": "low-risk",
+        "rating": "Low"
+      }
+    ],
+    "knownAssociates": []
+  }
+}

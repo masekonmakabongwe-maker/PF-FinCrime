@@ -1,0 +1,91 @@
+/* PF FinCrime shared design tokens (T03). Derived from the CDD Refresh solution page look.
+   One file, used by the product site and the portal. Change values here, nowhere else. */
+:root {
+  /* brand */
+  --pf-purple-900: #2a0a50;
+  --pf-purple-800: #47137e;
+  --pf-purple-700: #5b21b6;
+  --pf-purple-600: #6d28d9;
+  --pf-purple-500: #7c3aed;
+  --pf-purple-400: #a879f2;
+  --pf-purple-300: #c4b5fd;
+  --pf-purple-200: #ddd6fe;
+  --pf-purple-100: #eee7fc;
+  --pf-purple-50:  #f5f3ff;
+
+  /* neutrals */
+  --pf-ink: #150f26;
+  --pf-ink-2: #4a4560;
+  --pf-ink-3: #7d7894;
+  --pf-line: #e7e3f3;
+  --pf-bg: #f6f5fc;
+  --pf-surface: #ffffff;
+
+  /* semantic */
+  --pf-accent: var(--pf-purple-600);
+  --pf-accent-ink: #ffffff;
+  --pf-human: #e11d48;      /* human review markers */
+  --pf-agent: #7c3aed;      /* agent markers */
+  --pf-api: #0ea5e9;        /* phase / API markers */
+  --pf-ok: #15803d;
+  --pf-warn: #b45309;
+
+  /* type */
+  --pf-font-display: "Outfit", "Segoe UI", system-ui, sans-serif;
+  --pf-font-body: "Outfit", "Segoe UI", system-ui, sans-serif;
+  --pf-font-mono: "JetBrains Mono", Consolas, monospace;
+  --pf-size-hero: clamp(2.4rem, 5vw, 3.9rem);
+  --pf-size-h2: clamp(1.7rem, 3.2vw, 2.4rem);
+  --pf-size-h3: 1.15rem;
+  --pf-size-body: 1rem;
+  --pf-size-small: 0.85rem;
+  --pf-size-eyebrow: 0.72rem;
+
+  /* shape */
+  --pf-radius-card: 24px;
+  --pf-radius-tile: 16px;
+  --pf-radius-pill: 999px;
+  --pf-shadow-card: 0 18px 50px rgba(76, 29, 149, 0.08), 0 2px 6px rgba(27, 21, 48, 0.04);
+  --pf-shadow-pill: 0 6px 18px rgba(76, 29, 149, 0.10);
+
+  /* layout */
+  --pf-max: 1180px;
+  --pf-gutter: 16px;
+  --pf-section-gap: clamp(56px, 8vw, 110px);
+
+  /* gradients */
+  --pf-grad-tile: linear-gradient(135deg, #f7f4ff 0%, #ebe4ff 100%);
+  --pf-grad-hero: radial-gradient(1200px 500px at 70% -10%, #e9e0ff 0%, rgba(233, 224, 255, 0) 70%);
+  --pf-dots: radial-gradient(rgba(124, 58, 237, 0.22) 1px, transparent 1px);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --pf-ink: #f1edff;
+    --pf-ink-2: #c9c3e0;
+    --pf-ink-3: #9a93b8;
+    --pf-line: #2b2342;
+    --pf-bg: #110c1f;
+    --pf-surface: #1a1330;
+    --pf-purple-50: #1e1636;
+    --pf-purple-100: #261c44;
+    --pf-purple-200: #33255a;
+    --pf-grad-tile: linear-gradient(135deg, #221a3d 0%, #2c2150 100%);
+    --pf-grad-hero: radial-gradient(1200px 500px at 70% -10%, #2a1f52 0%, rgba(42, 31, 82, 0) 70%);
+    --pf-shadow-card: 0 18px 50px rgba(0, 0, 0, 0.35);
+  }
+}
+:root[data-theme="dark"] {
+  --pf-ink: #f1edff;
+  --pf-ink-2: #c9c3e0;
+  --pf-ink-3: #9a93b8;
+  --pf-line: #2b2342;
+  --pf-bg: #110c1f;
+  --pf-surface: #1a1330;
+  --pf-purple-50: #1e1636;
+  --pf-purple-100: #261c44;
+  --pf-purple-200: #33255a;
+  --pf-grad-tile: linear-gradient(135deg, #221a3d 0%, #2c2150 100%);
+  --pf-grad-hero: radial-gradient(1200px 500px at 70% -10%, #2a1f52 0%, rgba(42, 31, 82, 0) 70%);
+  --pf-shadow-card: 0 18px 50px rgba(0, 0, 0, 0.35);
+}

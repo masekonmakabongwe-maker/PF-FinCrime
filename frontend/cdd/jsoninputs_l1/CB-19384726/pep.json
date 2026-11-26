@@ -1,0 +1,52 @@
+{
+  "$schema": "Raw screening response from PEP / RCA registries.",
+
+  "$contract": {
+    "input_shape": "screeningRequest, providers[] each with rawResponse.candidates[]",
+    "agent_must_decide": "Below-threshold candidate is surfaced because surname matches and customer is Reading-based; agent must discount as different individual.",
+    "expected_output_shape": "structured.pep with matches[] (empty), discounted[] (with reason)"
+  },
+
+  "screeningRequest": {
+    "customerId": "CB-19384726",
+    "customerName": "[customer 2]",
+    "dateOfBirthYear": 1973,
+    "residentialCountry": "UK",
+    "queryTimestamp": "DAY1-T+1s"
+  },
+
+  "providers": [
+    {
+      "provider": "Dow Jones RiskCenter",
+      "queryRef": "rc-query-CB-19384726-001",
+      "fuzzyThreshold": 0.85,
+      "rawResponse": {
+        "totalCandidates": 1,
+        "candidates": [
+          {
+            "candidateId": "djrc-cand-91402",
+            "matchScore": 0.78,
+            "matchedName": "[Same surname, different first name — local councillor]",
+            "candidateType": "PEP",
+            "candidateTier": "Tier 3 — Local government councillor",
+            "candidateDob": "1968-03-12",
+            "candidateCountry": "UK",
+            "candidateRole": "Reading Borough Council — ward councillor (resigned 2019)",
+            "candidateAddress": "Reading, UK",
+            "providerNote": "Below 0.85 threshold (0.78). Surfaced because surname matches and customer is Reading-based. Different first name + 5-year DOB gap. Likely different individual."
+          }
+        ]
+      }
+    },
+    {
+      "provider": "ComplyAdvantage",
+      "queryRef": "ca-query-CB-19384726-001",
+      "fuzzyThreshold": 0.85,
+      "rawResponse": {
+        "totalCandidates": 0,
+        "candidates": [],
+        "noteFromProvider": "Clean screen."
+      }
+    }
+  ]
+}

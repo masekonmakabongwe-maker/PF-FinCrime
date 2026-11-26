@@ -1,0 +1,57 @@
+{
+  "$schema": "Raw adverse media corpus search results. Mirrors Dow Jones Factiva + LexisNexis + open-web search response shape. Returns all hits including noise; agent filters by relevance, classifies severity, summarises.",
+
+  "$contract": {
+    "input_shape": "searchRequest, providers[] each with rawHits[] of articles with titles + snippets + relevance scores",
+    "agent_must_decide": "Filter hits below 0.7 relevance as noise. Classify retained hits by category (financial-crime, regulatory, civil, reputational) and severity (low/medium/high/critical).",
+    "expected_output_shape": "structured.adverseMedia with hits[] (only retained), filtered[] (with reason), sources cited"
+  },
+
+  "searchRequest": {
+    "customerId": "CB-48271905",
+    "customerName": "[customer 3]",
+    "windowYears": 5,
+    "queryTimestamp": "DAY1-T+2s",
+    "relevanceThreshold": 0.7
+  },
+
+  "providers": [
+    {
+      "provider": "Dow Jones Factiva",
+      "queryRef": "factiva-CB-48271905-001",
+      "rawHits": [
+        {
+          "hitId": "fact-001",
+          "title": "Premier League player signs new contract with City",
+          "publication": "Sky Sports",
+          "publishedDate": "DAY-T-180d",
+          "relevance": 0.28,
+          "snippet": "[Same surname] has signed a new four-year deal with the club, manager confirmed yesterday...",
+          "category": "sports",
+          "providerNote": "Same surname only — different individual (footballer)."
+        }
+      ]
+    },
+    {
+      "provider": "LexisNexis",
+      "queryRef": "lexisnexis-CB-48271905-001",
+      "rawHits": []
+    },
+    {
+      "provider": "open-web",
+      "queryRef": "web-search-CB-48271905-001",
+      "rawHits": [
+        {
+          "hitId": "web-001",
+          "title": "[Industry profile piece — investment consulting]",
+          "publication": "[Trade publication]",
+          "publishedDate": "DAY-T-95d",
+          "relevance": 0.42,
+          "snippet": "[Customer name] joined Meridian Advisory Partners in 2024 after a successful career at Sterling Capital...",
+          "category": "professional-profile",
+          "providerNote": "About the customer but neutral / promotional content. Not adverse."
+        }
+      ]
+    }
+  ]
+}

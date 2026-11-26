@@ -1,0 +1,193 @@
+{
+  "customerId": "CB-20038038",
+  "windowStart": "DAY-T-365d",
+  "windowEnd": "DAY-T-0d",
+  "currentBalance": 770,
+  "openingBalance": 550,
+  "priorPeriodTotals": {
+    "inflows12m": 26390,
+    "outflows12m": 25070
+  },
+  "transactions": [
+    {
+      "txnId": "txn-8038-001",
+      "date": "DAY-T-358d",
+      "type": "credit",
+      "amount": 4833,
+      "channel": "salary",
+      "counterparty": "PDSA Animal Charity",
+      "country": "GB",
+      "narrative": "Salary Mar-Apr"
+    },
+    {
+      "txnId": "txn-8038-002",
+      "date": "DAY-T-340d",
+      "type": "debit",
+      "amount": 1595,
+      "channel": "wire-domestic",
+      "counterparty": "Property Mgmt",
+      "country": "GB",
+      "narrative": "Rent Mar-Apr"
+    },
+    {
+      "txnId": "txn-8038-003",
+      "date": "DAY-T-330d",
+      "type": "debit",
+      "amount": 193,
+      "channel": "card",
+      "counterparty": "Groceries",
+      "country": "GB",
+      "narrative": "Food Mar-Apr"
+    },
+    {
+      "txnId": "txn-8038-005",
+      "date": "DAY-T-285d",
+      "type": "credit",
+      "amount": 4833,
+      "channel": "salary",
+      "counterparty": "PDSA Animal Charity",
+      "country": "GB",
+      "narrative": "Salary May-Jun"
+    },
+    {
+      "txnId": "txn-8038-006",
+      "date": "DAY-T-270d",
+      "type": "debit",
+      "amount": 1595,
+      "channel": "wire-domestic",
+      "counterparty": "Property Mgmt",
+      "country": "GB",
+      "narrative": "Rent May-Jun"
+    },
+    {
+      "txnId": "txn-8038-007",
+      "date": "DAY-T-260d",
+      "type": "debit",
+      "amount": 193,
+      "channel": "card",
+      "counterparty": "Groceries",
+      "country": "GB",
+      "narrative": "Food May-Jun"
+    },
+    {
+      "txnId": "txn-8038-009",
+      "date": "DAY-T-215d",
+      "type": "credit",
+      "amount": 4833,
+      "channel": "salary",
+      "counterparty": "PDSA Animal Charity",
+      "country": "GB",
+      "narrative": "Salary Jul-Aug"
+    },
+    {
+      "txnId": "txn-8038-010",
+      "date": "DAY-T-200d",
+      "type": "debit",
+      "amount": 1595,
+      "channel": "wire-domestic",
+      "counterparty": "Property Mgmt",
+      "country": "GB",
+      "narrative": "Rent Jul-Aug"
+    },
+    {
+      "txnId": "txn-8038-011",
+      "date": "DAY-T-190d",
+      "type": "debit",
+      "amount": 193,
+      "channel": "card",
+      "counterparty": "Groceries",
+      "country": "GB",
+      "narrative": "Food Jul-Aug"
+    },
+    {
+      "txnId": "txn-8038-013",
+      "date": "DAY-T-150d",
+      "type": "credit",
+      "amount": 4833,
+      "channel": "salary",
+      "counterparty": "PDSA Animal Charity",
+      "country": "GB",
+      "narrative": "Salary Sep-Oct"
+    },
+    {
+      "txnId": "txn-8038-014",
+      "date": "DAY-T-135d",
+      "type": "debit",
+      "amount": 1595,
+      "channel": "wire-domestic",
+      "counterparty": "Property Mgmt",
+      "country": "GB",
+      "narrative": "Rent Sep-Oct"
+    },
+    {
+      "txnId": "txn-8038-015",
+      "date": "DAY-T-125d",
+      "type": "debit",
+      "amount": 193,
+      "channel": "card",
+      "counterparty": "Groceries",
+      "country": "GB",
+      "narrative": "Food Sep-Oct"
+    },
+    {
+      "txnId": "txn-8038-017",
+      "date": "DAY-T-90d",
+      "type": "credit",
+      "amount": 4833,
+      "channel": "salary",
+      "counterparty": "PDSA Animal Charity",
+      "country": "GB",
+      "narrative": "Salary Nov-Dec"
+    },
+    {
+      "txnId": "txn-8038-018",
+      "date": "DAY-T-75d",
+      "type": "debit",
+      "amount": 1595,
+      "channel": "wire-domestic",
+      "counterparty": "Property Mgmt",
+      "country": "GB",
+      "narrative": "Rent Nov-Dec"
+    },
+    {
+      "txnId": "txn-8038-019",
+      "date": "DAY-T-65d",
+      "type": "debit",
+      "amount": 193,
+      "channel": "card",
+      "counterparty": "Groceries",
+      "country": "GB",
+      "narrative": "Food Nov-Dec"
+    },
+    {
+      "txnId": "txn-8038-021",
+      "date": "DAY-T-30d",
+      "type": "credit",
+      "amount": 4833,
+      "channel": "salary",
+      "counterparty": "PDSA Animal Charity",
+      "country": "GB",
+      "narrative": "Salary Jan-Feb"
+    },
+    {
+      "txnId": "txn-8038-022",
+      "date": "DAY-T-25d",
+      "type": "debit",
+      "amount": 1595,
+      "channel": "wire-domestic",
+      "counterparty": "Property Mgmt",
+      "country": "GB",
+      "narrative": "Rent Jan-Feb"
+    },
+    {
+      "txnId": "txn-8038-023",
+      "date": "DAY-T-15d",
+      "type": "debit",
+      "amount": 193,
+      "channel": "card",
+      "counterparty": "Groceries",
+      "country": "GB",
+      "narrative": "Food Jan-Feb"
+    }
+  ]
+}

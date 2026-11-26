@@ -1,0 +1,98 @@
+{
+  "$schema": "Raw internal KYC vault record.",
+  "$contract": {
+    "input_shape": "Raw vault record",
+    "agent_must_produce": "structured.kyc payload",
+    "agent_judgement": "Standard periodic review \u2014 minor salary uplift only."
+  },
+  "vaultRecord": {
+    "customerId": "CB-20006006",
+    "customerType": "INDIVIDUAL",
+    "recordVersion": 4,
+    "lastModifiedAt": "DAY-T-311d",
+    "personalIdentity": {
+      "title": "Ms",
+      "firstName": "Freya",
+      "middleName": null,
+      "lastName": "Jensen",
+      "dateOfBirth": "1997-XX-XX",
+      "ageBand": "25-30",
+      "primaryNationality": "British",
+      "additionalNationalities": [],
+      "nationalIdRefs": [
+        {
+          "type": "UK passport",
+          "lastVerified": "DAY-T-1245d"
+        }
+      ]
+    },
+    "addressHistory": [
+      {
+        "addressType": "RESIDENTIAL_PRIMARY",
+        "line1": "17 Brick Lane",
+        "city": "London",
+        "postcode": "E1 6RF",
+        "country": "UK",
+        "effectiveFrom": "DAY-T-1245d",
+        "effectiveTo": null,
+        "verifiedAt": "DAY-T-1245d"
+      }
+    ],
+    "occupationHistory": [
+      {
+        "declaredOccupation": "UX Designer",
+        "declaredEmployer": "Monzo Bank",
+        "declaredIncomeBand": "\u00a344,840\u2013\u00a352,840",
+        "declaredIncomeAmount": 47840,
+        "effectiveFrom": "DAY-T-1245d",
+        "effectiveTo": "DAY-T-400d"
+      },
+      {
+        "declaredOccupation": "UX Designer",
+        "declaredEmployer": "Monzo Bank",
+        "declaredIncomeBand": "\u00a348,000\u2013\u00a356,000",
+        "declaredIncomeAmount": 52000,
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "wealthDeclarations": [
+      {
+        "declaredNetWorth": 22000,
+        "declaredSourceOfWealth": "Salaried employment",
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "productHoldings": [
+      {
+        "productCode": "RETAIL_CA",
+        "openedAt": "DAY-T-1245d",
+        "status": "active"
+      },
+      {
+        "productCode": "ISA_CASH",
+        "openedAt": "DAY-T-945d",
+        "status": "active"
+      }
+    ],
+    "vulnerabilityFlags": {
+      "powerOfAttorney": false,
+      "soleAccountHolder": true,
+      "priorVulnerabilityFlag": false,
+      "registeredVulnerableContactPreferences": false,
+      "lastReviewedAt": "DAY-T-1245d"
+    },
+    "consentToVoiceContact": true,
+    "preferredContactChannel": "EMAIL",
+    "reviewHistory": [
+      {
+        "reviewType": "onboarding",
+        "reviewDate": "DAY-T-1245d",
+        "outcome": "low-risk",
+        "rating": "Low"
+      }
+    ],
+    "knownAssociates": []
+  }
+}

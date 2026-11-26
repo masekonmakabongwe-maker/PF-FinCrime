@@ -1,0 +1,98 @@
+{
+  "$schema": "Raw internal KYC vault record.",
+  "$contract": {
+    "input_shape": "Raw vault record",
+    "agent_must_produce": "structured.kyc payload",
+    "agent_judgement": "Standard periodic review \u2014 minor salary uplift only."
+  },
+  "vaultRecord": {
+    "customerId": "CB-20030030",
+    "customerType": "INDIVIDUAL",
+    "recordVersion": 4,
+    "lastModifiedAt": "DAY-T-212d",
+    "personalIdentity": {
+      "title": "Ms",
+      "firstName": "Leila",
+      "middleName": null,
+      "lastName": "Ahmed",
+      "dateOfBirth": "2000-XX-XX",
+      "ageBand": "25-30",
+      "primaryNationality": "British",
+      "additionalNationalities": [],
+      "nationalIdRefs": [
+        {
+          "type": "UK passport",
+          "lastVerified": "DAY-T-850d"
+        }
+      ]
+    },
+    "addressHistory": [
+      {
+        "addressType": "RESIDENTIAL_PRIMARY",
+        "line1": "1 St Thomas Street",
+        "city": "London",
+        "postcode": "SE1 9RY",
+        "country": "UK",
+        "effectiveFrom": "DAY-T-850d",
+        "effectiveTo": null,
+        "verifiedAt": "DAY-T-850d"
+      }
+    ],
+    "occupationHistory": [
+      {
+        "declaredOccupation": "NHS Sonographer",
+        "declaredEmployer": "Guy's & St Thomas' NHS",
+        "declaredIncomeBand": "\u00a336,560\u2013\u00a344,560",
+        "declaredIncomeAmount": 39560,
+        "effectiveFrom": "DAY-T-850d",
+        "effectiveTo": "DAY-T-400d"
+      },
+      {
+        "declaredOccupation": "NHS Sonographer",
+        "declaredEmployer": "Guy's & St Thomas' NHS",
+        "declaredIncomeBand": "\u00a339,000\u2013\u00a348,000",
+        "declaredIncomeAmount": 43000,
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "wealthDeclarations": [
+      {
+        "declaredNetWorth": 13000,
+        "declaredSourceOfWealth": "Salaried NHS employment",
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "productHoldings": [
+      {
+        "productCode": "RETAIL_CA",
+        "openedAt": "DAY-T-850d",
+        "status": "active"
+      },
+      {
+        "productCode": "ISA_CASH",
+        "openedAt": "DAY-T-550d",
+        "status": "active"
+      }
+    ],
+    "vulnerabilityFlags": {
+      "powerOfAttorney": false,
+      "soleAccountHolder": true,
+      "priorVulnerabilityFlag": false,
+      "registeredVulnerableContactPreferences": false,
+      "lastReviewedAt": "DAY-T-850d"
+    },
+    "consentToVoiceContact": true,
+    "preferredContactChannel": "EMAIL",
+    "reviewHistory": [
+      {
+        "reviewType": "onboarding",
+        "reviewDate": "DAY-T-850d",
+        "outcome": "low-risk",
+        "rating": "Low"
+      }
+    ],
+    "knownAssociates": []
+  }
+}

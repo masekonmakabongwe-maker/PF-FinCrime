@@ -1,0 +1,12 @@
+{
+  "$schema": "Inbound case trigger. Originates from adverse media monthly screening alert. Trigger Agent must classify as 'targeted' AND set tippingOffRisk=TRUE.",
+
+  "caseId": "case-P2-001",
+  "customerId": "CB-19384726",
+  "originType": "alert",
+  "originRef": "alert-AM-2026-DAY1-0042",
+  "originDetail": "Adverse media monthly screening · High-severity hit · UK national press tax-fraud investigation",
+  "sarReference": null,
+  "urgencyHint": "high",
+  "createdAt": "DAY1-T+0s"
+}

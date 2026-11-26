@@ -1,0 +1,31 @@
+{
+  "$schema": "External signals.",
+  "$contract": {
+    "expected_outcome": "Address confirmed. No offshore. No ICIJ."
+  },
+  "searchRequest": {
+    "customerId": "CB-20005005",
+    "customerName": "Marcus Thompson"
+  },
+  "electoralRoll": {
+    "status": "CONFIRMED",
+    "registeredAddress": "3 Waterloo Road, Southampton, SO14 0PE",
+    "registeredSince": "DAY-T-1095d"
+  },
+  "landRegistry": {
+    "propertiesFound": 0,
+    "properties": [],
+    "note": "Renter \u2014 consistent with profile."
+  },
+  "icijLeaks": {
+    "checked": [
+      "Panama Papers",
+      "Pandora Papers",
+      "Paradise Papers",
+      "FinCEN Files"
+    ],
+    "matches": [],
+    "result": "CLEAR"
+  },
+  "inconsistenciesDetected": []
+}

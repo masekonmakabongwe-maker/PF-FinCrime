@@ -1,0 +1,67 @@
+{
+  "$schema": "Raw adverse media corpus search. Returns all hits; agent filters by relevance threshold (0.7).",
+
+  "$contract": {
+    "input_shape": "searchRequest, providers[] each with rawHits[]",
+    "agent_must_decide": "Filter hits below 0.7 relevance as noise. Classify retained hits by category and severity.",
+    "expected_output_shape": "structured.adverseMedia with hits[] (only retained), filtered[] (with reason)"
+  },
+
+  "searchRequest": {
+    "customerId": "CB-50281937",
+    "customerName": "[customer 1]",
+    "windowYears": 5,
+    "queryTimestamp": "DAY1-T+2s",
+    "relevanceThreshold": 0.7
+  },
+
+  "providers": [
+    {
+      "provider": "Dow Jones Factiva",
+      "queryRef": "factiva-CB-50281937-001",
+      "rawHits": [
+        {
+          "hitId": "fact-001",
+          "title": "Local footballer scores hat-trick",
+          "publication": "Bristol Post",
+          "publishedDate": "DAY-T-220d",
+          "relevance": 0.32,
+          "snippet": "[Same surname] netted three goals in a memorable cup tie...",
+          "category": "sports",
+          "providerNote": "Same surname — different individual (footballer)."
+        },
+        {
+          "hitId": "fact-002",
+          "title": "19th century historical figure biography",
+          "publication": "Historical Quarterly",
+          "publishedDate": "DAY-T-1500d",
+          "relevance": 0.18,
+          "snippet": "[Customer name] (1842-1901) was a noted Victorian railway engineer...",
+          "category": "historical",
+          "providerNote": "Same name — historical record from 19th century."
+        }
+      ]
+    },
+    {
+      "provider": "LexisNexis",
+      "queryRef": "lexisnexis-CB-50281937-001",
+      "rawHits": [
+        {
+          "hitId": "lexn-001",
+          "title": "NHS consultant medical review",
+          "publication": "BMJ",
+          "publishedDate": "DAY-T-800d",
+          "relevance": 0.41,
+          "snippet": "Consultant cardiologist [Customer name] discussed treatment outcomes...",
+          "category": "professional",
+          "providerNote": "Same name — different individual (senior consultant, customer is SHO)."
+        }
+      ]
+    },
+    {
+      "provider": "open-web",
+      "queryRef": "web-search-CB-50281937-001",
+      "rawHits": []
+    }
+  ]
+}

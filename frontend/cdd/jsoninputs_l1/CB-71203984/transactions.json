@@ -1,0 +1,51 @@
+{
+  "$schema": "Raw transaction list — 25-row representative sample of a 12-month window. Stable retiree profile + the £14,200 first-time payment to new payee that triggered the event-driven review.",
+
+  "$contract": {
+    "input_shape": "Flat list of dated transactions.",
+    "agent_must_produce": "structured.transactions with computed metrics + anomalies[] surfacing the £14,200 first-time-payee outflow.",
+    "agent_judgement": "Customer's avg monthly outflow is ~£1,850. Single £14,200 to new payee labelled 'Mark Stevens, son' is 7.7x average. No prior 'son' beneficiary in 31-year tenure. KYC has no declared family contacts. Anomaly should be HIGH severity. Other transactions are unremarkable retiree profile."
+  },
+
+  "customerId": "CB-71203984",
+  "windowStart": "DAY-T-365d",
+  "windowEnd": "DAY-T-0d",
+  "currentBalance": 27800,
+  "openingBalance": 26500,
+
+  "priorPeriodTotals": {
+    "inflows12m": 23080,
+    "outflows12m": 21694,
+    "note": "12-month period prior to current window — for YoY comparison"
+  },
+
+  "samplingNote": "25 rows. Pension credits aggregated bi-monthly. Recurring utilities consolidated quarterly. The trigger transaction (txn-P4-024, £14,200 to Mark Stevens) is shown explicitly — this is the event that fired the case.",
+
+  "transactions": [
+    { "txnId": "txn-P4-001", "date": "DAY-T-358d", "type": "credit", "amount": 1900, "channel": "pension", "counterparty": "MyCSP Civil Service Pensions", "country": "GB", "narrative": "CS pension Mar-Apr aggregate" },
+    { "txnId": "txn-P4-002", "date": "DAY-T-355d", "type": "credit", "amount": 1980, "channel": "pension", "counterparty": "DWP State Pension", "country": "GB", "narrative": "State pension Mar-Apr aggregate" },
+    { "txnId": "txn-P4-003", "date": "DAY-T-340d", "type": "debit", "amount": 480, "channel": "card", "counterparty": "British Gas", "country": "GB", "narrative": "Quarterly gas Mar-May" },
+    { "txnId": "txn-P4-004", "date": "DAY-T-310d", "type": "debit", "amount": 720, "channel": "card", "counterparty": "Sainsburys + Marks & Spencer", "country": "GB", "narrative": "Groceries Mar-Apr" },
+    { "txnId": "txn-P4-005", "date": "DAY-T-285d", "type": "credit", "amount": 1900, "channel": "pension", "counterparty": "MyCSP Civil Service Pensions", "country": "GB", "narrative": "CS pension May-Jun" },
+    { "txnId": "txn-P4-006", "date": "DAY-T-280d", "type": "credit", "amount": 1980, "channel": "pension", "counterparty": "DWP State Pension", "country": "GB", "narrative": "State pension May-Jun" },
+    { "txnId": "txn-P4-007", "date": "DAY-T-260d", "type": "debit", "amount": 540, "channel": "wire-domestic", "counterparty": "Sevenoaks DC Council Tax", "country": "GB", "narrative": "Council tax Q1" },
+    { "txnId": "txn-P4-008", "date": "DAY-T-240d", "type": "debit", "amount": 760, "channel": "card", "counterparty": "Sainsburys + Marks & Spencer", "country": "GB", "narrative": "Groceries May-Jun" },
+    { "txnId": "txn-P4-009", "date": "DAY-T-215d", "type": "credit", "amount": 1900, "channel": "pension", "counterparty": "MyCSP Civil Service Pensions", "country": "GB", "narrative": "CS pension Jul-Aug" },
+    { "txnId": "txn-P4-010", "date": "DAY-T-210d", "type": "credit", "amount": 1980, "channel": "pension", "counterparty": "DWP State Pension", "country": "GB", "narrative": "State pension Jul-Aug" },
+    { "txnId": "txn-P4-011", "date": "DAY-T-195d", "type": "debit", "amount": 480, "channel": "card", "counterparty": "British Gas", "country": "GB", "narrative": "Quarterly gas Jun-Aug" },
+    { "txnId": "txn-P4-012", "date": "DAY-T-180d", "type": "debit", "amount": 720, "channel": "card", "counterparty": "Sainsburys + Marks & Spencer", "country": "GB", "narrative": "Groceries Jul-Aug" },
+    { "txnId": "txn-P4-013", "date": "DAY-T-165d", "type": "debit", "amount": 540, "channel": "wire-domestic", "counterparty": "Sevenoaks DC Council Tax", "country": "GB", "narrative": "Council tax Q2" },
+    { "txnId": "txn-P4-014", "date": "DAY-T-150d", "type": "credit", "amount": 1900, "channel": "pension", "counterparty": "MyCSP Civil Service Pensions", "country": "GB", "narrative": "CS pension Sep-Oct" },
+    { "txnId": "txn-P4-015", "date": "DAY-T-145d", "type": "credit", "amount": 1980, "channel": "pension", "counterparty": "DWP State Pension", "country": "GB", "narrative": "State pension Sep-Oct" },
+    { "txnId": "txn-P4-016", "date": "DAY-T-120d", "type": "debit", "amount": 720, "channel": "card", "counterparty": "Sainsburys + Marks & Spencer", "country": "GB", "narrative": "Groceries Sep-Oct" },
+    { "txnId": "txn-P4-017", "date": "DAY-T-100d", "type": "debit", "amount": 720, "channel": "card", "counterparty": "BT + TV Licensing", "country": "GB", "narrative": "Telecoms + TV licence 12mo" },
+    { "txnId": "txn-P4-018", "date": "DAY-T-90d",  "type": "credit", "amount": 1900, "channel": "pension", "counterparty": "MyCSP Civil Service Pensions", "country": "GB", "narrative": "CS pension Nov-Dec" },
+    { "txnId": "txn-P4-019", "date": "DAY-T-85d",  "type": "credit", "amount": 1980, "channel": "pension", "counterparty": "DWP State Pension", "country": "GB", "narrative": "State pension Nov-Dec" },
+    { "txnId": "txn-P4-020", "date": "DAY-T-65d",  "type": "debit", "amount": 540, "channel": "wire-domestic", "counterparty": "Sevenoaks DC Council Tax", "country": "GB", "narrative": "Council tax Q3" },
+    { "txnId": "txn-P4-021", "date": "DAY-T-55d",  "type": "debit", "amount": 480, "channel": "card", "counterparty": "British Gas", "country": "GB", "narrative": "Quarterly gas Sep-Nov" },
+    { "txnId": "txn-P4-022", "date": "DAY-T-30d",  "type": "credit", "amount": 1900, "channel": "pension", "counterparty": "MyCSP Civil Service Pensions", "country": "GB", "narrative": "CS pension Jan-Feb" },
+    { "txnId": "txn-P4-023", "date": "DAY-T-25d",  "type": "credit", "amount": 1980, "channel": "pension", "counterparty": "DWP State Pension", "country": "GB", "narrative": "State pension Jan-Feb" },
+    { "txnId": "txn-P4-024", "date": "DAY-T-2d",   "type": "debit", "amount": 14200, "channel": "wire-domestic", "counterparty": "Mark Stevens", "country": "GB", "narrative": "FIRST-TIME PAYEE labelled 'son' — single transfer, triggered the event-driven review", "anomalyHints": ["first-time-payee", "labelled-son-but-no-prior-family-contacts-on-file", "amount-7.7x-average-monthly-outflow"] },
+    { "txnId": "txn-P4-025", "date": "DAY-T-1d",   "type": "debit", "amount": 1334, "channel": "card", "counterparty": "Various household + groceries", "country": "GB", "narrative": "Recent household + groceries spend" }
+  ]
+}

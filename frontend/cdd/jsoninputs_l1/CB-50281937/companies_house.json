@@ -1,0 +1,23 @@
+{
+  "$schema": "Raw Companies House API response. Officer search returns empty for this individual.",
+
+  "$contract": {
+    "input_shape": "officerSearch (UK)",
+    "agent_must_decide": "Identify NEW directorships since prior CDD review. Flag distressed-company associations.",
+    "expected_output_shape": "structured.companiesHouse with directorships[], pscDeclarations[], newAppointmentsSinceLastReview[], distressedCompanies[]"
+  },
+
+  "searchRequest": {
+    "customerId": "CB-50281937",
+    "customerName": "[customer 1]",
+    "queryTimestamp": "DAY1-T+2s",
+    "priorReviewBaselineDate": "DAY-T-1825d"
+  },
+
+  "ukCompaniesHouse": {
+    "officerSearchHits": 0,
+    "directorships": [],
+    "pscDeclarations": [],
+    "providerNote": "No officer matches in UK Companies House for this customer."
+  }
+}

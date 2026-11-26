@@ -1,0 +1,744 @@
+[
+ {
+  "persona_id": "SA-005",
+  "case_reference": "CASE-PQR-52891",
+  "stage": 1,
+  "screen_key": "gate-1-confirm-intake",
+  "agent_key": "case-intake",
+  "attempt": 1,
+  "status": "succeeded",
+  "output": {
+   "agent": "case-intake",
+   "status": "completed",
+   "caseRef": "CASE-PQR-52891",
+   "regionCode": "AFR-SA",
+   "customerRef": "PQR-CF-52891",
+   "bankName": "PQR Bank Ltd",
+   "queue": "Retail Card Fraud - High",
+   "channel": "inbound-telephone-24hr-fraud-line",
+   "caseCreatedAt": "2026-11-16T09:34:00+02:00",
+   "applicability": "applicable",
+   "alert": {
+    "model": "CNP-velocity-merchant-novelty-v4.2",
+    "score": 0.41
+   },
+   "customer": {
+    "fullName": "Themba Khumalo",
+    "preferredName": "Themba",
+    "cardEnding": "3842",
+    "cardType": "debit",
+    "cardToken": "TOKEN-PQR-CF-52891-3842",
+    "verifiedContact": "+27 ** *** 3842",
+    "language": "English"
+   },
+   "reportedEvent": {
+    "reportType": "unauthorised-card-payments",
+    "reportedTotal": {
+     "amount": 45000,
+     "currency": "ZAR"
+    },
+    "reportedCount": 3,
+    "customerPosition": "The customer stated that he did not make or authorise the three purchases, that he gave his card details to a caller claiming to be the bank, and that he approved no prompt in the app. Asked 'Did you make or authorise VOLTA ELECTRONICS R18,500?': No. Asked 'Did you make or authorise HOMEZONE ONLINE R15,200?': No. Asked 'Did you make or authorise SOUNDWAVE AUDIO R11,300?': No. Asked 'Did someone call you?': Yes - at about 16:10 on Sat 14 Nov, claiming to be the PQR Bank fraud team. Asked 'What did you tell the caller?': Card number, expiry date and CVV. Asked 'Did you approve any prompt in the app?': No. Asked 'Is your phone/SIM working?': Yes.",
+    "compromiseDisclosure": {
+     "otpMentioned": false,
+     "inAppApprovalMade": false,
+     "phoneWorkingNormally": true,
+     "informationEntered": [],
+     "informationNotProvided": [
+      "PIN",
+      "password",
+      "OTP"
+     ],
+     "firstContactChannel": null,
+     "firstContactAt": null,
+     "customerActionAt": null
+    },
+    "knownTimeline": [
+     "2026-04-30T00:00:00+02:00: Earlier claim CLM-52891-01 (ZAR 12,300, Cobalt Gadgets Online) closed as unsupported. [source: claim_history_12m]",
+     "2026-11-14T16:10:00+02:00: Customer reports a call from someone posing as the bank's fraud team. [source: contact_notes.running_note]",
+     "2026-11-14T16:25:00+02:00: In-app biometric approval on the customer's registered device DEV-TK-3842. [source: profile_events]",
+     "2026-11-14T16:25:00+02:00: Disputed authorisation AUTH-52891-01 · VOLTA ELECTRONICS · ZAR 18,500. [source: card_authorisations]",
+     "2026-11-14T16:26:00+02:00: Bank sends transaction alerts (Push + SMS) · Delivered. [source: profile_events]",
+     "2026-11-14T16:39:00+02:00: In-app biometric approval on the customer's registered device DEV-TK-3842. [source: profile_events]",
+     "2026-11-14T16:40:00+02:00: Disputed authorisation AUTH-52891-02 · HOMEZONE ONLINE · ZAR 15,200. [source: card_authorisations]",
+     "2026-11-14T16:51:00+02:00: In-app biometric approval on the customer's registered device DEV-TK-3842. [source: profile_events]",
+     "2026-11-14T16:52:00+02:00: Disputed authorisation AUTH-52891-03 · SOUNDWAVE AUDIO · ZAR 11,300. [source: card_authorisations]",
+     "2026-11-16T09:15:00+02:00: Customer calls the 24-hour fraud line. [source: contact_notes]",
+     "2026-11-16T09:19:00+02:00: Card blocked during the call. [source: profile_events]",
+     "2026-11-17T10:20:00+02:00: VOLTA ELECTRONICS order delivered to the registered home address, signed T.K.. [source: delivery_confirmations]",
+     "2026-11-17T11:05:00+02:00: HOMEZONE ONLINE order delivered to the registered home address, signed T.K.. [source: delivery_confirmations]",
+     "2026-11-17T14:30:00+02:00: SOUNDWAVE AUDIO order delivered to the registered home address, signed T.K.. [source: delivery_confirmations]"
+    ],
+    "provisionalHypothesis": "Customer says a caller posing as the bank's fraud team obtained his card number, expiry and CVV on the Saturday afternoon and three online purchases followed. The bank's own records show each purchase approved by in-app biometric on his registered handset from his home broadband, and all three orders delivered to his registered address and signed for."
+   },
+   "caseScope": {
+    "includedItems": [
+     {
+      "transactionRef": "AUTH-52891-01",
+      "amount": 18500,
+      "currency": "ZAR",
+      "rail": "scheme-card",
+      "railName": "Visa",
+      "sourceRef": "card_authorisations"
+     },
+     {
+      "transactionRef": "AUTH-52891-02",
+      "amount": 15200,
+      "currency": "ZAR",
+      "rail": "scheme-card",
+      "railName": "Visa",
+      "sourceRef": "card_authorisations"
+     },
+     {
+      "transactionRef": "AUTH-52891-03",
+      "amount": 11300,
+      "currency": "ZAR",
+      "rail": "scheme-card",
+      "railName": "Visa",
+      "sourceRef": "card_authorisations"
+     }
+    ],
+    "excludedItems": [],
+    "scopeTotal": {
+     "amount": 45000,
+     "currency": "ZAR"
+    },
+    "railsPresent": [
+     "scheme-card"
+    ]
+   },
+   "containmentAlreadyCompleted": [
+    {
+     "action": "card-block",
+     "completedAt": "2026-11-16T09:19:00+02:00",
+     "sourceRef": "CALL-52891-20261116"
+    },
+    {
+     "action": "replacement-card-order",
+     "completedAt": "2026-11-16T09:30:00+02:00",
+     "sourceRef": "CALL-52891-20261116"
+    }
+   ],
+   "urgency": {
+    "level": "medium",
+    "reason": "Three approved online purchases of moderate value reported two days later; card blocked on the call; no compromise of the profile, device or SIM is described; a similar claim was closed as unsupported seven months ago."
+   },
+   "vulnerability": {
+    "flagged": false,
+    "indicators": [],
+    "humanAcknowledgementRequired": false
+   },
+   "customerNeeds": {
+    "updateRequirement": "within 24 hours",
+    "contactRequirement": "English; primary channel Mobile voice; +27 ** *** 3842."
+   },
+   "materialGaps": [
+    "The customer's call-log screenshot (offered on the call) has not been received.",
+    "The bank placed no outbound call to the customer on 14 Nov; the number the caller used is not in the file.",
+    "Posting and settlement of the three authorisations are not confirmed in the intake records."
+   ],
+   "contradictions": [],
+   "completenessScore": "high",
+   "recommendation": {
+    "action": "confirm-case-scope-and-continue",
+    "reason": "3 disputed items totalling ZAR 45,000 on scheme-card are identified from the call note and the payment records; containment at intake is evidenced and the remaining gaps are downstream."
+   },
+   "humanGate": {
+    "gateId": "gate-1-confirm-intake",
+    "status": "awaiting-review",
+    "required": true,
+    "requiredRole": "case-handler"
+   },
+   "keyEvents": [
+    {
+     "at": "2026-04-30T00:00:00+02:00",
+     "sourceTable": "claim_history_12m",
+     "recordId": "CLM-52891-01",
+     "lane": "Case",
+     "title": "Earlier claim CLM-52891-01 (ZAR 12,300, Cobalt Gadgets Online) closed as unsupported",
+     "reason": "Courier confirmed delivery to the customer's registered address."
+    },
+    {
+     "at": "2026-11-14T16:10:00+02:00",
+     "sourceTable": "contact_notes.running_note",
+     "recordId": "CALL-52891-20261116#2",
+     "lane": "Contact",
+     "title": "Customer reports a call from someone posing as the bank's fraud team",
+     "reason": "The customer's account of how his card details left him; no bank outbound call exists for that time (outbound_call_log)."
+    },
+    {
+     "at": "2026-11-14T16:25:00+02:00",
+     "sourceTable": "profile_events",
+     "recordId": "PE-011",
+     "lane": "Device",
+     "title": "In-app biometric approval on the customer's registered device DEV-TK-3842",
+     "reason": "Each disputed purchase was authenticated on the customer's own known handset; the customer says he approved no prompt."
+    },
+    {
+     "at": "2026-11-14T16:25:00+02:00",
+     "sourceTable": "card_authorisations",
+     "recordId": "AUTH-52891-01",
+     "lane": "Payment",
+     "title": "Disputed authorisation AUTH-52891-01 · VOLTA ELECTRONICS · ZAR 18,500",
+     "reason": "ECI 05, 3DS authenticated, CAVV present: liability turns on this authentication data."
+    },
+    {
+     "at": "2026-11-14T16:26:00+02:00",
+     "sourceTable": "profile_events",
+     "recordId": "PE-012",
+     "lane": "Profile",
+     "title": "Bank sends transaction alerts (Push + SMS) · Delivered",
+     "reason": "The bank's first notice to the customer; the gap to the report measures the customer's response."
+    },
+    {
+     "at": "2026-11-14T16:39:00+02:00",
+     "sourceTable": "profile_events",
+     "recordId": "PE-013",
+     "lane": "Device",
+     "title": "In-app biometric approval on the customer's registered device DEV-TK-3842",
+     "reason": "Each disputed purchase was authenticated on the customer's own known handset; the customer says he approved no prompt."
+    },
+    {
+     "at": "2026-11-14T16:40:00+02:00",
+     "sourceTable": "card_authorisations",
+     "recordId": "AUTH-52891-02",
+     "lane": "Payment",
+     "title": "Disputed authorisation AUTH-52891-02 · HOMEZONE ONLINE · ZAR 15,200",
+     "reason": "ECI 05, 3DS authenticated, CAVV present: liability turns on this authentication data."
+    },
+    {
+     "at": "2026-11-14T16:51:00+02:00",
+     "sourceTable": "profile_events",
+     "recordId": "PE-015",
+     "lane": "Device",
+     "title": "In-app biometric approval on the customer's registered device DEV-TK-3842",
+     "reason": "Each disputed purchase was authenticated on the customer's own known handset; the customer says he approved no prompt."
+    },
+    {
+     "at": "2026-11-14T16:52:00+02:00",
+     "sourceTable": "card_authorisations",
+     "recordId": "AUTH-52891-03",
+     "lane": "Payment",
+     "title": "Disputed authorisation AUTH-52891-03 · SOUNDWAVE AUDIO · ZAR 11,300",
+     "reason": "ECI 05, 3DS authenticated, CAVV present: liability turns on this authentication data."
+    },
+    {
+     "at": "2026-11-16T09:15:00+02:00",
+     "sourceTable": "contact_notes",
+     "recordId": "CALL-52891-20261116",
+     "lane": "Contact",
+     "title": "Customer calls the 24-hour fraud line",
+     "reason": "Report time: the regulatory clocks and the 'reported promptly' test start here."
+    },
+    {
+     "at": "2026-11-16T09:19:00+02:00",
+     "sourceTable": "profile_events",
+     "recordId": "PE-018",
+     "lane": "Card",
+     "title": "Card blocked during the call",
+     "reason": "Containment done at intake; later authorisations cannot succeed."
+    },
+    {
+     "at": "2026-11-17T10:20:00+02:00",
+     "sourceTable": "delivery_confirmations",
+     "recordId": "ORD-VOLTA-884102",
+     "lane": "Courier",
+     "title": "VOLTA ELECTRONICS order delivered to the registered home address, signed T.K.",
+     "reason": "Goods from a disputed purchase reached the customer's own address and were signed for."
+    },
+    {
+     "at": "2026-11-17T11:05:00+02:00",
+     "sourceTable": "delivery_confirmations",
+     "recordId": "ORD-HOMEZONE-220517",
+     "lane": "Courier",
+     "title": "HOMEZONE ONLINE order delivered to the registered home address, signed T.K.",
+     "reason": "Goods from a disputed purchase reached the customer's own address and were signed for."
+    },
+    {
+     "at": "2026-11-17T14:30:00+02:00",
+     "sourceTable": "delivery_confirmations",
+     "recordId": "ORD-SOUNDWAVE-90311",
+     "lane": "Courier",
+     "title": "SOUNDWAVE AUDIO order delivered to the registered home address, signed T.K.",
+     "reason": "Goods from a disputed purchase reached the customer's own address and were signed for."
+    }
+   ]
+  },
+  "output_text": "Case Intake scoped 3 disputed item(s) totalling ZAR 45,000 for Themba Khumalo (card ending 3842), excluded 0, urgency medium, vulnerability not flagged; containment already done: card-block, replacement-card-order. 3 evidence gaps and 14 key events recorded. Recommendation: confirm-case-scope-and-continue.",
+  "citations": [
+   {
+    "claim": "Earlier claim CLM-52891-01 (ZAR 12,300, Cobalt Gadgets Online) closed as unsupported",
+    "source": "claim_history_12m",
+    "location": "CLM-52891-01"
+   },
+   {
+    "claim": "Customer reports a call from someone posing as the bank's fraud team",
+    "source": "contact_notes.running_note",
+    "location": "CALL-52891-20261116#2"
+   },
+   {
+    "claim": "In-app biometric approval on the customer's registered device DEV-TK-3842",
+    "source": "profile_events",
+    "location": "PE-011"
+   },
+   {
+    "claim": "Disputed authorisation AUTH-52891-01 · VOLTA ELECTRONICS · ZAR 18,500",
+    "source": "card_authorisations",
+    "location": "AUTH-52891-01"
+   },
+   {
+    "claim": "Bank sends transaction alerts (Push + SMS) · Delivered",
+    "source": "profile_events",
+    "location": "PE-012"
+   },
+   {
+    "claim": "In-app biometric approval on the customer's registered device DEV-TK-3842",
+    "source": "profile_events",
+    "location": "PE-013"
+   },
+   {
+    "claim": "Disputed authorisation AUTH-52891-02 · HOMEZONE ONLINE · ZAR 15,200",
+    "source": "card_authorisations",
+    "location": "AUTH-52891-02"
+   },
+   {
+    "claim": "In-app biometric approval on the customer's registered device DEV-TK-3842",
+    "source": "profile_events",
+    "location": "PE-015"
+   },
+   {
+    "claim": "Disputed authorisation AUTH-52891-03 · SOUNDWAVE AUDIO · ZAR 11,300",
+    "source": "card_authorisations",
+    "location": "AUTH-52891-03"
+   },
+   {
+    "claim": "Customer calls the 24-hour fraud line",
+    "source": "contact_notes",
+    "location": "CALL-52891-20261116"
+   },
+   {
+    "claim": "Card blocked during the call",
+    "source": "profile_events",
+    "location": "PE-018"
+   },
+   {
+    "claim": "VOLTA ELECTRONICS order delivered to the registered home address, signed T.K.",
+    "source": "delivery_confirmations",
+    "location": "ORD-VOLTA-884102"
+   },
+   {
+    "claim": "HOMEZONE ONLINE order delivered to the registered home address, signed T.K.",
+    "source": "delivery_confirmations",
+    "location": "ORD-HOMEZONE-220517"
+   },
+   {
+    "claim": "SOUNDWAVE AUDIO order delivered to the registered home address, signed T.K.",
+    "source": "delivery_confirmations",
+    "location": "ORD-SOUNDWAVE-90311"
+   }
+  ],
+  "model": "mock (rules over the bundle)",
+  "seconds": 6
+ },
+ {
+  "persona_id": "SA-005",
+  "case_reference": "CASE-PQR-52891",
+  "stage": 1,
+  "screen_key": "gate-1-confirm-intake",
+  "agent_key": "recognition-check",
+  "attempt": 1,
+  "status": "succeeded",
+  "output": {
+   "agent": "recognition-check",
+   "status": "completed",
+   "caseRef": "CASE-PQR-52891",
+   "regionCode": "AFR-SA",
+   "customerRef": "PQR-CF-52891",
+   "applicability": "applicable",
+   "recommendation": {
+    "action": "deflect-first-party-indicators",
+    "reason": "All three purchases were approved by biometric on the customer's own registered handset from his home broadband, passed 3-D Secure, and were delivered to his registered address and signed for. The bank made no outbound call on 14 Nov. An earlier claim (CLM-52891-01, ZAR 12,300) was closed as unsupported on the same courier evidence. No third-party compromise is evidenced: the handler should put these findings to the customer before any fraud handling, and decline the claim unless new evidence arrives."
+   },
+   "materialGaps": [],
+   "humanGate": {
+    "gateId": "gate-1-confirm-intake",
+    "status": "awaiting-review",
+    "required": true,
+    "requiredRole": "case-handler"
+   },
+   "recognitionResult": "match",
+   "confidence": {
+    "level": "high",
+    "basis": "3 of 3 disputed purchases carry the customer's device, network, authentication, delivery address and signature; 201 statement rows reviewed; outbound call log: no outbound call from the bank to any registered number in the query window."
+   },
+   "historyWindow": {
+    "from": "2025-11-15",
+    "to": "2026-11-14",
+    "transactionRowsReviewed": 201
+   },
+   "merchantChecks": [
+    {
+     "transactionRef": "AUTH-52891-01",
+     "merchant": "VOLTA ELECTRONICS",
+     "descriptor": "VOLTA*ELECTRONICS ZA",
+     "priorRelationship": true,
+     "mandate": null,
+     "customerDenies": true,
+     "reason": "Approved by in-app biometric approval on the customer's registered device DEV-TK-3842 from his home broadband, 3-D Secure authenticated, delivered to his registered address and signed for; 2 earlier purchase(s) at the same merchant. The customer denies it.",
+     "valueComparedWithPriorMaximum": {
+      "disputedAmount": 18500,
+      "priorMaximum": 2404.93,
+      "currency": "ZAR",
+      "exceedsPriorMaximum": true,
+      "basis": "largest card debit in the 12-month statement"
+     }
+    },
+    {
+     "transactionRef": "AUTH-52891-02",
+     "merchant": "HOMEZONE ONLINE",
+     "descriptor": "HOMEZONE*ONLINE ZA",
+     "priorRelationship": false,
+     "mandate": null,
+     "customerDenies": true,
+     "reason": "Approved by in-app biometric approval on the customer's registered device DEV-TK-3842 from his home broadband, 3-D Secure authenticated, delivered to his registered address and signed for. The customer denies it.",
+     "valueComparedWithPriorMaximum": {
+      "disputedAmount": 15200,
+      "priorMaximum": 2404.93,
+      "currency": "ZAR",
+      "exceedsPriorMaximum": true,
+      "basis": "largest card debit in the 12-month statement"
+     }
+    },
+    {
+     "transactionRef": "AUTH-52891-03",
+     "merchant": "SOUNDWAVE AUDIO",
+     "descriptor": "SOUNDWAVE*AUDIO ZA",
+     "priorRelationship": false,
+     "mandate": null,
+     "customerDenies": true,
+     "reason": "Approved by in-app biometric approval on the customer's registered device DEV-TK-3842 from his home broadband, 3-D Secure authenticated, delivered to his registered address and signed for. The customer denies it.",
+     "valueComparedWithPriorMaximum": {
+      "disputedAmount": 11300,
+      "priorMaximum": 2404.93,
+      "currency": "ZAR",
+      "exceedsPriorMaximum": true,
+      "basis": "largest card debit in the 12-month statement"
+     }
+    }
+   ],
+   "baseline": {
+    "statementRows": 201,
+    "windowStart": "2025-11-15",
+    "windowEnd": "2026-11-14",
+    "largestCardPurchase": 2404.93,
+    "largestEftDebit": 16000.0,
+    "largestOnlinePurchase": 0,
+    "activeMandates": 7,
+    "usualChannels": [
+     "Card POS"
+    ],
+    "priorFraudDisputes12m": 1
+   },
+   "priorClaims": [
+    {
+     "claimRef": "CLM-52891-01",
+     "opened": "2026-04-14",
+     "amount": 12300,
+     "merchant": "Cobalt Gadgets Online",
+     "status": "Closed - unsupported",
+     "closureNote": "Courier confirmed delivery to the customer's registered address"
+    }
+   ],
+   "bankOutboundCalls": "No outbound call from the bank to any registered number in the query window",
+   "items": [
+    {
+     "transactionRef": "AUTH-52891-01",
+     "amount": 18500,
+     "currency": "ZAR",
+     "merchant": "VOLTA ELECTRONICS",
+     "descriptor": "VOLTA*ELECTRONICS ZA",
+     "result": "customer-indicators",
+     "recognised": true,
+     "reason": "Approved by in-app biometric approval on the customer's registered device DEV-TK-3842 from his home broadband, 3-D Secure authenticated, delivered to his registered address and signed for; 2 earlier purchase(s) at the same merchant. The customer denies it.",
+     "checks": [
+      {
+       "check": "device that approved the payment",
+       "result": "DEV-TK-3842 (known, in-app biometric approval)",
+       "ok": false
+      },
+      {
+       "check": "network the payment came from",
+       "result": "198.51.100.42 · Customer home broadband (matches address on file)",
+       "ok": false
+      },
+      {
+       "check": "3-D Secure",
+       "result": "Authenticated, ECI 05, CAVV present",
+       "ok": false
+      },
+      {
+       "check": "delivery of the goods",
+       "result": "Registered home address, Pretoria, signed Recipient (signature initials T.K.), 2026-11-17",
+       "ok": false
+      },
+      {
+       "check": "counterparty in 12-month statement",
+       "result": "2 prior purchase(s)",
+       "ok": false
+      },
+      {
+       "check": "amount against largest prior card purchase",
+       "result": "ZAR 18,500 vs ZAR 2,404.93",
+       "ok": true
+      },
+      {
+       "check": "customer statement on the call",
+       "result": "No",
+       "ok": true
+      }
+     ],
+     "evidence": [
+      {
+       "sourceTable": "card_authorisations",
+       "recordId": "AUTH-52891-01",
+       "fact": "VOLTA*ELECTRONICS ZA · E-commerce CNP · 3DS authenticated"
+      },
+      {
+       "sourceTable": "device_ip_log",
+       "recordId": "DEV-TK-3842",
+       "fact": "DEV-TK-3842 known device, 198.51.100.42 (Customer home broadband (matches address on file)), in-app biometric approval"
+      },
+      {
+       "sourceTable": "delivery_confirmations",
+       "recordId": "ORD-VOLTA-884102",
+       "fact": "ORD-VOLTA-884102 delivered 2026-11-17T10:20 to Registered home address, Pretoria, received by Recipient (signature initials T.K.)"
+      },
+      {
+       "sourceTable": "statement_history_12m",
+       "recordId": "TOKEN-PQR-CF-52891-3842",
+       "fact": "2 earlier purchase(s) at VOLTA ELECTRONICS: 2026-06-12 ZAR 2,350, 2026-09-18 ZAR 1,890"
+      },
+      {
+       "sourceTable": "contact_notes",
+       "recordId": "CALL-52891-20261116",
+       "fact": "customer statement: No"
+      }
+     ]
+    },
+    {
+     "transactionRef": "AUTH-52891-02",
+     "amount": 15200,
+     "currency": "ZAR",
+     "merchant": "HOMEZONE ONLINE",
+     "descriptor": "HOMEZONE*ONLINE ZA",
+     "result": "customer-indicators",
+     "recognised": true,
+     "reason": "Approved by in-app biometric approval on the customer's registered device DEV-TK-3842 from his home broadband, 3-D Secure authenticated, delivered to his registered address and signed for. The customer denies it.",
+     "checks": [
+      {
+       "check": "device that approved the payment",
+       "result": "DEV-TK-3842 (known, in-app biometric approval)",
+       "ok": false
+      },
+      {
+       "check": "network the payment came from",
+       "result": "198.51.100.42 · Customer home broadband (matches address on file)",
+       "ok": false
+      },
+      {
+       "check": "3-D Secure",
+       "result": "Authenticated, ECI 05, CAVV present",
+       "ok": false
+      },
+      {
+       "check": "delivery of the goods",
+       "result": "Registered home address, Pretoria, signed Recipient (signature initials T.K.), 2026-11-17",
+       "ok": false
+      },
+      {
+       "check": "counterparty in 12-month statement",
+       "result": "never seen",
+       "ok": true
+      },
+      {
+       "check": "amount against largest prior card purchase",
+       "result": "ZAR 15,200 vs ZAR 2,404.93",
+       "ok": true
+      },
+      {
+       "check": "customer statement on the call",
+       "result": "No",
+       "ok": true
+      }
+     ],
+     "evidence": [
+      {
+       "sourceTable": "card_authorisations",
+       "recordId": "AUTH-52891-02",
+       "fact": "HOMEZONE*ONLINE ZA · E-commerce CNP · 3DS authenticated"
+      },
+      {
+       "sourceTable": "device_ip_log",
+       "recordId": "DEV-TK-3842",
+       "fact": "DEV-TK-3842 known device, 198.51.100.42 (Customer home broadband (matches address on file)), in-app biometric approval"
+      },
+      {
+       "sourceTable": "delivery_confirmations",
+       "recordId": "ORD-HOMEZONE-220517",
+       "fact": "ORD-HOMEZONE-220517 delivered 2026-11-17T11:05 to Registered home address, Pretoria, received by Recipient (signature initials T.K.)"
+      },
+      {
+       "sourceTable": "contact_notes",
+       "recordId": "CALL-52891-20261116",
+       "fact": "customer statement: No"
+      }
+     ]
+    },
+    {
+     "transactionRef": "AUTH-52891-03",
+     "amount": 11300,
+     "currency": "ZAR",
+     "merchant": "SOUNDWAVE AUDIO",
+     "descriptor": "SOUNDWAVE*AUDIO ZA",
+     "result": "customer-indicators",
+     "recognised": true,
+     "reason": "Approved by in-app biometric approval on the customer's registered device DEV-TK-3842 from his home broadband, 3-D Secure authenticated, delivered to his registered address and signed for. The customer denies it.",
+     "checks": [
+      {
+       "check": "device that approved the payment",
+       "result": "DEV-TK-3842 (known, in-app biometric approval)",
+       "ok": false
+      },
+      {
+       "check": "network the payment came from",
+       "result": "198.51.100.42 · Customer home broadband (matches address on file)",
+       "ok": false
+      },
+      {
+       "check": "3-D Secure",
+       "result": "Authenticated, ECI 05, CAVV present",
+       "ok": false
+      },
+      {
+       "check": "delivery of the goods",
+       "result": "Registered home address, Pretoria, signed Recipient (signature initials T.K.), 2026-11-17",
+       "ok": false
+      },
+      {
+       "check": "counterparty in 12-month statement",
+       "result": "never seen",
+       "ok": true
+      },
+      {
+       "check": "amount against largest prior card purchase",
+       "result": "ZAR 11,300 vs ZAR 2,404.93",
+       "ok": true
+      },
+      {
+       "check": "customer statement on the call",
+       "result": "No",
+       "ok": true
+      }
+     ],
+     "evidence": [
+      {
+       "sourceTable": "card_authorisations",
+       "recordId": "AUTH-52891-03",
+       "fact": "SOUNDWAVE*AUDIO ZA · E-commerce CNP · 3DS authenticated"
+      },
+      {
+       "sourceTable": "device_ip_log",
+       "recordId": "DEV-TK-3842",
+       "fact": "DEV-TK-3842 known device, 198.51.100.42 (Customer home broadband (matches address on file)), in-app biometric approval"
+      },
+      {
+       "sourceTable": "delivery_confirmations",
+       "recordId": "ORD-SOUNDWAVE-90311",
+       "fact": "ORD-SOUNDWAVE-90311 delivered 2026-11-17T14:30 to Registered home address, Pretoria, received by Recipient (signature initials T.K.)"
+      },
+      {
+       "sourceTable": "contact_notes",
+       "recordId": "CALL-52891-20261116",
+       "fact": "customer statement: No"
+      }
+     ]
+    }
+   ],
+   "recognisedCount": 3,
+   "notRecognisedCount": 0,
+   "earlyExit": true,
+   "earlyExitReason": "customer-own-device-delivery-and-signature",
+   "completenessScore": "high"
+  },
+  "output_text": "Recognition Check compared each disputed item with 201 statement rows (2025-11-15 to 2026-11-14), 7 active mandates and the merchant descriptors: 3 recognised, 0 not recognised, result match, early exit true. All three purchases were approved by biometric on the customer's own registered handset from his home broadband, passed 3-D Secure, and were delivered to his registered address and signed for. The bank made no outbound call on 14 Nov. An earlier claim (CLM-52891-01, ZAR 12,300) was closed as unsupported on the same courier evidence. No third-party compromise is evidenced: the handler should put these findings to the customer before any fraud handling, and decline the claim unless new evidence arrives.",
+  "citations": [
+   {
+    "claim": "Approved by in-app biometric approval on the customer's registered device DEV-TK-3842 from his home broadband, 3-D Secure authenticated, delivered to his registered address and signed for; 2 earlier purchase(s) at the same merchant. The customer denies it.",
+    "source": "card_authorisations",
+    "location": "AUTH-52891-01"
+   },
+   {
+    "claim": "Approved by in-app biometric approval on the customer's registered device DEV-TK-3842 from his home broadband, 3-D Secure authenticated, delivered to his registered address and signed for; 2 earlier purchase(s) at the same merchant. The customer denies it.",
+    "source": "device_ip_log",
+    "location": "DEV-TK-3842"
+   },
+   {
+    "claim": "Approved by in-app biometric approval on the customer's registered device DEV-TK-3842 from his home broadband, 3-D Secure authenticated, delivered to his registered address and signed for; 2 earlier purchase(s) at the same merchant. The customer denies it.",
+    "source": "delivery_confirmations",
+    "location": "ORD-VOLTA-884102"
+   },
+   {
+    "claim": "Approved by in-app biometric approval on the customer's registered device DEV-TK-3842 from his home broadband, 3-D Secure authenticated, delivered to his registered address and signed for; 2 earlier purchase(s) at the same merchant. The customer denies it.",
+    "source": "statement_history_12m",
+    "location": "TOKEN-PQR-CF-52891-3842"
+   },
+   {
+    "claim": "Approved by in-app biometric approval on the customer's registered device DEV-TK-3842 from his home broadband, 3-D Secure authenticated, delivered to his registered address and signed for; 2 earlier purchase(s) at the same merchant. The customer denies it.",
+    "source": "contact_notes",
+    "location": "CALL-52891-20261116"
+   },
+   {
+    "claim": "Approved by in-app biometric approval on the customer's registered device DEV-TK-3842 from his home broadband, 3-D Secure authenticated, delivered to his registered address and signed for. The customer denies it.",
+    "source": "card_authorisations",
+    "location": "AUTH-52891-02"
+   },
+   {
+    "claim": "Approved by in-app biometric approval on the customer's registered device DEV-TK-3842 from his home broadband, 3-D Secure authenticated, delivered to his registered address and signed for. The customer denies it.",
+    "source": "device_ip_log",
+    "location": "DEV-TK-3842"
+   },
+   {
+    "claim": "Approved by in-app biometric approval on the customer's registered device DEV-TK-3842 from his home broadband, 3-D Secure authenticated, delivered to his registered address and signed for. The customer denies it.",
+    "source": "delivery_confirmations",
+    "location": "ORD-HOMEZONE-220517"
+   },
+   {
+    "claim": "Approved by in-app biometric approval on the customer's registered device DEV-TK-3842 from his home broadband, 3-D Secure authenticated, delivered to his registered address and signed for. The customer denies it.",
+    "source": "contact_notes",
+    "location": "CALL-52891-20261116"
+   },
+   {
+    "claim": "Approved by in-app biometric approval on the customer's registered device DEV-TK-3842 from his home broadband, 3-D Secure authenticated, delivered to his registered address and signed for. The customer denies it.",
+    "source": "card_authorisations",
+    "location": "AUTH-52891-03"
+   },
+   {
+    "claim": "Approved by in-app biometric approval on the customer's registered device DEV-TK-3842 from his home broadband, 3-D Secure authenticated, delivered to his registered address and signed for. The customer denies it.",
+    "source": "device_ip_log",
+    "location": "DEV-TK-3842"
+   },
+   {
+    "claim": "Approved by in-app biometric approval on the customer's registered device DEV-TK-3842 from his home broadband, 3-D Secure authenticated, delivered to his registered address and signed for. The customer denies it.",
+    "source": "delivery_confirmations",
+    "location": "ORD-SOUNDWAVE-90311"
+   },
+   {
+    "claim": "Approved by in-app biometric approval on the customer's registered device DEV-TK-3842 from his home broadband, 3-D Secure authenticated, delivered to his registered address and signed for. The customer denies it.",
+    "source": "contact_notes",
+    "location": "CALL-52891-20261116"
+   }
+  ],
+  "model": "mock (rules over the bundle)",
+  "seconds": 5
+ }
+]

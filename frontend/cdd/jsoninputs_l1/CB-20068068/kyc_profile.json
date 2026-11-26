@@ -1,0 +1,98 @@
+{
+  "$schema": "Raw internal KYC vault record.",
+  "$contract": {
+    "input_shape": "Raw vault record",
+    "agent_must_produce": "structured.kyc payload",
+    "agent_judgement": "Standard periodic review \u2014 minor salary uplift only."
+  },
+  "vaultRecord": {
+    "customerId": "CB-20068068",
+    "customerType": "INDIVIDUAL",
+    "recordVersion": 4,
+    "lastModifiedAt": "DAY-T-2143d",
+    "personalIdentity": {
+      "title": "Ms",
+      "firstName": "Katherine",
+      "middleName": null,
+      "lastName": "Webb",
+      "dateOfBirth": "1968-XX-XX",
+      "ageBand": "55-60",
+      "primaryNationality": "British",
+      "additionalNationalities": [],
+      "nationalIdRefs": [
+        {
+          "type": "UK passport",
+          "lastVerified": "DAY-T-8575d"
+        }
+      ]
+    },
+    "addressHistory": [
+      {
+        "addressType": "RESIDENTIAL_PRIMARY",
+        "line1": "4 Broad Street",
+        "city": "Oxford",
+        "postcode": "OX1 3AJ",
+        "country": "UK",
+        "effectiveFrom": "DAY-T-8575d",
+        "effectiveTo": null,
+        "verifiedAt": "DAY-T-8575d"
+      }
+    ],
+    "occupationHistory": [
+      {
+        "declaredOccupation": "Retired Head Librarian",
+        "declaredEmployer": "Retired",
+        "declaredIncomeBand": "\u00a317,240\u2013\u00a325,240",
+        "declaredIncomeAmount": 20240,
+        "effectiveFrom": "DAY-T-8575d",
+        "effectiveTo": "DAY-T-400d"
+      },
+      {
+        "declaredOccupation": "Retired Head Librarian",
+        "declaredEmployer": "Retired",
+        "declaredIncomeBand": "\u00a320,000\u2013\u00a326,000",
+        "declaredIncomeAmount": 22000,
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "wealthDeclarations": [
+      {
+        "declaredNetWorth": 167000,
+        "declaredSourceOfWealth": "Local government pension + ISA",
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "productHoldings": [
+      {
+        "productCode": "RETAIL_CA",
+        "openedAt": "DAY-T-8575d",
+        "status": "active"
+      },
+      {
+        "productCode": "ISA_CASH",
+        "openedAt": "DAY-T-8275d",
+        "status": "active"
+      }
+    ],
+    "vulnerabilityFlags": {
+      "powerOfAttorney": false,
+      "soleAccountHolder": true,
+      "priorVulnerabilityFlag": false,
+      "registeredVulnerableContactPreferences": false,
+      "lastReviewedAt": "DAY-T-8575d"
+    },
+    "consentToVoiceContact": true,
+    "preferredContactChannel": "EMAIL",
+    "reviewHistory": [
+      {
+        "reviewType": "onboarding",
+        "reviewDate": "DAY-T-8575d",
+        "outcome": "low-risk",
+        "rating": "Low"
+      }
+    ],
+    "knownAssociates": []
+  }
+}

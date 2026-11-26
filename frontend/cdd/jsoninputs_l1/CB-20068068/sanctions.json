@@ -1,0 +1,19 @@
+{
+  "$schema": "Sanctions screening.",
+  "$contract": {
+    "expected_outcome": "CLEAR."
+  },
+  "screeningRequest": {
+    "customerId": "CB-20068068",
+    "customerName": "Katherine Webb"
+  },
+  "customerScreen": {
+    "provider": "OFSI",
+    "result": "CLEAR",
+    "highestMatchScore": 0.19,
+    "candidates": []
+  },
+  "counterpartyScreens": [],
+  "highestFuzzyMatchAcrossAll": 0.19,
+  "surfacedConcerns": []
+}

@@ -1,0 +1,98 @@
+{
+  "$schema": "Raw internal KYC vault record.",
+  "$contract": {
+    "input_shape": "Raw vault record",
+    "agent_must_produce": "structured.kyc payload",
+    "agent_judgement": "Standard periodic review \u2014 minor salary uplift only."
+  },
+  "vaultRecord": {
+    "customerId": "CB-20020020",
+    "customerType": "INDIVIDUAL",
+    "recordVersion": 4,
+    "lastModifiedAt": "DAY-T-190d",
+    "personalIdentity": {
+      "title": "Ms",
+      "firstName": "Hannah",
+      "middleName": null,
+      "lastName": "Lewis",
+      "dateOfBirth": "2001-XX-XX",
+      "ageBand": "25-30",
+      "primaryNationality": "British",
+      "additionalNationalities": [],
+      "nationalIdRefs": [
+        {
+          "type": "UK passport",
+          "lastVerified": "DAY-T-760d"
+        }
+      ]
+    },
+    "addressHistory": [
+      {
+        "addressType": "RESIDENTIAL_PRIMARY",
+        "line1": "8 Broad Street",
+        "city": "Oxford",
+        "postcode": "OX1 3AJ",
+        "country": "UK",
+        "effectiveFrom": "DAY-T-760d",
+        "effectiveTo": null,
+        "verifiedAt": "DAY-T-760d"
+      }
+    ],
+    "occupationHistory": [
+      {
+        "declaredOccupation": "Junior Doctor (FY2)",
+        "declaredEmployer": "Oxford University Hospitals NHS",
+        "declaredIncomeBand": "\u00a337,480\u2013\u00a345,480",
+        "declaredIncomeAmount": 40480,
+        "effectiveFrom": "DAY-T-760d",
+        "effectiveTo": "DAY-T-400d"
+      },
+      {
+        "declaredOccupation": "Junior Doctor (FY2)",
+        "declaredEmployer": "Oxford University Hospitals NHS",
+        "declaredIncomeBand": "\u00a340,000\u2013\u00a348,000",
+        "declaredIncomeAmount": 44000,
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "wealthDeclarations": [
+      {
+        "declaredNetWorth": 12000,
+        "declaredSourceOfWealth": "Salaried NHS employment",
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "productHoldings": [
+      {
+        "productCode": "RETAIL_CA",
+        "openedAt": "DAY-T-760d",
+        "status": "active"
+      },
+      {
+        "productCode": "ISA_CASH",
+        "openedAt": "DAY-T-460d",
+        "status": "active"
+      }
+    ],
+    "vulnerabilityFlags": {
+      "powerOfAttorney": false,
+      "soleAccountHolder": true,
+      "priorVulnerabilityFlag": false,
+      "registeredVulnerableContactPreferences": false,
+      "lastReviewedAt": "DAY-T-760d"
+    },
+    "consentToVoiceContact": true,
+    "preferredContactChannel": "EMAIL",
+    "reviewHistory": [
+      {
+        "reviewType": "onboarding",
+        "reviewDate": "DAY-T-760d",
+        "outcome": "low-risk",
+        "rating": "Low"
+      }
+    ],
+    "knownAssociates": []
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "$schema": "Raw internal KYC vault record.",
+  "$contract": {
+    "input_shape": "Raw vault record",
+    "agent_must_produce": "structured.kyc payload",
+    "agent_judgement": "Standard periodic review \u2014 minor salary uplift only."
+  },
+  "vaultRecord": {
+    "customerId": "CB-20017017",
+    "customerType": "INDIVIDUAL",
+    "recordVersion": 4,
+    "lastModifiedAt": "DAY-T-128d",
+    "personalIdentity": {
+      "title": "Mr",
+      "firstName": "Jamie",
+      "middleName": null,
+      "lastName": "Scott",
+      "dateOfBirth": "2003-XX-XX",
+      "ageBand": "20-25",
+      "primaryNationality": "British",
+      "additionalNationalities": [],
+      "nationalIdRefs": [
+        {
+          "type": "UK passport",
+          "lastVerified": "DAY-T-515d"
+        }
+      ]
+    },
+    "addressHistory": [
+      {
+        "addressType": "RESIDENTIAL_PRIMARY",
+        "line1": "14 Parliament Street",
+        "city": "London",
+        "postcode": "SW1A 2BQ",
+        "country": "UK",
+        "effectiveFrom": "DAY-T-515d",
+        "effectiveTo": null,
+        "verifiedAt": "DAY-T-515d"
+      }
+    ],
+    "occupationHistory": [
+      {
+        "declaredOccupation": "Graduate Civil Servant",
+        "declaredEmployer": "HM Treasury",
+        "declaredIncomeBand": "\u00a321,840\u2013\u00a329,840",
+        "declaredIncomeAmount": 24840,
+        "effectiveFrom": "DAY-T-515d",
+        "effectiveTo": "DAY-T-400d"
+      },
+      {
+        "declaredOccupation": "Graduate Civil Servant",
+        "declaredEmployer": "HM Treasury",
+        "declaredIncomeBand": "\u00a325,000\u2013\u00a330,000",
+        "declaredIncomeAmount": 27000,
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "wealthDeclarations": [
+      {
+        "declaredNetWorth": 6000,
+        "declaredSourceOfWealth": "Salaried employment",
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "productHoldings": [
+      {
+        "productCode": "RETAIL_CA",
+        "openedAt": "DAY-T-515d",
+        "status": "active"
+      },
+      {
+        "productCode": "ISA_CASH",
+        "openedAt": "DAY-T-215d",
+        "status": "active"
+      }
+    ],
+    "vulnerabilityFlags": {
+      "powerOfAttorney": false,
+      "soleAccountHolder": true,
+      "priorVulnerabilityFlag": false,
+      "registeredVulnerableContactPreferences": false,
+      "lastReviewedAt": "DAY-T-515d"
+    },
+    "consentToVoiceContact": true,
+    "preferredContactChannel": "EMAIL",
+    "reviewHistory": [
+      {
+        "reviewType": "onboarding",
+        "reviewDate": "DAY-T-515d",
+        "outcome": "low-risk",
+        "rating": "Low"
+      }
+    ],
+    "knownAssociates": []
+  }
+}

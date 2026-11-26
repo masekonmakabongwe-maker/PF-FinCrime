@@ -1,0 +1,98 @@
+{
+  "$schema": "Raw internal KYC vault record.",
+  "$contract": {
+    "input_shape": "Raw vault record",
+    "agent_must_produce": "structured.kyc payload with declaredOccupation, declaredEmployer, declaredIncomeBand, declaredSoW, changesSinceLastReview[]",
+    "agent_judgement": "Standard periodic review \u2014 expect minor salary uplift only, no material changes."
+  },
+  "vaultRecord": {
+    "customerId": "CB-11334455",
+    "customerType": "INDIVIDUAL",
+    "recordVersion": 4,
+    "lastModifiedAt": "DAY-T-1071d",
+    "personalIdentity": {
+      "title": "Ms",
+      "firstName": "Isabella",
+      "middleName": null,
+      "lastName": "Patel",
+      "dateOfBirth": "1983-XX-XX",
+      "ageBand": "40-45",
+      "primaryNationality": "British",
+      "additionalNationalities": [],
+      "nationalIdRefs": [
+        {
+          "type": "UK passport",
+          "lastVerified": "DAY-T-4285d"
+        }
+      ]
+    },
+    "addressHistory": [
+      {
+        "addressType": "RESIDENTIAL_PRIMARY",
+        "line1": "29 Dragon Parade",
+        "city": "Harrogate",
+        "postcode": "HG1 5DS",
+        "country": "UK",
+        "effectiveFrom": "DAY-T-4285d",
+        "effectiveTo": null,
+        "verifiedAt": "DAY-T-4285d"
+      }
+    ],
+    "occupationHistory": [
+      {
+        "declaredOccupation": "Practice Nurse",
+        "declaredEmployer": "Harrogate GP Surgery",
+        "declaredIncomeBand": "\u00a340,080 \u2013 \u00a350,080",
+        "declaredIncomeAmount": 45080,
+        "effectiveFrom": "DAY-T-4285d",
+        "effectiveTo": "DAY-T-400d"
+      },
+      {
+        "declaredOccupation": "Practice Nurse",
+        "declaredEmployer": "Harrogate GP Surgery",
+        "declaredIncomeBand": "\u00a345,000 \u2013 \u00a355,000",
+        "declaredIncomeAmount": 49000,
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "wealthDeclarations": [
+      {
+        "declaredNetWorth": 96000,
+        "declaredSourceOfWealth": "Salaried employment + Help-to-Buy paid off",
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "productHoldings": [
+      {
+        "productCode": "RETAIL_CA",
+        "openedAt": "DAY-T-4285d",
+        "status": "active"
+      },
+      {
+        "productCode": "ISA_CASH",
+        "openedAt": "DAY-T-3985d",
+        "status": "active"
+      }
+    ],
+    "vulnerabilityFlags": {
+      "powerOfAttorney": false,
+      "soleAccountHolder": true,
+      "priorVulnerabilityFlag": false,
+      "registeredVulnerableContactPreferences": false,
+      "lastReviewedAt": "DAY-T-4285d"
+    },
+    "consentToVoiceContact": true,
+    "preferredContactChannel": "EMAIL",
+    "reviewHistory": [
+      {
+        "reviewType": "onboarding",
+        "reviewDate": "DAY-T-4285d",
+        "outcome": "low-risk",
+        "rating": "Low"
+      }
+    ],
+    "knownAssociates": []
+  }
+}

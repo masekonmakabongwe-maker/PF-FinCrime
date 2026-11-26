@@ -1,0 +1,136 @@
+from fastapi.testclient import TestClient
+
+from app.config import Settings, get_settings
+from app.deps.auth import Actor, Membership, User, current_actor
+from app.main import create_app
+from app.routers import fraud
+from app.routers.fraud import get_purple_fabric
+
+
+def fake_actor() -> Actor:
+    """A ZA case handler with the fraud suite, so the agent route's checks pass."""
+    m = Membership(id="m1", client_id="c-za", client_slug="demo-za", client_name="Demo Bank South Africa",
+                   country_code="ZA", currency="ZAR", client_suites=["fraud"], role="case_handler", suites=["fraud"],
+                   status="active", case_run_limit=None, case_runs_used=0)
+    u = User(id="u1", email="handler.fraud@demo-za.test", display_name="Lerato", platform_admin=False, status="active", memberships=[m])
+    return Actor(user=u, membership=m, client_id="c-za", read_only=False)
+
+
+class FakePurpleFabric:
+    def __init__(self, result):
+        self.result = result
+        self.calls = []
+
+    async def invoke_with_inputs(self, agent_key, inputs, api_key, username, password):
+        self.calls.append((agent_key, inputs, [], api_key, username, password))
+        return self.result
+
+    async def invoke_agent(self, agent_key, upstream_outputs, case_files, api_key, username, password):
+        self.calls.append((agent_key, upstream_outputs, [f.file_name for f in case_files], api_key, username, password))
+        return self.result
+
+
+def make_client(settings: Settings, fake: FakePurpleFabric, monkeypatch=None, actor=fake_actor) -> TestClient:
+    app = create_app()
+    app.dependency_overrides[get_settings] = lambda: settings
+    app.dependency_overrides[get_purple_fabric] = lambda: fake
+    if actor is not None:
+        app.dependency_overrides[current_actor] = actor
+    if monkeypatch is not None:
+        # the case-ownership lookup: every case belongs to the fake actor's bank
+        monkeypatch.setattr(fraud.db, "one", lambda sql, params=None: {"reference": "CASE-PQR-51204", "region_code": "EUR-UK"})   # the case's own region is not used
+    return TestClient(app)
+
+
+CONFIGURED = Settings(purplefabric_api_key="KEY", purplefabric_username="user", purplefabric_password="pw")
+
+
+def test_health():
+    assert make_client(CONFIGURED, FakePurpleFabric({})).get("/api/health").json()["status"] == "ok"
+
+
+def test_run_agent_success_merges_files_used(monkeypatch):
+    fake = FakePurpleFabric({"success": True, "outputText": "{}"})
+    res = make_client(CONFIGURED, fake, monkeypatch).post(
+        "/api/fraud/run-agent",
+        json={"caseId": "FNB-51204", "agentKey": "documentGenerator", "upstreamOutputs": {"A": "b"}},
+    )
+    assert res.status_code == 200
+    body = res.json()
+    assert body["success"] is True and body["outputText"] == "{}"
+    assert "auth-log-51204.pdf" in body["filesUsed"] and "customer-profile 51204.pdf" in body["filesUsed"]
+    assert fake.calls[0][0] == "documentGenerator" and fake.calls[0][1] == {"A": "b"} and fake.calls[0][3:] == ("KEY", "user", "pw")
+
+
+def test_run_agent_sends_the_three_inputs_to_a_live_agent(monkeypatch):
+    fake = FakePurpleFabric({"success": True, "outputText": "{}", "traceId": "T1"})
+    res = make_client(CONFIGURED, fake, monkeypatch).post("/api/fraud/run-agent", json={"caseId": "CASE-PQR-51204", "agentKey": "caseIntake"})
+    assert res.status_code == 200
+    inputs = {"case_id": "CASE-PQR-51204", "region_code": "AFR-SA", "bank_name": "PQR Bank Ltd"}
+    assert res.json() == {"success": True, "outputText": "{}", "traceId": "T1", "inputs": inputs, "filesUsed": []}
+    assert fake.calls[0][:2] == ("caseIntake", inputs) and list(fake.calls[0][1]) == ["case_id", "region_code", "bank_name"]
+
+
+def test_run_agent_failure_result_still_reports_files_used(monkeypatch):
+    fake = FakePurpleFabric({"success": False, "message": "timed out"})
+    body = make_client(CONFIGURED, fake, monkeypatch).post("/api/fraud/run-agent", json={"caseId": "FNB-51204", "agentKey": "documentGenerator"}).json()
+    assert body["success"] is False and body["message"] == "timed out" and "auth-log-51204.pdf" in body["filesUsed"]
+
+
+def test_missing_agent_key_is_400(monkeypatch):
+    res = make_client(CONFIGURED, FakePurpleFabric({}), monkeypatch).post("/api/fraud/run-agent", json={"caseId": "FNB-51204"})
+    assert res.status_code == 400
+    assert res.json() == {"success": False, "message": "Invalid request payload. AgentKey is required."}
+
+
+def test_missing_credentials_is_500_and_never_calls_purple_fabric(monkeypatch):
+    fake = FakePurpleFabric({})
+    blank = Settings(purplefabric_api_key="", purplefabric_username="", purplefabric_password="")
+    res = make_client(blank, fake, monkeypatch).post("/api/fraud/run-agent", json={"caseId": "FNB-51204", "agentKey": "caseIntake"})
+    assert res.status_code == 500 and res.json()["success"] is False and "not configured" in res.json()["message"]
+    assert fake.calls == []
+
+
+def test_run_agent_requires_sign_in():
+    res = make_client(CONFIGURED, FakePurpleFabric({}), actor=None).post("/api/fraud/run-agent", json={"caseId": "FNB-51204", "agentKey": "caseIntake"})
+    assert res.status_code == 401
+
+
+def test_run_agent_rejects_a_case_of_another_bank(monkeypatch):
+    fake = FakePurpleFabric({"success": True, "outputText": "{}"})
+    app_client = make_client(CONFIGURED, fake)
+    monkeypatch.setattr(fraud.db, "one", lambda sql, params=None: None)
+    res = app_client.post("/api/fraud/run-agent", json={"caseId": "FNB-51204", "agentKey": "caseIntake"})
+    assert res.status_code == 404
+    assert fake.calls == []
+
+
+# ----------------------------------------------------------------------------- landing site and the door to CDD
+def site_client() -> TestClient:
+    return TestClient(create_app(), follow_redirects=False)
+
+
+def test_landing_site_is_served_unchanged_at_the_root():
+    from app.config import BACKEND_DIR
+    landing = BACKEND_DIR.parent / "frontend" / "landing"
+    client = site_client()
+    for url, file in (("/", "index.html"), ("/index.html", "index.html"), ("/cdd.html", "cdd.html"), ("/fraud-management.html", "fraud-management.html"),
+                      ("/shield.html", "shield.html"), ("/assets/landing.css", "assets/landing.css"), ("/assets/app.js", "assets/app.js"), ("/assets/img/fc-card.svg", "assets/img/fc-card.svg")):
+        res = client.get(url)
+        assert res.status_code == 200 and res.content == (landing / file).read_bytes(), url
+    assert client.get("/.gitignore").content != (landing / ".gitignore").read_bytes()      # dot files are not published
+
+
+def test_product_routes_still_get_the_app_and_the_api_is_not_shadowed():
+    client = site_client()
+    for url in ("/login", "/home", "/fraud/home", "/cdd/home", "/admin/users"):
+        res = client.get(url)
+        assert res.status_code == 200 and b'id="root"' in res.content, url
+    assert client.get("/api/health").json()["status"] == "ok"
+    assert client.get("/api/nope").status_code == 404
+
+
+def test_landing_sign_in_and_cdd_workbench_redirects():
+    client = site_client()
+    assert client.get("/product-site/index.html").headers["location"] == "/login"
+    assert client.get("/cdd-app/").headers["location"] == "http://localhost:3002/"

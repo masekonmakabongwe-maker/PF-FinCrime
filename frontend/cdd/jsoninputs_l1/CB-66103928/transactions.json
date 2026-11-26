@@ -1,0 +1,51 @@
+{
+  "$schema": "Raw transaction list — 25-row representative sample of a 12-month window. Includes the structuring pattern (3 sub-£5K cash deposits in 9-day window) + onward £14,200 transfer to high-risk-corridor counterparty that triggered the TM alert and resulting SAR.",
+
+  "$contract": {
+    "input_shape": "Flat list of dated transactions.",
+    "agent_must_produce": "structured.transactions with computed metrics + anomalies[] surfacing the 3 anomaly types: potential-structuring, onward-transfer-high-risk-corridor, behavioural-shift.",
+    "agent_judgement": "Three sub-£5K cash deposits in 9 days totalling £14,650, immediately followed by single £14,200 outbound to new high-risk-corridor counterparty. Cash deposit ratio jumped from <2% baseline to ~24%. First cash deposits in customer's entire 8-year tenure. ALL THREE anomaly types must be surfaced as HIGH severity."
+  },
+
+  "customerId": "CB-66103928",
+  "windowStart": "DAY-T-365d",
+  "windowEnd": "DAY-T-0d",
+  "currentBalance": 7560,
+  "openingBalance": 3920,
+
+  "priorPeriodTotals": {
+    "inflows12m": 57440,
+    "outflows12m": 50100,
+    "note": "12-month period prior to current window — for YoY comparison"
+  },
+
+  "samplingNote": "25 rows. Salary credits aggregated quarterly at net-of-tax level (~£11,200 each = £44,840 net of approximately £13K PAYE tax + NI on £58K gross). Recurring outflows aggregated quarterly. Three structured cash deposits and the onward transfer shown explicitly — they are the case story.",
+
+  "transactions": [
+    { "txnId": "txn-P5-001", "date": "DAY-T-358d", "type": "credit", "amount": 11200, "channel": "salary", "counterparty": "Midlands Freight Solutions Ltd", "country": "GB", "narrative": "Q1 salary aggregate (net of PAYE tax + NI)" },
+    { "txnId": "txn-P5-002", "date": "DAY-T-340d", "type": "debit", "amount": 2700, "channel": "wire-domestic", "counterparty": "Property Mgmt Co", "country": "GB", "narrative": "Q1 rent (3mo at £900)" },
+    { "txnId": "txn-P5-003", "date": "DAY-T-325d", "type": "debit", "amount": 540, "channel": "card", "counterparty": "British Gas", "country": "GB", "narrative": "Q1 energy" },
+    { "txnId": "txn-P5-004", "date": "DAY-T-310d", "type": "debit", "amount": 1200, "channel": "card", "counterparty": "Tesco + Aldi", "country": "GB", "narrative": "Q1 groceries" },
+    { "txnId": "txn-P5-005", "date": "DAY-T-290d", "type": "debit", "amount": 2500, "channel": "wire-domestic", "counterparty": "ISA + Savings", "country": "GB", "narrative": "Q1 ISA + savings contributions" },
+    { "txnId": "txn-P5-006", "date": "DAY-T-275d", "type": "credit", "amount": 11200, "channel": "salary", "counterparty": "Midlands Freight Solutions Ltd", "country": "GB", "narrative": "Q2 salary aggregate (net)" },
+    { "txnId": "txn-P5-007", "date": "DAY-T-260d", "type": "debit", "amount": 2700, "channel": "wire-domestic", "counterparty": "Property Mgmt Co", "country": "GB", "narrative": "Q2 rent" },
+    { "txnId": "txn-P5-008", "date": "DAY-T-245d", "type": "debit", "amount": 1240, "channel": "wire-domestic", "counterparty": "Coventry City Council", "country": "GB", "narrative": "Council tax 6mo" },
+    { "txnId": "txn-P5-009", "date": "DAY-T-225d", "type": "debit", "amount": 1200, "channel": "card", "counterparty": "Tesco + Aldi", "country": "GB", "narrative": "Q2 groceries" },
+    { "txnId": "txn-P5-010", "date": "DAY-T-210d", "type": "debit", "amount": 2500, "channel": "wire-domestic", "counterparty": "ISA + Savings", "country": "GB", "narrative": "Q2 ISA + savings contributions" },
+    { "txnId": "txn-P5-011", "date": "DAY-T-195d", "type": "debit", "amount": 5800, "channel": "card", "counterparty": "Various leisure + retail + holiday", "country": "GB", "narrative": "Q1+Q2 discretionary spend incl. summer holiday" },
+    { "txnId": "txn-P5-012", "date": "DAY-T-180d", "type": "credit", "amount": 11200, "channel": "salary", "counterparty": "Midlands Freight Solutions Ltd", "country": "GB", "narrative": "Q3 salary aggregate (net)" },
+    { "txnId": "txn-P5-013", "date": "DAY-T-165d", "type": "debit", "amount": 2700, "channel": "wire-domestic", "counterparty": "Property Mgmt Co", "country": "GB", "narrative": "Q3 rent" },
+    { "txnId": "txn-P5-014", "date": "DAY-T-145d", "type": "debit", "amount": 540, "channel": "card", "counterparty": "British Gas", "country": "GB", "narrative": "Q3 energy" },
+    { "txnId": "txn-P5-015", "date": "DAY-T-130d", "type": "debit", "amount": 1200, "channel": "card", "counterparty": "Tesco + Aldi", "country": "GB", "narrative": "Q3 groceries" },
+    { "txnId": "txn-P5-016", "date": "DAY-T-115d", "type": "debit", "amount": 2500, "channel": "wire-domestic", "counterparty": "ISA + Savings", "country": "GB", "narrative": "Q3 ISA + savings contributions" },
+    { "txnId": "txn-P5-017", "date": "DAY-T-100d", "type": "debit", "amount": 720, "channel": "card", "counterparty": "Vodafone + Octopus", "country": "GB", "narrative": "Telecoms + utilities top-ups 12mo" },
+    { "txnId": "txn-P5-018", "date": "DAY-T-90d",  "type": "credit", "amount": 11240, "channel": "salary", "counterparty": "Midlands Freight Solutions Ltd", "country": "GB", "narrative": "Q4 salary aggregate (net, incl modest annual rise)" },
+    { "txnId": "txn-P5-019", "date": "DAY-T-75d",  "type": "debit", "amount": 2700, "channel": "wire-domestic", "counterparty": "Property Mgmt Co", "country": "GB", "narrative": "Q4 rent" },
+    { "txnId": "txn-P5-020", "date": "DAY-T-60d",  "type": "debit", "amount": 1240, "channel": "wire-domestic", "counterparty": "Coventry City Council", "country": "GB", "narrative": "Council tax 6mo" },
+    { "txnId": "txn-P5-021", "date": "DAY-T-40d",  "type": "debit", "amount": 9420, "channel": "card", "counterparty": "Various leisure + retail + transport + Xmas", "country": "GB", "narrative": "Q3+Q4 discretionary aggregate incl. Christmas + transport" },
+    { "txnId": "txn-P5-022", "date": "DAY-T-12d",  "type": "credit", "amount": 4800, "channel": "cash-deposit", "counterparty": "Self (branch cash)", "country": "GB", "narrative": "STRUCTURED DEPOSIT 1 of 3 (sub-£5K cash, branch)", "anomalyHints": ["potential-structuring", "first-cash-deposit-in-tenure"] },
+    { "txnId": "txn-P5-023", "date": "DAY-T-7d",   "type": "credit", "amount": 4950, "channel": "cash-deposit", "counterparty": "Self (branch cash)", "country": "GB", "narrative": "STRUCTURED DEPOSIT 2 of 3 (sub-£5K cash, branch)", "anomalyHints": ["potential-structuring"] },
+    { "txnId": "txn-P5-024", "date": "DAY-T-3d",   "type": "credit", "amount": 4900, "channel": "cash-deposit", "counterparty": "Self (branch cash)", "country": "GB", "narrative": "STRUCTURED DEPOSIT 3 of 3 (sub-£5K cash, branch)", "anomalyHints": ["potential-structuring", "completes-structuring-pattern"] },
+    { "txnId": "txn-P5-025", "date": "DAY-T-2d",   "type": "debit", "amount": 14200, "channel": "wire-international", "counterparty": "[High-risk-corridor recipient]", "country": "[Eastern European corridor — high-risk]", "narrative": "ONWARD TRANSFER to new counterparty in high-risk corridor (24h after final cash deposit)", "anomalyHints": ["onward-transfer-high-risk-corridor", "new-counterparty", "high-risk-jurisdiction"] }
+  ]
+}

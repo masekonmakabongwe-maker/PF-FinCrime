@@ -1,0 +1,1917 @@
+[
+ {
+  "persona_id": "ZA-BF-05",
+  "case_reference": "CASE-PQR-50502",
+  "stage": 1,
+  "screen_key": "gate-1-confirm-intake",
+  "agent_key": "case-intake",
+  "attempt": 1,
+  "status": "succeeded",
+  "output": {
+   "agent": "case-intake",
+   "status": "completed",
+   "caseRef": "CASE-PQR-50502",
+   "regionCode": "AFR-SA",
+   "customerRef": "PQR-CF-50502",
+   "bankName": "PQR Bank Ltd",
+   "queue": "Retail Card Fraud - Critical",
+   "channel": "inbound-telephone-24hr-fraud-line",
+   "caseCreatedAt": "2026-11-06T11:52:00+02:00",
+   "applicability": "applicable",
+   "alert": {
+    "model": "CNP-velocity-merchant-novelty-v4.2",
+    "score": 0.91
+   },
+   "customer": {
+    "fullName": "Mandla Khoza",
+    "preferredName": "Mandla",
+    "cardEnding": "8307",
+    "cardType": "debit",
+    "cardToken": "TOKEN-PQR-CF-50502-8307",
+    "verifiedContact": "+27 ** *** 8307",
+    "language": "English"
+   },
+   "reportedEvent": {
+    "reportType": "unauthorised-card-and-eft-payments",
+    "reportedTotal": {
+     "amount": 59200,
+     "currency": "ZAR"
+    },
+    "reportedCount": 2,
+    "customerPosition": "The customer stated that he did not make or authorise the card payment or the EFT, never set up the beneficiary, did not reset his password and was not contacted by anyone. Asked 'Did you make or authorise GADGET BAY ONLINE R7,200?': No. Asked 'Did you make or authorise the EFT of R52,000 to M KHOZA SAVINGS?': No. Asked 'Did you reset your password this morning?': No. Asked 'Did anyone contact you or ask for your PIN, password or OTP?': No. Asked 'Is your phone/SIM working?': No - no signal since about 09:22.",
+    "compromiseDisclosure": {
+     "otpMentioned": false,
+     "inAppApprovalMade": false,
+     "phoneWorkingNormally": false,
+     "informationEntered": [],
+     "informationNotProvided": [
+      "PIN",
+      "password",
+      "OTP"
+     ],
+     "firstContactChannel": null,
+     "firstContactAt": null,
+     "customerActionAt": null
+    },
+    "knownTimeline": [
+     "2026-11-06T09:20:00+02:00: SIM change executed at a retail store counter (Kalahari Mobile). [source: mno_feed_log]",
+     "2026-11-06T09:40:05+02:00: Bank SIM-swap check returned clear. [source: profile_events]",
+     "2026-11-06T09:40:40+02:00: Password reset from unknown device DEV-UNK-5C01 with OTP to the registered mobile. [source: profile_events]",
+     "2026-11-06T10:18:00+02:00: Disputed authorisation AUTH-50502-01 · GADGET BAY ONLINE · ZAR 7,200. [source: card_authorisations]",
+     "2026-11-06T10:18:00+02:00: Bank sends transaction alerts (Push + SMS) · Delivered (SMS) / Pending (push, device offline). [source: profile_events]",
+     "2026-11-06T10:21:00+02:00: New beneficiary BEN-50502-NEW added from DEV-UNK-5C01. [source: profile_events]",
+     "2026-11-06T10:26:00+02:00: Disputed EFT EFT-50502-02 · M KHOZA SAVINGS at Counterparty Bank A · ZAR 52,000. [source: non_card_payments]",
+     "2026-11-06T10:47:00+02:00: Operator publishes the SIM change to the bank feed (87 minutes late). [source: mno_feed_log]",
+     "2026-11-06T11:30:00+02:00: Customer calls the 24-hour fraud line. [source: contact_notes]",
+     "2026-11-06T11:38:00+02:00: Card blocked during the call. [source: profile_events]"
+    ],
+    "provisionalHypothesis": "Customer's handset lost signal in the morning; a password reset, a new-device login, a card payment and a new-beneficiary EFT followed on an unknown device."
+   },
+   "caseScope": {
+    "includedItems": [
+     {
+      "transactionRef": "AUTH-50502-01",
+      "amount": 7200,
+      "currency": "ZAR",
+      "rail": "scheme-card",
+      "railName": "Visa",
+      "sourceRef": "card_authorisations"
+     },
+     {
+      "transactionRef": "EFT-50502-02",
+      "amount": 52000,
+      "currency": "ZAR",
+      "rail": "eft",
+      "railName": "EFT push",
+      "sourceRef": "non_card_payments"
+     }
+    ],
+    "excludedItems": [],
+    "scopeTotal": {
+     "amount": 59200,
+     "currency": "ZAR"
+    },
+    "railsPresent": [
+     "eft",
+     "scheme-card"
+    ]
+   },
+   "containmentAlreadyCompleted": [
+    {
+     "action": "card-block",
+     "completedAt": "2026-11-06T11:38:00+02:00",
+     "sourceRef": "CALL-50502-20261110"
+    },
+    {
+     "action": "replacement-card-order",
+     "completedAt": "2026-11-06T11:48:00+02:00",
+     "sourceRef": "CALL-50502-20261110"
+    }
+   ],
+   "urgency": {
+    "level": "high",
+    "reason": "An EFT of high value to a newly created beneficiary and an approved card payment within two hours of the report, a customer with no working mobile, and disclosed vulnerability."
+   },
+   "vulnerability": {
+    "flagged": true,
+    "indicators": [
+     "Heart condition",
+     "Distress",
+     "Lives alone",
+     "Age 71 (customers record)"
+    ],
+    "humanAcknowledgementRequired": true
+   },
+   "customerNeeds": {
+    "updateRequirement": "as soon as possible",
+    "contactRequirement": "English; primary channel Mobile voice; +27 ** *** 8307. Registered mobile has no signal: use the neighbour's landline or the app over WiFi."
+   },
+   "materialGaps": [
+    "The operator's SIM-change record was published to the bank feed 87 minutes after execution; the operator's own incident reference is not in the file.",
+    "Posting and settlement of the card authorisation are not confirmed; the EFT shows Completed.",
+    "Profile containment beyond the card block (profile lock, credential reset, beneficiary removal, device de-registration) is not evidenced as done.",
+    "The customer's registered mobile cannot currently receive OTPs; an alternative verified contact route is needed."
+   ],
+   "contradictions": [],
+   "completenessScore": "high",
+   "recommendation": {
+    "action": "confirm-case-scope-and-continue",
+    "reason": "2 disputed items totalling ZAR 59,200 on eft and scheme-card are identified from the call note and the payment records; containment at intake is evidenced and the remaining gaps are downstream."
+   },
+   "humanGate": {
+    "gateId": "gate-1-confirm-intake",
+    "status": "awaiting-review",
+    "required": true,
+    "requiredRole": "case-handler"
+   },
+   "keyEvents": [
+    {
+     "at": "2026-11-06T09:20:00+02:00",
+     "sourceTable": "mno_feed_log",
+     "recordId": "mno_feed_log-1",
+     "lane": "Telco",
+     "title": "SIM change executed at a retail store counter (Kalahari Mobile)",
+     "reason": "The registered number was taken over here; the ID presented was South African ID (later found forged)."
+    },
+    {
+     "at": "2026-11-06T09:40:05+02:00",
+     "sourceTable": "profile_events",
+     "recordId": "PE-019",
+     "lane": "Profile",
+     "title": "Bank SIM-swap check returned clear",
+     "reason": "The check ran before the reset but the operator feed had not yet published the swap."
+    },
+    {
+     "at": "2026-11-06T09:40:40+02:00",
+     "sourceTable": "profile_events",
+     "recordId": "PE-020",
+     "lane": "Profile",
+     "title": "Password reset from unknown device DEV-UNK-5C01 with OTP to the registered mobile",
+     "reason": "The OTP went to the swapped SIM; from here the profile is in the fraudster's hands."
+    },
+    {
+     "at": "2026-11-06T10:18:00+02:00",
+     "sourceTable": "card_authorisations",
+     "recordId": "AUTH-50502-01",
+     "lane": "Payment",
+     "title": "Disputed authorisation AUTH-50502-01 · GADGET BAY ONLINE · ZAR 7,200",
+     "reason": "ECI 07, 3DS not attempted, no CAVV: liability turns on this authentication data."
+    },
+    {
+     "at": "2026-11-06T10:18:00+02:00",
+     "sourceTable": "profile_events",
+     "recordId": "PE-022",
+     "lane": "Profile",
+     "title": "Bank sends transaction alerts (Push + SMS) · Delivered (SMS) / Pending (push, device offline)",
+     "reason": "The bank's first notice to the customer; the gap to the report measures the customer's response."
+    },
+    {
+     "at": "2026-11-06T10:21:00+02:00",
+     "sourceTable": "profile_events",
+     "recordId": "PE-023",
+     "lane": "Profile",
+     "title": "New beneficiary BEN-50502-NEW added from DEV-UNK-5C01",
+     "reason": "Set up five minutes before the disputed EFT; the customer says he never created it."
+    },
+    {
+     "at": "2026-11-06T10:26:00+02:00",
+     "sourceTable": "non_card_payments",
+     "recordId": "EFT-50502-02",
+     "lane": "Payment",
+     "title": "Disputed EFT EFT-50502-02 · M KHOZA SAVINGS at Counterparty Bank A · ZAR 52,000",
+     "reason": "EFT push initiated via online banking - unrecognised device dev-unk-7f3a; recall window runs from this moment."
+    },
+    {
+     "at": "2026-11-06T10:47:00+02:00",
+     "sourceTable": "mno_feed_log",
+     "recordId": "mno_feed_log-1",
+     "lane": "Telco",
+     "title": "Operator publishes the SIM change to the bank feed (87 minutes late)",
+     "reason": "By then the password reset, the card payment and the EFT had all gone through."
+    },
+    {
+     "at": "2026-11-06T11:30:00+02:00",
+     "sourceTable": "contact_notes",
+     "recordId": "CALL-50502-20261110",
+     "lane": "Contact",
+     "title": "Customer calls the 24-hour fraud line",
+     "reason": "Report time: the regulatory clocks and the 'reported promptly' test start here."
+    },
+    {
+     "at": "2026-11-06T11:38:00+02:00",
+     "sourceTable": "profile_events",
+     "recordId": "PE-026",
+     "lane": "Card",
+     "title": "Card blocked during the call",
+     "reason": "Containment done at intake; later authorisations cannot succeed."
+    }
+   ]
+  },
+  "output_text": "Case Intake scoped 2 disputed item(s) totalling ZAR 59,200 for Mandla Khoza (card ending 8307), excluded 0, urgency high, vulnerability flagged; containment already done: card-block, replacement-card-order. 4 evidence gaps and 10 key events recorded. Recommendation: confirm-case-scope-and-continue.",
+  "citations": [
+   {
+    "claim": "SIM change executed at a retail store counter (Kalahari Mobile)",
+    "source": "mno_feed_log",
+    "location": "mno_feed_log-1"
+   },
+   {
+    "claim": "Bank SIM-swap check returned clear",
+    "source": "profile_events",
+    "location": "PE-019"
+   },
+   {
+    "claim": "Password reset from unknown device DEV-UNK-5C01 with OTP to the registered mobile",
+    "source": "profile_events",
+    "location": "PE-020"
+   },
+   {
+    "claim": "Disputed authorisation AUTH-50502-01 · GADGET BAY ONLINE · ZAR 7,200",
+    "source": "card_authorisations",
+    "location": "AUTH-50502-01"
+   },
+   {
+    "claim": "Bank sends transaction alerts (Push + SMS) · Delivered (SMS) / Pending (push, device offline)",
+    "source": "profile_events",
+    "location": "PE-022"
+   },
+   {
+    "claim": "New beneficiary BEN-50502-NEW added from DEV-UNK-5C01",
+    "source": "profile_events",
+    "location": "PE-023"
+   },
+   {
+    "claim": "Disputed EFT EFT-50502-02 · M KHOZA SAVINGS at Counterparty Bank A · ZAR 52,000",
+    "source": "non_card_payments",
+    "location": "EFT-50502-02"
+   },
+   {
+    "claim": "Operator publishes the SIM change to the bank feed (87 minutes late)",
+    "source": "mno_feed_log",
+    "location": "mno_feed_log-1"
+   },
+   {
+    "claim": "Customer calls the 24-hour fraud line",
+    "source": "contact_notes",
+    "location": "CALL-50502-20261110"
+   },
+   {
+    "claim": "Card blocked during the call",
+    "source": "profile_events",
+    "location": "PE-026"
+   }
+  ],
+  "model": "mock (rules over the bundle)",
+  "seconds": 6
+ },
+ {
+  "persona_id": "ZA-BF-05",
+  "case_reference": "CASE-PQR-50502",
+  "stage": 1,
+  "screen_key": "gate-1-confirm-intake",
+  "agent_key": "recognition-check",
+  "attempt": 1,
+  "status": "succeeded",
+  "output": {
+   "agent": "recognition-check",
+   "status": "completed",
+   "caseRef": "CASE-PQR-50502",
+   "regionCode": "AFR-SA",
+   "customerRef": "PQR-CF-50502",
+   "applicability": "applicable",
+   "recommendation": {
+    "action": "continue-to-fraud-assessment",
+    "reason": "Every disputed item is outside the customer's own pattern and denied on the call; nothing is the customer's own spend."
+   },
+   "materialGaps": [],
+   "humanGate": {
+    "gateId": "gate-1-confirm-intake",
+    "status": "awaiting-review",
+    "required": true,
+    "requiredRole": "case-handler"
+   },
+   "recognitionResult": "no-match",
+   "confidence": {
+    "level": "high",
+    "basis": "145 statement rows, 6 active mandates and the merchant descriptors were compared with each disputed item; no prior relationship was found for any of them."
+   },
+   "historyWindow": {
+    "from": "2025-11-07",
+    "to": "2026-11-06",
+    "transactionRowsReviewed": 145
+   },
+   "merchantChecks": [
+    {
+     "transactionRef": "AUTH-50502-01",
+     "merchant": "GADGET BAY ONLINE",
+     "descriptor": "GADGET*BAY*ONLINE ZA",
+     "priorRelationship": false,
+     "mandate": null,
+     "customerDenies": true,
+     "reason": "No history with the counterparty, no mandate, amount far above the customer's normal spend on that channel, and the customer denies it.",
+     "valueComparedWithPriorMaximum": {
+      "disputedAmount": 7200,
+      "priorMaximum": 1680.25,
+      "currency": "ZAR",
+      "exceedsPriorMaximum": true,
+      "basis": "largest card debit in the 12-month statement"
+     }
+    },
+    {
+     "transactionRef": "EFT-50502-02",
+     "merchant": "M KHOZA SAVINGS",
+     "descriptor": "SAVINGS",
+     "priorRelationship": false,
+     "mandate": null,
+     "customerDenies": true,
+     "reason": "Beneficiary created minutes before the payment from an unknown device, never paid before, name mimics the customer's own, and the customer denies it.",
+     "valueComparedWithPriorMaximum": {
+      "disputedAmount": 52000,
+      "priorMaximum": 1950.0,
+      "currency": "ZAR",
+      "exceedsPriorMaximum": true,
+      "basis": "largest EFT debit in the 12-month statement"
+     }
+    }
+   ],
+   "baseline": {
+    "statementRows": 145,
+    "windowStart": "2025-11-07",
+    "windowEnd": "2026-11-06",
+    "largestCardPurchase": 1680.25,
+    "largestEftDebit": 1950.0,
+    "largestOnlinePurchase": 0,
+    "activeMandates": 6,
+    "usualChannels": [
+     "Card POS"
+    ],
+    "priorFraudDisputes12m": 0
+   },
+   "items": [
+    {
+     "transactionRef": "AUTH-50502-01",
+     "amount": 7200,
+     "currency": "ZAR",
+     "merchant": "GADGET BAY ONLINE",
+     "descriptor": "GADGET*BAY*ONLINE ZA",
+     "result": "not-recognised",
+     "recognised": false,
+     "reason": "No history with the counterparty, no mandate, amount far above the customer's normal spend on that channel, and the customer denies it.",
+     "checks": [
+      {
+       "check": "counterparty in 12-month statement",
+       "result": "never seen",
+       "ok": true
+      },
+      {
+       "check": "recurring mandate with this counterparty",
+       "result": "none",
+       "ok": true
+      },
+      {
+       "check": "amount against largest prior debit on the same channel",
+       "result": "ZAR 7,200 vs ZAR 1,680.25",
+       "ok": true
+      },
+      {
+       "check": "channel against the customer's pattern",
+       "result": "E-commerce CNP · customer's card channels: Card POS · online card purchases in 12 months: 0",
+       "ok": true
+      },
+      {
+       "check": "customer statement on the call",
+       "result": "No",
+       "ok": true
+      }
+     ],
+     "evidence": [
+      {
+       "sourceTable": "card_authorisations",
+       "recordId": "AUTH-50502-01",
+       "fact": "GADGET*BAY*ONLINE ZA · E-commerce CNP"
+      },
+      {
+       "sourceTable": "statement_history_12m",
+       "recordId": "TOKEN-PQR-CF-50502-8307",
+       "fact": "145 rows, 0 with GADGET BAY ONLINE, largest card purchase ZAR 1,680.25"
+      },
+      {
+       "sourceTable": "contact_notes",
+       "recordId": "CALL-50502-20261110",
+       "fact": "customer statement: No"
+      }
+     ]
+    },
+    {
+     "transactionRef": "EFT-50502-02",
+     "amount": 52000,
+     "currency": "ZAR",
+     "merchant": "M KHOZA SAVINGS",
+     "descriptor": "SAVINGS",
+     "result": "not-recognised",
+     "recognised": false,
+     "reason": "Beneficiary created minutes before the payment from an unknown device, never paid before, name mimics the customer's own, and the customer denies it.",
+     "checks": [
+      {
+       "check": "counterparty in 12-month statement",
+       "result": "never seen",
+       "ok": true
+      },
+      {
+       "check": "recurring mandate with this counterparty",
+       "result": "none",
+       "ok": true
+      },
+      {
+       "check": "amount against largest prior debit on the same channel",
+       "result": "ZAR 52,000 vs ZAR 1,950",
+       "ok": true
+      },
+      {
+       "check": "channel against the customer's pattern",
+       "result": "EFT push · customer's card channels: Card POS · online card purchases in 12 months: 0",
+       "ok": true
+      },
+      {
+       "check": "customer statement on the call",
+       "result": "No",
+       "ok": true
+      },
+      {
+       "check": "beneficiary age",
+       "result": "added 2026-11-06T10:21:00+02:00 from DEV-UNK-5C01 (New / unknown)",
+       "ok": true
+      }
+     ],
+     "evidence": [
+      {
+       "sourceTable": "non_card_payments",
+       "recordId": "EFT-50502-02",
+       "fact": "SAVINGS · EFT push"
+      },
+      {
+       "sourceTable": "statement_history_12m",
+       "recordId": "TOKEN-PQR-CF-50502-8307",
+       "fact": "145 rows, 0 with M KHOZA SAVINGS, largest card purchase ZAR 1,680.25"
+      },
+      {
+       "sourceTable": "contact_notes",
+       "recordId": "CALL-50502-20261110",
+       "fact": "customer statement: No"
+      },
+      {
+       "sourceTable": "profile_events",
+       "recordId": "PE-023",
+       "fact": "beneficiary BEN-50502-NEW created 10:21 on DEV-UNK-5C01"
+      }
+     ]
+    }
+   ],
+   "recognisedCount": 0,
+   "notRecognisedCount": 2,
+   "earlyExit": false,
+   "earlyExitReason": null,
+   "completenessScore": "high"
+  },
+  "output_text": "Recognition Check compared each disputed item with 145 statement rows (2025-11-07 to 2026-11-06), 6 active mandates and the merchant descriptors: 0 recognised, 2 not recognised, result no-match, early exit false. Every disputed item is outside the customer's own pattern and denied on the call; nothing is the customer's own spend.",
+  "citations": [
+   {
+    "claim": "No history with the counterparty, no mandate, amount far above the customer's normal spend on that channel, and the customer denies it.",
+    "source": "card_authorisations",
+    "location": "AUTH-50502-01"
+   },
+   {
+    "claim": "No history with the counterparty, no mandate, amount far above the customer's normal spend on that channel, and the customer denies it.",
+    "source": "statement_history_12m",
+    "location": "TOKEN-PQR-CF-50502-8307"
+   },
+   {
+    "claim": "No history with the counterparty, no mandate, amount far above the customer's normal spend on that channel, and the customer denies it.",
+    "source": "contact_notes",
+    "location": "CALL-50502-20261110"
+   },
+   {
+    "claim": "Beneficiary created minutes before the payment from an unknown device, never paid before, name mimics the customer's own, and the customer denies it.",
+    "source": "non_card_payments",
+    "location": "EFT-50502-02"
+   },
+   {
+    "claim": "Beneficiary created minutes before the payment from an unknown device, never paid before, name mimics the customer's own, and the customer denies it.",
+    "source": "statement_history_12m",
+    "location": "TOKEN-PQR-CF-50502-8307"
+   },
+   {
+    "claim": "Beneficiary created minutes before the payment from an unknown device, never paid before, name mimics the customer's own, and the customer denies it.",
+    "source": "contact_notes",
+    "location": "CALL-50502-20261110"
+   },
+   {
+    "claim": "Beneficiary created minutes before the payment from an unknown device, never paid before, name mimics the customer's own, and the customer denies it.",
+    "source": "profile_events",
+    "location": "PE-023"
+   }
+  ],
+  "model": "mock (rules over the bundle)",
+  "seconds": 5
+ },
+ {
+  "persona_id": "ZA-BF-05",
+  "case_reference": "CASE-PQR-50502",
+  "stage": 2,
+  "screen_key": "gate-2-confirm-fraud-assessment",
+  "agent_key": "fraud-assessment",
+  "attempt": 1,
+  "status": "succeeded",
+  "output": {
+   "agent": "fraud-assessment",
+   "status": "completed",
+   "caseRef": "CASE-PQR-50502",
+   "regionCode": "AFR-SA",
+   "customerRef": "PQR-CF-50502",
+   "applicability": "applicable",
+   "recommendation": {
+    "action": "confirm-fraud-classification-and-full-profile-containment",
+    "reason": "The SIM change at 09:20 preceded the clear check at 09:40:05 and the password reset at 09:40:40; the sequence proves a SIM-swap account takeover across card and EFT rails, with a vulnerable customer, so full profile containment and urgent recall follow."
+   },
+   "materialGaps": [],
+   "humanGate": {
+    "gateId": "gate-2-confirm-fraud-assessment",
+    "status": "awaiting-review",
+    "required": true,
+    "requiredRole": "case-handler"
+   },
+   "classification": {
+    "fraudType": "sim-swap-account-takeover",
+    "channel": "mixed: e-commerce-card-not-present and eft-push-from-online-banking",
+    "method": "SIM swap with a forged ID, then OTP-based password reset and new-device login"
+   },
+   "compromiseExtent": {
+    "label": "mobile number, profile credentials, device, beneficiaries and card",
+    "plainEnglish": "The registered mobile number, the online-banking password, the device list (new device DEV-UNK-5C01) and the beneficiary list are all compromised, and the card was used card-not-present. Nothing the customer controls can be trusted until the number is recovered and the profile is rebuilt.",
+    "basis": "mno_feed_log and profile events PE-019 to PE-024; event summary shows 3 unknown-device events, 1 password reset and 1 new beneficiary."
+   },
+   "containment": {
+    "tier": "card-profile-and-payments",
+    "recommendedActions": [
+     {
+      "action": "card-block",
+      "status": "already-completed"
+     },
+     {
+      "action": "card-reissue",
+      "status": "already-completed"
+     },
+     {
+      "action": "lock-digital-profile-and-revoke-all-sessions",
+      "status": "recommended"
+     },
+     {
+      "action": "de-register-device-DEV-UNK-5C01",
+      "status": "recommended"
+     },
+     {
+      "action": "remove-beneficiary-BEN-50502-NEW",
+      "status": "recommended"
+     },
+     {
+      "action": "suspend-otp-to-registered-mobile-until-msisdn-recovered-with-operator",
+      "status": "recommended"
+     },
+     {
+      "action": "vulnerable-customer-handling-and-named-contact-route",
+      "status": "recommended"
+     }
+    ]
+   },
+   "containmentTier": "card-profile-and-payments",
+   "bankControlAssessment": "The SIM-swap check did run before the password reset (09:40:05) and returned clear, but the operator published the change 87 minutes after execution, so the control depended on third-party data that was stale. Allowing a password reset from a new, unknown device with only an SMS OTP, 20 minutes after a SIM change the bank could not yet see, is the control gap to record; the new-beneficiary and EFT limits also did not challenge a ZAR 52,000 first payment to a new payee.",
+   "criminalReportIndicator": {
+    "indicated": true,
+    "reason": "Forged identity document at the operator, a mule account mimicking the customer's name and a SAFPS-listed beneficiary are indicators of organised crime."
+   },
+   "keyEvents": [
+    {
+     "at": "2026-11-06T09:20:00+02:00",
+     "sourceTable": "mno_feed_log",
+     "recordId": "mno_feed_log-1",
+     "lane": "Telco",
+     "title": "SIM change executed at 09:20 (retail store counter, South African ID (later found forged))",
+     "reason": "The takeover of the registered number; everything that follows rides on the OTPs now reaching the fraudster."
+    },
+    {
+     "at": "2026-11-06T09:40:05+02:00",
+     "sourceTable": "profile_events",
+     "recordId": "PE-019",
+     "lane": "Profile",
+     "title": "Bank SIM-swap check at 09:40:05: Clear",
+     "reason": "The control ran but the operator feed did not yet contain the swap (published 10:47, 87 minutes late)."
+    },
+    {
+     "at": "2026-11-06T09:40:40+02:00",
+     "sourceTable": "profile_events",
+     "recordId": "PE-020",
+     "lane": "Profile",
+     "title": "Password reset 35 seconds after the clear check, 20 minutes after the SIM change, from DEV-UNK-5C01 (new / unknown)",
+     "reason": "The key pair: the swap preceded the reset, the OTP went to the swapped SIM, and the customer says he did not reset anything."
+    },
+    {
+     "at": "2026-11-06T09:40:40+02:00",
+     "sourceTable": "otp_delivery_log",
+     "recordId": "OTP-50502-01",
+     "lane": "Auth",
+     "title": "OTP delivered to the swapped SIM (+27 ** *** 8307) and verified from ZA",
+     "reason": "The OTP control was satisfied by the fraudster's SIM: the bank's SIM-swap check had returned clear, so the reset was not challenged; liability for the reset sits with the stale feed, not the customer."
+    },
+    {
+     "at": "2026-11-06T09:40:40+02:00",
+     "sourceTable": "device_ip_log",
+     "recordId": "DIP-50502-01",
+     "lane": "Device",
+     "title": "Password reset from an unknown device DEV-UNK-5C01 in Johannesburg",
+     "reason": "A new device in a different city from the customer's own (Germiston), minutes after a SIM change the bank could not yet see: the reset should have been held, which bears on the bank's share of the loss."
+    },
+    {
+     "at": "2026-11-06T09:41:00+02:00",
+     "sourceTable": "profile_events",
+     "recordId": "PE-021",
+     "lane": "Profile",
+     "title": "Login from DEV-UNK-5C01 with the new password and OTP",
+     "reason": "Account takeover complete; the device is unknown and in a different city."
+    },
+    {
+     "at": "2026-11-06T10:18:00+02:00",
+     "sourceTable": "card_authorisations",
+     "recordId": "AUTH-50502-01",
+     "lane": "Payment",
+     "title": "Card payment AUTH-50502-01 ZAR 7,200 at GADGET BAY ONLINE (ECI 07, keyed)",
+     "reason": "Card data used card-not-present from the same session window."
+    },
+    {
+     "at": "2026-11-06T10:21:00+02:00",
+     "sourceTable": "profile_events",
+     "recordId": "PE-023",
+     "lane": "Profile",
+     "title": "Beneficiary BEN-50502-NEW added from DEV-UNK-5C01 with OTP",
+     "reason": "The mule account was set up with a name mimicking the customer's own."
+    },
+    {
+     "at": "2026-11-06T10:26:00+02:00",
+     "sourceTable": "non_card_payments",
+     "recordId": "EFT-50502-02",
+     "lane": "Payment",
+     "title": "EFT EFT-50502-02 ZAR 52,000 to M KHOZA SAVINGS at Counterparty Bank A",
+     "reason": "The main loss; 5 minutes after the beneficiary was created."
+    },
+    {
+     "at": "2026-11-06T10:47:00+02:00",
+     "sourceTable": "mno_feed_log",
+     "recordId": "mno_feed_log-1",
+     "lane": "Telco",
+     "title": "Operator feed publishes the SIM change at 10:47",
+     "reason": "Had the feed been current at 09:40 the reset would have been challenged."
+    },
+    {
+     "at": "2026-11-06T11:05:00+02:00",
+     "sourceTable": "profile_events",
+     "recordId": "PE-025",
+     "lane": "Profile",
+     "title": "Alerts reach the customer's handset over a neighbour's WiFi",
+     "reason": "The customer first learns of the payments here; the SMS alerts went to the swapped SIM."
+    }
+   ],
+   "customerAccount": {
+    "consistent": true,
+    "basis": "The customer's statements on the call match the payment and profile records at every point checked."
+   },
+   "vulnerability": {
+    "flagged": true,
+    "indicators": [
+     "Heart condition",
+     "Distress",
+     "Lives alone",
+     "Age 71"
+    ],
+    "handling": "Named handler, callbacks on the verified alternative route, plain-language updates, no reliance on the registered mobile."
+   }
+  },
+  "output_text": "Fraud Assessment classified the case as sim-swap-account-takeover on the mixed: e-commerce-card-not-present and eft-push-from-online-banking channel; compromise extent: mobile number, profile credentials, device, beneficiaries and card. 11 key events prove the method. Containment tier card-profile-and-payments; 5 further actions recommended. Criminal report indicator: yes. The SIM-swap check did run before the password reset (09:40:05) and returned clear, but the operator published the change 87 minutes after execution, so the control depended on third-party data that was stale. Allowing a password reset from a new, unknown device with only an SMS OTP, 20 minutes after a SIM change the bank could not yet see, is the control gap to record; the new-beneficiary and EFT limits also did not challenge a ZAR 52,000 first payment to a new payee.",
+  "citations": [
+   {
+    "claim": "SIM change executed at 09:20 (retail store counter, South African ID (later found forged))",
+    "source": "mno_feed_log",
+    "location": "mno_feed_log-1"
+   },
+   {
+    "claim": "Bank SIM-swap check at 09:40:05: Clear",
+    "source": "profile_events",
+    "location": "PE-019"
+   },
+   {
+    "claim": "Password reset 35 seconds after the clear check, 20 minutes after the SIM change, from DEV-UNK-5C01 (new / unknown)",
+    "source": "profile_events",
+    "location": "PE-020"
+   },
+   {
+    "claim": "OTP delivered to the swapped SIM (+27 ** *** 8307) and verified from ZA",
+    "source": "otp_delivery_log",
+    "location": "OTP-50502-01"
+   },
+   {
+    "claim": "Password reset from an unknown device DEV-UNK-5C01 in Johannesburg",
+    "source": "device_ip_log",
+    "location": "DIP-50502-01"
+   },
+   {
+    "claim": "Login from DEV-UNK-5C01 with the new password and OTP",
+    "source": "profile_events",
+    "location": "PE-021"
+   },
+   {
+    "claim": "Card payment AUTH-50502-01 ZAR 7,200 at GADGET BAY ONLINE (ECI 07, keyed)",
+    "source": "card_authorisations",
+    "location": "AUTH-50502-01"
+   },
+   {
+    "claim": "Beneficiary BEN-50502-NEW added from DEV-UNK-5C01 with OTP",
+    "source": "profile_events",
+    "location": "PE-023"
+   },
+   {
+    "claim": "EFT EFT-50502-02 ZAR 52,000 to M KHOZA SAVINGS at Counterparty Bank A",
+    "source": "non_card_payments",
+    "location": "EFT-50502-02"
+   },
+   {
+    "claim": "Operator feed publishes the SIM change at 10:47",
+    "source": "mno_feed_log",
+    "location": "mno_feed_log-1"
+   },
+   {
+    "claim": "Alerts reach the customer's handset over a neighbour's WiFi",
+    "source": "profile_events",
+    "location": "PE-025"
+   }
+  ],
+  "model": "mock (rules over the bundle)",
+  "seconds": 7
+ },
+ {
+  "persona_id": "ZA-BF-05",
+  "case_reference": "CASE-PQR-50502",
+  "stage": 3,
+  "screen_key": "gate-3-confirm-recovery-routes",
+  "agent_key": "transaction-classification",
+  "attempt": 1,
+  "status": "succeeded",
+  "output": {
+   "agent": "transaction-classification",
+   "status": "completed",
+   "caseRef": "CASE-PQR-50502",
+   "regionCode": "AFR-SA",
+   "customerRef": "PQR-CF-50502",
+   "applicability": "applicable",
+   "recommendation": {
+    "action": "confirm-mixed-routes-chargeback-and-recall",
+    "reason": "The card item has a Visa 10.4 route (ECI 07, filing by 2027-03-06); the EFT has no scheme route and needs an interbank recall to M KHOZA SAVINGS before 2026-11-09T10:26."
+   },
+   "materialGaps": [],
+   "humanGate": {
+    "gateId": "gate-3-confirm-recovery-routes",
+    "status": "awaiting-review",
+    "required": true,
+    "requiredRole": "case-handler"
+   },
+   "rail": "EFT push + Visa card scheme",
+   "condition": "Visa 10.4",
+   "summary": {
+    "schemeCondition": "Visa 10.4",
+    "route": "mixed",
+    "recoverableCount": 1,
+    "itemCount": 2,
+    "recoverableTotal": 7200
+   },
+   "items": [
+    {
+     "transactionRef": "AUTH-50502-01",
+     "merchant": "GADGET BAY ONLINE",
+     "amount": 7200,
+     "currency": "ZAR",
+     "rail": "Visa card scheme",
+     "processingDate": "2026-11-06",
+     "eciPresented": "07",
+     "threeDSStatus": "Not attempted",
+     "cavvPresent": false,
+     "entryMode": "Keyed (card-not-present)",
+     "arn": "74829550502000331144551",
+     "plainEnglish": "This was a Visa online card payment with no 3-D Secure authentication. There is a scheme fraud route against the merchant's acquirer, so the item is recoverable under Visa 10.4 if filed in time.",
+     "recoverability": {
+      "route": "recoverable",
+      "schemeCondition": "Visa 10.4",
+      "filingDeadline": "2027-03-06",
+      "basis": "processing date plus 120 days"
+     }
+    },
+    {
+     "transactionRef": "EFT-50502-02",
+     "merchant": "M KHOZA SAVINGS",
+     "amount": 52000,
+     "currency": "ZAR",
+     "rail": "EFT push",
+     "processingDate": "2026-11-06",
+     "eciPresented": "n/a",
+     "threeDSStatus": "n/a (EFT)",
+     "cavvPresent": false,
+     "entryMode": "Online banking - unrecognised device DEV-UNK-5C01",
+     "arn": null,
+     "plainEnglish": "This is an EFT push to M KHOZA SAVINGS at Counterparty Bank A, authenticated by otp to registered mobile. There is no card-scheme dispute; recovery is an interbank recall request to the beneficiary bank, which works only while the funds are still there.",
+     "recoverability": {
+      "route": "recall",
+      "schemeCondition": null,
+      "filingDeadline": null,
+      "recallWindowClosesAt": "2026-11-09T10:26:00+02:00",
+      "basis": "interbank recall; 72 hours from the payment is the practical window"
+     }
+    }
+   ]
+  },
+  "output_text": "Transaction Classification reviewed 2 item(s) on EFT push + Visa card scheme: 1 with a Visa 10.4 route (ZAR 7,200), overall route mixed. AUTH-50502-01: ECI 07, 3DS Not attempted, CAVV absent, route recoverable, file by 2027-03-06. EFT-50502-02: ECI n/a, 3DS n/a (EFT), CAVV absent, route recall.",
+  "citations": [
+   {
+    "claim": "AUTH-50502-01 ECI 07, CAVV absent: recoverable",
+    "source": "card_authorisations",
+    "location": "AUTH-50502-01"
+   },
+   {
+    "claim": "EFT-50502-02 ECI n/a, CAVV absent: recall",
+    "source": "non_card_payments",
+    "location": "EFT-50502-02"
+   }
+  ],
+  "model": "mock (rules over the bundle)",
+  "seconds": 4
+ },
+ {
+  "persona_id": "ZA-BF-05",
+  "case_reference": "CASE-PQR-50502",
+  "stage": 3,
+  "screen_key": "gate-3-confirm-recovery-routes",
+  "agent_key": "funds-trace",
+  "attempt": 1,
+  "status": "succeeded",
+  "output": {
+   "agent": "funds-trace",
+   "status": "completed",
+   "caseRef": "CASE-PQR-50502",
+   "regionCode": "AFR-SA",
+   "customerRef": "PQR-CF-50502",
+   "applicability": "applicable",
+   "recommendation": {
+    "action": "recall-the-eft-and-file-the-card-chargeback",
+    "reason": "ZAR 52,000 of the EFT is still held at Counterparty Bank A on a SAFPS-listed account; the card item has a Visa 10.4 route. Both routes are open and the recall is the time-critical one."
+   },
+   "materialGaps": [],
+   "humanGate": {
+    "gateId": "gate-3-confirm-recovery-routes",
+    "status": "awaiting-review",
+    "required": true,
+    "requiredRole": "case-handler"
+   },
+   "recoveryPosition": {
+    "potentiallyRecoverable": 59200,
+    "currency": "ZAR",
+    "disputedTotal": 59200,
+    "heldOrRestrictable": 52000,
+    "viaChargeback": 7200,
+    "viaRecall": 52000,
+    "viaCaspHold": 0,
+    "confirmedGone": null,
+    "unknown": 0
+   },
+   "items": [
+    {
+     "transactionRef": "AUTH-50502-01",
+     "arn": "74829550502000331144551",
+     "amount": 7200,
+     "currency": "ZAR",
+     "movementPath": [
+      "PQR Bank Ltd issuer account",
+      "Visa card scheme",
+      "acquirer not identified",
+      "GADGET BAY ONLINE"
+     ],
+     "hopId": "H-1"
+    },
+    {
+     "transactionRef": "EFT-50502-02",
+     "arn": null,
+     "amount": 52000,
+     "currency": "ZAR",
+     "movementPath": [
+      "PQR Bank Ltd cheque account",
+      "EFT push",
+      "Counterparty Bank A CPB-A-****6203",
+      "M KHOZA SAVINGS"
+     ],
+     "hopId": "H-2"
+    }
+   ],
+   "counterparties": [
+    {
+     "name": "M KHOZA SAVINGS",
+     "type": "mule",
+     "institution": "Counterparty Bank A",
+     "accountRef": "CPB-A-****6203",
+     "safpsListing": true
+    },
+    {
+     "name": "GADGET BAY ONLINE",
+     "type": "merchant",
+     "institution": "acquirer not identified",
+     "accountRef": null,
+     "safpsListing": false
+    }
+   ],
+   "timeCriticalityRanking": [
+    {
+     "counterpartyRef": "H-2",
+     "rank": 1,
+     "counterparty": "M KHOZA SAVINGS",
+     "reason": "ZAR 52,000 still held at Counterparty Bank A; recall window closes 2026-11-09T10:26 (72 hours after the first disputed payment)."
+    },
+    {
+     "counterpartyRef": "H-1",
+     "rank": 2,
+     "counterparty": "GADGET BAY ONLINE",
+     "reason": "Visa 10.4 filing window closes 2027-03-06; no shorter operational window is evidenced."
+    }
+   ],
+   "hops": [
+    {
+     "hopId": "H-1",
+     "fromNode": "N-CUST",
+     "toNode": "N-M1",
+     "toType": "merchant",
+     "amount": 7200,
+     "currency": "ZAR",
+     "at": "2026-11-06T10:18:00+02:00",
+     "authRefs": [
+      "AUTH-50502-01"
+     ],
+     "institution": "acquirer not identified",
+     "accountRef": null,
+     "knownSoFar": true,
+     "heldAtTrace": null,
+     "recommendedAction": "chargeback",
+     "windowClosesAt": "2027-03-06",
+     "sourceTable": "card_authorisations",
+     "recordId": "AUTH-50502-01",
+     "observations": [],
+     "databaseHits": [],
+     "basis": "ARN present; scheme route"
+    },
+    {
+     "hopId": "H-2",
+     "fromNode": "N-CUST",
+     "toNode": "N-EFT-50502-02",
+     "toType": "mule",
+     "amount": 52000,
+     "currency": "ZAR",
+     "at": "2026-11-06T10:26:00+02:00",
+     "authRefs": [
+      "EFT-50502-02"
+     ],
+     "institution": "Counterparty Bank A",
+     "accountRef": "CPB-A-****6203",
+     "knownSoFar": true,
+     "heldAtTrace": 52000,
+     "recommendedAction": "recall",
+     "windowClosesAt": "2026-11-09T10:26:00+02:00",
+     "sourceTable": "counterparty_chain",
+     "recordId": "EFT-50502-02",
+     "observations": [
+      "Account opened 2026-10-30",
+      "Beneficiary name mimics the customer's own name"
+     ],
+     "databaseHits": [
+      {
+       "database": "SAFPS",
+       "result": "Listing match"
+      }
+     ],
+     "basis": "counterparty chain states amount received and amount still held; as of 2026-11-06T11:52:00+02:00"
+    }
+   ],
+   "nodes": [
+    {
+     "id": "N-CUST",
+     "label": "Mandla Khoza · Platinum cheque account ACCT-50502-CHK",
+     "type": "customer",
+     "institution": "PQR Bank Ltd"
+    },
+    {
+     "id": "N-EFT-50502-02",
+     "label": "M KHOZA SAVINGS · Counterparty Bank A CPB-A-****6203",
+     "type": "mule",
+     "institution": "Counterparty Bank A"
+    },
+    {
+     "id": "N-M1",
+     "label": "GADGET BAY ONLINE · acquirer not identified",
+     "type": "merchant",
+     "institution": "acquirer not identified"
+    }
+   ],
+   "schemeReports": [
+    {
+     "reportRef": "VFR-PQR-50502",
+     "reportedAt": "2026-11-06T13:10:00+02:00",
+     "authRefs": [
+      "AUTH-50502-01"
+     ],
+     "status": "Filed"
+    }
+   ]
+  },
+  "output_text": "Funds Trace mapped 2 hop(s) across 2 counterparties: potentially recoverable ZAR 59,200 of ZAR 59,200 (chargeback ZAR 7,200, recall ZAR 52,000, CASP hold ZAR 0). H-1: ZAR 7,200 to acquirer not identified (merchant), chargeback by 2027-03-06. H-2: ZAR 52,000 to Counterparty Bank A (mule), recall by 2026-11-09T10:26. ZAR 52,000 of the EFT is still held at Counterparty Bank A on a SAFPS-listed account; the card item has a Visa 10.4 route. Both routes are open and the recall is the time-critical one.",
+  "citations": [
+   {
+    "claim": "H-1 ZAR 7,200 to acquirer not identified, chargeback",
+    "source": "card_authorisations",
+    "location": "AUTH-50502-01"
+   },
+   {
+    "claim": "H-2 ZAR 52,000 to Counterparty Bank A, recall",
+    "source": "counterparty_chain",
+    "location": "EFT-50502-02"
+   }
+  ],
+  "model": "mock (rules over the bundle)",
+  "seconds": 6
+ },
+ {
+  "persona_id": "ZA-BF-05",
+  "case_reference": "CASE-PQR-50502",
+  "stage": 4,
+  "screen_key": "gate-4-customer-position",
+  "agent_key": "shadow-credit",
+  "attempt": 1,
+  "status": "succeeded",
+  "output": {
+   "agent": "shadow-credit",
+   "status": "completed",
+   "caseRef": "CASE-PQR-50502",
+   "regionCode": "AFR-SA",
+   "customerRef": "PQR-CF-50502",
+   "applicability": "applicable",
+   "recommendation": {
+    "decision": "Approve Provisional Refund",
+    "refundAmount": 59200,
+    "currency": "ZAR",
+    "action": "approve-provisional-refund",
+    "reason": "Provisional refund of the full disputed total ZAR 59,200 is recommended. The customer did nothing: the SIM was swapped at an operator store with a forged ID and the bank's own check returned clear. There is no disclosure, no action and no warning ignored."
+   },
+   "materialGaps": [],
+   "humanGate": {
+    "gateId": "gate-4-customer-position",
+    "status": "awaiting-review",
+    "required": true,
+    "requiredRole": "senior-case-handler"
+   },
+   "eligibilityAssessment": {
+    "eligible": true,
+    "grossNegligenceExclusionEngaged": false,
+    "grossNegligenceReason": "The customer did nothing: the SIM was swapped at an operator store with a forged ID and the bank's own check returned clear. There is no disclosure, no action and no warning ignored.",
+    "reportedPromptly": true,
+    "reportedPromptlyBasis": "Reported 11:30 on 2026-11-06; first disputed payment 10:18 on 2026-11-06."
+   },
+   "counterArgument": {
+    "position": "The password reset, the beneficiary and the EFT were all authenticated with OTPs to the registered mobile, and the beneficiary carries the customer's own surname.",
+    "response": "The OTPs went to a swapped SIM the bank could not yet see in the operator feed; the beneficiary name mimicking the customer is a feature of the fraud, not of the customer's conduct. The customer is 71, lives alone, disclosed a heart condition and distress, and asked for urgent action; vulnerability provisions apply and the refund should not wait for recovery."
+   },
+   "valueAndAuthority": {
+    "policyBand": 2,
+    "approvalRole": "fraud-manager",
+    "handlerLimit": 25000,
+    "currency": "ZAR",
+    "basis": "Disputed total ZAR 59,200 exceeds the handler limit of ZAR 25,000."
+   },
+   "exclusions": [],
+   "refundItems": [
+    {
+     "transactionRef": "AUTH-50502-01",
+     "amount": 7200,
+     "currency": "ZAR"
+    },
+    {
+     "transactionRef": "EFT-50502-02",
+     "amount": 52000,
+     "currency": "ZAR"
+    }
+   ],
+   "vulnerabilityProvision": {
+    "applies": true,
+    "indicators": [
+     "Heart condition",
+     "Distress",
+     "Lives alone",
+     "Age 71"
+    ],
+    "handling": "Refund first, recover later; named handler; no reliance on the registered mobile; plain-language written confirmation."
+   }
+  },
+  "output_text": "Shadow Credit recommends approve provisional refund of ZAR 59,200: eligible, gross negligence exclusion not engaged, reported promptly. Policy band 2, approval role fraud-manager (Disputed total ZAR 59,200 exceeds the handler limit of ZAR 25,000.). Counter-argument considered: The password reset, the beneficiary and the EFT were all authenticated with OTPs to the registered mobile, and the beneficiary carries the customer's own surname. Vulnerability provision applies.",
+  "citations": [
+   {
+    "claim": "refund item AUTH-50502-01 ZAR 7,200",
+    "source": "cases",
+    "location": "CASE-PQR-50502"
+   },
+   {
+    "claim": "refund item EFT-50502-02 ZAR 52,000",
+    "source": "cases",
+    "location": "CASE-PQR-50502"
+   }
+  ],
+  "model": "mock (rules over the bundle)",
+  "seconds": 5
+ },
+ {
+  "persona_id": "ZA-BF-05",
+  "case_reference": "CASE-PQR-50502",
+  "stage": 5,
+  "screen_key": "gate-5-send-recovery-actions",
+  "agent_key": "chargeback-preparation",
+  "attempt": 1,
+  "status": "succeeded",
+  "output": {
+   "agent": "chargeback-preparation",
+   "status": "completed",
+   "caseRef": "CASE-PQR-50502",
+   "regionCode": "AFR-SA",
+   "customerRef": "PQR-CF-50502",
+   "applicability": "applicable",
+   "recommendation": {
+    "action": "approve-and-submit-1-chargeback-and-1-merchant-acquirer-notification",
+    "reason": "1 recoverable Visa 10.4 card-not-present item totalling ZAR 7,200 has complete preparation packs; filing deadline 2027-03-06 (119 days). The EFT is not a chargeback item and is handled by the recall."
+   },
+   "materialGaps": [],
+   "humanGate": {
+    "gateId": "gate-5-send-recovery-actions",
+    "status": "awaiting-review",
+    "required": true,
+    "requiredRole": "case-handler"
+   },
+   "summary": {
+    "chargebackCount": 1,
+    "chargebackTotal": {
+     "amount": 7200,
+     "currency": "ZAR"
+    }
+   },
+   "chargebacks": [
+    {
+     "chargebackRef": "CB-50502-01",
+     "transactionRef": "AUTH-50502-01",
+     "merchant": "GADGET BAY ONLINE",
+     "descriptor": "GADGET*BAY*ONLINE ZA",
+     "amount": 7200,
+     "currency": "ZAR",
+     "arn": "74829550502000331144551",
+     "scheme": "Visa",
+     "condition": "10.4",
+     "conditionName": "Other Fraud: Card-Absent Environment",
+     "packStatus": "prepared-not-submitted",
+     "processingDate": "2026-11-06",
+     "filingDeadline": "2027-03-06",
+     "daysRemainingAtPreparation": 119,
+     "evidencePack": [
+      "Authorisation record AUTH-50502-01 (ARN 74829550502000331144551, ECI 07, 3DS Not attempted)",
+      "Contact note CALL-50502-20261110 with the customer's denial",
+      "Cardholder statement that the transaction was not authorised",
+      "Card block confirmation 2026-11-06T11:38:00+02:00",
+      "12-month statement showing no prior relationship with GADGET BAY ONLINE",
+      "Fraud Assessment classification (stage 2)",
+      "Visa fraud report VFR-PQR-50502 filed 2026-11-06T13:10:00+02:00"
+     ],
+     "hopId": "H-1"
+    }
+   ]
+  },
+  "output_text": "Chargeback Preparation drafted 1 Visa 10.4 pack(s) totalling ZAR 7,200: CB-50502-01 GADGET BAY ONLINE ZAR 7,200, file by 2027-03-06 (119 days), 7 evidence items. Packs are prepared, not submitted.",
+  "citations": [
+   {
+    "claim": "CB-50502-01 ZAR 7,200 file by 2027-03-06",
+    "source": "card_authorisations",
+    "location": "AUTH-50502-01"
+   }
+  ],
+  "model": "mock (rules over the bundle)",
+  "seconds": 5
+ },
+ {
+  "persona_id": "ZA-BF-05",
+  "case_reference": "CASE-PQR-50502",
+  "stage": 5,
+  "screen_key": "gate-5-send-recovery-actions",
+  "agent_key": "recall-and-repatriation",
+  "attempt": 1,
+  "status": "succeeded",
+  "output": {
+   "agent": "recall-and-repatriation",
+   "status": "completed",
+   "caseRef": "CASE-PQR-50502",
+   "regionCode": "AFR-SA",
+   "customerRef": "PQR-CF-50502",
+   "applicability": "applicable",
+   "recommendation": {
+    "action": "send-the-eft-recall-request-now",
+    "reason": "ZAR 52,000 is still held at Counterparty Bank A on a SAFPS-listed account opened a week before the payment; the recall request is drafted and the window closes 2026-11-09T10:26."
+   },
+   "materialGaps": [],
+   "humanGate": {
+    "gateId": "gate-5-send-recovery-actions",
+    "status": "awaiting-review",
+    "required": true,
+    "requiredRole": "case-handler"
+   },
+   "recoveryPosition": {
+    "potentiallyRecoverable": 52000,
+    "currency": "ZAR"
+   },
+   "routeOwner": "recall-and-repatriation",
+   "recallItems": [
+    {
+     "transactionRef": "EFT-50502-02",
+     "hopId": "H-2",
+     "status": "draft recall request to Counterparty Bank A; ZAR 52,000 held at trace; window closes 2026-11-09T10:26"
+    }
+   ],
+   "caspHoldRequests": [],
+   "counterpartyBankRequests": [
+    {
+     "bank": "Counterparty Bank A",
+     "amount": 52000,
+     "currency": "ZAR",
+     "status": "draft",
+     "hopId": "H-2",
+     "accountRef": "CPB-A-****6203"
+    }
+   ],
+   "blockingActionsOnFNB": [],
+   "requests": [
+    {
+     "hopId": "H-2",
+     "action": "recall",
+     "counterparty": "Counterparty Bank A",
+     "counterpartyType": "bank",
+     "channel": "email",
+     "status": "draft",
+     "amount": 52000,
+     "currency": "ZAR",
+     "windowClosesAt": "2026-11-09T10:26:00+02:00",
+     "replyRef": null,
+     "subject": "Recall request CASE-PQR-50502 · ZAR 52,000 · EFT-50502-02",
+     "body": "To the recalls desk, Counterparty Bank A. PQR Bank Ltd reports unauthorised payments of ZAR 52,000 (EFT-50502-02) credited to M KHOZA SAVINGS, account CPB-A-****6203, on 2026-11-06. Our tracing shows ZAR 52,000 still on the account. Please place a hold on the balance, confirm the amount held and return the funds to our settlement account under the interbank recall procedure; our customer will sign an indemnity. The account has a SAFPS listing match. Reference CASE-PQR-50502."
+    }
+   ],
+   "replies": [],
+   "sendingRule": "Requests stay in draft until a person sends them from the money-trail screen; only confirmed replies from verified senders change a hop."
+  },
+  "output_text": "Recall and Repatriation drafted 1 request(s) for a person to send: H-2 recall to Counterparty Bank A for ZAR 52,000, window 2026-11-09T10:26. 0 inbound reply(ies) processed, 0 quarantined as unverified. Potentially recoverable ZAR 52,000.",
+  "citations": [
+   {
+    "claim": "H-2 recall ZAR 52,000",
+    "source": "counterparty_chain",
+    "location": "H-2"
+   }
+  ],
+  "model": "mock (rules over the bundle)",
+  "seconds": 6
+ },
+ {
+  "persona_id": "ZA-BF-05",
+  "case_reference": "CASE-PQR-50502",
+  "stage": 6,
+  "screen_key": "gate-6-confirm-obligations-and-documents",
+  "agent_key": "obligation-check",
+  "attempt": 1,
+  "status": "succeeded",
+  "output": {
+   "agent": "obligation-check",
+   "status": "completed",
+   "caseRef": "CASE-PQR-50502",
+   "regionCode": "AFR-SA",
+   "customerRef": "PQR-CF-50502",
+   "applicability": "applicable",
+   "recommendation": {
+    "action": "proceed-to-gate-6-human-review",
+    "reason": "1 instrument owed, 1 to verify, 2 not owed, 2 not in force. The FIC section 29 report is due by 2026-11-27 and the customer letter must not mention it."
+   },
+   "materialGaps": [],
+   "humanGate": {
+    "gateId": "gate-6-confirm-obligations-and-documents",
+    "status": "awaiting-review",
+    "required": true,
+    "requiredRole": "senior-case-handler"
+   },
+   "summary": {
+    "owed": 1,
+    "verifyFirst": 1,
+    "notOwed": 2,
+    "notInForce": 2
+   },
+   "jurisdiction": {
+    "country": "South Africa",
+    "regionCode": "AFR-SA"
+   },
+   "determinedAt": "2026-11-06T11:52:00+02:00",
+   "obligations": [
+    {
+     "instrument": "FIC Act section 29 suspicious and unusual transaction report",
+     "code": "FIC-S29",
+     "status": "owed",
+     "reason": "Proceeds of unlawful activity are evidenced in the funds trace: SAFPS listing match on Counterparty Bank A CPB-A-****6203. Section 29 requires a report within 15 business days of the determination (2026-11-06); the customer must not be told that a report is being considered.",
+     "owner": "aml compliance officer",
+     "deadline": "2026-11-27T11:52:00+02:00",
+     "humanRole": "aml-compliance-officer"
+    },
+    {
+     "instrument": "Cybercrimes Act section 54 reporting duty",
+     "code": "CYBER-S54",
+     "status": "not-in-force",
+     "reason": "Section 54 of the Cybercrimes Act has not been brought into force; no statutory reporting duty or 72-hour deadline arises from it on the decision date.",
+     "owner": null,
+     "deadline": null,
+     "humanRole": null
+    },
+    {
+     "instrument": "Joint Standard 2 of 2024 material cyber incident notification",
+     "code": "JS2-2024",
+     "status": "not-owed",
+     "reason": "A single customer's loss with no compromise of the bank's own systems is not a material cyber incident; the notification threshold is not met unless systemic indicators emerge (the operator feed latency is a third-party data issue, logged for the operator relationship).",
+     "owner": "information security",
+     "deadline": null,
+     "humanRole": "chief-information-security-officer"
+    },
+    {
+     "instrument": "National Financial Ombud Scheme Rules complaint handling",
+     "code": "NFO",
+     "status": "not-in-force",
+     "reason": "No complaint has been lodged with the National Financial Ombud; the Scheme Rules' response timeframes do not run. Internal complaint handling and the written determination letter apply instead.",
+     "owner": "case handler",
+     "deadline": null,
+     "humanRole": "case-handler"
+    },
+    {
+     "instrument": "POPIA section 71 automated decision-making",
+     "code": "POPIA-S71",
+     "status": "not-owed",
+     "reason": "Every consequential decision in this chain passes a human gate; no decision with legal or substantial effect is taken solely by automated means.",
+     "owner": "case handler",
+     "deadline": null,
+     "humanRole": null
+    },
+    {
+     "instrument": "Voluntary SAPS criminal complaint",
+     "code": "SAPS-VOL",
+     "status": "verify-first",
+     "reason": "Forged identity at the operator and a SAFPS-listed mule account make a SAPS complaint useful for evidence preservation and recovery; it is a voluntary step and a human decision.",
+     "owner": "case handler",
+     "deadline": null,
+     "humanRole": "case-handler"
+    }
+   ],
+   "instruments": [
+    {
+     "code": "FIC-S29",
+     "name": "FIC Act section 29 suspicious and unusual transaction report",
+     "owed": "yes",
+     "deadlineAt": "2026-11-27T11:52:00+02:00",
+     "reason": "Proceeds of unlawful activity are evidenced in the funds trace: SAFPS listing match on Counterparty Bank A CPB-A-****6203. Section 29 requires a report within 15 business days of the determination (2026-11-06); the customer must not be told that a report is being considered.",
+     "signerRole": "aml-compliance-officer",
+     "tippingOffRisk": true
+    },
+    {
+     "code": "CYBER-S54",
+     "name": "Cybercrimes Act section 54 reporting duty",
+     "owed": "no",
+     "deadlineAt": null,
+     "reason": "Section 54 of the Cybercrimes Act has not been brought into force; no statutory reporting duty or 72-hour deadline arises from it on the decision date.",
+     "signerRole": null,
+     "tippingOffRisk": false
+    },
+    {
+     "code": "JS2-2024",
+     "name": "Joint Standard 2 of 2024 material cyber incident notification",
+     "owed": "no",
+     "deadlineAt": null,
+     "reason": "A single customer's loss with no compromise of the bank's own systems is not a material cyber incident; the notification threshold is not met unless systemic indicators emerge (the operator feed latency is a third-party data issue, logged for the operator relationship).",
+     "signerRole": "chief-information-security-officer",
+     "tippingOffRisk": false
+    },
+    {
+     "code": "NFO",
+     "name": "National Financial Ombud Scheme Rules complaint handling",
+     "owed": "no",
+     "deadlineAt": null,
+     "reason": "No complaint has been lodged with the National Financial Ombud; the Scheme Rules' response timeframes do not run. Internal complaint handling and the written determination letter apply instead.",
+     "signerRole": "case-handler",
+     "tippingOffRisk": false
+    },
+    {
+     "code": "POPIA-S71",
+     "name": "POPIA section 71 automated decision-making",
+     "owed": "no",
+     "deadlineAt": null,
+     "reason": "Every consequential decision in this chain passes a human gate; no decision with legal or substantial effect is taken solely by automated means.",
+     "signerRole": null,
+     "tippingOffRisk": false
+    },
+    {
+     "code": "SAPS-VOL",
+     "name": "Voluntary SAPS criminal complaint",
+     "owed": "verify",
+     "deadlineAt": null,
+     "reason": "Forged identity at the operator and a SAFPS-listed mule account make a SAPS complaint useful for evidence preservation and recovery; it is a voluntary step and a human decision.",
+     "signerRole": "case-handler",
+     "tippingOffRisk": false
+    }
+   ],
+   "communicationRestriction": {
+    "tippingOff": true,
+    "active": true,
+    "reason": "A section 29 report is owed; the customer and the counterparties must not be told that a report is being made or considered. Customer letters are limited to the refund and the recovery steps.",
+    "basis": "FIC Act section 29(3) and (4)"
+   },
+   "voluntaryCriminalComplaint": {
+    "status": "pending-human-decision",
+    "reason": "Forged identity at the operator and a SAFPS-listed mule account make a SAPS complaint useful for evidence preservation and recovery; it is a voluntary step and a human decision.",
+    "humanDecisionRequired": true
+   },
+   "openEscalations": [
+    "AML compliance officer to sign the section 29 report by 2026-11-27.",
+    "Joint Standard 2 reassessment if systemic indicators emerge.",
+    "Operator relationship owner to raise the 87-minute SIM-change feed latency with Kalahari Mobile."
+   ]
+  },
+  "output_text": "Obligation Check assessed 6 South African instruments: 1 owed, 1 verify first, 2 not owed, 2 not in force. FIC-S29 yes by 2026-11-27; CYBER-S54 no; JS2-2024 no; NFO no; POPIA-S71 no; SAPS-VOL verify. Tipping-off restriction active. Voluntary SAPS complaint pending a human decision.",
+  "citations": [
+   {
+    "claim": "FIC-S29 yes",
+    "source": "counterparty_chain",
+    "location": "CASE-PQR-50502"
+   },
+   {
+    "claim": "CYBER-S54 no",
+    "source": "cases",
+    "location": "CASE-PQR-50502"
+   },
+   {
+    "claim": "JS2-2024 no",
+    "source": "cases",
+    "location": "CASE-PQR-50502"
+   },
+   {
+    "claim": "NFO no",
+    "source": "cases",
+    "location": "CASE-PQR-50502"
+   },
+   {
+    "claim": "POPIA-S71 no",
+    "source": "cases",
+    "location": "CASE-PQR-50502"
+   },
+   {
+    "claim": "SAPS-VOL verify",
+    "source": "cases",
+    "location": "CASE-PQR-50502"
+   }
+  ],
+  "model": "mock (rules over the bundle)",
+  "seconds": 5
+ },
+ {
+  "persona_id": "ZA-BF-05",
+  "case_reference": "CASE-PQR-50502",
+  "stage": 6,
+  "screen_key": "gate-6-confirm-obligations-and-documents",
+  "agent_key": "document-generator",
+  "attempt": 1,
+  "status": "succeeded",
+  "output": {
+   "agent": "document-generator",
+   "status": "completed",
+   "caseRef": "CASE-PQR-50502",
+   "regionCode": "AFR-SA",
+   "customerRef": "PQR-CF-50502",
+   "applicability": "applicable",
+   "recommendation": {
+    "action": "review-5-documents-and-hold-2",
+    "reason": "7 documents drafted from the case facts: 5 ready for human review, 2 blocked (DT-02 voluntary saps complaint is pending-human-decision; DT-11 a section 29 report is owed and carries a tipping-off risk)."
+   },
+   "materialGaps": [],
+   "humanGate": {
+    "gateId": "gate-6-confirm-obligations-and-documents",
+    "status": "awaiting-review",
+    "required": true,
+    "requiredRole": "senior-case-handler"
+   },
+   "summary": {
+    "documentCount": 7,
+    "readyCount": 5,
+    "blockedCount": 2
+   },
+   "documents": [
+    {
+     "documentRef": "DOC-50502-01",
+     "template": {
+      "id": "DT-09",
+      "name": "internal-case-file"
+     },
+     "title": "Internal case file",
+     "status": "ready-for-human-review",
+     "instrumentCode": null,
+     "basis": "internal fraud policy",
+     "bindings": [
+      {
+       "field": "customerDescriptor",
+       "value": "Mandla Khoza; card ending 8307; verified contact +27 ** *** 8307"
+      },
+      {
+       "field": "customerReportDate",
+       "value": "2026-11-06T11:30:00+02:00"
+      },
+      {
+       "field": "disputedTotal",
+       "value": "ZAR 59,200"
+      },
+      {
+       "field": "disputedItemSchedule",
+       "value": "AUTH-50502-01 | GADGET BAY ONLINE | ZAR 7,200 | 2026-11-06T10:18:00+02:00 | ARN 74829550502000331144551; EFT-50502-02 | M KHOZA SAVINGS | ZAR 52,000 | 2026-11-06T10:26:00+02:00"
+      },
+      {
+       "field": "containmentActions",
+       "value": "card-block at 11:38, replacement-card-order at 11:48"
+      },
+      {
+       "field": "provisionalRefundRecommendation",
+       "value": "approve-provisional-refund"
+      },
+      {
+       "field": "recoverableAmount",
+       "value": "ZAR 59,200"
+      }
+     ],
+     "blockReasons": [],
+     "bodyMarkdown": "# Internal case file CASE-PQR-50502\n\n**Customer:** Mandla Khoza, Retail - Platinum, card ending 8307.  \n**Reported:** 2026-11-06T11:30:00+02:00 on the inbound 24-hour fraud line.  \n**Disputed:** 2 item(s), ZAR 59,200.\n\n| Ref | Counterparty | Amount | At |\n|---|---|---|---|\n| AUTH-50502-01 | GADGET BAY ONLINE | ZAR 7,200 | 2026-11-06T10:18:00+02:00 |\n| EFT-50502-02 | M KHOZA SAVINGS | ZAR 52,000 | 2026-11-06T10:26:00+02:00 |\n\n**Classification (stage 2):** sim-swap-account-takeover; the customer's mobile number was taken over by a SIM swap with a forged ID and the online-banking profile was reset and used from an unknown device.  \n**Containment:** card-block at 11:38, replacement-card-order at 11:48.  \n**Recovery:** ZAR 52,000 of the EFT is still held at Counterparty Bank A on a SAFPS-listed account; the card item has a Visa 10.4 route. Both routes are open and the recall is the time-critical one.  \n**Customer position (stage 4):** Approve Provisional Refund of ZAR 59,200, policy band 2.  \n**Onward movement:** ZAR 52,000 remains held at Counterparty Bank A on account CPB-A-****6203.\n",
+     "facts": [
+      {
+       "placeholder": "customerName",
+       "sourceTable": "customers",
+       "recordId": "PQR-CF-50502"
+      },
+      {
+       "placeholder": "cardEnding",
+       "sourceTable": "accounts_cards",
+       "recordId": "ACCT-50502-CHK"
+      },
+      {
+       "placeholder": "reportedAt",
+       "sourceTable": "contact_notes",
+       "recordId": "CALL-50502-20261110"
+      },
+      {
+       "placeholder": "item:AUTH-50502-01",
+       "sourceTable": "card_authorisations",
+       "recordId": "AUTH-50502-01"
+      },
+      {
+       "placeholder": "item:EFT-50502-02",
+       "sourceTable": "non_card_payments",
+       "recordId": "EFT-50502-02"
+      },
+      {
+       "placeholder": "classification",
+       "sourceTable": "profile_events",
+       "recordId": "PE-001"
+      }
+     ],
+     "missingFields": [],
+     "deadlineAt": null
+    },
+    {
+     "documentRef": "DOC-50502-02",
+     "template": {
+      "id": "DT-14",
+      "name": "acquirer-merchant-fraud-notification"
+     },
+     "title": "Acquirer/merchant fraud notification - GADGET BAY ONLINE",
+     "status": "ready-for-human-review",
+     "instrumentCode": null,
+     "basis": "Visa Core Rules 10.4",
+     "bindings": [],
+     "blockReasons": [],
+     "bodyMarkdown": "# Fraud notification · GADGET BAY ONLINE\n\nTo the acquirer of GADGET BAY ONLINE (GADGET*BAY*ONLINE ZA). PQR Bank Ltd gives notice that authorisation AUTH-50502-01 for ZAR 7,200 on 2026-11-06 (ARN 74829550502000331144551) was not authorised by the cardholder. A Visa 10.4 dispute is being filed. Please preserve order, delivery and IP records and suspend any pending fulfilment. Reference CASE-PQR-50502.",
+     "facts": [
+      {
+       "placeholder": "arn",
+       "sourceTable": "card_authorisations",
+       "recordId": "AUTH-50502-01"
+      },
+      {
+       "placeholder": "merchant",
+       "sourceTable": "card_authorisations",
+       "recordId": "AUTH-50502-01"
+      }
+     ],
+     "missingFields": [
+      "acquirer identity"
+     ],
+     "deadlineAt": "2027-03-06"
+    },
+    {
+     "documentRef": "DOC-50502-03",
+     "template": {
+      "id": "DT-15",
+      "name": "chargeback-cover-evidence-index"
+     },
+     "title": "Chargeback cover and evidence index - AUTH-50502-01",
+     "status": "ready-for-human-review",
+     "instrumentCode": null,
+     "basis": "Visa Core Rules 10.4",
+     "bindings": [],
+     "blockReasons": [],
+     "bodyMarkdown": "# Chargeback cover · CB-50502-01\n\n**Scheme / condition:** Visa 10.4 (Other Fraud: Card-Absent Environment).  \n**Transaction:** AUTH-50502-01, GADGET BAY ONLINE, ZAR 7,200, processed 2026-11-06, ARN 74829550502000331144551, ECI 07.  \n**Filing deadline:** 2027-03-06 (119 days at preparation).\n\n**Evidence index**\n1. Authorisation record AUTH-50502-01 (ARN 74829550502000331144551, ECI 07, 3DS Not attempted)\n2. Contact note CALL-50502-20261110 with the customer's denial\n3. Cardholder statement that the transaction was not authorised\n4. Card block confirmation 2026-11-06T11:38:00+02:00\n5. 12-month statement showing no prior relationship with GADGET BAY ONLINE\n6. Fraud Assessment classification (stage 2)\n7. Visa fraud report VFR-PQR-50502 filed 2026-11-06T13:10:00+02:00",
+     "facts": [
+      {
+       "placeholder": "arn",
+       "sourceTable": "card_authorisations",
+       "recordId": "AUTH-50502-01"
+      },
+      {
+       "placeholder": "denial",
+       "sourceTable": "contact_notes",
+       "recordId": "CALL-50502-20261110"
+      }
+     ],
+     "missingFields": [],
+     "deadlineAt": "2027-03-06"
+    },
+    {
+     "documentRef": "DOC-50502-04",
+     "template": {
+      "id": "DT-02",
+      "name": "saps-voluntary-criminal-complaint"
+     },
+     "title": "Voluntary SAPS criminal complaint affidavit draft",
+     "status": "blocked",
+     "instrumentCode": "SAPS-VOL",
+     "basis": null,
+     "bindings": [
+      {
+       "field": "customerDescriptor",
+       "value": "Mandla Khoza"
+      },
+      {
+       "field": "customerReportDate",
+       "value": "2026-11-06T11:30:00+02:00"
+      },
+      {
+       "field": "transactionSchedule",
+       "value": "AUTH-50502-01 | GADGET BAY ONLINE | ZAR 7,200 | 2026-11-06T10:18:00+02:00 | ARN 74829550502000331144551; EFT-50502-02 | M KHOZA SAVINGS | ZAR 52,000 | 2026-11-06T10:26:00+02:00"
+      },
+      {
+       "field": "incidentOpeningSentence",
+       "value": "On 2026-11-06 2 payment(s) totalling ZAR 59,200 were made from the customer's account without authority."
+      },
+      {
+       "field": "incidentMethodSentences",
+       "value": "The customer's mobile number was taken over by a SIM swap with a forged ID and the online-banking profile was reset and used from an unknown device."
+      },
+      {
+       "field": "onwardMovementSentence",
+       "value": "ZAR 52,000 remains held at Counterparty Bank A on account CPB-A-****6203."
+      }
+     ],
+     "blockReasons": [
+      "Voluntary SAPS complaint is pending-human-decision in Obligation Check; the affidavit may only be proposed until a person decides to lodge it."
+     ],
+     "bodyMarkdown": "# Affidavit (draft) · CASE-PQR-50502\n\nI, Mandla Khoza, of Germiston, state that on 2026-11-06 the following payments were made from my platinum cheque account without my knowledge or consent: AUTH-50502-01 ZAR 7,200 to GADGET BAY ONLINE; EFT-50502-02 ZAR 52,000 to M KHOZA SAVINGS. The customer's mobile number was taken over by a SIM swap with a forged ID and the online-banking profile was reset and used from an unknown device. I reported the matter to PQR Bank Ltd at 11:30 on 2026-11-06.",
+     "facts": [
+      {
+       "placeholder": "customerName",
+       "sourceTable": "customers",
+       "recordId": "PQR-CF-50502"
+      },
+      {
+       "placeholder": "cardEnding",
+       "sourceTable": "accounts_cards",
+       "recordId": "ACCT-50502-CHK"
+      },
+      {
+       "placeholder": "reportedAt",
+       "sourceTable": "contact_notes",
+       "recordId": "CALL-50502-20261110"
+      },
+      {
+       "placeholder": "item:AUTH-50502-01",
+       "sourceTable": "card_authorisations",
+       "recordId": "AUTH-50502-01"
+      },
+      {
+       "placeholder": "item:EFT-50502-02",
+       "sourceTable": "non_card_payments",
+       "recordId": "EFT-50502-02"
+      }
+     ],
+     "missingFields": [
+      "SAPS station",
+      "CAS number",
+      "deponent signature"
+     ],
+     "deadlineAt": null
+    },
+    {
+     "documentRef": "DOC-50502-05",
+     "template": {
+      "id": "DT-05",
+      "name": "fic-str-pack"
+     },
+     "title": "FIC Act section 29 suspicious transaction report pack",
+     "status": "ready-for-human-review",
+     "instrumentCode": "FIC-S29",
+     "basis": null,
+     "bindings": [],
+     "blockReasons": [],
+     "bodyMarkdown": "# Section 29 report pack · CASE-PQR-50502\n\n**Reporting institution:** PQR Bank Ltd.  \n**Grounds:** Proceeds of unlawful activity are evidenced in the funds trace: SAFPS listing match on Counterparty Bank A CPB-A-****6203. Section 29 requires a report within 15 business days of the determination (2026-11-06); the customer must not be told that a report is being considered.  \n**Subject accounts:** Counterparty Bank A CPB-A-****6203 (EFT-50502-02, ZAR 52,000 received, ZAR 52,000 held).  \n**Onward movement:** ZAR 52,000 remains held at Counterparty Bank A on account CPB-A-****6203.\n\n**Deadline:** 2026-11-27 (15 business days from 2026-11-06).  \n**Signer:** AML compliance officer.  \n**Tipping-off:** the customer and counterparties are not to be informed of this report.",
+     "facts": [
+      {
+       "placeholder": "customerName",
+       "sourceTable": "customers",
+       "recordId": "PQR-CF-50502"
+      },
+      {
+       "placeholder": "cardEnding",
+       "sourceTable": "accounts_cards",
+       "recordId": "ACCT-50502-CHK"
+      },
+      {
+       "placeholder": "reportedAt",
+       "sourceTable": "contact_notes",
+       "recordId": "CALL-50502-20261110"
+      },
+      {
+       "placeholder": "item:AUTH-50502-01",
+       "sourceTable": "card_authorisations",
+       "recordId": "AUTH-50502-01"
+      },
+      {
+       "placeholder": "item:EFT-50502-02",
+       "sourceTable": "non_card_payments",
+       "recordId": "EFT-50502-02"
+      },
+      {
+       "placeholder": "hop:H-2",
+       "sourceTable": "counterparty_chain",
+       "recordId": "EFT-50502-02"
+      }
+     ],
+     "missingFields": [
+      "goAML reference",
+      "AML officer signature"
+     ],
+     "deadlineAt": "2026-11-27T11:52:00+02:00"
+    },
+    {
+     "documentRef": "DOC-50502-06",
+     "template": {
+      "id": "DT-11",
+      "name": "customer-outcome-letter"
+     },
+     "title": "Customer outcome letter and written determination",
+     "status": "blocked",
+     "instrumentCode": "NFO",
+     "basis": "internal complaint handling; NFO referral wording",
+     "bindings": [],
+     "blockReasons": [
+      "A section 29 report is owed and carries a tipping-off risk; the customer letter is held until the AML compliance officer confirms the report is filed, and it must not mention the report."
+     ],
+     "bodyMarkdown": "# Letter to Mandla Khoza\n\nDear Mandla,\n\nThank you for reporting the payments on your card ending 8307 on 2026-11-06. We have reviewed AUTH-50502-01 (ZAR 7,200, GADGET BAY ONLINE), EFT-50502-02 (ZAR 52,000, M KHOZA SAVINGS) and are satisfied that you did not authorise them.\n\nWe are refunding ZAR 59,200 to your account provisionally while we pursue recovery. Your card has been replaced and your online-banking profile has been rebuilt; please contact us on the number below rather than waiting for an SMS. If you are not satisfied with this determination you may refer the matter to the National Financial Ombud.\n\nYours sincerely,  \nFraud operations, PQR Bank Ltd",
+     "facts": [
+      {
+       "placeholder": "customerName",
+       "sourceTable": "customers",
+       "recordId": "PQR-CF-50502"
+      },
+      {
+       "placeholder": "cardEnding",
+       "sourceTable": "accounts_cards",
+       "recordId": "ACCT-50502-CHK"
+      },
+      {
+       "placeholder": "reportedAt",
+       "sourceTable": "contact_notes",
+       "recordId": "CALL-50502-20261110"
+      },
+      {
+       "placeholder": "item:AUTH-50502-01",
+       "sourceTable": "card_authorisations",
+       "recordId": "AUTH-50502-01"
+      },
+      {
+       "placeholder": "item:EFT-50502-02",
+       "sourceTable": "non_card_payments",
+       "recordId": "EFT-50502-02"
+      }
+     ],
+     "missingFields": [],
+     "deadlineAt": null
+    },
+    {
+     "documentRef": "DOC-50502-07",
+     "template": {
+      "id": "DT-07",
+      "name": "recall-request-letter"
+     },
+     "title": "Recall request letter - Counterparty Bank A",
+     "status": "ready-for-human-review",
+     "instrumentCode": null,
+     "basis": "interbank recall procedure",
+     "bindings": [],
+     "blockReasons": [],
+     "bodyMarkdown": "# Recall request CASE-PQR-50502 · ZAR 52,000 · EFT-50502-02\n\nTo the recalls desk, Counterparty Bank A. PQR Bank Ltd reports unauthorised payments of ZAR 52,000 (EFT-50502-02) credited to M KHOZA SAVINGS, account CPB-A-****6203, on 2026-11-06. Our tracing shows ZAR 52,000 still on the account. Please place a hold on the balance, confirm the amount held and return the funds to our settlement account under the interbank recall procedure; our customer will sign an indemnity. The account has a SAFPS listing match. Reference CASE-PQR-50502.",
+     "facts": [
+      {
+       "placeholder": "hop:H-2",
+       "sourceTable": "counterparty_chain",
+       "recordId": "EFT-50502-02"
+      }
+     ],
+     "missingFields": [
+      "indemnity signature"
+     ],
+     "deadlineAt": "2026-11-09T10:26:00+02:00"
+    }
+   ]
+  },
+  "output_text": "Document Generator drafted 7 documents (5 ready for human review, 2 blocked): DT-09 Internal case file [ready-for-human-review]; DT-14 Acquirer/merchant fraud notification - GADGET BAY ONLINE [ready-for-human-review]; DT-15 Chargeback cover and evidence index - AUTH-50502-01 [ready-for-human-review]; DT-02 Voluntary SAPS criminal complaint affidavit draft [blocked]; DT-05 FIC Act section 29 suspicious transaction report pack [ready-for-human-review]; DT-11 Customer outcome letter and written determination [blocked]; DT-07 Recall request letter - Counterparty Bank A [ready-for-human-review].",
+  "citations": [
+   {
+    "claim": "Internal case file",
+    "source": "customers",
+    "location": "PQR-CF-50502"
+   },
+   {
+    "claim": "Acquirer/merchant fraud notification - GADGET BAY ONLINE",
+    "source": "card_authorisations",
+    "location": "AUTH-50502-01"
+   },
+   {
+    "claim": "Chargeback cover and evidence index - AUTH-50502-01",
+    "source": "card_authorisations",
+    "location": "AUTH-50502-01"
+   },
+   {
+    "claim": "Voluntary SAPS criminal complaint affidavit draft",
+    "source": "customers",
+    "location": "PQR-CF-50502"
+   },
+   {
+    "claim": "FIC Act section 29 suspicious transaction report pack",
+    "source": "customers",
+    "location": "PQR-CF-50502"
+   },
+   {
+    "claim": "Customer outcome letter and written determination",
+    "source": "customers",
+    "location": "PQR-CF-50502"
+   },
+   {
+    "claim": "Recall request letter - Counterparty Bank A",
+    "source": "counterparty_chain",
+    "location": "EFT-50502-02"
+   }
+  ],
+  "model": "mock (rules over the bundle)",
+  "seconds": 8
+ }
+]

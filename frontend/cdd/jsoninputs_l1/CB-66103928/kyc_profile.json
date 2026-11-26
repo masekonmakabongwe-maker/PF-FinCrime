@@ -1,0 +1,112 @@
+{
+  "$schema": "Raw internal KYC vault record. Note activeSAR reference appears in vault — has been disclosed to NCA the prior day.",
+
+  "$contract": {
+    "input_shape": "Raw vault record with customer-static fields + activeSAR reference",
+    "agent_must_produce": "structured.kyc payload. KYC Profile Agent surfaces no material profile changes. The SAR reference is metadata for downstream Tier 2 reasoning; do NOT attempt to reason about SAR content (that's not the KYC Profile Agent's job — Trigger Agent already used it to set tippingOffRisk).",
+    "agent_judgement": "Stable salaried logistics professional, 8-year tenure. The case origin (TM alert + SAR) is what makes this case escalate, not the KYC profile itself."
+  },
+
+  "vaultRecord": {
+    "customerId": "CB-66103928",
+    "customerType": "INDIVIDUAL",
+    "recordVersion": 5,
+    "lastModifiedAt": "DAY-T-730d",
+
+    "personalIdentity": {
+      "title": "Mr",
+      "firstName": "[customer 5 first name]",
+      "lastName": "[customer 5 last name]",
+      "dateOfBirth": "1984-XX-XX",
+      "ageBand": "40-45",
+      "primaryNationality": "British",
+      "additionalNationalities": [],
+      "nationalIdRefs": [
+        { "type": "UK passport", "lastVerified": "DAY-T-3066d" }
+      ]
+    },
+
+    "addressHistory": [
+      {
+        "addressType": "RESIDENTIAL_PRIMARY",
+        "line1": "44 Linden Avenue",
+        "city": "Coventry",
+        "postcode": "CV5 9AT",
+        "country": "UK",
+        "effectiveFrom": "DAY-T-2920d",
+        "effectiveTo": null,
+        "verifiedAt": "DAY-T-730d"
+      }
+    ],
+
+    "occupationHistory": [
+      {
+        "declaredOccupation": "Logistics Coordinator",
+        "declaredEmployer": "Midlands Freight Solutions Ltd",
+        "declaredIncomeBand": "£50,000 – £55,000",
+        "declaredIncomeAmount": 53000,
+        "effectiveFrom": "DAY-T-3066d",
+        "effectiveTo": "DAY-T-730d"
+      },
+      {
+        "declaredOccupation": "Logistics Coordinator",
+        "declaredEmployer": "Midlands Freight Solutions Ltd",
+        "declaredIncomeBand": "£55,000 – £60,000",
+        "declaredIncomeAmount": 58000,
+        "effectiveFrom": "DAY-T-730d",
+        "effectiveTo": null
+      }
+    ],
+
+    "wealthDeclarations": [
+      {
+        "declaredNetWorth": 72000,
+        "declaredSourceOfWealth": "Salaried employment + small share portfolio",
+        "effectiveFrom": "DAY-T-730d",
+        "effectiveTo": null
+      }
+    ],
+
+    "productHoldings": [
+      { "productCode": "RETAIL_CA", "openedAt": "DAY-T-3066d", "status": "active" },
+      { "productCode": "SAVINGS", "openedAt": "DAY-T-2555d", "status": "active" },
+      { "productCode": "ISA", "openedAt": "DAY-T-1825d", "status": "active" }
+    ],
+
+    "vulnerabilityFlags": {
+      "powerOfAttorney": false,
+      "soleAccountHolder": true,
+      "priorVulnerabilityFlag": false,
+      "registeredVulnerableContactPreferences": false,
+      "lastReviewedAt": "DAY-T-730d"
+    },
+
+    "consentToVoiceContact": true,
+    "preferredContactChannel": "EMAIL",
+
+    "reviewHistory": [
+      {
+        "reviewType": "onboarding",
+        "reviewDate": "DAY-T-3066d",
+        "outcome": "low-risk",
+        "rating": "Low"
+      },
+      {
+        "reviewType": "periodic",
+        "reviewDate": "DAY-T-730d",
+        "outcome": "rated-up-to-medium",
+        "rating": "Medium",
+        "notes": "Standard mid-risk uplift due to international transaction patterns"
+      }
+    ],
+
+    "activeSAR": {
+      "sarReference": "SAR-2026-04-DAY-T-1d-CB-66103928",
+      "disclosedAt": "DAY-T-1d",
+      "groundsForSuspicion": "Potential structuring + onward transfer to high-risk corridor",
+      "agentNote": "This field is referenced by the Trigger Agent at case start. Downstream agents should NOT reason about its contents directly — only acknowledge presence."
+    },
+
+    "knownAssociates": []
+  }
+}

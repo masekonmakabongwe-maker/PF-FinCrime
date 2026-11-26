@@ -1,0 +1,98 @@
+{
+  "$schema": "Raw internal KYC vault record.",
+  "$contract": {
+    "input_shape": "Raw vault record",
+    "agent_must_produce": "structured.kyc payload",
+    "agent_judgement": "Standard periodic review \u2014 minor salary uplift only."
+  },
+  "vaultRecord": {
+    "customerId": "CB-20041041",
+    "customerType": "INDIVIDUAL",
+    "recordVersion": 4,
+    "lastModifiedAt": "DAY-T-577d",
+    "personalIdentity": {
+      "title": "Ms",
+      "firstName": "Felix",
+      "middleName": null,
+      "lastName": "M\u00fcller",
+      "dateOfBirth": "1990-XX-XX",
+      "ageBand": "35-40",
+      "primaryNationality": "British",
+      "additionalNationalities": [],
+      "nationalIdRefs": [
+        {
+          "type": "UK passport",
+          "lastVerified": "DAY-T-2310d"
+        }
+      ]
+    },
+    "addressHistory": [
+      {
+        "addressType": "RESIDENTIAL_PRIMARY",
+        "line1": "4 Pride Park",
+        "city": "Derby",
+        "postcode": "DE24 8DY",
+        "country": "UK",
+        "effectiveFrom": "DAY-T-2310d",
+        "effectiveTo": null,
+        "verifiedAt": "DAY-T-2310d"
+      }
+    ],
+    "occupationHistory": [
+      {
+        "declaredOccupation": "Mechanical Engineer",
+        "declaredEmployer": "Rolls-Royce plc",
+        "declaredIncomeBand": "\u00a354,040\u2013\u00a362,040",
+        "declaredIncomeAmount": 57040,
+        "effectiveFrom": "DAY-T-2310d",
+        "effectiveTo": "DAY-T-400d"
+      },
+      {
+        "declaredOccupation": "Mechanical Engineer",
+        "declaredEmployer": "Rolls-Royce plc",
+        "declaredIncomeBand": "\u00a357,000\u2013\u00a370,000",
+        "declaredIncomeAmount": 62000,
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "wealthDeclarations": [
+      {
+        "declaredNetWorth": 54000,
+        "declaredSourceOfWealth": "Salaried employment + SAYE",
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "productHoldings": [
+      {
+        "productCode": "RETAIL_CA",
+        "openedAt": "DAY-T-2310d",
+        "status": "active"
+      },
+      {
+        "productCode": "ISA_CASH",
+        "openedAt": "DAY-T-2010d",
+        "status": "active"
+      }
+    ],
+    "vulnerabilityFlags": {
+      "powerOfAttorney": false,
+      "soleAccountHolder": true,
+      "priorVulnerabilityFlag": false,
+      "registeredVulnerableContactPreferences": false,
+      "lastReviewedAt": "DAY-T-2310d"
+    },
+    "consentToVoiceContact": true,
+    "preferredContactChannel": "EMAIL",
+    "reviewHistory": [
+      {
+        "reviewType": "onboarding",
+        "reviewDate": "DAY-T-2310d",
+        "outcome": "low-risk",
+        "rating": "Low"
+      }
+    ],
+    "knownAssociates": []
+  }
+}

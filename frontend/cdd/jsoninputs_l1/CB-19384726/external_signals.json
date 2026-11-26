@@ -1,0 +1,56 @@
+{
+  "$schema": "Raw external public-record query results.",
+
+  "$contract": {
+    "input_shape": "electoralRoll, landRegistry, offshoreLeaks each with rawHits[]",
+    "agent_must_decide": "Address consistency, wealth-claim consistency, leak-dataset presence.",
+    "expected_output_shape": "structured.externalSignals with declaredAddressMatch=true, 1 property at Land Registry, no leaks"
+  },
+
+  "queryRequest": {
+    "customerId": "CB-19384726",
+    "customerName": "[customer 2]",
+    "declaredAddress": "Unit 7, Highmoor Industrial Estate, Reading RG2 0NB",
+    "declaredNetWorth": 185000,
+    "queryTimestamp": "DAY1-T+3s"
+  },
+
+  "electoralRoll": {
+    "provider": "Commercial electoral roll provider",
+    "queryRef": "er-CB-19384726-001",
+    "rawHits": [
+      {
+        "matchScore": 0.91,
+        "name": "[customer 2]",
+        "registeredAddress": "[Residential address — Reading suburb, NOT the business unit address]",
+        "rollYear": 2026,
+        "providerNote": "Note: Customer's bank-declared address is the BUSINESS trading address (Highmoor Industrial Estate), but residential is registered at a separate Reading suburb. This is normal for sole traders; not an inconsistency."
+      }
+    ]
+  },
+
+  "landRegistry": {
+    "provider": "HM Land Registry public API",
+    "queryRef": "lr-CB-19384726-001",
+    "rawHits": [
+      {
+        "titleNumber": "[mock-title-RDG-22018]",
+        "propertyType": "residential",
+        "address": "[Customer's primary residence — Reading suburb]",
+        "estimatedValue": 325000,
+        "registeredOwner": "[customer 2]",
+        "acquisitionDate": "DAY-T-3650d",
+        "mortgageStatus": "active (~£185K outstanding)",
+        "providerNote": "Single residential property. Equity of ~£140K consistent with declared net worth."
+      }
+    ]
+  },
+
+  "offshoreLeaks": {
+    "provider": "ICIJ Offshore Leaks aggregator",
+    "queryRef": "icij-CB-19384726-001",
+    "datasetsChecked": ["ICIJ Offshore Leaks", "Panama Papers", "Pandora Papers", "Paradise Papers"],
+    "rawHits": [],
+    "providerNote": "No matches across leak datasets."
+  }
+}
