@@ -131,3 +131,30 @@ The money trail and Intelligence both read through it; mock outputs pass through
 
 Not converted yet: a recall window. The live agents report no recovery window for recalls (they raise it as a
 policy question), so recall hops show no countdown until the agents supply one.
+
+## Escalation, rerun and the history cases (27 Nov 2026)
+
+- **Escalated cases move on.** A stage counts as decided only when it is approved or overridden. "Escalate" and
+  "Take over" are steps towards that decision (`frontend/src/store/caseStore.js`). Before this, taking over an
+  escalated case marked the stage as decided, so the Approve button never appeared and the case stayed where it was.
+- **Rerun case leaves nothing behind.** `pipeline.reset` now uses the same routine as the admin reset
+  (`demo_reset.reset_cases`): agent runs in both run tables, decisions, counterparty requests and replies, inbound
+  mail, documents, obligations, customer messages and the parties Funds Trace named are removed before the case
+  starts again. The bank's own records (case_sources) stay.
+- **History cases in live mode.** The fifteen closed South Africa history cases (`scripts/load_backfill.py`) were
+  loaded with their agent runs in the mock runs table. In live mode the product reads the live runs table, so they
+  looked as if no agent had run. On start-up the backend now copies those runs across once
+  (`pipeline.mirror_history_runs`); nothing is copied for ordinary cases, and a second start copies nothing.
+
+## Vigil, the assistant (added 27 Nov)
+
+A chat launcher sits bottom-right on every signed-in page ("Ask Vigil"). Three sizes, chosen in its header and remembered: corner box, side panel (a quarter of the window; the page moves over), full screen.
+
+- Route: `POST /api/assistant/ask {message, case_id?}` -> `{answer, sources, suggestions, mode}`. Code: `backend/app/services/assistant.py`, `backend/app/routers/assistant.py`, `frontend/src/components/Assistant.jsx`, `frontend/src/styles/assistant.css`.
+- It answers from the database, scoped to the bank of the person asking: the case list, the latest output of each agent, the recorded decisions. It also explains how the product works (starting a case, gates, escalation, rerun, money trail, obligations, policies, reset).
+- `mode: "built-in"` is the default: a rule-based engine, no language model. It recognises a case by reference, customer name or the case on screen, and a fixed set of question types. A question outside those gets "I could not match that" with suggestions; it never guesses.
+- Optional: set `ASSISTANT_ASSET_ID` to a Purple Fabric chat agent that takes two text fields, `question` and `context` (the facts the engine gathered). Its wording is returned (`mode: "agent"`); on any failure the built-in answer is used. This path has not been run against a real agent.
+
+## Obligation Check answers that arrive inside an error message (27 Nov)
+
+The Purple Fabric agents try to write their own row into `agent_runs` through a SQL tool. When that insert fails (seen on Obligation Check: an unescaped apostrophe in "bank's own"), the agent returns the database error text with its whole answer inside it. The backend now recovers the answer from that text (`purple_fabric.recover_output`, also applied to stored runs at startup by `pipeline.repair_wrapped_outputs`), and the UI does the same at display time and says the answer was recovered. The agent-side fix is still needed in Purple Fabric: escape the text, or remove the insert step, since the backend already stores every run.

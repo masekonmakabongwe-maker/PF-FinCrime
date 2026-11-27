@@ -390,7 +390,7 @@ export default function ObligationsTab({ caseId, initialDocumentId, onOpenGate, 
 
             {atGate6 && (
                 <div className="mz-human open" style={{ marginTop: 14 }}><Icon name="user" size={14} /><b>Gate 06 is waiting for a decision</b>
-                    <span>Close the case on Agent work by stage, where the checklist and the decision are.</span>
+                    <span>Close the case on Agent decision gate, where the checklist and the decision are.</span>
                     {onGoToDecision && <span className="acts"><button type="button" className="mz-btn sm" onClick={onGoToDecision}>Go to the decision</button></span>}
                 </div>
             )}

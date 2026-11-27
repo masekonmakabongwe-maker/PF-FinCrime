@@ -122,3 +122,8 @@
 @media (max-width: 640px) { .ar-facts, .ar-checks { grid-template-columns: 1fr; } }
 @media print { .ar-card, .ar-sec, .ar-table tr { break-inside: avoid; } }
 .ob-modal > .ar { overflow: auto; min-height: 0; }
+
+/* technical detail of a recovered answer: there for support, folded away for everyone else */
+.ar-tech { margin-top: 6px; font-size: 11.5px; }
+.ar-tech summary { cursor: pointer; color: var(--text-3); font-weight: 600; }
+.ar-tech p { margin-top: 6px; font-family: var(--mono); font-size: 11px; color: var(--text-3) !important; overflow-wrap: anywhere; }

@@ -19,6 +19,8 @@ import RolesPage from './pages/admin/RolesPage.jsx';
 import ModulesPage from './pages/admin/ModulesPage.jsx';
 import SsoPage from './pages/admin/SsoPage.jsx';
 import EmailPage from './pages/admin/EmailPage.jsx';
+import PoliciesPage from './pages/admin/PoliciesPage.jsx';
+import AgentSettingsPage from './pages/admin/AgentSettingsPage.jsx';
 import PlatformPage from './pages/admin/PlatformPage.jsx';
 import FraudSuite from './suites/fraud/FraudSuite.jsx';
 
@@ -49,6 +51,8 @@ export default function App() {
                     <Route path="/admin/modules" element={admin(<ModulesPage />)} />
                     <Route path="/admin/sso" element={admin(<SsoPage />)} />
                     <Route path="/admin/email" element={admin(<EmailPage />)} />
+                    <Route path="/admin/policies" element={admin(<PoliciesPage />)} />
+                    <Route path="/admin/agent-settings" element={admin(<AgentSettingsPage />)} />
                     <Route path="/admin/platform" element={<RequirePlatform><Shell><PlatformPage /></Shell></RequirePlatform>} />
                     <Route path="*" element={<Navigate to="/" replace />} />
                 </Routes>

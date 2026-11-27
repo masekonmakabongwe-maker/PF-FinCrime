@@ -96,9 +96,6 @@ def parse_output(text: str | None) -> dict[str, Any] | None:
     candidates = [text.strip()]
     if (m := re.search(r"```(?:json)?\s*(.*?)```", text, re.S)) is not None:
         candidates.insert(0, m.group(1).strip())
-    first, last = text.find("{"), text.rfind("}")
-    if 0 <= first < last:
-        candidates.append(text[first:last + 1])
     for candidate in candidates:
         try:
             value = json.loads(candidate)
@@ -106,7 +103,64 @@ def parse_output(text: str | None) -> dict[str, Any] | None:
             continue
         if isinstance(value, dict):
             return value
-    return None
+    return recover_output(text)
+
+
+def _object_end(text: str, start: int) -> int:
+    """Index of the brace that closes the JSON object opening at `start` (strings and escapes respected), or -1."""
+    depth, in_string, escaped = 0, False, False
+    for i in range(start, len(text)):
+        ch = text[i]
+        if in_string:
+            if escaped:
+                escaped = False
+            elif ch == "\\":
+                escaped = True
+            elif ch == '"':
+                in_string = False
+        elif ch == '"':
+            in_string = True
+        elif ch == "{":
+            depth += 1
+        elif ch == "}":
+            depth -= 1
+            if depth == 0:
+                return i
+    return -1
+
+
+def recover_output(text: str | None) -> dict[str, Any] | None:
+    """The agent's answer when it arrives wrapped in something else, most often an error message.
+
+    An agent that fails while saving its own copy of the answer returns the database error instead, with the
+    whole answer inside the failed SQL statement. This finds the largest complete JSON object in the text.
+    The result carries `_recovered` (the first line of the wrapper), so the screen can say where it came from.
+    """
+    if not text or "{" not in text:
+        return None
+    best: dict[str, Any] | None = None
+    in_sql = bool(re.search(r"\[SQL:|insert\s+into|update\s+\w+\s+set", text, re.I))
+    best_len, i = 0, text.find("{")
+    while i != -1:
+        end = _object_end(text, i)
+        if end != -1 and end - i > best_len:
+            chunk = text[i:end + 1]
+            # inside a SQL statement an apostrophe is written twice: undo that first when the text is SQL
+            for candidate in ((chunk.replace("''", "'"), chunk) if in_sql else (chunk,)):
+                try:
+                    value = json.loads(candidate)
+                except ValueError:
+                    continue
+                if isinstance(value, dict) and value:
+                    best, best_len = value, end - i
+                break
+        i = text.find("{", i + 1) if (end == -1 or best_len < end - i) else text.find("{", end + 1)
+    if best is None:
+        return None
+    wrapper = re.split(r"\[SQL:|\{", text.strip(), maxsplit=1)[0].strip()
+    if re.search(r"error|failed|exception|traceback", wrapper, re.I):     # a few words of prose around an answer are not an error
+        return {**best, "_recovered": wrapper[:300]}
+    return best
 
 
 CASE_FILES_FIELD = "CASE_FILES_TEXT"
@@ -347,3 +401,33 @@ def run_with_inputs(agent_key: str, inputs: dict[str, str]) -> dict[str, Any]:
             return await client.invoke_with_inputs(agent_key, inputs, api_key, username, password)
 
     return asyncio.run(_run())
+
+
+def run_fields(asset_id: str, fields: dict[str, str]) -> dict[str, Any]:
+    """Blocking call of any Purple Fabric asset with free text fields (used by the in-product assistant). Never raises."""
+    from ..config import get_settings
+
+    settings = get_settings()
+    api_key, username, password = settings.purplefabric_api_key, settings.purplefabric_username, settings.purplefabric_password
+    result: dict[str, Any] = {"success": False, "assetId": asset_id, "traceId": None}
+    if not (api_key.strip() and username.strip() and password.strip()):
+        return {**result, "message": "Purple Fabric credentials are not configured"}
+
+    async def _run() -> dict[str, Any]:
+        async with httpx.AsyncClient(timeout=settings.http_timeout_seconds) as http:
+            client = PurpleFabricClient(http, base_url=settings.purplefabric_base_url, tenant=settings.purplefabric_tenant,
+                                        poll_interval_seconds=settings.poll_interval_seconds, poll_max_attempts=settings.poll_max_attempts)
+            token = await client.get_access_token(api_key, username, password)
+            headers = {"apikey": api_key, "Authorization": f"Bearer {token}"}
+            parts = [(k, (None, str(v).encode("utf-8"), "text/plain; charset=utf-8")) for k, v in fields.items()]
+            response = await http.post(f"{client._base_url}magicplatform/v1/invokeasset/{asset_id}/genai", headers=headers, files=parts)
+            if not response.is_success:
+                return {**result, "message": f"API HTTP {response.status_code}"}
+            trace_id = response.json()["trace_id"]
+            return {**result, "success": True, "traceId": trace_id, "outputText": await client._poll_trace_result(asset_id, trace_id, headers)}
+
+    try:
+        return asyncio.run(_run())
+    except Exception as exc:  # noqa: BLE001 - reported to the caller, by design
+        logger.exception("Exception calling asset %s", asset_id)
+        return {**result, "message": str(exc)}

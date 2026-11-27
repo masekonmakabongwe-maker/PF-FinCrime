@@ -242,3 +242,46 @@
 .mz-tabs button { border-radius: 8px 8px 0 0; transition: background .15s, color .15s; }
 .mz-tabs button:hover:not(.on) { background: #F7F5FC; }
 .mz-tabs button.on, .mzws .mz-tabs button.on { background: var(--mz-brand-soft); color: var(--mz-brand); font-weight: 600; box-shadow: inset 0 -3px 0 var(--mz-brand); }
+
+/* ---------- Agent decision gate: stage strip across the page, one stage panel, gate panel beside it ---------- */
+.mz-journey.mz-gatepage { max-width: none; padding-right: 22px; }
+.mz-gatepage .mz-prog { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+.mz-prog button { display: flex; gap: 7px; align-items: center; min-width: 0; font: inherit; font-size: 12px; font-weight: 600; color: var(--mz-text-2); padding: 9px 11px; border-radius: 9px;
+    background: var(--mz-surface-3); border: 1px solid transparent; cursor: pointer; text-align: left; transition: box-shadow .15s, border-color .15s, background .15s; }
+.mz-prog button > span:first-child { font-family: var(--mono); font-size: 10.5px; color: var(--mz-muted); flex: none; }
+.mz-prog button b { font-weight: 600; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mz-prog button .lk { display: grid; place-items: center; flex: none; color: var(--mz-muted); }
+.mz-prog button .lk.ok { color: var(--mz-green); }
+.mz-prog button.approved { background: var(--mz-green-soft); color: var(--mz-green); }
+.mz-prog button.open { background: var(--mz-gold-soft); color: var(--mz-gold); border-color: var(--mz-gold-line); }
+.mz-prog button.running { background: var(--mz-blue-soft); color: var(--mz-blue); }
+.mz-prog button.escalated { background: var(--mz-red-soft); color: var(--mz-red); }
+.mz-prog button:hover:not(:disabled) { border-color: var(--mz-border-strong); }
+.mz-prog button.sel { border-color: var(--mz-brand); box-shadow: 0 0 0 2px var(--mz-brand-soft); }
+.mz-prog button.lock { cursor: not-allowed; color: var(--mz-muted); background: var(--mz-surface-2); border: 1px dashed var(--mz-border); }
+.mz-prog button.lock b { font-weight: 500; }
+.mz-prog button:focus-visible { outline: 2px solid var(--mz-brand); outline-offset: 2px; }
+
+.mz-gatecols { display: grid; grid-template-columns: minmax(0, 1fr) 370px; gap: 16px; align-items: start; margin-top: 10px; }
+.mz-gatecols > .mz-st.single { margin-top: 0; }
+.mz-st-h { display: flex; gap: 12px; align-items: center; padding: 12px 14px; }
+.mz-stnav { display: inline-flex; gap: 4px; flex: none; }
+.mz-stnav button { width: 26px; height: 26px; display: grid; place-items: center; border: 1px solid var(--mz-border); border-radius: 7px; background: var(--mz-surface); color: var(--mz-text-2); cursor: pointer; }
+.mz-stnav button:first-child svg { transform: rotate(180deg); }
+.mz-stnav button:hover:not(:disabled) { border-color: var(--mz-brand); color: var(--mz-brand); }
+.mz-stnav button:disabled { opacity: .4; cursor: not-allowed; }
+.mz-gateside { position: sticky; top: 12px; min-width: 0; }
+@media (max-width: 1250px) { .mz-gatecols { grid-template-columns: minmax(0, 1fr); } .mz-gateside { position: static; } }
+@media (max-width: 900px) { .mz-gatepage .mz-prog { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .mz-gatepage .mz-prog { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* "View full output": a real button. It glows once (a purple gradient moving across it), then stays one steady colour. */
+.mz-view { display: inline-flex; gap: 6px; align-items: center; border: 1px solid transparent; border-radius: 999px; padding: 4px 12px; font: inherit; font-size: 11.5px; font-weight: 600; cursor: pointer;
+    color: var(--mz-brand); background: var(--mz-brand-soft); transition: background .15s, color .15s; }
+.mz-view:hover { background: var(--mz-brand); color: #fff; }
+.mz-view:focus-visible { outline: 2px solid var(--mz-brand); outline-offset: 2px; }
+.mz-view.glow { color: #fff; background: linear-gradient(100deg, #6d28d9 0%, #8b5cf6 28%, #c4b5fd 50%, #8b5cf6 72%, #6d28d9 100%); background-size: 240% 100%;
+    animation: mz-view-sweep 1.6s ease-in-out 3, mz-view-halo 1.6s ease-in-out 3; }
+@keyframes mz-view-sweep { 0% { background-position: 100% 0; } 100% { background-position: -100% 0; } }
+@keyframes mz-view-halo { 0%, 100% { box-shadow: 0 0 0 0 rgba(109, 40, 217, 0); } 50% { box-shadow: 0 0 0 5px rgba(109, 40, 217, .16); } }
+@media (prefers-reduced-motion: reduce) { .mz-view.glow { animation: none; color: var(--mz-brand); background: var(--mz-brand-soft); } }

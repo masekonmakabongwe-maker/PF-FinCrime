@@ -2,7 +2,7 @@
 // (returned as HTML strings, shown via <RichHtml> and reused for print/export).
 // The nine case agents are presented in plain English by ./agentPlain.js; this
 // file keeps the shared clock helpers and the Document Generator report.
-import { summariseAgent, renderAgentReport, renderPlainText, plain } from './agentPlain.js';
+import { recoverJson, summariseAgent, renderAgentReport, renderPlainText, plain } from './agentPlain.js';
 import { formatMoney } from './fmt.js';
 
 function formatDuration(seconds) {
@@ -51,7 +51,7 @@ function parseAgentJson(rawText) {
     if (!rawText) return null;
     let obj = rawText;
     if (typeof rawText === 'string') {
-        try { obj = JSON.parse(rawText); } catch (e) { return null; }
+        try { obj = JSON.parse(rawText); } catch (e) { return recoverJson(rawText); }   // an answer inside an error message is still an answer
     }
     if (obj && obj.output) {
         if (typeof obj.output === 'string') {
@@ -227,7 +227,8 @@ function renderRichAgentReport(data, fallbackAgentKey) {
             const parsed = JSON.parse(data);
             obj = parsed && parsed.output ? (typeof parsed.output === 'string' ? JSON.parse(parsed.output) : parsed.output) : parsed;
         } catch (e) {
-            return renderPlainText(data);                      // the agent answered in prose: show it as prose
+            obj = recoverJson(data);                           // an answer wrapped in an error message
+            if (!obj) return renderPlainText(data);            // the agent answered in prose: show it as prose
         }
     }
     if (!obj || typeof obj !== 'object') return renderPlainText(String(data));

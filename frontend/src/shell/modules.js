@@ -82,9 +82,12 @@ export function navFor(mod, s) {
         { to: '/admin/roles', t: 'Roles & permissions', i: 'roles' },
         { g: 'Organisation' },
         { to: '/admin/modules', t: 'Modules & bank settings', i: 'mods' },
+        { to: '/admin/policies', t: 'Bank policies', i: 'policy' },
         { to: '/admin/sso', t: 'Single sign-on', i: 'key' },
         { to: '/admin/email', t: 'Email', i: 'log' },
         ...(s.platformAdmin ? [{ to: '/admin/platform', t: 'Banks & regions', i: 'globe' }] : []),
+        { g: 'Agents' },
+        { to: '/admin/agent-settings', t: 'Agent settings', i: 'gear' },
         { g: 'Assurance' },
         { to: '/gov', t: 'Governance & audit', i: 'gov' },
     ];

@@ -8,12 +8,33 @@ import { useSession } from '../auth/SessionProvider.jsx';
 import { LOGO } from '../shell/Shell.jsx';
 
 const DEMO_PASSWORD = 'Demo-2026!';
-const PERSONAS = [
-    { k: 'handler', t: 'Case handler', sub: 'Single suite', d: 'Works cases in one suite only. Lands straight in it; no other module is visible.', users: { fraud: ['handler.fraud@demo-uk.test', 'Emily Carter · XYZ Bank plc'], cdd: ['handler.cdd@demo-uk.test', 'Tom Reynolds · XYZ Bank plc'] } },
-    { k: 'senior', t: 'Senior case handler', sub: 'Both suites · signs gate 6', d: 'Takes escalated cases, approves higher refunds and signs off closure.', users: { any: ['senior@demo-uk.test', 'Priya Patel · XYZ Bank plc'] } },
-    { k: 'head', t: 'Client administrator', sub: 'Command centre · users · bank settings', d: 'Lands on the command centre with both suites, grants access and sets the bank policy.', users: { any: ['head@demo-uk.test', 'James Whitfield · XYZ Bank plc'] } },
-    { k: 'platform', t: 'Platform administrator', sub: 'Intellect operator', d: 'Creates banks and names their first admin. Browses any bank read-only. Never approves gates.', users: { any: ['platform@intellect.test', 'PF Platform Admin · Intellect'] } },
+// The three demo banks, one per region. Picking a region shows that bank's own people
+// (seeded in db/003_demo_seed.sql), so the case handler you sign in as matches the region.
+const REGION_KEY = 'pf-fincrime-demo-region';
+const REGIONS = [
+    { k: 'za', code: 'AFR-SA', name: 'South Africa', bank: 'PQR Bank Ltd', suites: ['fraud'],
+        people: { fraud: 'Lerato Mokoena', senior: 'Naledi Dube', head: 'Kwame Adebayo' } },
+    { k: 'in', code: 'APAC-IN', name: 'India', bank: 'ABC Bank Ltd', suites: ['fraud', 'cdd'],
+        people: { fraud: 'Arjun Mehta', cdd: 'Kavya Nair', senior: 'Rohan Desai', head: 'Meera Krishnan' } },
+    { k: 'uk', code: 'EUR-UK', name: 'United Kingdom', bank: 'XYZ Bank plc', suites: ['fraud', 'cdd'],
+        people: { fraud: 'Emily Carter', cdd: 'Tom Reynolds', senior: 'Priya Patel', head: 'James Whitfield' } },
 ];
+const SUITE_NAME = { fraud: 'Fraud', cdd: 'CDD' };
+
+/** The demo personas of one region: [email, "Name · Bank"] per card. */
+function personasFor(region) {
+    const both = region.suites.length > 1;
+    const who = (mailbox, name) => [`${mailbox}@demo-${region.k}.test`, `${name} · ${region.bank}`];
+    const handlers = {};
+    region.suites.forEach(m => { handlers[m] = who(`handler.${m}`, region.people[m]); });
+    return [
+        { k: 'handler', t: 'Case handler', sub: both ? 'Single suite' : 'Fraud suite', d: 'Works cases in one suite only. Lands straight in it; no other module is visible.', users: handlers },
+        { k: 'senior', t: 'Senior case handler', sub: `${both ? 'Both suites' : 'Fraud suite'} · signs gate 6`, d: 'Takes escalated cases, approves higher refunds and signs off closure.', users: { any: who('senior', region.people.senior) } },
+        { k: 'head', t: 'Client administrator', sub: 'Command centre · users · bank settings', d: `Lands on the command centre${both ? ' with both suites' : ''}, grants access and sets the bank policy.`, users: { any: who('head', region.people.head) } },
+        { k: 'platform', t: 'Platform administrator', sub: 'Intellect operator · every region', d: 'Creates banks and names their first admin. Browses any bank read-only. Never approves gates.', users: { any: ['platform@intellect.test', 'PF Platform Admin · Intellect'] } },
+    ];
+}
+const savedRegion = () => { try { return localStorage.getItem(REGION_KEY); } catch { return null; } };
 
 export default function LoginPage() {
     const s = useSession();
@@ -25,6 +46,11 @@ export default function LoginPage() {
     const [remember, setRemember] = useState(false);
     const [pick, setPick] = useState(null);
     const [suite, setSuite] = useState('fraud');
+    const [regionKey, setRegionKey] = useState(() => (REGIONS.some(r => r.k === savedRegion()) ? savedRegion() : 'za'));
+    const region = REGIONS.find(r => r.k === regionKey);
+    const personas = personasFor(region);
+    const activeSuite = region.suites.includes(suite) ? suite : region.suites[0];      // South Africa has the Fraud suite only
+    const chooseRegion = k => { setRegionKey(k); try { localStorage.setItem(REGION_KEY, k); } catch { /* private mode */ } if (!pick) setPick('handler'); };
     const [busy, setBusy] = useState(false);
     const [err, setErr] = useState(params.get('error') || loc.state?.error || '');
 
@@ -32,9 +58,9 @@ export default function LoginPage() {
     useEffect(() => { if (s.booted && s.error && !s.me) setErr(s.error); }, [s.booted, s.error, s.me]);
     useEffect(() => {
         if (!pick) return;
-        const p = PERSONAS.find(x => x.k === pick); const u = p.users.any || p.users[suite];
+        const p = personas.find(x => x.k === pick); const u = p.users.any || p.users[activeSuite];
         setEmail(u[0]); setPassword(DEMO_PASSWORD);
-    }, [pick, suite]);
+    }, [pick, activeSuite, regionKey]);   // eslint-disable-line react-hooks/exhaustive-deps
 
     const submit = async e => {
         e.preventDefault(); setBusy(true); setErr('');
@@ -50,15 +76,15 @@ export default function LoginPage() {
             <div className="login">
                 <div className="lbrand">
                     <img src={LOGO} alt="Purple Fabric" className="llogo" />
-                    <div className="ltitle">PF FinCrime</div>
-                    <p className="lsub">One sign-in for financial crime. What you see after it depends on your role.</p>
-                    <ul className="lmods">
-                        <li><span className="ldot on"></span>One sign-in<small>Email and password, or Google, handled once at platform level</small></li>
-                        <li><span className="ldot on"></span>Only your work<small>A case handler lands straight in their suite and sees nothing else</small></li>
-                        <li><span className="ldot on"></span>Oversight where it's needed<small>Client administrators get the cross-suite command centre</small></li>
+                    <div className="leyebrow">AI-native financial crime operations</div>
+                    <h2 className="ltitle">PF FinCrime covers financial crime <span>end to end.</span></h2>
+                    <p className="lsub">It finds the gaps in your payment systems before fraud gets through. When a case does arrive, agents connect the customer, the money and the watchlists in seconds, and hand your people a decision they can defend.</p>
+                    <ul className="lpillars">
+                        <li><span className="lstep">Prevent</span><div><b>Shield <em>Preview</em></b><small>Finds the control gaps in your payment systems that let fraud through, and shows why they exist.</small></div></li>
+                        <li><span className="lstep">Resolve</span><div><b>Card fraud</b><small>Takes a disputed payment from the first report to recovery, refund and the obligations that follow.</small></div></li>
+                        <li><span className="lstep">Review</span><div><b>Due diligence</b><small>Reviews customers against watchlists and risk signals, with a sourced recommendation for the analyst.</small></div></li>
                     </ul>
-                    <div className="lfoot">Agents recommend, people decide. Every decision is recorded.</div>
-                    <a className="lfoot" href="/" style={{ marginTop: 6, textDecoration: 'underline' }}>About PF FinCrime</a>
+                    <div className="lfoot"><span>Agents recommend, people decide. Every decision is recorded.</span><a href="/">About PF FinCrime</a></div>
                 </div>
                 <div className="lright">
                     <form className="lform" onSubmit={submit}>
@@ -78,15 +104,22 @@ export default function LoginPage() {
                         <div className="xs muted" style={{ marginTop: 12 }}>No account yet? Your bank's administrator creates it and gives you a temporary password.</div>
                         {s.config.demo_personas && (
                             <div className="pdemo">
-                                <div className="eyebrow">Demo personas · pick one, then sign in</div>
-                                {PERSONAS.map(p => {
-                                    const u = p.users.any || p.users[suite];
+                                <div className="eyebrow">Demo personas · pick a region and a persona, then sign in</div>
+                                <div className="pregion" role="radiogroup" aria-label="Region">
+                                    {REGIONS.map(r => (
+                                        <button type="button" key={r.k} role="radio" title={`${r.bank} · ${r.code}`} aria-checked={regionKey === r.k} className={regionKey === r.k ? 'on' : ''} onClick={() => chooseRegion(r.k)}>
+                                            <b>{r.name}</b><small>{r.bank}</small>
+                                        </button>
+                                    ))}
+                                </div>
+                                {personas.map(p => {
+                                    const u = p.users.any || p.users[activeSuite];
                                     return (
                                         <div key={p.k} role="button" tabIndex={0} className={`pcard2${pick === p.k ? ' on' : ''}`} onClick={() => setPick(p.k)}>
                                             <span className="av">{initials(u[1].split(' · ')[0])}</span>
                                             <span style={{ flex: 1, minWidth: 0 }}>
                                                 <b>{p.t}</b><small className="ps">{p.sub}</small><small>{u[1]}</small>
-                                                {p.users.fraud && <span className="pmod">{['fraud', 'cdd'].map(m => <button type="button" key={m} className={suite === m ? 'on' : ''} onClick={e => { e.stopPropagation(); setSuite(m); setPick(p.k); }}>{m === 'fraud' ? 'Fraud' : 'CDD'}</button>)}</span>}
+                                                {p.users.fraud && region.suites.length > 1 && <span className="pmod">{region.suites.map(m => <button type="button" key={m} className={activeSuite === m ? 'on' : ''} onClick={e => { e.stopPropagation(); setSuite(m); setPick(p.k); }}>{SUITE_NAME[m]}</button>)}</span>}
                                                 <small className="pd">{p.d}</small>
                                             </span>
                                         </div>

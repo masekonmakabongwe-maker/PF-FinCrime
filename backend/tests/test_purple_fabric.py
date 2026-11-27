@@ -188,3 +188,15 @@ async def test_invoke_with_inputs_refuses_unknown_agent_and_missing_input():
     assert no_agent["success"] is False and "No live Purple Fabric agent" in no_agent["message"]
     missing = await client.invoke_with_inputs("caseIntake", {"case_id": "C1", "region_code": "AFR-SA"}, "k", "u", "p")
     assert missing["success"] is False and "bank_name" in missing["message"]
+
+
+def test_an_answer_inside_a_database_error_is_recovered_whole():
+    from app.services.purple_fabric import recover_output
+    answer = {"agent": "obligation-check", "caseRef": "CASE-PQR-51204", "summary": {"total": 7, "owed": 1}, "basis": "What is the bank's own written rule? {see RI-SA-8}"}
+    wrapped = ('Obligation Check tool-error SQL_Query-db Write query failed: (psycopg2.errors.SyntaxError) syntax error at or near "own"\n'
+               "[SQL: insert into agent_runs (agent_key, input, output) select 'obligation-check', jsonb_build_object('case_ref', c.reference), '"
+               + json.dumps(answer) + "'::jsonb from cases c]")
+    out = parse_output(wrapped)
+    assert out.pop("_recovered").startswith("Obligation Check tool-error") and out == answer
+    assert "_recovered" not in parse_output('Result: {"a": 1} end')                  # prose around an answer is not an error
+    assert recover_output("no answer here") is None and recover_output("{broken") is None

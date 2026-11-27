@@ -156,3 +156,20 @@ INBOX_IMAP_PASSWORD=<the same app password>
 Production with a provider (Resend, Postmark, SES): SMTP credentials from the provider, `MAIL_REPLY_TO` set to the provider's inbound address, `INBOX_MODE=webhook`, `INBOUND_WEBHOOK_SECRET=<random>`, and the provider's inbound webhook pointed at `https://<host>/api/inbound/email` with header `X-Inbound-Token: <secret>` (or `?token=<secret>`).
 
 How a reply finds its case: the reply's In-Reply-To header (every mail client sets it), else the `[CASE-…/H-…]` tag in the subject, else the case reference with a single open request. Anything else waits on the Email page to be attached by hand. A reply from a sender outside the desk's trusted domains is quarantined until a person checks it.
+
+## 7. Admin console: Bank policies and Agent settings
+
+Both screens are for a bank's client administrator and for platform administrators.
+
+**Bank policies** (`/admin/policies`) lists, adds, changes and deletes rows of the policy tables the agents read.
+The tables are named in `POLICY_TABLES` (default `policy_rules,policy_templates`). Their columns are read from the
+database itself, so the form always matches the table and no migration is needed. A bank's administrator sees and
+edits only the rows of their own region when the table has a region column (`region_code`, `region`, `jurisdiction`,
+`country_code`, `country` or `market`); a platform administrator sees every region. Deleting is permanent.
+Code: `backend/app/services/policy_admin.py`, routes in `backend/app/routers/admin.py`.
+
+**Agent settings** (`/admin/agent-settings`) shows whether the live or the mock agents run, and has
+"Reset agent outputs": every demo case of the bank goes back to not started. It removes agent outputs (live and
+mock), gate decisions, money-trail requests and replies, generated documents, obligations and customer messages
+for those cases. It keeps the cases, the bank's own records, and the cases that are not demo cases: the South
+Africa history cases (back-fill) and the seeded sample rows. Code: `backend/app/services/demo_reset.py`.

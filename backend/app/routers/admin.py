@@ -13,7 +13,7 @@ from pydantic import BaseModel, Field
 
 from ..config import get_settings
 from ..deps.auth import ROLES, SUITES, Actor, current_actor, current_membership, require
-from ..services import db
+from ..services import db, demo_reset, pipeline, policy_admin, purple_fabric
 from ..services.security import hash_password
 
 router = APIRouter(prefix="/api/admin", tags=["admin"])
@@ -227,3 +227,108 @@ def reset_password(user_id: str, body: ResetBody, actor: Actor = Depends(current
     )
     db.execute("update sessions set revoked_at = now() where user_id = %s and revoked_at is null", (user_id,))
     return {"ok": True}
+
+
+# ----------------------------------------------------------------------------- bank policies (the tables the agents read)
+def _policy_scope(actor: Actor) -> tuple[str | None, bool]:
+    """(region of the caller's bank, whether rows are limited to it). Platform administrators see every region."""
+    region = purple_fabric.region_for_login(actor.membership.country_code if actor.membership else None)
+    return region, not actor.user.platform_admin
+
+
+def _policy_error(exc: policy_admin.PolicyError) -> HTTPException:
+    return HTTPException(exc.status, exc.message)
+
+
+def _may_edit_policies(actor: Actor) -> None:
+    """A bank's client administrator, or a platform administrator (who is read-only on cases but owns the platform's settings)."""
+    if not (actor.user.platform_admin or (actor.membership and actor.membership.role == "client_admin")):
+        raise HTTPException(status.HTTP_403_FORBIDDEN, "Only an administrator can do this")
+
+
+@router.get("/policies")
+def list_policies(table: Optional[str] = None, actor: Actor = Depends(_admin_or_platform)):
+    """The policy tables and the rows of one of them (the first by default)."""
+    names = policy_admin.tables()
+    if not names:
+        return {"tables": [], "table": None, "exists": False, "columns": [], "rows": [], "count": 0}
+    region, restrict = _policy_scope(actor)
+    try:
+        data = policy_admin.list_rows(table or names[0], region, restrict)
+    except policy_admin.PolicyError as exc:
+        raise _policy_error(exc)
+    return {"tables": names, "region": region, **data}
+
+
+class PolicyBody(BaseModel):
+    key: Optional[dict[str, Any]] = None
+    values: dict[str, Any] = Field(default_factory=dict)
+
+
+@router.post("/policies/{table}", status_code=201)
+def add_policy(table: str, body: PolicyBody, actor: Actor = Depends(_admin_or_platform)):
+    _may_edit_policies(actor)
+    region, restrict = _policy_scope(actor)
+    try:
+        return policy_admin.create(table, body.values, region, restrict)
+    except policy_admin.PolicyError as exc:
+        raise _policy_error(exc)
+
+
+@router.post("/policies/{table}/update")
+def update_policy(table: str, body: PolicyBody, actor: Actor = Depends(_admin_or_platform)):
+    _may_edit_policies(actor)
+    region, restrict = _policy_scope(actor)
+    try:
+        return policy_admin.update(table, body.key or {}, body.values, region, restrict)
+    except policy_admin.PolicyError as exc:
+        raise _policy_error(exc)
+
+
+@router.post("/policies/{table}/delete")
+def delete_policy(table: str, body: PolicyBody, actor: Actor = Depends(_admin_or_platform)):
+    """Deletes one policy row for good. The deleted row is returned so the screen can show what was removed."""
+    _may_edit_policies(actor)
+    region, restrict = _policy_scope(actor)
+    try:
+        return {"deleted": policy_admin.delete(table, body.key or {}, region, restrict)}
+    except policy_admin.PolicyError as exc:
+        raise _policy_error(exc)
+
+
+# ----------------------------------------------------------------------------- agent settings (demo reset)
+def _banks_for(actor: Actor) -> list[dict]:
+    """The banks this administrator may reset: their own, or every active bank for a platform administrator."""
+    if actor.user.platform_admin:
+        return db.query("select id, name, country_code, currency from clients where active order by name")
+    return db.query("select id, name, country_code, currency from clients where id = %s", (actor.client_id,))
+
+
+@router.get("/agent-settings")
+def agent_settings(actor: Actor = Depends(_admin_or_platform)):
+    banks = []
+    for b in _banks_for(actor):
+        banks.append({"client_id": b["id"], "name": b["name"], "country_code": b["country_code"],
+                      "region": purple_fabric.region_for_login(b["country_code"]), **demo_reset.status(b["id"])})
+    return {"mode": pipeline.mode(), "banks": banks, "can_reset": bool(actor.user.platform_admin or (actor.membership and actor.membership.role == "client_admin"))}
+
+
+class ResetBody(BaseModel):
+    client_id: Optional[str] = None      # one bank; left out, every bank the caller may reset
+    confirm: bool = False
+
+
+@router.post("/agent-settings/reset")
+def reset_agent_outputs(body: ResetBody, actor: Actor = Depends(_admin_or_platform)):
+    """Demo cases back to "not started": agent outputs, decisions, requests, documents and obligations are removed."""
+    _may_edit_policies(actor)
+    if not body.confirm:
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, "Confirm the reset")
+    allowed = {str(b["id"]): b for b in _banks_for(actor)}
+    targets = [str(body.client_id)] if body.client_id else list(allowed)
+    if any(t not in allowed for t in targets):
+        raise HTTPException(status.HTTP_403_FORBIDDEN, "You cannot reset that bank")
+    results = []
+    for cid in targets:
+        results.append({"client_id": cid, "name": allowed[cid]["name"], **demo_reset.reset(cid)})
+    return {"reset": results, "cases": sum(r["cases"] for r in results)}

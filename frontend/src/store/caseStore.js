@@ -16,7 +16,7 @@
 import { useSyncExternalStore } from 'react';
 import { MESSAGES } from '../data/personas.js';
 import { SCREENS } from '../data/constants.js';
-import { formatAgentData } from '../lib/agentReports.js';
+import { formatAgentData, parseAgentJson } from '../lib/agentReports.js';
 import { formatMoney } from '../lib/fmt.js';
 import { api } from '../auth/api.js';
 import { showToast } from './toastStore.js';
@@ -84,6 +84,7 @@ export function freshState() {
         escalated: false,
         escalatedAt: null,
         escalatedTo: null,
+        escalation: [null, null, null, null, null, null],
         stopped: false,
         agentStatus: {},
         artefacts: {},
@@ -177,7 +178,7 @@ function agentEntryFromRun(ak, run) {
 const outputOf = (p, ak) => {
     const e = p.a[ak];
     if (!e || !e.rawText) return null;
-    try { return JSON.parse(e.rawText); } catch { return null; }
+    return parseAgentJson(e.rawText);       // also reads an answer that arrived inside an error message
 };
 
 function deriveClassification(out) {
@@ -281,16 +282,28 @@ function applyRowToState(p, row) {
     const approver = [null, null, null, null, null, null];
     const decidedAt = [null, null, null, null, null, null];
     const reason = [null, null, null, null, null, null];
-    (Array.isArray(row.decisions) ? row.decisions : []).forEach(d => {
+    // Who escalated a stage and who took it over. These are steps on the way to a decision, not the decision:
+    // a stage counts as decided only once it is approved or overridden. (Treating "taken over" as decided is what
+    // left an escalated case stuck with no Approve button.)
+    const escalation = [null, null, null, null, null, null];
+    const name = d => { const who = d.decided_by_name || 'Unknown'; return d.decided_role ? `${who} (${humanise(d.decided_role)})` : who; };
+    const rows = (Array.isArray(row.decisions) ? row.decisions : []).slice().sort((x, y) => Date.parse(x.decided_at || 0) - Date.parse(y.decided_at || 0));
+    rows.forEach(d => {
         const i = SCREEN_KEYS.indexOf(d.screen_key);
         if (i < 0) return;
-        if (decidedAt[i] && Date.parse(d.decided_at || 0) < Date.parse(decidedAt[i])) return;
-        gates[i] = d.decision_type === 'approve_screen' ? 'approve' : d.decision_type === 'override_screen' ? 'override' : d.decision_type === 'escalate' ? 'escalate' : d.decision_type;
-        const who = d.decided_by_name || 'Unknown';
-        approver[i] = d.decided_role ? `${who} (${humanise(d.decided_role)})` : who;
+        if (d.decision_type === 'escalate') { escalation[i] = { by: name(d), at: d.decided_at || null, reason: d.rationale || null, takenBy: null, takenAt: null }; return; }
+        if (d.decision_type === 'take_escalation') { if (escalation[i]) { escalation[i].takenBy = name(d); escalation[i].takenAt = d.decided_at || null; } return; }
+        if (d.decision_type !== 'approve_screen' && d.decision_type !== 'override_screen') return;
+        gates[i] = d.decision_type === 'approve_screen' ? 'approve' : 'override';
+        approver[i] = name(d);
         decidedAt[i] = d.decided_at || null;
         reason[i] = d.rationale || null;
     });
+    const at = Math.max((row.stage || 0) - 1, 0);
+    if ((row.stage_status || '') === 'escalated' && escalation[at] && !gates[at]) {      // still waiting for a senior: show who escalated and why
+        gates[at] = 'escalate'; approver[at] = escalation[at].by; decidedAt[at] = escalation[at].at; reason[at] = escalation[at].reason;
+    }
+    s.escalation = escalation;
     s.gates = gates; s.gateApprover = approver; s.gateDecidedAt = decidedAt; s.gateReason = reason;
 
     s.closed = s.status === 'decided' || s.status === 'closed';
@@ -542,6 +555,7 @@ export async function rerunEntireCase(p) {
     const keep = state[p.id] || freshState();
     try {
         await callCase(p, '/reset', undefined, 'Reset case');
+        invalidateCase(p.id);                              // drop every cached tab of the old run (money trail, obligations, timeline, messages)
         const s = freshState();
         s.sapsDraft = null;
         s.counterpartyDrafts = {};
@@ -549,6 +563,7 @@ export async function rerunEntireCase(p) {
         state[p.id] = s;
         emit();
         await callCase(p, '/start', undefined, 'Start case');
+        invalidateCase(p.id);
         showToast(`${p.customer}'s case reset - rerunning from Case Intake`, 'msg', 'msg');
     } catch {
         if (!state[p.id]) state[p.id] = keep;
@@ -559,7 +574,7 @@ export async function rerunEntireCase(p) {
 export async function takeCase(p) {
     try {
         await callCase(p, '/take', undefined, 'Take case');
-        showToast(`You now hold ${p.customer}'s case`, 'success', 'check');
+        showToast(`You now hold ${p.customer}'s case. Decide the gate to move it on.`, 'success', 'check');
     } catch { /* toast already shown */ }
 }
 

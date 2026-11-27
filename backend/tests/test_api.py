@@ -134,3 +134,50 @@ def test_landing_sign_in_and_cdd_workbench_redirects():
     client = site_client()
     assert client.get("/product-site/index.html").headers["location"] == "/login"
     assert client.get("/cdd-app/").headers["location"] == "http://localhost:3002/"
+
+
+# ----------------------------------------------------------------------------- admin: bank policies and agent settings
+def admin_client(monkeypatch, role="client_admin", platform=False):
+    from app.deps.auth import Actor, Membership, User, current_actor
+    from app.routers import admin as admin_router
+
+    m = Membership(id="m1", client_id="b1", client_name="PQR Bank Ltd", client_slug="demo-za", country_code="ZA", currency="ZAR",
+                   client_suites=["fraud"], role=role, suites=["fraud"], status="active", case_run_limit=None, case_runs_used=0)
+    actor = Actor(user=User(id="u1", email="a@demo-za.test", display_name="A", platform_admin=platform, status="active", memberships=[] if platform else [m]), membership=None if platform else m,
+                  client_id="b1", read_only=platform)
+    app = create_app()
+    app.dependency_overrides[current_actor] = lambda: actor
+    calls = []
+    monkeypatch.setattr(admin_router.policy_admin, "tables", lambda: ["policy_rules"])
+    monkeypatch.setattr(admin_router.policy_admin, "list_rows", lambda t, region, restrict: calls.append(("list", t, region, restrict)) or {"table": t, "exists": True, "rows": [], "columns": [], "count": 0})
+    monkeypatch.setattr(admin_router.policy_admin, "create", lambda t, v, region, restrict: calls.append(("create", t, v, region, restrict)) or {"key": {"id": "1"}, "values": v})
+    monkeypatch.setattr(admin_router.policy_admin, "delete", lambda t, k, region, restrict: calls.append(("delete", t, k, region, restrict)) or {"key": k, "values": {}})
+    monkeypatch.setattr(admin_router.demo_reset, "reset", lambda cid: calls.append(("reset", cid)) or {"cases": 5, "references": [], "removed": {}})
+    monkeypatch.setattr(admin_router.db, "query", lambda sql, params=None: [{"id": "b1", "name": "PQR Bank Ltd", "country_code": "ZA", "currency": "ZAR"}] + ([{"id": "b2", "name": "XYZ Bank plc", "country_code": "GB", "currency": "GBP"}] if platform else []))
+    return TestClient(app), calls
+
+
+def test_bank_admin_edits_policies_of_their_own_region_only(monkeypatch):
+    client, calls = admin_client(monkeypatch)
+    assert client.get("/api/admin/policies").json()["tables"] == ["policy_rules"]
+    assert client.post("/api/admin/policies/policy_rules", json={"values": {"title": "T"}}).status_code == 201
+    assert client.post("/api/admin/policies/policy_rules/delete", json={"key": {"id": "1"}}).json()["deleted"]["key"] == {"id": "1"}
+    assert calls == [("list", "policy_rules", "AFR-SA", True), ("create", "policy_rules", {"title": "T"}, "AFR-SA", True), ("delete", "policy_rules", {"id": "1"}, "AFR-SA", True)]
+
+
+def test_platform_admin_sees_every_region_and_a_case_handler_sees_none(monkeypatch):
+    client, calls = admin_client(monkeypatch, platform=True)
+    assert client.get("/api/admin/policies").status_code == 200 and calls == [("list", "policy_rules", None, False)]
+    client, _ = admin_client(monkeypatch, role="case_handler")
+    assert client.get("/api/admin/policies").status_code == 403
+    assert client.post("/api/admin/agent-settings/reset", json={"confirm": True}).status_code == 403
+
+
+def test_reset_needs_confirmation_and_stays_inside_the_admins_bank(monkeypatch):
+    client, calls = admin_client(monkeypatch)
+    assert client.post("/api/admin/agent-settings/reset", json={}).status_code == 400
+    assert client.post("/api/admin/agent-settings/reset", json={"confirm": True, "client_id": "b2"}).status_code == 403
+    assert client.post("/api/admin/agent-settings/reset", json={"confirm": True}).json() == {"reset": [{"client_id": "b1", "name": "PQR Bank Ltd", "cases": 5, "references": [], "removed": {}}], "cases": 5}
+    assert calls == [("reset", "b1")]
+    client, calls = admin_client(monkeypatch, platform=True)                    # a platform administrator may reset every bank at once
+    assert client.post("/api/admin/agent-settings/reset", json={"confirm": True}).json()["cases"] == 10 and calls == [("reset", "b1"), ("reset", "b2")]

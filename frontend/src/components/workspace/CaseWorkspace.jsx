@@ -3,7 +3,7 @@ import LinkedFlag from './LinkedFlag.jsx';
 import { getCached, prefetchCase, setCached } from '../../lib/caseCache.js';
 import { api } from '../../auth/api.js';
 import Icon from '../Icon.jsx';
-import AgentsTab, { DecisionPanel, STAGE_LABEL, stageState } from './AgentsTab.jsx';
+import AgentsTab, { stageState } from './AgentsTab.jsx';
 import '../../styles/workspace-mz.css';
 import TimelineTab from './TimelineTab.jsx';          // platform feature F1 (reads the database)
 import MoneyTrailTab from './MoneyTrailTab.jsx';      // platform feature F2 (reads the database)
@@ -22,7 +22,7 @@ const RING_CIRC = 138.2;
 // Case Actions, Correspondence and Case Details are no longer tabs; their
 // components stay in place (CaseFile, CorrespondenceTab, SummaryTab) unused.
 const TABS = [
-    { id: 'agents', label: 'Agent work by stage', panelId: 'wbScroll' },
+    { id: 'agents', label: 'Agent decision gate', panelId: 'wbScroll' },
     { id: 'timeline', label: 'Forensic timeline', panelId: 'wbTimelinePanel' },
     { id: 'money', label: 'Money trail', panelId: 'wbMoneyPanel' },
     { id: 'obligations', label: 'Obligations', panelId: 'wbObligationsPanel' },
@@ -175,14 +175,6 @@ export default function CaseWorkspace({ caseId, user, tab, onTabChange, onBack, 
                                         <div><div className="l">SLA</div><div className={`v ${sla ? (sla.overdue ? 'red' : sla.remainingMs < 4 * 3600000 ? 'amber' : 'green') : ''}`}>{sla ? formatSlaCountdown(sla.remainingMs) : s.closed ? 'Closed' : 'Starts at intake'}</div></div>
                                     </div>
                                     <RunStrip p={p} />
-                                    <div className="mz-steps">
-                                        {SCREENS.map((scr, i) => (
-                                            <button key={scr.id} className={`mz-step ${states[i]}${activeTab === 'agents' && s.activeStageTab === i ? ' sel' : ''}`} title={scr.sub}
-                                                onClick={() => { setActiveStageTab(p, i); onTabChange('agents'); setTimeout(() => { const el = document.getElementById(`mz-st-${scr.n}`); if (el) { el.open = true; el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }, 50); }}>
-                                                <span className="nc">{states[i] === 'approved' ? '✓' : scr.n}</span><span className="gt"><b>{scr.title}</b><small>{STAGE_LABEL[states[i]]}</small></span>
-                                            </button>
-                                        ))}
-                                    </div>
                                 </>
                             );
                         })()}
@@ -198,7 +190,6 @@ export default function CaseWorkspace({ caseId, user, tab, onTabChange, onBack, 
                                 </div>
                             ))}
                         </div>
-                        {p && activeTab === 'agents' && <aside className="mz-side"><DecisionPanel p={p} user={user} onOpenGate={onOpenGate} /></aside>}
                     </div>
                 </div>
             </div>

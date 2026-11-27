@@ -295,7 +295,7 @@ function auto(value, key, ctx, depth = 0) {
 
 function autoObject(obj, ctx, depth = 0, skip = []) {
     const here = { currency: currencyOf(obj, ctx) };
-    const keys = Object.keys(obj).filter(k => !skip.includes(k) && !isEmpty(obj[k]));
+    const keys = Object.keys(obj).filter(k => !skip.includes(k) && !k.startsWith('_') && !isEmpty(obj[k]));
     const hideCurrency = keys.some(k => typeof obj[k] === 'number' && MONEY_KEY.test(k) && !NOT_MONEY_KEY.test(k));
     const simple = [], nested = [];
     keys.forEach(k => {
@@ -436,7 +436,7 @@ function frame(obj, r, { headline, badges = [], top = '', body = '', recKeys = [
     const na = obj.applicability === 'not-applicable';
     const rec = r.get('recommendation');
     const reason = r.get('reason');
-    r.skip('agent', 'status', 'caseRef', 'customerRef', 'bankName', 'regionCode', 'applicability');
+    r.skip('agent', 'status', 'caseRef', 'customerRef', 'bankName', 'regionCode', 'applicability', '_recovered');
     const meta = [obj.caseRef, obj.bankName].filter(Boolean).map(esc).join(' · ');
     const statusBadge = obj.status && obj.status !== 'completed' ? badge(codeText(obj.status), /fail|error|block/i.test(obj.status) ? 'bad' : 'warn') : '';
     const gaps = r.get('materialGaps'), contradictions = r.get('contradictions'), pgaps = r.get('policyGaps'), esc8 = r.get('openEscalations');
@@ -448,6 +448,7 @@ function frame(obj, r, { headline, badges = [], top = '', body = '', recKeys = [
             <div class="ar-headline">${esc(na ? 'This step did not need to run for this case' : headline)}</div>
             <div class="ar-meta">${[statusBadge, ...badges].filter(Boolean).join('')}${meta ? `<span class="ar-meta-t">${meta}</span>` : ''}</div>
         </header>
+        ${obj._recovered ? callout('warn', 'This answer was recovered from an error message', recoveredNote(obj._recovered)) : ''}
         ${na ? callout('info', 'Why there is nothing to report', paragraphs(reason || 'An earlier step decided this one was not needed.')) : ''}
         ${recommendationBlock(rec, r, recKeys)}
         ${!na && reason ? callout('info', 'Note from the agent', paragraphs(reason)) : ''}
@@ -1025,6 +1026,60 @@ function summariseAgent(agentKey, obj) {
     return base;
 }
 
+/* ---------------- an answer wrapped in something else ---------------- */
+
+function objectEnd(text, start) {
+    let depth = 0, inString = false, escaped = false;
+    for (let i = start; i < text.length; i++) {
+        const ch = text[i];
+        if (inString) { if (escaped) escaped = false; else if (ch === '\\') escaped = true; else if (ch === '"') inString = false; }
+        else if (ch === '"') inString = true;
+        else if (ch === '{') depth++;
+        else if (ch === '}') { depth--; if (depth === 0) return i; }
+    }
+    return -1;
+}
+
+/**
+ * The agent's answer when it arrives inside other text, most often an error message: an agent that fails
+ * while saving its own copy returns the database error, with the whole answer inside the failed statement.
+ * Returns the largest complete JSON object in the text (with `_recovered`: the wrapper's first line), or null.
+ */
+function recoverJson(text) {
+    const src = String(text || '');
+    if (!src.includes('{')) return null;
+    let best = null, bestLen = 0;
+    const inSql = /\[SQL:|insert\s+into|update\s+\w+\s+set/i.test(src);
+    for (let i = src.indexOf('{'); i !== -1;) {
+        const end = objectEnd(src, i);
+        if (end !== -1 && end - i > bestLen) {
+            const chunk = src.slice(i, end + 1);
+            // inside a SQL statement an apostrophe is written twice: undo that first when the text is SQL
+            for (const candidate of (inSql ? [chunk.replace(/''/g, "'"), chunk] : [chunk])) {
+                try {
+                    const value = JSON.parse(candidate);
+                    if (value && typeof value === 'object' && !Array.isArray(value) && Object.keys(value).length >= 1) { best = value; bestLen = end - i; }
+                    break;
+                } catch (e) { /* try the next spelling */ }
+            }
+        }
+        i = end === -1 || bestLen < end - i ? src.indexOf('{', i + 1) : src.indexOf('{', end + 1);
+    }
+    if (!best) return null;
+    const wrapper = src.trim().split(/\[SQL:|\{/)[0].trim();
+    return /error|failed|exception|traceback/i.test(wrapper) ? { ...best, _recovered: wrapper.slice(0, 300) } : best;   // a few words of prose around an answer are not an error
+}
+
+/** What went wrong when an answer had to be recovered, in plain words. */
+function recoveredNote(wrapper) {
+    const w = String(wrapper || '');
+    const saving = /write query failed|insert into|syntax error|psycopg|sql/i.test(w);
+    return `<p>${saving
+        ? 'The agent finished its analysis, but failed when it tried to save its own copy to the database. Its full answer was inside that error message and is shown here.'
+        : 'The agent\u2019s answer arrived inside other text and was read out of it.'} The findings are complete; rerun the agent if you want a clean record.</p>`
+        + `<details class="ar-tech"><summary>Technical detail</summary><p>${esc(w)}</p></details>`;
+}
+
 /** One source record (a database row, a timeline event) as labelled facts in plain English. */
 function renderRecord(record) {
     if (record === null || record === undefined) return '';
@@ -1032,4 +1087,4 @@ function renderRecord(record) {
     return `<div class="ar ar-compact">${auto(record) || '<p>This record is empty.</p>'}</div>`;
 }
 
-export { summariseAgent, renderAgentReport, renderPlainText, renderRecord, hasPlainReport, plain, codeText, labelFor, money, formatWhen };
+export { recoverJson, summariseAgent, renderAgentReport, renderPlainText, renderRecord, hasPlainReport, plain, codeText, labelFor, money, formatWhen };

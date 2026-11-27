@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import Ic from './icons.jsx';
 import BackToTop from '../components/BackToTop.jsx';
+import Assistant from '../components/Assistant.jsx';
 import { MODULES, ROLE_TITLE, destinations, moduleOf, navFor } from './modules.js';
 import { useSession, suiteUser } from '../auth/SessionProvider.jsx';
 
@@ -121,6 +122,7 @@ export default function Shell({ children }) {
                     </section>
                 </div>
             </div>
+            <Assistant />
         </div>
     );
 }

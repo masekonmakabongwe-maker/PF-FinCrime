@@ -4,6 +4,8 @@ import './styles/site.css';
 import './styles/react-root.css';
 import './styles/pf.css';
 import './styles/agent-report.css';   // plain-English agent reports and the key facts on agent cards
+import './styles/myday.css';          // My day
+import './styles/assistant.css';      // Vigil, the assistant
 import App from './App.jsx';
 import './styles/calm.css';   // softer warning and button colours: after App, so it comes after every component sheet
 

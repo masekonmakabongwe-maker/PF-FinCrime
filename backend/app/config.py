@@ -52,10 +52,15 @@ class Settings(BaseSettings):
     # The landing site (static, served exactly as delivered): the pages a visitor sees before
     # signing in. `/` is its home page; the product starts at /login.
     landing_dir: Path = BACKEND_DIR.parent / "frontend" / "landing"
+    # The policy tables the agents read, shown on Admin console > Bank policies (comma-separated).
+    policy_tables: str = "policy_rules,policy_templates"
     # Where the CDD workbench runs. It is its own app (frontend/cdd, started by
     # backend/scripts/run_cdd.py); /cdd-app/ in the product sends the browser there.
     cdd_app_url: str = "http://localhost:3002/"
     cdd_app_port: int = 3002
+    # Optional: a Purple Fabric chat agent that words the assistant's answers (fields: question, context).
+    # Empty = the assistant answers with its built-in engine, straight from the database.
+    assistant_asset_id: str = ""
     # Comma-separated origins allowed to call the API cross-origin (only needed
     # when the UI is hosted separately from the API).
     cors_origins: str = ""

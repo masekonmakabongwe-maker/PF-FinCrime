@@ -19,7 +19,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, RedirectResponse
 
 from .config import get_settings
-from .routers import admin, auth, cases, fraud, intel, mail, messages, money_trail, obligations, overview, platform
+from .routers import admin, assistant, auth, cases, fraud, intel, mail, messages, money_trail, obligations, overview, platform
 from .services import db, pipeline
 from .services.purple_fabric import PurpleFabricClient
 
@@ -38,6 +38,18 @@ async def lifespan(app: FastAPI):
             poll_interval_seconds=settings.poll_interval_seconds,
             poll_max_attempts=settings.poll_max_attempts,
         )
+        try:
+            repaired = pipeline.repair_wrapped_outputs()
+            if repaired:
+                logging.getLogger(__name__).warning("startup: %d agent answer(s) read out of an error message", repaired)
+        except Exception:  # noqa: BLE001
+            logging.getLogger(__name__).exception("startup: wrapped agent answers could not be repaired")
+        try:
+            copied = pipeline.mirror_history_runs()
+            if copied:
+                logging.getLogger(__name__).warning("startup: %d agent run(s) of the history cases made visible in live mode", copied)
+        except Exception:  # noqa: BLE001
+            logging.getLogger(__name__).exception("startup: history runs could not be copied")
         try:
             healed = pipeline.heal_all()
             if healed:
@@ -83,6 +95,7 @@ def create_app() -> FastAPI:
     app.include_router(platform.router)
     app.include_router(overview.router)
     app.include_router(fraud.router)
+    app.include_router(assistant.router)
 
     @app.get("/api/health", tags=["health"])
     async def health():

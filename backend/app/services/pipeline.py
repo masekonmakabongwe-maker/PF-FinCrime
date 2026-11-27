@@ -447,16 +447,56 @@ def stop(case: dict) -> dict:
 
 
 def reset(case: dict) -> dict:
-    """Back to not started. Removes the runs, decisions, counterparty requests and updates. The case run is not refunded."""
-    db.execute("""delete from case_sources where case_id = %s and source_table = 'counterparty_replies'
-                     and record_id in (select id::text from counterparty_updates where case_id = %s)""", (case["id"], case["id"]))
-    db.execute("delete from counterparty_updates where case_id = %s", (case["id"],))
-    db.execute("delete from counterparty_requests where case_id = %s", (case["id"],))
-    db.execute("delete from decisions where case_id = %s", (case["id"],))
-    db.execute(f"delete from {RUNS} where case_id = %s", (case["id"],))
-    db.execute("""update cases set stage = 0, stage_status = 'idle', status = 'open', classification = null, recommended_refund = null,
-                     decided_refund = null, escalated_to = null, closed_at = null where id = %s""", (case["id"],))
-    return {"stage": 0, "stage_status": "idle"}
+    """Back to not started, with nothing left over: agent runs (live and mock), decisions, counterparty requests and
+    replies, inbound mail, documents, obligations, customer messages and the parties Funds Trace named.
+    The case run is not refunded."""
+    from . import demo_reset                                     # local import: demo_reset is also used by the admin reset
+    removed = demo_reset.reset_cases([case["id"]])
+    return {"stage": 0, "stage_status": "idle", "removed": removed}
+
+
+def repair_wrapped_outputs() -> int:
+    """Runs whose answer was stored as text only because it arrived inside an error message: read the answer out of it.
+
+    Without this the card shows the raw error text, and the screens that read the structured answer (obligations,
+    money trail) see nothing for that agent. Returns the number of runs repaired.
+    """
+    fixed = 0
+    for r in db.query(f"select id, case_id, agent_key, output_text from {RUNS} where status = 'succeeded' and output is null and output_text like '%%{{%%' limit 500"):
+        output = purple_fabric.recover_output(r.get("output_text"))
+        if output is None:
+            continue
+        citations = output.get("citations") if isinstance(output.get("citations"), list) else []
+        fixed += db.execute(f"update {RUNS} set output = %s, citations = %s where id = %s and output is null", (db.jsonb(output), db.jsonb(citations), r["id"]))
+        try:
+            _copy_facts(r["case_id"], r["agent_key"], output)
+        except Exception:  # noqa: BLE001
+            log.exception("facts of repaired run %s could not be copied", r["id"])
+    return fixed
+
+
+def mirror_history_runs() -> int:
+    """Live mode: the closed history cases keep their agent outputs on screen.
+
+    The history cases (the South Africa back-fill) were loaded with their runs in the mock runs table. In live
+    mode the product reads the live runs table, so those fully-run cases would look as if no agent ever ran.
+    This copies their runs across once (rows already there are skipped). Returns the number of rows copied.
+    """
+    if RUNS != "agent_runs":
+        return 0
+    cols = [r["column_name"] for r in db.query(
+        """select a.column_name from information_schema.columns a
+             join information_schema.columns d on d.table_schema = a.table_schema and d.table_name = 'demo_case_runs' and d.column_name = a.column_name
+            where a.table_schema = 'public' and a.table_name = 'agent_runs' and a.is_generated = 'NEVER' order by a.ordinal_position""")]
+    if "id" not in cols or "case_id" not in cols:
+        return 0
+    names = ", ".join(cols)
+    return db.execute(
+        f"""insert into agent_runs ({names})
+            select {', '.join('d.' + c for c in cols)} from demo_case_runs d join cases k on k.id = d.case_id
+             where (coalesce(k.details->'source'->>'backfill', 'false') = 'true' or coalesce(k.created_via, '') = 'import')
+               and not exists (select 1 from agent_runs a where a.id = d.id)
+               and not exists (select 1 from agent_runs a where a.case_id = d.case_id)""")
 
 
 def mode() -> str:
