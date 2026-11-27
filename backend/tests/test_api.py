@@ -147,6 +147,8 @@ def admin_client(monkeypatch, role="client_admin", platform=False):
                   client_id="b1", read_only=platform)
     app = create_app()
     app.dependency_overrides[current_actor] = lambda: actor
+    from app.routers.admin import actor_any_bank
+    app.dependency_overrides[actor_any_bank] = lambda: actor        # Bank policies / Agent settings resolve the caller themselves
     calls = []
     monkeypatch.setattr(admin_router.policy_admin, "tables", lambda: ["policy_rules"])
     monkeypatch.setattr(admin_router.policy_admin, "list_rows", lambda t, region, restrict: calls.append(("list", t, region, restrict)) or {"table": t, "exists": True, "rows": [], "columns": [], "count": 0})
@@ -181,3 +183,18 @@ def test_reset_needs_confirmation_and_stays_inside_the_admins_bank(monkeypatch):
     assert calls == [("reset", "b1")]
     client, calls = admin_client(monkeypatch, platform=True)                    # a platform administrator may reset every bank at once
     assert client.post("/api/admin/agent-settings/reset", json={"confirm": True}).json()["cases"] == 10 and calls == [("reset", "b1"), ("reset", "b2")]
+
+
+def test_obligation_rows_from_the_live_agent_shape():
+    """The live Obligation Check names each obligation without a code; the sync keys it by instrument."""
+    from app.services import obligations as o
+    assert o.instrument_code("FIC Act s29") == "FIC-S29"
+    assert o.instrument_code("FIC Act s29(3), s29(4)") == "FIC-S29-NONDISCLOSURE"
+    assert o.instrument_code("Cybercrimes Act s54") == "CYBER-S54"
+    assert o.instrument_code("Joint Standard 2 of 2024") == "JS2-2024"
+    assert o.instrument_code("NFO Scheme Rules") == "NFO"
+    assert o.instrument_code("POPIA s71") == "POPIA-S71"
+    assert o.instrument_code("Customer liability") == "CUSTOMER-LIABILITY"
+    assert o.instrument_code("") is None
+    assert o.LIST_STATUS_OWED["internal-policy-only"] == "no" and o.LIST_STATUS_OWED["verify-first"] == "verify"
+    assert o._required_rank("statutory signatory") == 2

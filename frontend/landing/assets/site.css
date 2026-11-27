@@ -349,3 +349,6 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
 /* Whole site renders at 90% of its designed size at browser zoom 100% (Milan, 25 Nov). The Shield page has its own smaller sizes, so it is excluded. */
 body:not(.shield) { zoom: 0.9; }
 @supports not (zoom: 1) { html:has(body:not(.shield)) { font-size: 92%; } }
+
+/* long brand line: hide on narrow screens, footer still credits it */
+@media (max-width: 1100px) { .brand small { display: none; } }

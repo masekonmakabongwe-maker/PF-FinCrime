@@ -54,13 +54,19 @@ class Settings(BaseSettings):
     landing_dir: Path = BACKEND_DIR.parent / "frontend" / "landing"
     # The policy tables the agents read, shown on Admin console > Bank policies (comma-separated).
     policy_tables: str = "policy_rules,policy_templates"
+    # policy documents (Bank policies, platform admin): the original files are kept in Supabase Storage
+    supabase_url: str = ""
+    supabase_service_key: str = ""
+    storage_bucket: str = "PF_Fincrime_Bucket"
     # Where the CDD workbench runs. It is its own app (frontend/cdd, started by
     # backend/scripts/run_cdd.py); /cdd-app/ in the product sends the browser there.
     cdd_app_url: str = "http://localhost:3002/"
     cdd_app_port: int = 3002
-    # Optional: a Purple Fabric chat agent that words the assistant's answers (fields: question, context).
+    # Optional: the asset id of a Purple Fabric *conversational* agent for the assistant (Vigil).
     # Empty = the assistant answers with its built-in engine, straight from the database.
     assistant_asset_id: str = ""
+    # Conversational agents are called with the workspace id in the x-platform-workspaceid header.
+    purplefabric_workspace_id: str = ""
     # Comma-separated origins allowed to call the API cross-origin (only needed
     # when the UI is hosted separately from the API).
     cors_origins: str = ""

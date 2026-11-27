@@ -8,12 +8,13 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, Header, HTTPException, Request, status
+from fastapi.responses import RedirectResponse
 from pydantic import BaseModel, Field
 
 from ..config import get_settings
-from ..deps.auth import ROLES, SUITES, Actor, current_actor, current_membership, require
-from ..services import db, demo_reset, pipeline, policy_admin, purple_fabric
+from ..deps.auth import ROLES, SUITES, Actor, User, current_actor, current_membership, current_user, platform_admin, require, resolve_actor
+from ..services import db, demo_reset, pipeline, policy_admin, policy_docs, purple_fabric
 from ..services.security import hash_password
 
 router = APIRouter(prefix="/api/admin", tags=["admin"])
@@ -23,6 +24,18 @@ def _admin_or_platform(actor: Actor = Depends(current_actor)) -> Actor:
     if actor.user.platform_admin or (actor.membership and actor.membership.role == "client_admin"):
         return actor
     raise HTTPException(status.HTTP_403_FORBIDDEN, "Client administrator only")
+
+
+def actor_any_bank(user: User = Depends(current_user), x_client_id: Optional[str] = Header(default=None)) -> Actor:
+    """The caller for the screens that are not about one bank (Bank policies, Agent settings): a platform
+    administrator needs no bank chosen (they used to get "send X-Client-Id"); everyone else as current_actor."""
+    if user.platform_admin and not x_client_id and not user.memberships:
+        return Actor(user=user, membership=None, client_id="", read_only=True)
+    return resolve_actor(user, x_client_id)
+
+
+def _admin_any_bank(actor: Actor = Depends(actor_any_bank)) -> Actor:
+    return _admin_or_platform(actor)
 
 
 # ----------------------------------------------------------------------------- users
@@ -247,7 +260,7 @@ def _may_edit_policies(actor: Actor) -> None:
 
 
 @router.get("/policies")
-def list_policies(table: Optional[str] = None, actor: Actor = Depends(_admin_or_platform)):
+def list_policies(table: Optional[str] = None, actor: Actor = Depends(_admin_any_bank)):
     """The policy tables and the rows of one of them (the first by default)."""
     names = policy_admin.tables()
     if not names:
@@ -266,7 +279,7 @@ class PolicyBody(BaseModel):
 
 
 @router.post("/policies/{table}", status_code=201)
-def add_policy(table: str, body: PolicyBody, actor: Actor = Depends(_admin_or_platform)):
+def add_policy(table: str, body: PolicyBody, actor: Actor = Depends(_admin_any_bank)):
     _may_edit_policies(actor)
     region, restrict = _policy_scope(actor)
     try:
@@ -276,7 +289,7 @@ def add_policy(table: str, body: PolicyBody, actor: Actor = Depends(_admin_or_pl
 
 
 @router.post("/policies/{table}/update")
-def update_policy(table: str, body: PolicyBody, actor: Actor = Depends(_admin_or_platform)):
+def update_policy(table: str, body: PolicyBody, actor: Actor = Depends(_admin_any_bank)):
     _may_edit_policies(actor)
     region, restrict = _policy_scope(actor)
     try:
@@ -286,7 +299,7 @@ def update_policy(table: str, body: PolicyBody, actor: Actor = Depends(_admin_or
 
 
 @router.post("/policies/{table}/delete")
-def delete_policy(table: str, body: PolicyBody, actor: Actor = Depends(_admin_or_platform)):
+def delete_policy(table: str, body: PolicyBody, actor: Actor = Depends(_admin_any_bank)):
     """Deletes one policy row for good. The deleted row is returned so the screen can show what was removed."""
     _may_edit_policies(actor)
     region, restrict = _policy_scope(actor)
@@ -300,12 +313,12 @@ def delete_policy(table: str, body: PolicyBody, actor: Actor = Depends(_admin_or
 def _banks_for(actor: Actor) -> list[dict]:
     """The banks this administrator may reset: their own, or every active bank for a platform administrator."""
     if actor.user.platform_admin:
-        return db.query("select id, name, country_code, currency from clients where active order by name")
+        return db.query("select id, name, country_code, currency from clients where is_active order by name")
     return db.query("select id, name, country_code, currency from clients where id = %s", (actor.client_id,))
 
 
 @router.get("/agent-settings")
-def agent_settings(actor: Actor = Depends(_admin_or_platform)):
+def agent_settings(actor: Actor = Depends(_admin_any_bank)):
     banks = []
     for b in _banks_for(actor):
         banks.append({"client_id": b["id"], "name": b["name"], "country_code": b["country_code"],
@@ -319,7 +332,7 @@ class ResetBody(BaseModel):
 
 
 @router.post("/agent-settings/reset")
-def reset_agent_outputs(body: ResetBody, actor: Actor = Depends(_admin_or_platform)):
+def reset_agent_outputs(body: ResetBody, actor: Actor = Depends(_admin_any_bank)):
     """Demo cases back to "not started": agent outputs, decisions, requests, documents and obligations are removed."""
     _may_edit_policies(actor)
     if not body.confirm:
@@ -332,3 +345,122 @@ def reset_agent_outputs(body: ResetBody, actor: Actor = Depends(_admin_or_platfo
     for cid in targets:
         results.append({"client_id": cid, "name": allowed[cid]["name"], **demo_reset.reset(cid)})
     return {"reset": results, "cases": sum(r["cases"] for r in results)}
+
+
+class ResetCaseBody(BaseModel):
+    case_id: str
+    confirm: bool = False
+
+
+@router.post("/agent-settings/reset-case")
+def reset_one_case(body: ResetCaseBody, actor: Actor = Depends(_admin_any_bank)):
+    """One case back to "not started": every agent run of the case (live and mock tables) and everything the
+    runs produced (decisions, requests and replies, documents, obligations, customer messages) are removed.
+    The case and the bank's own records stay; handlers and the client see it as a new case to start."""
+    _may_edit_policies(actor)
+    if not body.confirm:
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, "Confirm the reset")
+    case = db.one("select id, client_id, reference from cases where id::text = %s", (body.case_id,))
+    if not case:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Unknown case")
+    if str(case["client_id"]) not in {str(b["id"]) for b in _banks_for(actor)}:
+        raise HTTPException(status.HTTP_403_FORBIDDEN, "You cannot reset that case")
+    if not demo_reset.is_demo_case(str(case["id"])):
+        raise HTTPException(status.HTTP_409_CONFLICT, "This is a history case (kept for Intelligence and the recovery curves); it cannot be reset")
+    removed = demo_reset.reset_cases([str(case["id"])])
+    return {"reference": case["reference"], "removed": removed, "agent_runs": removed.get("agent_runs", 0) + removed.get("demo_case_runs", 0)}
+
+
+# ----------------------------------------------------------------------------- policy documents (platform administrator)
+def _docs(fn, *args):
+    try:
+        return fn(*args)
+    except policy_docs.PolicyDocError as exc:
+        raise HTTPException(exc.status, exc.message)
+
+
+@router.get("/policy-documents")
+def list_policy_documents(user: User = Depends(platform_admin)):
+    return {"documents": _docs(policy_docs.list_documents), "banks": policy_docs.banks()}
+
+
+@router.post("/policy-documents", status_code=201)
+async def upload_policy_document(request: Request, file_name: str, document_code: str = "", document_version: str = "",
+                                 client_id: str = "", user: User = Depends(platform_admin)):
+    """The file is the raw request body (the page sends it as is); its name, code and version travel in the query."""
+    data = await request.body()
+    if len(data) > policy_docs.core.MAX_BYTES:
+        raise HTTPException(status.HTTP_413_REQUEST_ENTITY_TOO_LARGE, "The file is larger than 4 MB")
+    return _docs(policy_docs.upload, data, file_name, document_code, document_version, user.id, client_id or None)
+
+
+class BankBody(BaseModel):
+    name: str
+    country_code: str
+    currency: str
+    region_code: str = ""
+
+
+@router.post("/policy-documents/banks", status_code=201)
+def add_policy_bank(body: BankBody, user: User = Depends(platform_admin)):
+    """A new bank, created from the upload of its first policy document."""
+    return _docs(policy_docs.add_bank, body.name, body.country_code, body.currency, body.region_code)
+
+
+@router.get("/policy-documents/{doc_id}")
+def get_policy_document(doc_id: str, user: User = Depends(platform_admin)):
+    return _docs(policy_docs.document, doc_id)
+
+
+@router.get("/policy-documents/{doc_id}/file")
+def policy_document_file(doc_id: str, user: User = Depends(platform_admin)):
+    return RedirectResponse(_docs(policy_docs.file_link, doc_id), status_code=302)
+
+
+class DocStatusBody(BaseModel):
+    status: str
+
+
+@router.post("/policy-documents/{doc_id}/status")
+def set_policy_document_status(doc_id: str, body: DocStatusBody, user: User = Depends(platform_admin)):
+    return _docs(policy_docs.set_status, doc_id, body.status, user.id)
+
+
+@router.post("/policy-documents/{doc_id}/delete")
+def delete_policy_document(doc_id: str, user: User = Depends(platform_admin)):
+    return {"deleted": _docs(policy_docs.delete_document, doc_id)}
+
+
+class PartBody(BaseModel):
+    values: dict[str, Any] = Field(default_factory=dict)
+    after_seq: Optional[int] = None
+
+
+@router.post("/policy-documents/{doc_id}/rules", status_code=201)
+def add_policy_rule(doc_id: str, body: PartBody, user: User = Depends(platform_admin)):
+    return _docs(policy_docs.add_rule, doc_id, body.values, body.after_seq)
+
+
+@router.post("/policy-documents/{doc_id}/rules/{rule_id}")
+def update_policy_rule(doc_id: str, rule_id: str, body: PartBody, user: User = Depends(platform_admin)):
+    return _docs(policy_docs.update_rule, doc_id, rule_id, body.values)
+
+
+@router.post("/policy-documents/{doc_id}/rules/{rule_id}/delete")
+def delete_policy_rule(doc_id: str, rule_id: str, user: User = Depends(platform_admin)):
+    return {"deleted": _docs(policy_docs.delete_rule, doc_id, rule_id)}
+
+
+@router.post("/policy-documents/{doc_id}/templates", status_code=201)
+def add_policy_template(doc_id: str, body: PartBody, user: User = Depends(platform_admin)):
+    return _docs(policy_docs.add_template, doc_id, body.values)
+
+
+@router.post("/policy-documents/{doc_id}/templates/{template_id}")
+def update_policy_template(doc_id: str, template_id: str, body: PartBody, user: User = Depends(platform_admin)):
+    return _docs(policy_docs.update_template, doc_id, template_id, body.values)
+
+
+@router.post("/policy-documents/{doc_id}/templates/{template_id}/delete")
+def delete_policy_template(doc_id: str, template_id: str, user: User = Depends(platform_admin)):
+    return {"deleted": _docs(policy_docs.delete_template, doc_id, template_id)}

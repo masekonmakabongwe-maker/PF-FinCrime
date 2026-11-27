@@ -16,18 +16,18 @@ from .evidence import CaseFile
 logger = logging.getLogger(__name__)
 
 # Agent asset IDs of the card-fraud agents in the Purple Fabric workspace
-# (tenant idxpdemo), as supplied on 26 Nov 2026. Each of these nine agents takes
+# (tenant idxpdemo), as supplied on 27 Nov 2026 (seven of the nine were replaced that day). Each of these nine agents takes
 # three text inputs, in this order: case_id, region_code, bank_name.
 ASSET_IDS: dict[str, str] = {
-    "caseIntake": "3ff6e3c5-c76e-442c-b68b-79b2e822aa2c",
-    "recognitionCheck": "5727508e-0929-4088-b19e-e7c48c92ad1a",
+    "caseIntake": "1a3cadb6-cfba-4af9-ac56-fd65b0045fee",
+    "recognitionCheck": "7eaf6949-56d6-459c-8cef-9fd6f923946b",
     "fraudAssessment": "dfdc6929-6d80-4e35-8fd7-192ec8c0c96b",
     "transactionClassification": "611da703-2f5a-47c5-b22a-45e99675ecc6",     # confirmed 26 Nov 2026 (the first id supplied was the workspace id)
-    "fundsTrace": "11b7f92d-73cd-4eb6-957c-620a5c42dd5f",
-    "shadowCredit": "564811a6-d015-40ba-b40d-6742a4e66e59",
-    "chargebackPreparation": "e7ce0688-837b-4887-a3b4-1879e514687c",
-    "recallRepatriation": "eae35c96-82f7-4032-83cf-e73e7ab5c327",
-    "obligationCheck": "0f2063fa-fb80-4389-8e9f-c9a957adbe98",
+    "fundsTrace": "7633c7fb-5538-4d15-b8d6-0e28dd4d34b8",
+    "shadowCredit": "93943662-b5eb-4b63-9f7c-5be00dd7250f",
+    "chargebackPreparation": "6d0346a2-ff3d-4856-9fcb-49d440d11aa6",
+    "recallRepatriation": "ecbacfb1-70ce-4515-9679-c96f31ed3a39",
+    "obligationCheck": "fda2a4dc-3d90-4497-a4e9-4c135a7db927",
     # Not in the 26 Nov list: still the earlier asset, which takes upstream
     # outputs and case files (POST /api/fraud/run-agent), not the three inputs.
     "documentGenerator": "a9968cbf-563b-41f9-aa30-ee3e39bbdf9f",
@@ -402,32 +402,3 @@ def run_with_inputs(agent_key: str, inputs: dict[str, str]) -> dict[str, Any]:
 
     return asyncio.run(_run())
 
-
-def run_fields(asset_id: str, fields: dict[str, str]) -> dict[str, Any]:
-    """Blocking call of any Purple Fabric asset with free text fields (used by the in-product assistant). Never raises."""
-    from ..config import get_settings
-
-    settings = get_settings()
-    api_key, username, password = settings.purplefabric_api_key, settings.purplefabric_username, settings.purplefabric_password
-    result: dict[str, Any] = {"success": False, "assetId": asset_id, "traceId": None}
-    if not (api_key.strip() and username.strip() and password.strip()):
-        return {**result, "message": "Purple Fabric credentials are not configured"}
-
-    async def _run() -> dict[str, Any]:
-        async with httpx.AsyncClient(timeout=settings.http_timeout_seconds) as http:
-            client = PurpleFabricClient(http, base_url=settings.purplefabric_base_url, tenant=settings.purplefabric_tenant,
-                                        poll_interval_seconds=settings.poll_interval_seconds, poll_max_attempts=settings.poll_max_attempts)
-            token = await client.get_access_token(api_key, username, password)
-            headers = {"apikey": api_key, "Authorization": f"Bearer {token}"}
-            parts = [(k, (None, str(v).encode("utf-8"), "text/plain; charset=utf-8")) for k, v in fields.items()]
-            response = await http.post(f"{client._base_url}magicplatform/v1/invokeasset/{asset_id}/genai", headers=headers, files=parts)
-            if not response.is_success:
-                return {**result, "message": f"API HTTP {response.status_code}"}
-            trace_id = response.json()["trace_id"]
-            return {**result, "success": True, "traceId": trace_id, "outputText": await client._poll_trace_result(asset_id, trace_id, headers)}
-
-    try:
-        return asyncio.run(_run())
-    except Exception as exc:  # noqa: BLE001 - reported to the caller, by design
-        logger.exception("Exception calling asset %s", asset_id)
-        return {**result, "message": str(exc)}

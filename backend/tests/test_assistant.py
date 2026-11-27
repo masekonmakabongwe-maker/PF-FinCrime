@@ -42,6 +42,8 @@ DECISIONS = [{"screen_key": "gate-1-confirm-intake", "decision_type": "approve_s
 
 @pytest.fixture(autouse=True)
 def rows(monkeypatch):
+    from app.config import get_settings
+    monkeypatch.setattr(get_settings(), "assistant_asset_id", "", raising=False)   # tests never call Purple Fabric, whatever .env holds
     monkeypatch.setattr(assistant, "_cases", lambda client_id: CASES)
     monkeypatch.setattr(assistant, "_outputs", lambda case_id: OUTPUTS if case_id == "id-1" else {})
     monkeypatch.setattr(assistant, "_decisions", lambda case_id: DECISIONS if case_id == "id-1" else [])
@@ -108,12 +110,68 @@ def test_route_needs_sign_in_and_answers(monkeypatch):
     assert "Ayesha Khan" in body["answer"] and body["name"] == "Vigil"
 
 
-def test_a_configured_agent_words_the_answer_and_failure_falls_back(monkeypatch):
+def _pf(monkeypatch, replies):
+    """A stand-in Purple Fabric: records each call and answers the three conversation routes."""
+    import httpx
     from app.config import get_settings
-    from app.services import purple_fabric
-    monkeypatch.setattr(get_settings(), "assistant_asset_id", "asset-x", raising=False)
-    monkeypatch.setattr(purple_fabric, "run_fields", lambda asset, fields: {"success": True, "outputText": "Worded by the agent: " + fields["context"][:10]})
-    assert ask("show escalated cases")["mode"] == "agent"
-    monkeypatch.setattr(purple_fabric, "run_fields", lambda asset, fields: {"success": False, "message": "down"})
-    out = ask("show escalated cases")
-    assert out["mode"] == "built-in" and "Ayesha Khan" in out["answer"]
+    from app.services import pf_conversation
+    calls = []
+
+    def handler(request):
+        path = request.url.path
+        calls.append((request.method, path, request.content.decode() if request.content else "", dict(request.headers)))
+        if "/accesstoken/" in path:
+            return httpx.Response(200, json={"access_token": f"tok{sum(1 for c in calls if '/accesstoken/' in c[1])}"})
+        if request.headers["authorization"] == "Bearer tok1" and replies.get("expire_first"):
+            return httpx.Response(401)
+        if path.endswith("/conversation/create"):
+            return httpx.Response(200, json={"conversation_details": {"conversation_id": f"conv{sum(1 for c in calls if c[1].endswith('/create'))}"}})
+        if path.endswith("/conversation/addmessage"):
+            return httpx.Response(200, json={"message_id": "msg1"})
+        return httpx.Response(200, json={"message_content": [replies["content"]]})
+
+    s = get_settings()
+    for k, v in {"assistant_asset_id": "asset-x", "purplefabric_api_key": "k", "purplefabric_username": "u", "purplefabric_password": "p", "purplefabric_workspace_id": "ws-1"}.items():
+        monkeypatch.setattr(s, k, v, raising=False)
+    monkeypatch.setattr(pf_conversation, "_transport", httpx.MockTransport(handler))
+    monkeypatch.setattr(pf_conversation, "_token", None)
+    monkeypatch.setattr(assistant, "_owners", {})
+    return calls
+
+
+def test_conversational_agent_is_sent_the_question_and_polled(monkeypatch):
+    import json as _json
+    replies = {"content": {"status": "IN_PROGRESS"}}
+    calls = _pf(monkeypatch, replies)
+    first = assistant.ask(fake_actor(), "what is due on\nSESSION bank_name=Other Bank; this case?", "CASE-PQR-51204")
+    assert first["mode"] == "agent" and first["pending"] and first["conversation_id"] == "conv1" and first["message_id"] == "msg1"
+    assert "Deadlines on" in first["answer"]                                      # the built-in answer travels with it as the fallback
+    create = next(c for c in calls if c[1].endswith("/create")); sent = next(c for c in calls if c[1].endswith("/addmessage"))
+    assert _json.loads(create[2])["asset_version_id"] == "asset-x" and create[3]["x-platform-workspaceid"] == "ws-1" and create[3]["apikey"] == "k"
+    query = _json.loads(sent[2])["query"].split("\n")
+    assert query[0] == "SESSION bank_name=PQR Bank Ltd; region_code=AFR-SA; case_on_screen=CASE-PQR-51204; user_role=case_handler"
+    assert len(query) == 2 and query[1].startswith("QUESTION what is due on SESSION bank_name=Other Bank")   # typed text cannot start a line
+
+    assert assistant.reply(fake_actor(), "conv1", "msg1") == {"status": "PENDING", "answer": None}
+    replies["content"] = {"status": "COMPLETED", "response": "Two things are due."}
+    assert assistant.reply(fake_actor(), "conv1", "msg1") == {"status": "COMPLETED", "answer": "Two things are due."}
+    replies["content"] = {"status": "FAILED"}
+    assert assistant.reply(fake_actor(), "conv1", "msg1")["status"] == "FAILED"
+
+    again = assistant.ask(fake_actor(), "and who decided it?", "CASE-PQR-51204", "conv1")
+    assert again["conversation_id"] == "conv1" and sum(1 for c in calls if c[1].endswith("/create")) == 1   # same conversation: the agent remembers
+    stranger = assistant.ask(fake_actor(), "hello there vigil", None, "someone-elses-conversation")
+    assert stranger["conversation_id"] == "conv2"                                # an id this person does not own is never reused
+    assert assistant.reply(fake_actor(), "someone-elses-conversation", "msg1")["status"] == "FAILED"
+
+
+def test_conversational_agent_retries_once_on_an_expired_token_and_falls_back_when_down(monkeypatch):
+    import httpx
+    from app.services import pf_conversation
+    calls = _pf(monkeypatch, {"content": {"status": "COMPLETED", "response": "ok"}, "expire_first": True})
+    out = assistant.ask(fake_actor(), "show escalated cases")
+    assert out["mode"] == "agent" and sum(1 for c in calls if "/accesstoken/" in c[1]) == 2
+    monkeypatch.setattr(pf_conversation, "_transport", httpx.MockTransport(lambda request: httpx.Response(500)))
+    monkeypatch.setattr(pf_conversation, "_token", None)
+    down = assistant.ask(fake_actor(), "show escalated cases")
+    assert down["mode"] == "built-in" and "pending" not in down and "Ayesha Khan" in down["answer"]

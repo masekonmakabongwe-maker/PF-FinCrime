@@ -1,9 +1,12 @@
-/* Agent settings: which agents are running, and one button to put a bank's demo cases
-   back to the state before any agent ran (for the next demo). */
+/* Agent settings: which agents are running, a button to put a bank's demo cases back to
+   the state before any agent ran (for the next demo), and per case "Delete runs": every
+   agent run of that one case and what the runs produced are removed, and the case starts
+   again from the first stage for the handlers and the client. */
 import { useCallback, useEffect, useState } from 'react';
 import { Crumb, Dchip } from '../../shell/Shell.jsx';
 import Ic from '../../shell/icons.jsx';
 import { api } from '../../auth/api.js';
+import '../../styles/agent-settings.css';
 
 const STAGE = ['Not started', 'Case Summary', 'Fraud Assessment', 'Recovery Assessment', 'Customer Position', 'Recovery Actions', 'Obligations & Closure'];
 const stageText = c => (c.stage > 0 ? `Stage ${c.stage}: ${STAGE[c.stage] || ''}${c.stage_status === 'closed' ? ' (closed)' : ''}` : 'Not started');
@@ -37,9 +40,60 @@ function ResetModal({ target, onClose, onDone }) {
     );
 }
 
+const when = v => (v ? new Date(v).toLocaleString(undefined, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '–');
+
+/* One row per case with what agent_runs holds for it. */
+function RunTable({ rows, onDelete }) {
+    return (
+        <table className="tbl as-tbl">
+            <thead><tr><th>Case</th><th>Stage</th><th className="num">Agent runs</th><th>Outcome</th><th className="num">Agents</th><th>Last run</th>{onDelete && <th></th>}</tr></thead>
+            <tbody>{rows.map(c => (
+                <tr key={c.id}>
+                    <td className="mono" style={{ whiteSpace: 'nowrap', fontWeight: 600 }}>{c.reference}</td>
+                    <td className="sm">{stageText(c)}</td>
+                    <td className="num">{c.runs || <span className="muted">0</span>}</td>
+                    <td>{c.runs ? <div className="as-out">{c.succeeded > 0 && <Dchip t={`${c.succeeded} succeeded`} c="green" />}{c.failed > 0 && <Dchip t={`${c.failed} failed`} c="red" />}{c.running > 0 && <Dchip t={`${c.running} running`} c="amber" />}</div> : <span className="muted sm">Not run</span>}</td>
+                    <td className="num">{c.agents || <span className="muted">–</span>}</td>
+                    <td className="muted sm" style={{ whiteSpace: 'nowrap' }}>{when(c.last_run)}</td>
+                    {onDelete && <td style={{ textAlign: 'right', whiteSpace: 'nowrap' }}><button className="pbtn sm ghost" style={{ color: 'var(--red)' }} disabled={!c.runs && !c.stage} title={!c.runs && !c.stage ? 'Not run yet: nothing to delete' : 'Delete every agent run of this case and start it again'} onClick={() => onDelete(c)}>Delete runs</button></td>}
+                </tr>
+            ))}</tbody>
+        </table>
+    );
+}
+
+function CaseResetModal({ c, bank, onClose, onDone }) {
+    const [busy, setBusy] = useState(false);
+    const [err, setErr] = useState('');
+    const go = async () => {
+        setBusy(true); setErr('');
+        try { onDone(await api('/api/admin/agent-settings/reset-case', { method: 'POST', body: { case_id: c.id, confirm: true } })); }
+        catch (e) { setErr(e.message); setBusy(false); }
+    };
+    return (
+        <>
+            <div className="pf-scrim on" onClick={onClose}></div>
+            <div className="pf-modal on">
+                <div className="mh"><div className="eyebrow">{bank.name} · Agent settings</div><h3 style={{ margin: '4px 0 0' }}>Delete the runs of <span className="mono">{c.reference}</span>?</h3></div>
+                <div className="mb">
+                    <p style={{ margin: 0 }}>The case goes back to <b>not started</b>. Handlers and the client see it as a new case and start again from stage 1.</p>
+                    <ul className="muted sm" style={{ margin: '8px 0 0', paddingLeft: 18, lineHeight: 1.6 }}>
+                        <li>Removed: {c.runs ? <b>{c.runs} agent {c.runs === 1 ? 'run' : 'runs'}</b> : 'the agent runs'} of this case (live and mock), its gate decisions, money-trail requests and replies, generated documents, obligations and customer messages.</li>
+                        <li>Kept: the case itself and the bank’s own records for it.</li>
+                        <li>This cannot be undone.</li>
+                    </ul>
+                    {err && <div className="lerr" style={{ marginTop: 10 }}>{err}</div>}
+                </div>
+                <div className="mf"><button className="pbtn" onClick={onClose}>Cancel</button><button className="pbtn pri" style={{ background: 'var(--red)', borderColor: 'var(--red)' }} disabled={busy} onClick={go}>{busy ? 'Deleting…' : 'Delete runs'}</button></div>
+            </div>
+        </>
+    );
+}
+
 export default function AgentSettingsPage() {
     const [data, setData] = useState(null);
     const [target, setTarget] = useState(null);
+    const [one, setOne] = useState(null);           // { c, bank }: the case whose runs are being deleted
     const [msg, setMsg] = useState('');
     const [err, setErr] = useState('');
     const load = useCallback(() => api('/api/admin/agent-settings').then(setData).catch(e => setErr(e.message)), []);
@@ -52,7 +106,7 @@ export default function AgentSettingsPage() {
         <div className="pf-page">
             <div className="ph">
                 <div><Crumb root="Admin console" rootTo="/admin/home" t="Agent settings" /><h1>Agent settings</h1>
-                    <div className="sub">Which agents run a case, and a reset for the demo cases between demos.</div></div>
+                    <div className="sub">Which agents run a case, a reset for the demo cases between demos, and “Delete runs” to start one case again from the first stage.</div></div>
                 {data?.can_reset && banks.length > 1 && <div className="acts"><button className="pbtn" disabled={!totals.started} onClick={() => setTarget({ name: 'every region', ...totals })}>Reset every region</button></div>}
             </div>
             {err && <div className="callout red" style={{ marginBottom: 14 }}>{err}</div>}
@@ -64,19 +118,26 @@ export default function AgentSettingsPage() {
                         : 'Cases replay stored agent outputs (mock mode). Set AGENT_MODE=live in the backend settings to call the Purple Fabric agents.'}</p>
                 </div></div>
             )}
-            <div className="grid g3">
+            <div className="as-banks">
                 {banks.map(b => (
-                    <div className="card" key={b.client_id}><div className="hd"><h3>{b.name}</h3>{b.region && <Dchip t={b.region} />}</div><div className="bd">
-                        <dl className="kv"><dt>Demo cases</dt><dd>{b.demo_cases}</dd><dt>Already run</dt><dd>{b.started}</dd><dt>Agent outputs stored</dt><dd>{b.agent_runs}</dd>{b.history_cases > 0 && <><dt>History cases (kept)</dt><dd>{b.history_cases}</dd></>}</dl>
-                        {b.cases.length > 0 && <table className="tbl" style={{ marginTop: 10 }}><tbody>{b.cases.map(c => <tr key={c.reference}><td className="mono" style={{ whiteSpace: 'nowrap' }}>{c.reference}</td><td className="muted sm">{stageText(c)}</td></tr>)}</tbody></table>}
-                        {b.demo_cases === 0 && <div className="muted sm" style={{ marginTop: 8 }}>This bank has no demo cases.</div>}
-                        {data.can_reset && <div className="row" style={{ marginTop: 14 }}>
-                            <button className="pbtn pri" disabled={!b.started && !b.agent_runs} onClick={() => setTarget(b)}><Ic name="rec" size={14} />Reset agent outputs</button>
-                            {!b.started && !b.agent_runs && b.demo_cases > 0 && <span className="muted xs">Nothing to reset: no case has been run.</span>}
-                        </div>}
-                    </div></div>
+                    <div className="card" key={b.client_id}>
+                        <div className="hd"><h3>{b.name}</h3>{b.region && <Dchip t={b.region} />}
+                            <div className="as-sum"><span><b>{b.demo_cases}</b> demo cases</span><span><b>{b.started}</b> started</span><span><b>{b.agent_runs}</b> agent runs</span>{b.history_cases > 0 && <span><b>{b.history_cases}</b> history (kept)</span>}</div>
+                            {data.can_reset && <button className="pbtn sm" style={{ marginLeft: 'auto' }} disabled={!b.started && !b.agent_runs} title={!b.started && !b.agent_runs ? 'Nothing to reset: no case has been run' : 'Every demo case of this bank back to not started'} onClick={() => setTarget(b)}><Ic name="rec" size={14} />Reset all demo cases</button>}
+                        </div>
+                        <div className="bd" style={{ overflowX: 'auto' }}>
+                            {b.cases.length === 0 ? <div className="muted sm">This bank has no demo cases.</div> : <RunTable rows={b.cases} onDelete={data.can_reset ? c => { setMsg(''); setOne({ c, bank: b }); } : null} />}
+                            {b.history?.length > 0 && (
+                                <details className="as-hist">
+                                    <summary>History cases ({b.history.length}) · kept for Intelligence and the recovery curves, cannot be reset</summary>
+                                    <RunTable rows={b.history} />
+                                </details>
+                            )}
+                        </div>
+                    </div>
                 ))}
             </div>
+            {one && <CaseResetModal c={one.c} bank={one.bank} onClose={() => setOne(null)} onDone={res => { setOne(null); setMsg(`${res.reference} is back to not started: ${res.agent_runs} agent ${res.agent_runs === 1 ? 'run' : 'runs'} deleted.`); load(); }} />}
             {target && <ResetModal target={target} onClose={() => setTarget(null)} onDone={done} />}
         </div>
     );

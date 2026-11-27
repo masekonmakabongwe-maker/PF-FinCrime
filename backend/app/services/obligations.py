@@ -27,12 +27,49 @@ AUDIENCE_BY_TEMPLATE = {"DT-11": "customer", "DT-02": "authority", "DT-05": "aut
                         "DT-07": "counterparty", "DT-14": "counterparty", "DT-15": "counterparty"}
 OBLIGATION_STATUS_BY_OWED = {"yes": "open", "no": "not_owed", "verify": "verify"}
 OBLIGATION_STATUS_BY_LIST = {"owed": "open", "not-owed": "not_owed", "not-in-force": "not_in_force", "verify-first": "verify", "done": "done"}
+# Obligation Check `obligations[].status` -> owed. internal-policy-only: no statutory duty, the bank's own policy only.
+LIST_STATUS_OWED = {"owed": "yes", "not-owed": "no", "verify-first": "verify", "voluntary": "verify", "not-in-force": "no", "internal-policy-only": "no"}
+
+# Instrument name (as the agent writes it) -> the code the screens know. Order matters: the specific before the general.
+INSTRUMENT_CODES: list[tuple[str, str]] = [
+    (r"fic act.*s\s*29\s*\(\s*[34]\s*\)|non-disclosure", "FIC-S29-NONDISCLOSURE"),
+    (r"fic act.*s(ection)?\s*29|suspicious (and unusual )?transaction report", "FIC-S29"),
+    (r"cybercrimes act.*s(ection)?\s*54", "CYBER-S54"),
+    (r"joint standard 2", "JS2-2024"),
+    (r"\bnfo\b|ombud", "NFO"),
+    (r"popia.*s(ection)?\s*71", "POPIA-S71"),
+    (r"\bsaps\b|criminal complaint", "SAPS-VOL"),
+    (r"\bi4c\b|\b1930\b", "I4C-1930"),
+    (r"\brbi\b", "RBI-REPORT"),
+]
+
+
+def instrument_code(instrument: Any) -> str | None:
+    """A stable code for an obligation the agent names without one: a known instrument gets the code the screens
+    use (FIC-S29, CYBER-S54, ...); any other gets its name in upper case with dashes ("CUSTOMER-LIABILITY")."""
+    name = str(instrument or "").strip()
+    if not name:
+        return None
+    low = name.lower()
+    for pattern, code in INSTRUMENT_CODES:
+        if re.search(pattern, low):
+            return code
+    slug = re.sub(r"[^A-Z0-9]+", "-", name.upper()).strip("-")
+    return slug[:48] or None
+
+
+def _obligation_name(ob: dict) -> str | None:
+    """Instrument and provision as one name: "FIC Act s29 · Suspicious and unusual transaction report"."""
+    instrument, provision = (ob.get("instrument") or "").strip(), (ob.get("provision") or "").strip()
+    if instrument and provision and instrument.lower() not in provision.lower():
+        return f"{instrument} · {provision}"
+    return provision or instrument or None
 DOCUMENT_STATUS = {"ready-for-human-review": "draft", "blocked": "blocked", "approved-confirmed": "approved"}
 
 # the platform role a signer role needs (deps.auth ROLE_RANK: case_handler 1, senior 2, client_admin 3)
 SIGNER_RANK = {
     "fraud-investigator": 1, "case-handler": 1,
-    "fraud-manager": 2, "aml-compliance-officer": 2, "senior-case-handler": 2, "chief-information-security-officer": 2,
+    "fraud-manager": 2, "aml-compliance-officer": 2, "statutory-signatory": 2, "senior-case-handler": 2, "chief-information-security-officer": 2,
     "accountable-person": 3, "client-admin": 3,
 }
 RANK_ROLE = {1: "case_handler", 2: "senior_case_handler", 3: "client_admin"}
@@ -71,7 +108,7 @@ def _iso(value: Any) -> str | None:
 
 
 def _required_rank(signer_role: str | None) -> int:
-    return SIGNER_RANK.get((signer_role or "").lower(), 1)
+    return SIGNER_RANK.get(re.sub(r"[\s_]+", "-", (signer_role or "").strip().lower()), 1)   # "statutory signatory" = "statutory-signatory"
 
 
 def _actor_rank(actor: Any) -> int:
@@ -124,21 +161,35 @@ def sync_from_outputs(case: dict, outputs: dict[str, dict] | None = None) -> dic
         if isinstance(inst, dict) and inst.get("code"):
             instruments[inst["code"]] = dict(inst)
     for ob in oc.get("obligations") or []:
-        if not isinstance(ob, dict) or not ob.get("code"):
+        if not isinstance(ob, dict):
             continue
-        inst = instruments.setdefault(ob["code"], {"code": ob["code"], "name": ob.get("instrument"), "owed": None, "deadlineAt": ob.get("deadline"),
-                                                   "reason": ob.get("reason"), "signerRole": ob.get("humanRole"), "tippingOffRisk": False})
+        # the live agent sends no code: the instrument name identifies the row ("FIC Act s29", "Customer liability")
+        code = ob.get("code") or instrument_code(ob.get("instrument"))
+        if not code:
+            continue
+        deadline = ob.get("deadlineAt") or ob.get("deadline")
+        name = _obligation_name(ob)
+        inst = instruments.setdefault(code, {"code": code, "name": name, "owed": None, "deadlineAt": deadline,
+                                             "reason": ob.get("reason"), "signerRole": ob.get("humanRole"), "tippingOffRisk": bool(ob.get("communicationRestriction"))})
         inst["_listStatus"] = ob.get("status")
-        inst.setdefault("name", ob.get("instrument"))
-        if not inst.get("deadlineAt") and ob.get("deadline"):
-            inst["deadlineAt"] = ob["deadline"]
+        if not inst.get("name"):
+            inst["name"] = name
+        if not inst.get("deadlineAt") and deadline:
+            inst["deadlineAt"] = deadline
         if not inst.get("signerRole") and ob.get("humanRole"):
             inst["signerRole"] = ob["humanRole"]
+        if not inst.get("reason") and ob.get("reason"):
+            inst["reason"] = ob["reason"]
+        if ob.get("communicationRestriction") is True:
+            inst["tippingOffRisk"] = True
+        for key in ("instrument", "provision", "source", "triggerFacts", "nonTriggeringFacts", "awarenessAt", "calendarType", "status"):
+            if ob.get(key) is not None:                         # kept on the row's source copy for the drawer
+                inst.setdefault("agent" if key == "status" else key, ob[key])
     restriction = oc.get("communicationRestriction") or {}
-    restriction_on = bool(restriction.get("tippingOff"))
+    restriction_on = bool(restriction.get("tippingOff")) or restriction.get("state") in ("active", "verify-first")
 
     for code, inst in instruments.items():
-        owed = inst.get("owed") if inst.get("owed") in ("yes", "no", "verify") else {"owed": "yes", "not-owed": "no", "verify-first": "verify"}.get(inst.get("_listStatus") or "", None)
+        owed = inst.get("owed") if inst.get("owed") in ("yes", "no", "verify") else LIST_STATUS_OWED.get(inst.get("_listStatus") or "", None)
         status = OBLIGATION_STATUS_BY_OWED.get(owed or "", "verify")
         if inst.get("_listStatus") == "not-in-force":
             status = "not_in_force"

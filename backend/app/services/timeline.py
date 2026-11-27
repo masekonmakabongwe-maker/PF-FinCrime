@@ -4,9 +4,12 @@ Merges three things into one event format:
   case_sources   raw records from the bank systems (today the persona bundles)
   agent_runs     every agent attempt, as an event when it ended
   decisions      every human act
-and marks the key events named by the latest Case Intake and Fraud Assessment outputs
-(`keyEvents`, merged and de-duplicated on source table, record id and time), each
-with the reason the agent gave. Counterparty replies ingested by services/inbox.py
+and marks the key events of the fraud from the latest Case Intake output: the dated
+moments in `reportedEvent.knownTimeline`, the report call in `contact` and the actions in
+`containmentAlreadyCompleted` (see `intake_key_events`). An agent that supplies an explicit
+`keyEvents` list (Case Intake or Fraud Assessment) is used as is, with the reasons it gave.
+Key events are merged and de-duplicated on source table, record id and time, and each is
+tied to the timeline record it describes. Counterparty replies ingested by services/inbox.py
 are in case_sources too and appear in the Counterparty lane with a quarantined flag. Gaps between consecutive key events are computed so
 the screen can show "alert to report: 2 min".
 
@@ -118,6 +121,105 @@ def _source_event(row: dict) -> dict | None:
     return event
 
 
+# ----------------------------------------------------------------------------- key events from the Case Intake output
+# Case Intake states the sequence of the fraud in `reportedEvent.knownTimeline` (one dated line per moment, each
+# ending in its source table), the report call in `contact` and the containment done at intake in
+# `containmentAlreadyCompleted`. Those are the key moments of the timeline, each tied to the record it describes.
+_KT_LINE = re.compile(r"^\s*(\d{4}-\d{2}-\d{2}T[0-9:.]+(?:[+-]\d{2}:\d{2}|Z)?)\s*(?:\(time stated as[^)]*\)\s*)?(.*?)\s*(?:\[source:\s*([A-Za-z0-9_.]+)\s*\])?\s*$")
+_KT_REF = re.compile(r"\b((?:AUTH|EFT|TXN|PAY|IP|RTP)-[A-Z0-9-]+)\b")
+_KT_TABLE = {"contact_notes": "contact_notes.running_note"}
+_KT_ACTION = {"card-block": ("Card blocked", "Card blocked"), "replacement-card-order": ("Replacement card ordered", "New card"),
+              "profile-lock": ("Profile locked", "Profile locked"), "credential-reset": ("Credentials reset", "Reset"),
+              "beneficiary-removal": ("Beneficiary removed", "Beneficiary removed"), "device-deregistration": ("Device de-registered", "Device removed")}
+
+
+def intake_key_events(out: dict, events: list[dict]) -> list[dict]:
+    """The key moments of a case from its Case Intake output (contract fields only; any persona, any region).
+
+    Returns the agent's own `keyEvents` list when it supplies one. Otherwise builds the list from
+    `reportedEvent.knownTimeline`, `contact` and `containmentAlreadyCompleted`, in time order,
+    de-duplicated, with the same shape: {at, sourceTable, recordId, lane, title, reason, short}.
+    """
+    if isinstance(out.get("keyEvents"), list) and out["keyEvents"]:
+        return out["keyEvents"]
+    def _t(v):
+        try:
+            d = datetime.fromisoformat(str(v))
+            return d if d.tzinfo else d.replace(tzinfo=timezone.utc)
+        except (TypeError, ValueError):
+            return None
+
+    def _bind(k: dict, table: str | None, ref: str | None) -> dict:
+        """Point the moment at the timeline record it describes: by reference, else by table and time, else by time."""
+        kat = _t(k["at"])
+        cands = [e for e in events if e["kind"] == "source" and _t(e["at"]) is not None]
+        hit = next((e for e in cands if ref and str(e["record"].get("id")) == ref), None)
+        if hit is None and table and kat:
+            hit = next((e for e in cands if e["record"]["table"] == table and abs((_t(e["at"]) - kat).total_seconds()) < 60), None)
+        if hit is None and kat:
+            hit = next((e for e in cands if abs((_t(e["at"]) - kat).total_seconds()) < 60 and e["record"]["table"] in ("profile_events", "contact_notes.running_note")), None)
+        if hit:
+            k["sourceTable"], k["recordId"], k["at"] = hit["record"]["table"], hit["record"]["id"], hit["at"]
+            k.setdefault("lane", hit["lane"])
+            if k.pop("_keep_record_title", False):
+                k["title"] = None                                # the record's own wording stays on the timeline
+        else:
+            k.pop("_keep_record_title", None)
+            k["sourceTable"], k["recordId"] = table, None
+            k.setdefault("lane", LANES.get(table or "", "Contact"))
+        return k
+
+    keys: list[dict] = []
+    rep = out.get("reportedEvent") if isinstance(out.get("reportedEvent"), dict) else {}
+    for line in rep.get("knownTimeline") or []:
+        m = _KT_LINE.match(str(line))
+        if not m or not _t(m.group(1)):
+            continue
+        at, text, src = m.group(1), m.group(2).strip(), (m.group(3) or "").strip()
+        table = _KT_TABLE.get(src, src) or None
+        refs = _KT_REF.findall(text)
+        # a payment line names one reference and describes the payment itself (not an alert about it)
+        payment_line = len(refs) == 1 and "alert" not in text.lower() and bool(re.search(r"\b(status|approved|declined|completed|transaction|transfer|payment|authorisation)\b", text, re.I))
+        ref = refs[0] if payment_line else None
+        title = text.split(" status ")[0].split("; ")[0].strip().rstrip(".")
+        if len(title) > 110:
+            title = title[:108].rstrip() + "…"
+        if ref:                                                  # the track counts these as Payment 1, 2, …
+            short = "Transfer" if ref.startswith(("EFT", "PAY", "RTP", "IP")) else "Payment"
+        elif re.search(r"\bsms\b", text, re.I) and re.search(r"link|reading|verify|reactivat|click", text, re.I):
+            short = "Phishing SMS"
+        else:
+            short = _short(text)                                 # a rule on the whole line, else a plain label
+            if short.endswith("…") or short == text:
+                short = "Stated"
+        keys.append(_bind({"at": at, "title": title, "short": short, "_keep_record_title": True,
+                           "reason": "Named by Case Intake as part of the sequence of the fraud." + (f" Record {ref}." if ref else "")}, table, ref))
+    contact = out.get("contact") if isinstance(out.get("contact"), dict) else {}
+    if _t(contact.get("startedAt")) and not any(_t(k["at"]) == _t(contact["startedAt"]) for k in keys):
+        keys.append(_bind({"at": contact["startedAt"], "title": "Customer reports the fraud", "short": "Reported",
+                           "reason": "The report call" + (f" {contact['contactRef']}" if contact.get("contactRef") else "") + (f": {contact['callerVerification']}" if contact.get("callerVerification") else "") + "."},
+                          "contact_notes.running_note", contact.get("contactRef")))
+    for c in out.get("containmentAlreadyCompleted") or []:
+        if not isinstance(c, dict) or not _t(c.get("completedAt")):
+            continue
+        title, short = _KT_ACTION.get(str(c.get("action")), (str(c.get("action") or "Containment").replace("-", " ").capitalize(), None))
+        keys.append(_bind({"at": c["completedAt"], "title": title, "short": short, "lane": "Card" if "card" in str(c.get("action")) else "Profile",
+                           "reason": f"Containment already completed at intake ({c.get('sourceRef') or 'intake record'})."},
+                          _KT_TABLE.get(str(c.get("sourceRef")), c.get("sourceRef")), None))
+    for k in keys:
+        if not k.get("short"):
+            k["short"] = _short(k.get("title") or "")
+    seen: set = set()
+    out_keys: list[dict] = []
+    for k in sorted(keys, key=lambda k: _t(k["at"]) or datetime.max.replace(tzinfo=timezone.utc)):
+        ident = (str(_t(k["at"])), (k.get("title") or k.get("short") or "").lower())
+        if ident in seen:
+            continue
+        seen.add(ident)
+        out_keys.append(k)
+    return out_keys
+
+
 def build(case_id: str) -> dict:
     sources = db.query("select source_table, record_id, occurred_at, record from case_sources where case_id = %s order by occurred_at", (case_id,))
     runs = db.query(f"""select r.id, r.screen_key, r.agent_key, r.status, r.stage, r.started_at, r.ended_at, r.output_text, r.output, r.is_fallback, p.display_name as by_name
@@ -140,6 +242,11 @@ def build(case_id: str) -> dict:
         if agent in ("case-intake", "caseIntake", "fraud-assessment", "fraudAssessment") and r["status"] == "succeeded" \
                 and isinstance(r.get("output"), dict) and isinstance(r["output"].get("keyEvents"), list):
             key_by_agent[agent] = r["output"]["keyEvents"]          # runs are in start order: the latest wins
+    # the key moments of the fraud come from the latest succeeded Case Intake output
+    intake = next((r["output"] for r in reversed(runs) if r["agent_key"].replace("_", "-") == "case-intake" and r["status"] == "succeeded" and isinstance(r.get("output"), dict)), None)
+    if intake:
+        key_by_agent.pop("caseIntake", None)
+        key_by_agent["case-intake"] = intake_key_events(intake, events)
     key_events: list[dict] = []
     seen: set[tuple] = set()
     for agent in ("case-intake", "caseIntake", "fraud-assessment", "fraudAssessment"):

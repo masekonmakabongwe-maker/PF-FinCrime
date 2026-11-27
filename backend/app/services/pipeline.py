@@ -204,6 +204,17 @@ def _finish_live(case_id: str, rows: list[dict], *, whole_stage: bool = True) ->
             text = result.get("outputText") or ""
             output = purple_fabric.parse_output(text)
             citations = output.get("citations") if output and isinstance(output.get("citations"), list) else []
+            if not _agent_saved_result(case_id, r["agent_key"], r["id"]):
+                # The agent answered but its own result row is not in the runs table: its Store step failed.
+                # The next agent in the chain reads that row, so it must not run. The findings we did get
+                # (parsed or recovered from the error text) stay on the row for the handler to see.
+                message = ("The agent finished but did not save its result to the database, so the next agent cannot read it. "
+                           "Rerun this agent. Agent reply: " + (text.strip()[:600] or "(empty)"))
+                db.execute(f"update {RUNS} set status = 'failed', ended_at = now(), error = %s, output = %s, output_text = %s where id = %s and status = 'running'",
+                           (message[:2000], db.jsonb(output) if output is not None else None, text, r["id"]))
+                log.error("live agent %s did not save its result for case %s: %s", r["agent_key"], case_id, text[:200])
+                failed_key = r["agent_key"]
+                continue
             done = db.execute(f"update {RUNS} set status = 'succeeded', ended_at = now(), output = %s, output_text = %s, citations = %s where id = %s and status = 'running'",
                               (db.jsonb(output) if output is not None else None, text, db.jsonb(citations), r["id"]))
             if done:                                            # not stopped while the agent was running
@@ -217,6 +228,29 @@ def _finish_live(case_id: str, rows: list[dict], *, whole_stage: bool = True) ->
         db.execute(f"update {RUNS} set status = 'failed', ended_at = now(), error = 'live runner failed' where id = any(%s::uuid[]) and status in ('queued','running')",
                    ([str(r["id"]) for r in rows],))
         db.execute("update cases set stage_status = 'stopped' where id = %s and stage = %s and stage_status = 'running'", (case_id, stage))
+
+
+AGENT_SAVE_WAIT_SECONDS = 20     # the agent's Store step runs just before it answers; allow a little lag
+
+
+def _agent_saved_result(case_id: str, agent_key: str, run_id: str) -> bool:
+    """True when the agent wrote its own result row for this run (a succeeded row with a JSON output, not ours).
+
+    Each Purple Fabric agent saves its result into the runs table itself, and the next agent in the chain
+    reads that row. Our own row (model 'purple-fabric') only records the call. A row counts when it
+    started no earlier than two minutes before our call and has a parsed output.
+    """
+    deadline = time.monotonic() + AGENT_SAVE_WAIT_SECONDS
+    while True:
+        row = db.one(f"""select 1 from {RUNS} a where a.case_id = %s and a.agent_key = %s and a.status = 'succeeded' and a.output is not null
+                          and coalesce(a.model, '') <> 'purple-fabric' and a.id <> %s
+                          and a.started_at >= (select started_at from {RUNS} where id = %s) - interval '2 minutes' limit 1""",
+                     (case_id, agent_key, run_id, run_id))
+        if row:
+            return True
+        if time.monotonic() >= deadline:
+            return False
+        time.sleep(2)
 
 
 def _latest_status(case_id: str, agent_key: str) -> str | None:

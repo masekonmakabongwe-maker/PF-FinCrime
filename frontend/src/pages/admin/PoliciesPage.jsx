@@ -5,6 +5,8 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Crumb, Dchip } from '../../shell/Shell.jsx';
 import Ic from '../../shell/icons.jsx';
 import { api } from '../../auth/api.js';
+import { useSession } from '../../auth/SessionProvider.jsx';
+import PolicyLibrary from './PolicyLibrary.jsx';
 
 const ACRONYMS = { id: 'ID', sla: 'SLA', sca: 'SCA', otp: 'OTP', url: 'URL', uk: 'UK', eci: 'ECI' };
 const label = name => { const w = String(name).split('_').map(x => ACRONYMS[x] || x); return (w[0] ? w[0][0].toUpperCase() + w[0].slice(1) : '') + (w.length > 1 ? ' ' + w.slice(1).join(' ') : ''); };
@@ -101,7 +103,7 @@ function DeleteModal({ table, row, title, onClose, onDeleted }) {
     );
 }
 
-export default function PoliciesPage() {
+function TablePolicies() {
     const [data, setData] = useState(null);
     const [table, setTable] = useState(null);
     const [q, setQ] = useState('');
@@ -181,4 +183,11 @@ export default function PoliciesPage() {
             {del && <DeleteModal table={table} row={del} title={titleOf(del)} onClose={() => setDel(null)} onDeleted={() => { setDel(null); setMsg('Policy deleted.'); load(table); }} />}
         </div>
     );
+}
+
+/* The platform administrator manages the policy documents of every region (upload, edit, approve);
+   a bank's client administrator keeps the row editor above, limited to their own region. */
+export default function PoliciesPage() {
+    const s = useSession();
+    return s.platformAdmin && !s.membership ? <PolicyLibrary /> : <TablePolicies />;
 }

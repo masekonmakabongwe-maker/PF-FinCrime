@@ -4,8 +4,8 @@
    appearing together are grouped into syndicates, each with its cases, the record
    that links every case, the briefing and the next actions. Selecting a card is
    client-side, so it is instant. Human actions go to the existing intel endpoints
-   (tag / assign / status / refer / remove link). The Intelligence Copilot is a
-   floating button that opens a chat window with the selected syndicate as context.
+   (tag / assign / status / refer / remove link). The Vigil assistant (bottom-right,
+   on every page) is the only chat; this page has no copilot window of its own.
    ?party=type:key (from a case flag or the command centre) selects the syndicate
    that contains that party. */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -32,7 +32,6 @@ export default function IntelligencePage({ active, onOpenCase }) {
     const [loading, setLoading] = useState(false);
     const [selId, setSelId] = useState(null);
     const [record, setRecord] = useState(null);
-    const [chat, setChat] = useState(false);
     const [how, setHow] = useState(false);
 
     const load = useCallback(async () => {
@@ -110,8 +109,6 @@ export default function IntelligencePage({ active, onOpenCase }) {
                         : <div className="it-cards">{syns.map(s => <SyndicateCard key={s.id} s={s} on={s.id === selId} onClick={() => select(s)} />)}</div>}
                 {sel && <Detail s={sel} senior={senior} onOpenCase={onOpenCase} onOpenRecord={openRecord} onPatched={patch} patterns={data.patterns || []} />}
             </div>
-            <button className="it-fab" onClick={() => setChat(c => !c)} title="Ask the Intelligence Copilot"><span className="dot" /><Icon name="msg" size={15} /> {chat ? 'Close copilot' : 'Ask the copilot'}</button>
-            {chat && <Copilot s={sel} onClose={() => setChat(false)} onOpenCase={onOpenCase} onOpenRecord={openRecord} onSelect={id => { const t = syns.find(x => x.id === id || x.parties.some(p => `${p.party_type}:${p.party_key}` === id)); if (t) select(t); }} />}
             <SideDrawer open={!!record} onClose={() => setRecord(null)} label="Source record" chips={record && <><span className="it-chip">{record.source_table}</span><span className="it-chip">{record.case_reference}</span></>} title={record?.record_id} subtitle="The bank record this link comes from">
                 {record && (record.data === null ? <div className="it-toast">Loading…</div> : record.data.error ? <div className="ob-inline-err">{record.data.error}</div> : (
                     <FactsTable rows={Object.entries(record.data).filter(([, v]) => v !== null && typeof v !== 'object').map(([k, v]) => ({ l: k.replace(/_/g, ' '), v: String(v), mono: /ref|id|token|arn|address/i.test(k) }))} />
@@ -326,56 +323,5 @@ function Graph({ s, onOpenCase }) {
                 <text textAnchor="middle" y="11" fontSize="9.5" fill="var(--text-2, #52525B)">{s.anchor.label.toLowerCase()} · {cases.length} cases</text>
             </g>
         </svg>
-    );
-}
-
-/* ---------------------------------------------------------------- the copilot window */
-function Copilot({ s, onClose, onOpenCase, onOpenRecord, onSelect }) {
-    const [log, setLog] = useState([]);
-    const [q, setQ] = useState('');
-    const [busy, setBusy] = useState(false);
-    const [questions, setQuestions] = useState(['Has this party appeared in other cases?', 'Why are these cases linked?', 'What should we do first?', 'What is rising this week?', 'How much is still recoverable?', 'Which cases are still open?']);
-    const logRef = useRef(null);
-    useEffect(() => {
-        if (!s) { setLog([{ who: 'ai', text: 'Pick a syndicate and I will brief you on it.' }]); return; }
-        const b = s.briefing;
-        setLog([{ who: 'ai', text: b.narrative, actions: b.actions.slice(0, 2).map(x => ({ kind: x.kind, label: x.kind === 'refer' ? 'Refer to Obligations' : x.kind === 'hold' ? 'Open the open case' : 'Why linked?', case_reference: x.case_reference })), cites: s.cases.slice(0, 4).map(k => k.parties[0] && { case_reference: k.reference, source_table: k.parties[0].source_table, record_id: k.parties[0].record_id }).filter(Boolean) }]);
-    }, [s?.id]); // eslint-disable-line react-hooks/exhaustive-deps
-    useEffect(() => { const el = logRef.current; if (el) el.scrollTop = el.scrollHeight; }, [log]);
-    const ask = async text => {
-        if (!text.trim() || busy) return;
-        setLog(l => [...l, { who: 'me', text }]); setQ(''); setBusy(true);
-        try {
-            const r = await api('/api/intel/chat', { method: 'POST', body: { question: text, party_type: s?.anchor.party_type, party_key: s?.anchor.party_key } });
-            setLog(l => [...l, { who: 'ai', text: r.answer, actions: r.actions, cites: r.citations }]);
-            if (r.questions) setQuestions(r.questions);
-        } catch (e) { setLog(l => [...l, { who: 'ai', text: `I could not answer: ${e.message}` }]); }
-        finally { setBusy(false); }
-    };
-    const act = x => {
-        if (x.kind === 'open_cluster') onSelect(`${x.party_type}:${x.party_key}`);
-        else if ((x.kind === 'open_case' || x.kind === 'hold') && x.case_reference) onOpenCase && onOpenCase(x.case_reference);
-        else if (x.kind === 'refer') document.querySelector('#it-detail .pbtn.pri')?.click();
-        else ask('Why are these cases linked?');
-    };
-    return (
-        <div className="it-win" role="dialog" aria-label="Intelligence Copilot">
-            <div className="wh"><Icon name="msg" size={15} /><b>Intelligence Copilot</b><span className="ctx">{s ? `· ${s.name}` : ''}</span><button onClick={onClose} aria-label="Close">✕</button></div>
-            <div className="it-cp-log" ref={logRef}>
-                {log.map((m, i) => (
-                    <div key={i} className={`it-msg ${m.who === 'ai' ? 'bot' : 'user'}`}>
-                        <div>{m.text}</div>
-                        {m.cites && m.cites.length > 0 && <div className="cites">{m.cites.map((c, j) => <button key={j} title={`${c.case_reference} · ${c.source_table}`} onClick={() => onOpenRecord(c.case_reference, c.source_table, c.record_id)}>{c.record_id}</button>)}</div>}
-                        {m.actions && m.actions.length > 0 && <div className="acts">{m.actions.map((x, j) => <button key={j} className="pbtn sm" onClick={() => act(x)}>{x.label}</button>)}</div>}
-                    </div>))}
-                {busy && <div className="it-msg bot">Reading the records…</div>}
-            </div>
-            <div className="it-cp-q">{questions.map(x => <button key={x} onClick={() => ask(x)}>{x}</button>)}</div>
-            <form className="it-cp-in" onSubmit={e => { e.preventDefault(); ask(q); }}>
-                <input value={q} placeholder={s ? `Ask about ${s.name}…` : 'Ask about the linked cases…'} onChange={e => setQ(e.target.value)} />
-                <button className="pbtn pri" type="submit" disabled={busy || !q.trim()}><Icon name="send" size={13} /></button>
-            </form>
-            <div className="foot">Demo mode: answers come from the case records with citations. Recommends, never acts. Every turn is logged.</div>
-        </div>
     );
 }

@@ -53,6 +53,7 @@ def use(monkeypatch, fake, results):
     monkeypatch.setattr(pipeline, "mode", lambda: "live")
     monkeypatch.setattr(pipeline, "_extract_parties", lambda case_id: None)
     monkeypatch.setattr(pipeline, "_copy_facts", lambda case_id, key, output: calls.append(("facts", key, output)))
+    monkeypatch.setattr(pipeline, "_agent_saved_result", lambda case_id, key, run_id: True)   # the agent saved its row (the normal case)
 
     def run(agent_key, inputs):
         calls.append((agent_key, inputs))
@@ -144,4 +145,26 @@ def test_finish_live_failure_stops_the_case_and_does_not_run_the_agent_that_depe
     assert failed and failed[0][1] == ("API HTTP 502: upstream down", "run1")
     skipped = fake.sql("set status = 'cancelled'")
     assert skipped and skipped[0][1][1] == "run2" and "depends on Case Intake" in skipped[0][1][0]
+    assert not fake.sql("set stage_status = 'awaiting_gate'") and fake.sql("set stage_status = 'stopped'")
+
+
+def test_finish_live_fails_the_agent_that_did_not_save_its_result_and_stops_the_chain(monkeypatch):
+    """The agent answered, but its own result row never reached the runs table (its Store step failed).
+    The next agent reads that row, so it must not run; the findings we recovered stay on the row."""
+    fake = FakeDb(latest=[{"agent_key": "case-intake", "status": "failed"}, {"agent_key": "recognition-check", "status": "cancelled"}],
+                  case={"stage": 1, "stage_status": "running"})
+    calls = use(monkeypatch, fake, {
+        "caseIntake": {"success": True, "outputText": 'case-intake tool-error SQL_Query-db (CFDM_DB_PF) [{"status": "completed", "caseRef": "CASE-PQR-51204"}]', "traceId": "T1"},
+        "recognitionCheck": {"success": True, "outputText": '{"recognitionResult": "no_match"}', "traceId": "T2"},
+    })
+    monkeypatch.setattr(pipeline, "_agent_saved_result", lambda case_id, key, run_id: False)
+    rows = [{"id": "run1", "agent_key": "case-intake", "stage": 1, "live": True, "inputs": INPUTS},
+            {"id": "run2", "agent_key": "recognition-check", "stage": 1, "live": True, "inputs": INPUTS}]
+    pipeline.finish_stage("c1", rows)
+    assert [c[0] for c in calls if c[0] != "facts"] == ["caseIntake"]          # Recognition Check never starts
+    failed = fake.sql("set status = 'failed'")
+    assert failed and failed[0][1][-1] == "run1" and "did not save its result" in failed[0][1][0]
+    assert not fake.sql("set status = 'succeeded'")
+    skipped = fake.sql("set status = 'cancelled'")
+    assert skipped and skipped[0][1][1] == "run2"
     assert not fake.sql("set stage_status = 'awaiting_gate'") and fake.sql("set stage_status = 'stopped'")

@@ -7,6 +7,7 @@ import BackToTop from '../components/BackToTop.jsx';
 import Assistant from '../components/Assistant.jsx';
 import { MODULES, ROLE_TITLE, destinations, moduleOf, navFor } from './modules.js';
 import { useSession, suiteUser } from '../auth/SessionProvider.jsx';
+import { api } from '../auth/api.js';
 
 const THEME_KEY = 'pf-fincrime-theme';
 export const LOGO = '/img/purple-fabric-wordmark.png';
@@ -24,6 +25,19 @@ export default function Shell({ children }) {
     useEffect(() => { try { localStorage.removeItem(THEME_KEY); } catch { /* ignore */ } }, []);
     const u = suiteUser(s);
 
+    // A platform administrator has no bank of their own. In the admin console the bank-scoped screens (users, modules,
+    // email…) need one, so a picker is shown and the first active bank is chosen when none is.
+    const pickBank = s.platformAdmin && s.memberships.length === 0 && mod === 'admin';
+    const [banks, setBanks] = useState([]);
+    useEffect(() => {
+        if (!pickBank) return;
+        api('/api/platform/clients').then(rows => {
+            const active = (rows || []).filter(b => b.is_active);
+            setBanks(active);
+            if (active.length && !active.some(b => b.id === s.clientId)) s.chooseClient(active[0].id);
+        }).catch(() => setBanks([]));
+    }, [pickBank]); // eslint-disable-line react-hooks/exhaustive-deps
+
     useEffect(() => { if (!menu) return undefined; const c = () => setMenu(null); document.addEventListener('click', c); return () => document.removeEventListener('click', c); }, [menu]);
 
     const tenant = s.membership ? s.membership.client.name : s.platformAdmin ? (s.clientId ? (s.permissions ? 'Browsing a bank (read-only)' : 'Platform') : 'Intellect · platform') : '—';
@@ -38,6 +52,14 @@ export default function Shell({ children }) {
                     <Link className="gbrand" to={s.landing} title="PF FinCrime"><img src={LOGO} alt="Purple Fabric" /><span className="prod">PF FinCrime</span></Link>
                     <div className="sp"></div>
                     <div className="search hide-sm"><Ic name="search" size={15} sw={2} /><input placeholder={mod === 'fraud' ? 'Search cases, customers, accounts…' : mod === 'admin' ? 'Search users, roles…' : 'Search across your modules: customers, cases…'} /><span className="kbd">/</span></div>
+                    {pickBank && banks.length > 0 && (
+                        <label className="regsel hide-sm" title="Bank the bank-scoped admin screens show (users, modules, email)">
+                            <Ic name="globe" size={14} />
+                            <select value={s.clientId} onChange={e => s.chooseClient(e.target.value)} aria-label="Bank">
+                                {banks.map(b => <option key={b.id} value={b.id}>{b.name} · {b.country_code}</option>)}
+                            </select>
+                        </label>
+                    )}
                     {s.memberships.length > 1 && (
                         <select className="regsel" value={s.clientId} onChange={e => s.chooseClient(e.target.value)} title="Bank you are acting for">
                             {s.memberships.map(m => <option key={m.client.id} value={m.client.id}>{m.client.name}</option>)}
@@ -117,7 +139,7 @@ export default function Shell({ children }) {
                         <div className="me"><span className="av">{u?.initials}</span><div><div className="n">{u?.name}</div><div className="r">{roleLine}</div></div></div>
                     </aside>
                     <section className="pf-main">
-                        <main className="pf-view">{children}</main>
+                        <main className="pf-view" key={pickBank ? s.clientId || 'none' : 'view'}>{children}</main>
                         <BackToTop />
                     </section>
                 </div>

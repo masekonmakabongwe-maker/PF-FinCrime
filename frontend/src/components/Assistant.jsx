@@ -7,7 +7,8 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { api } from '../auth/api.js';
 
 export const ASSISTANT_NAME = 'Vigil';
-const CHAT_KEY = 'pf-fincrime-vigil-chat', MODE_KEY = 'pf-fincrime-vigil-mode';
+const CHAT_KEY = 'pf-fincrime-vigil-chat', MODE_KEY = 'pf-fincrime-vigil-mode', CONV_KEY = 'pf-fincrime-vigil-conversation';
+const AGENT_WAIT_MS = 90000;   // how long to wait for the conversational agent before showing the built-in answer
 const MODES = [
     { id: 'corner', label: 'Corner box', d: 'M4 5h16v14H4zM12 12h7v6h-7z' },
     { id: 'side', label: 'Side panel (quarter of the window)', d: 'M4 5h16v14H4zM15 5v14' },
@@ -62,6 +63,8 @@ export default function Assistant() {
     const [busy, setBusy] = useState(false);
     const [nudge, setNudge] = useState(false);
     const scroller = useRef(null), input = useRef(null), lastCase = useRef(null);
+    const alive = useRef(true), run = useRef(0);   // run changes when a new conversation is started, so a late reply is dropped
+    useEffect(() => { alive.current = true; return () => { alive.current = false; }; }, []);
 
     // the case on screen: /fraud/case?id=CASE-…; kept while the person stays on the case page
     const onCase = loc.pathname === '/fraud/case';
@@ -93,22 +96,48 @@ export default function Assistant() {
 
     const openChat = () => { setOpen(true); setNudge(false); write(localStorage, 'pf-fincrime-vigil-met', true); };
 
+    // With a conversational agent configured, the first answer says "pending": the agent's reply is
+    // then polled every two seconds. The built-in answer that came with it is shown if the agent
+    // fails or has not replied within AGENT_WAIT_MS.
+    async function agentReply(first) {
+        const until = Date.now() + AGENT_WAIT_MS;
+        while (alive.current && Date.now() < until) {
+            await new Promise(r => setTimeout(r, 2000));
+            if (run.current !== first.run) return null;                 // a new conversation was started meanwhile
+            try {
+                const r = await api(`/api/assistant/reply?conversation_id=${encodeURIComponent(first.conversation_id)}&message_id=${encodeURIComponent(first.message_id)}`);
+                if (r.status === 'COMPLETED' && r.answer) return r.answer;
+                if (r.status === 'FAILED') break;
+            } catch { /* a dropped check: try again */ }
+        }
+        return undefined;
+    }
+
     async function send(text) {
         const q = String(text ?? draft).trim();
         if (!q || busy) return;
         setDraft('');
         setMessages(m => [...m, { from: 'me', text: q }]);
         setBusy(true);
+        const mine = run.current;
         try {
-            const r = await api('/api/assistant/ask', { method: 'POST', body: { message: q, case_id: caseRef } });
-            setMessages(m => [...m, { from: 'bot', text: r.answer, sources: r.sources || [], suggestions: r.suggestions || [] }]);
+            const r = await api('/api/assistant/ask', { method: 'POST', body: { message: q, case_id: caseRef, conversation_id: read(sessionStorage, CONV_KEY, null) } });
+            let answer = r.answer, suggestions = r.suggestions || [];
+            if (r.pending) {
+                write(sessionStorage, CONV_KEY, r.conversation_id);
+                const fromAgent = await agentReply({ ...r, run: mine });
+                if (fromAgent === null) return;
+                if (fromAgent) { answer = fromAgent; suggestions = []; }
+            }
+            if (run.current === mine && alive.current) setMessages(m => [...m, { from: 'bot', text: answer, sources: r.sources || [], suggestions }]);
         } catch (e) {
-            setMessages(m => [...m, { from: 'bot', error: true, text: e.status === 401 ? 'Your session has ended. Sign in again and ask me once more.' : `I could not get an answer just now (${e.message}). Nothing was changed. Try again in a moment.` }]);
-        } finally { setBusy(false); }
+            if (run.current === mine && alive.current) setMessages(m => [...m, { from: 'bot', error: true, text: e.status === 401 ? 'Your session has ended. Sign in again and ask me once more.' : `I could not get an answer just now (${e.message}). Nothing was changed. Try again in a moment.` }]);
+        } finally { if (run.current === mine && alive.current) setBusy(false); }
     }
     const onKeyDown = e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); } };
     const go = to => { nav(to); if (mode === 'full') setMode('corner'); };
-    const reset = () => setMessages([HELLO]);
+    // a new conversation: the agent starts with no memory of the old one
+    const reset = () => { run.current += 1; try { sessionStorage.removeItem(CONV_KEY); } catch { /* ignore */ } setBusy(false); setMessages([HELLO]); };
     const lastBot = messages.length - 1;
 
     return (

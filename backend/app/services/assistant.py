@@ -12,9 +12,11 @@ How it answers
   the agents' latest outputs and the recorded decisions. It makes nothing up: when it has no
   data for a question it says so and offers what it can answer.
 
-  When ASSISTANT_ASSET_ID names a Purple Fabric chat agent, the question and the facts the
-  engine gathered are sent to that agent and its wording is returned instead. If the agent
-  fails or is not configured, the built-in answer is used.
+  When ASSISTANT_ASSET_ID names a Purple Fabric conversational agent, the question is also sent
+  to that agent (services/pf_conversation.py). The agent keeps the conversation, so it remembers
+  earlier messages, and it reads the bank's records itself with its SQL tool. The browser then
+  polls for its reply; the built-in answer is returned at once and is what the person sees if
+  the agent fails or takes too long.
 
 Everything is scoped to the bank of the person asking.
 """
@@ -492,7 +494,7 @@ CAPABILITIES = (f"I'm **{NAME}**, the assistant for PF FinCrime. I answer from y
 START = ["Which cases are waiting for a decision?", "How do I approve a gate?", "Give me an overview of my cases"]
 
 
-def ask(actor: Any, message: str, case_ref: str | None = None) -> dict[str, Any]:
+def ask(actor: Any, message: str, case_ref: str | None = None, conversation_id: str | None = None) -> dict[str, Any]:
     text = re.sub(r"\s+", " ", (message or "").strip().lower())
     base: dict[str, Any] = {"name": NAME, "mode": "built-in", "sources": [], "suggestions": []}
     if not text:
@@ -505,10 +507,64 @@ def ask(actor: Any, message: str, case_ref: str | None = None) -> dict[str, Any]
     result = _answer(text, cases, case_ref, user_id, can_see_cases)
     out = {**base, **result}
     out["sources"] = [s for s in out.get("sources") or [] if s][:4]
-    agent_text = _ask_agent(message, out["answer"])
-    if agent_text:
-        out.update(answer=agent_text, mode="agent")
+    on_screen = next((c["reference"] for c in cases if case_ref and (c["reference"] == case_ref or str(c["id"]) == case_ref)), None)
+    out.update(_send_to_agent(actor, message, on_screen, conversation_id))
     return out
+
+
+# ----------------------------------------------------------------------------- the conversational agent
+# Conversations this process started, and whose they are. A conversation id that is not here
+# (another user's, or from before a restart) is never reused: a new conversation is started.
+_owners: dict[str, tuple[str, str]] = {}
+
+
+def _owner(actor: Any) -> tuple[str, str]:
+    return (str(getattr(getattr(actor, "user", None), "id", "") or ""), str(getattr(actor, "client_id", "") or ""))
+
+
+def session_line(actor: Any, case_ref: str | None) -> str | None:
+    """The first line of every message to the agent: whose bank this is. Built from the sign-in only. None when the bank has no region."""
+    from . import purple_fabric
+    region = purple_fabric.region_for_login(getattr(getattr(actor, "membership", None), "country_code", None))
+    if not region:
+        return None
+    return f"SESSION bank_name={purple_fabric.BANKS[region]}; region_code={region}; case_on_screen={case_ref or 'none'}; user_role={getattr(actor, 'role', '') or 'unknown'}"
+
+
+def agent_query(actor: Any, message: str, case_ref: str | None) -> str | None:
+    """What is sent to the agent: the session line, then the question on one line (so nothing the person types can pose as a session line)."""
+    line = session_line(actor, case_ref)
+    if not line:
+        return None
+    return f"{line}\nQUESTION {re.sub(r'\s+', ' ', message).strip()[:2000]}"
+
+
+def _send_to_agent(actor: Any, message: str, case_ref: str | None, conversation_id: str | None) -> dict[str, Any]:
+    """Send the question to the conversational agent, if one is configured. {} when it is not, or on any failure: the built-in answer stands."""
+    from . import pf_conversation
+    if not pf_conversation.configured():
+        return {}
+    query = agent_query(actor, message, case_ref)
+    if not query:
+        return {}
+    try:
+        conv = conversation_id if conversation_id and _owners.get(conversation_id) == _owner(actor) else None
+        if not conv:
+            conv = pf_conversation.create()
+            _owners[conv] = _owner(actor)
+        return {"mode": "agent", "pending": True, "conversation_id": conv, "message_id": pf_conversation.add_message(conv, query)}
+    except Exception:  # noqa: BLE001 - the built-in answer stands
+        log.exception("assistant agent could not be reached; using the built-in answer")
+        return {}
+
+
+def reply(actor: Any, conversation_id: str, message_id: str) -> dict[str, Any]:
+    """One check for the agent's reply to a message this person sent. status: PENDING | COMPLETED | FAILED."""
+    from . import pf_conversation
+    if _owners.get(conversation_id) != _owner(actor):
+        return {"status": pf_conversation.FAILED, "answer": None}
+    got = pf_conversation.check_once(conversation_id, message_id)
+    return {"status": got["status"], "answer": got["reply"]}
 
 
 def _answer(text: str, cases: list[dict], case_ref: str | None, user_id: str | None, can_see_cases: bool) -> dict:
@@ -557,19 +613,3 @@ def _answer(text: str, cases: list[dict], case_ref: str | None, user_id: str | N
     if not can_see_cases and re.search(r"case|queue|customer|refund|deadline", text):
         return {"answer": "I can only answer about cases for someone who has the Card Fraud suite. I can still explain how the product works.", "suggestions": START[1:2] + ["What are the six stages?"]}
     return {"answer": "I could not match that to a case or to something the product does. Try a case reference or a customer's name, or one of these.", "suggestions": START}
-
-
-def _ask_agent(question: str, facts: str) -> str | None:
-    """Optional: let a Purple Fabric chat agent word the answer from the facts gathered. None when not configured or on any failure."""
-    settings = get_settings()
-    asset = (getattr(settings, "assistant_asset_id", "") or "").strip()
-    if not asset:
-        return None
-    try:
-        from . import purple_fabric
-        result = purple_fabric.run_fields(asset, {"question": question, "context": facts})
-        text = (result.get("outputText") or "").strip() if result.get("success") else ""
-        return text or None
-    except Exception:  # noqa: BLE001 - the built-in answer stands
-        log.exception("assistant agent failed; using the built-in answer")
-        return None

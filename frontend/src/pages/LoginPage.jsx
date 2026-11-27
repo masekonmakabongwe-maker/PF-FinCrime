@@ -76,15 +76,14 @@ export default function LoginPage() {
             <div className="login">
                 <div className="lbrand">
                     <img src={LOGO} alt="Purple Fabric" className="llogo" />
-                    <div className="leyebrow">AI-native financial crime operations</div>
-                    <h2 className="ltitle">PF FinCrime covers financial crime <span>end to end.</span></h2>
-                    <p className="lsub">It finds the gaps in your payment systems before fraud gets through. When a case does arrive, agents connect the customer, the money and the watchlists in seconds, and hand your people a decision they can defend.</p>
+                    <div className="leyebrow">PF FinCrime · Intellect Design Arena</div>
+                    <h2 className="ltitle">Less time gathering. <span>More time deciding.</span></h2>
+                    <p className="lsub">PF FinCrime does the legwork on every case. It pulls the customer, the money and the watchlists together in seconds, so your team can spend its time on the call that matters and stand behind every decision it makes.</p>
                     <ul className="lpillars">
-                        <li><span className="lstep">Prevent</span><div><b>Shield <em>Preview</em></b><small>Finds the control gaps in your payment systems that let fraud through, and shows why they exist.</small></div></li>
-                        <li><span className="lstep">Resolve</span><div><b>Card fraud</b><small>Takes a disputed payment from the first report to recovery, refund and the obligations that follow.</small></div></li>
-                        <li><span className="lstep">Review</span><div><b>Due diligence</b><small>Reviews customers against watchlists and risk signals, with a sourced recommendation for the analyst.</small></div></li>
+                        <li><span className="lstep">Resolve</span><div><b>Card Fraud Management</b><small>Takes a disputed payment from the customer's first call to the refund, the recovery and the reports that follow.</small></div></li>
+                        <li><span className="lstep">Review</span><div><b>Customer Due Diligence</b><small>Checks each customer against watchlists and risk signals, and hands the analyst a recommendation with every source attached.</small></div></li>
                     </ul>
-                    <div className="lfoot"><span>Agents recommend, people decide. Every decision is recorded.</span><a href="/">About PF FinCrime</a></div>
+                    <div className="lfoot"><span>Built on Purple Fabric by Intellect Design Arena.</span><a href="/">About PF FinCrime</a></div>
                 </div>
                 <div className="lright">
                     <form className="lform" onSubmit={submit}>
@@ -101,7 +100,7 @@ export default function LoginPage() {
                                 <button className="pbtn lbtn" type="button" onClick={google}>Continue with Google</button>
                             </>
                         )}
-                        <div className="xs muted" style={{ marginTop: 12 }}>No account yet? Your bank's administrator creates it and gives you a temporary password.</div>
+                        <div className="xs muted" style={{ marginTop: 12 }}>No account yet? Your institution's administrator creates it and gives you a temporary password.</div>
                         {s.config.demo_personas && (
                             <div className="pdemo">
                                 <div className="eyebrow">Demo personas · pick a region and a persona, then sign in</div>

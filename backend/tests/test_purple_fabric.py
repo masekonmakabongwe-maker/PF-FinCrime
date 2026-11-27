@@ -129,8 +129,8 @@ from app.services.purple_fabric import BANKS, LIVE_AGENTS, asset_id_for, case_in
 
 def test_live_agents_are_the_nine_supplied():
     assert len(LIVE_AGENTS) == 9 and "documentGenerator" not in LIVE_AGENTS
-    assert ASSET_IDS["caseIntake"] == "3ff6e3c5-c76e-442c-b68b-79b2e822aa2c"
-    assert ASSET_IDS["obligationCheck"] == "0f2063fa-fb80-4389-8e9f-c9a957adbe98"
+    assert ASSET_IDS["caseIntake"] == "1a3cadb6-cfba-4af9-ac56-fd65b0045fee"
+    assert ASSET_IDS["obligationCheck"] == "fda2a4dc-3d90-4497-a4e9-4c135a7db927"
     assert len({ASSET_IDS[k] for k in LIVE_AGENTS}) == 9
 
 

@@ -30,15 +30,15 @@ Every agent gets three text inputs, sent as multipart text fields in this order:
 
 | Stage | Agent | Asset id |
 |---|---|---|
-| 1 | Case Intake | `3ff6e3c5-c76e-442c-b68b-79b2e822aa2c` |
-| 1 | Recognition Check | `5727508e-0929-4088-b19e-e7c48c92ad1a` |
+| 1 | Case Intake | `1a3cadb6-cfba-4af9-ac56-fd65b0045fee` |
+| 1 | Recognition Check | `7eaf6949-56d6-459c-8cef-9fd6f923946b` |
 | 2 | Fraud Assessment | `dfdc6929-6d80-4e35-8fd7-192ec8c0c96b` |
 | 3 | Transaction Classification | `611da703-2f5a-47c5-b22a-45e99675ecc6` |
-| 3 | Funds Trace | `11b7f92d-73cd-4eb6-957c-620a5c42dd5f` |
-| 4 | Shadow Credit | `564811a6-d015-40ba-b40d-6742a4e66e59` |
-| 5 | Chargeback Preparation | `e7ce0688-837b-4887-a3b4-1879e514687c` |
-| 5 | Recall & Repatriation | `eae35c96-82f7-4032-83cf-e73e7ab5c327` |
-| 6 | Obligation Check | `0f2063fa-fb80-4389-8e9f-c9a957adbe98` |
+| 3 | Funds Trace | `7633c7fb-5538-4d15-b8d6-0e28dd4d34b8` |
+| 4 | Shadow Credit | `93943662-b5eb-4b63-9f7c-5be00dd7250f` |
+| 5 | Chargeback Preparation | `6d0346a2-ff3d-4856-9fcb-49d440d11aa6` |
+| 5 | Recall & Repatriation | `ecbacfb1-70ce-4515-9679-c96f31ed3a39` |
+| 6 | Obligation Check | `fda2a4dc-3d90-4497-a4e9-4c135a7db927` |
 
 Where it lives:
 
@@ -153,7 +153,12 @@ A chat launcher sits bottom-right on every signed-in page ("Ask Vigil"). Three s
 - Route: `POST /api/assistant/ask {message, case_id?}` -> `{answer, sources, suggestions, mode}`. Code: `backend/app/services/assistant.py`, `backend/app/routers/assistant.py`, `frontend/src/components/Assistant.jsx`, `frontend/src/styles/assistant.css`.
 - It answers from the database, scoped to the bank of the person asking: the case list, the latest output of each agent, the recorded decisions. It also explains how the product works (starting a case, gates, escalation, rerun, money trail, obligations, policies, reset).
 - `mode: "built-in"` is the default: a rule-based engine, no language model. It recognises a case by reference, customer name or the case on screen, and a fixed set of question types. A question outside those gets "I could not match that" with suggestions; it never guesses.
-- Optional: set `ASSISTANT_ASSET_ID` to a Purple Fabric chat agent that takes two text fields, `question` and `context` (the facts the engine gathered). Its wording is returned (`mode: "agent"`); on any failure the built-in answer is used. This path has not been run against a real agent.
+- Optional: a Purple Fabric **conversational** agent (27 Nov, logic taken from the Deposit Elasticity project). Set `ASSISTANT_ASSET_ID` (the agent's asset version id) and `PURPLEFABRIC_WORKSPACE_ID`. Code: `backend/app/services/pf_conversation.py`.
+  - Calls: `genai/conversation/create` once per chat, `genai/conversation/addmessage` per question, `genai/conversation/response/{conversation}/{message}` to check for the reply. Purple Fabric keeps the conversation, so the agent remembers earlier messages.
+  - A conversational agent has no input fields. Every message is sent as two lines: `SESSION bank_name=...; region_code=...; case_on_screen=...; user_role=...` (built from the sign-in) then `QUESTION <what the person typed, on one line>`.
+  - `POST /api/assistant/ask` returns the built-in answer at once plus `pending, conversation_id, message_id`; the browser polls `GET /api/assistant/reply` every two seconds for up to 90 seconds and shows the agent's reply, or the built-in answer if the agent fails or is too slow. "New conversation" in the chat header starts a fresh Purple Fabric conversation.
+  - The agent's prompt is `VIGIL-AGENT-PROMPT.txt`: eight fixed read-only queries through SQL_Query-db, each filtered by the bank of the session line. The bank filter is filled in by the agent from the session line, so it is an instruction, not a hard database restriction.
+  - Not yet run against the real agent.
 
 ## Obligation Check answers that arrive inside an error message (27 Nov)
 
