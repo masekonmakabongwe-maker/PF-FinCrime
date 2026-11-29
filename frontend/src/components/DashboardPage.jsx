@@ -86,7 +86,7 @@ function readCases(user) {
                 out.byStage[item.stage]++;
                 if (label === 'In progress') out.running.push(item);
                 else {
-                    item.why = s.stopped ? 'An agent failed' : s.escalated ? 'Escalated' : 'Waiting at the gate';
+                    item.why = s.stopped ? 'A digital expert failed' : s.escalated ? 'Escalated' : 'Waiting at the gate';
                     const mayDecide = s.allowed && s.allowed.gates ? !!s.allowed.gates[item.stage + 1] : true;
                     item.yours = s.stopped ? true : s.escalated ? !!(s.allowed && s.allowed.take) || (user && user.rank >= 3) : mayDecide;
                     out.needYou.push(item);
@@ -139,7 +139,7 @@ function NeedsYou({ items, onOpenCase, onNavigate, notStarted }) {
             <div className="md-empty">
                 <span className="md-empty-ic"><Svg d={I.done} size={20} sw={2.4} /></span>
                 <b>Nothing is waiting for a decision.</b>
-                <span>{notStarted ? `${notStarted} case${notStarted === 1 ? ' has' : 's have'} not started yet. Open one and the agents begin.` : 'Every open case is with the agents or closed.'}</span>
+                <span>{notStarted ? `${notStarted} case${notStarted === 1 ? ' has' : 's have'} not started yet. Open one and the digital experts begin.` : 'Every open case is with the digital experts or closed.'}</span>
                 <button className="md-link" onClick={() => onNavigate('cases')}>Go to the case queue <Svg d={I.arrow} size={12} sw={2.2} /></button>
             </div>
         );
@@ -245,7 +245,7 @@ function Messages({ visit }) {
 }
 
 function Activity({ items, onOpenCase }) {
-    if (!items.length) return <div className="md-quiet">Nothing has happened yet. Open a case and the agents start.</div>;
+    if (!items.length) return <div className="md-quiet">Nothing has happened yet. Open a case and the digital experts start.</div>;
     return (
         <ol className="md-feed">
             {items.slice(0, 8).map(it => (
@@ -267,7 +267,7 @@ function headline(d, deadlines) {
     const bits = [];
     if (mine) bits.push(`${mine} case${mine === 1 ? ' is' : 's are'} waiting for your decision`);
     if (others) bits.push(`${others} ${others === 1 ? 'is' : 'are'} with a senior case handler`);
-    if (d.running.length) bits.push(`agents are working on ${d.running.length}`);
+    if (d.running.length) bits.push(`digital experts are working on ${d.running.length}`);
     if (!bits.length) bits.push(d.notStarted.length ? `${d.notStarted.length} case${d.notStarted.length === 1 ? ' is' : 's are'} ready to start` : d.total ? 'every case is closed' : 'there are no cases in your queue yet');
     let text = bits.join(', ');
     text = text.charAt(0).toUpperCase() + text.slice(1) + '.';
@@ -311,7 +311,7 @@ export default function DashboardPage({ active, user, visit, onNavigate, onOpenC
                 {/* keyed by visit so the count-up replays each time the page is opened */}
                 <div className="md-tiles" key={visit}>
                     <Tile icon={I.decide} tone="amber" label="Needs a decision" value={<CountUp value={d.needYou.length} />} sub={d.needYou.length ? `${mine} for you${d.stopped ? ` · ${d.stopped} stopped` : ''}` : 'All clear'} onClick={() => onNavigate('cases')} />
-                    <Tile icon={I.run} tone="brand" label="Agents working" value={<CountUp value={d.running.length} />} sub={d.running.length ? 'No action needed yet' : 'None running'} onClick={() => onNavigate('live')} delay={50} />
+                    <Tile icon={I.run} tone="brand" label="Digital experts working" value={<CountUp value={d.running.length} />} sub={d.running.length ? 'No action needed yet' : 'None running'} onClick={() => onNavigate('live')} delay={50} />
                     <Tile icon={I.inbox} label="Not started" value={<CountUp value={d.notStarted.length} />} sub="Start when a case is opened" onClick={() => onNavigate('cases')} delay={100} />
                     <Tile icon={I.done} tone="green" label="Closed" value={<CountUp value={d.closed} />} sub={`of ${d.total} case${d.total === 1 ? '' : 's'}`} onClick={() => onNavigate('cases')} delay={150} />
                     <Tile icon={I.clock} tone={deadlines && deadlines.some(r => r.bucket === 'overdue') ? 'red' : ''} label="Deadlines this week" value={deadlines ? <CountUp value={deadlines.length} /> : '…'}
@@ -354,7 +354,7 @@ export default function DashboardPage({ active, user, visit, onNavigate, onOpenC
                 </div>
 
                 <section className="md-card">
-                    <div className="md-card-h"><div><h2>Recent activity</h2><p>Agents and people, newest first</p></div></div>
+                    <div className="md-card-h"><div><h2>Recent activity</h2><p>Digital experts and people, newest first</p></div></div>
                     <div id="panelActivityFeed"><Activity items={d.activity} onOpenCase={onOpenCase} /></div>
                 </section>
             </div>

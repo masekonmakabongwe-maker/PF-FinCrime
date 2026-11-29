@@ -56,7 +56,7 @@ def consume_case_run(membership_id: str) -> int:
 
 # ----------------------------------------------------------------------------- queueing and running rows
 def queue_stage(case: dict, stage: int, user_id: str) -> list[dict]:
-    f"""Insert queued {RUNS} for `stage` from demo_agent_runs. Returns the new rows.
+    """Insert queued run rows (the table named by RUNS) for `stage` from demo_agent_runs. Returns the new rows.
 
     LookupError when the persona has no mock rows for the stage; PipelineError(409)
     when the stage already has queued or running rows (double click, double call).
@@ -72,7 +72,7 @@ def queue_stage(case: dict, stage: int, user_id: str) -> list[dict]:
         rows = [_queue_live_row(case, stage, key, inputs, user_id) for key in keys]
         db.execute("update cases set stage = %s, stage_status = 'running', status = case when status = 'open' then 'in_progress' else status end where id = %s", (stage, case["id"]))
         return rows
-    mocks = db.query(f"select * from demo_agent_runs where case_reference = %s and stage = %s and attempt = 1 order by agent_key", (case["reference"], stage))
+    mocks = db.query("select * from demo_agent_runs where case_reference = %s and stage = %s and attempt = 1 order by agent_key", (case["reference"], stage))
     if not mocks:
         raise LookupError(f"no mock outputs for {case['reference']} stage {stage}")
     order = stages.agent_keys(stage)                            # chain order: each agent builds on the one before it
@@ -107,7 +107,7 @@ def finish_stage(case_id: str, rows: list[dict], *, whole_stage: bool = True) ->
             if not started:
                 continue                                        # cancelled before it started
             time.sleep(min(int(r.get("seconds") or 4), 15))
-            m = db.one(f"select output, output_text, citations from demo_agent_runs where id = %s", (r["demo_id"],))
+            m = db.one("select output, output_text, citations from demo_agent_runs where id = %s", (r["demo_id"],))
             output = _rebase_windows(case_id, m["output"]) if r["agent_key"] == "funds-trace" else m["output"]
             done = db.execute(f"update {RUNS} set status = 'succeeded', ended_at = now(), output = %s, output_text = %s, citations = %s where id = %s and status = 'running'",
                               (db.jsonb(output), m["output_text"], db.jsonb(m["citations"]), r["id"]))
@@ -196,7 +196,7 @@ def _finish_live(case_id: str, rows: list[dict], *, whole_stage: bool = True) ->
                 except Exception:  # noqa: BLE001 - the trace id is for support only
                     log.warning("could not store the trace id of run %s", r["id"])
             if not result.get("success"):
-                message = str(result.get("message") or "The agent did not return a result")[:2000]
+                message = str(result.get("message") or "The digital expert did not return a result")[:2000]
                 db.execute(f"update {RUNS} set status = 'failed', ended_at = now(), error = %s where id = %s and status = 'running'", (message, r["id"]))
                 log.error("live agent %s failed for case %s: %s", r["agent_key"], case_id, message)
                 failed_key = r["agent_key"]
@@ -208,8 +208,8 @@ def _finish_live(case_id: str, rows: list[dict], *, whole_stage: bool = True) ->
                 # The agent answered but its own result row is not in the runs table: its Store step failed.
                 # The next agent in the chain reads that row, so it must not run. The findings we did get
                 # (parsed or recovered from the error text) stay on the row for the handler to see.
-                message = ("The agent finished but did not save its result to the database, so the next agent cannot read it. "
-                           "Rerun this agent. Agent reply: " + (text.strip()[:600] or "(empty)"))
+                message = ("The digital expert finished but did not save its result to the database, so the next digital expert cannot read it. "
+                           "Rerun this digital expert. Its reply: " + (text.strip()[:600] or "(empty)"))
                 db.execute(f"update {RUNS} set status = 'failed', ended_at = now(), error = %s, output = %s, output_text = %s where id = %s and status = 'running'",
                            (message[:2000], db.jsonb(output) if output is not None else None, text, r["id"]))
                 log.error("live agent %s did not save its result for case %s: %s", r["agent_key"], case_id, text[:200])
@@ -302,7 +302,7 @@ def _extract_parties(case_id: str) -> None:
 
 def fail_stale_live() -> int:
     """Live rows left queued or running by a restart are marked failed, so they can be rerun. Returns the count."""
-    lost = db.query(f"""update {RUNS} set status = 'failed', ended_at = now(), error = 'lost while running; rerun the agent'
+    lost = db.query(f"""update {RUNS} set status = 'failed', ended_at = now(), error = 'lost while running; rerun the digital expert'
                          where status in ('queued','running') and input->>'mode' = 'live' and started_at < now() - interval '{LIVE_STALE_MINUTES} minutes'
                          returning case_id""")
     for case_id in {r["case_id"] for r in lost}:
@@ -375,7 +375,7 @@ def gate(case: dict, actor: Any, action: str, rationale: str, decided_refund: fl
             live_inputs(case)
             if not live_agent_keys(stage + 1):
                 raise LookupError(f"no live agents for stage {stage + 1}")
-        elif not db.one(f"select 1 from demo_agent_runs where case_reference = %s and stage = %s and attempt = 1 limit 1", (case["reference"], stage + 1)):
+        elif not db.one("select 1 from demo_agent_runs where case_reference = %s and stage = %s and attempt = 1 limit 1", (case["reference"], stage + 1)):
             raise LookupError(f"no mock outputs for {case['reference']} stage {stage + 1}")
         if db.one(f"select 1 from {RUNS} where case_id = %s and stage = %s and status in ('queued','running') limit 1", (case["id"], stage + 1)):
             raise PipelineError(409, f"stage {stage + 1} is already queued or running")
@@ -437,13 +437,13 @@ def rerun(case: dict, agent_key: str, user_id: str) -> dict:
     """One more attempt of one agent from the same demo row. Returns {run_id, row} (row for the runner)."""
     stage = stages.stage_of(agent_key)
     if stage is None:
-        raise PipelineError(404, f"Unknown agent {agent_key}")
+        raise PipelineError(404, f"Unknown digital expert {agent_key}")
     if stage > int(case.get("stage") or 0):
         raise PipelineError(409, f"{agent_key} belongs to stage {stage}; the case is at stage {case.get('stage')}")
     live = mode() == "live"
     if live:
         if agent_key not in live_agent_keys(stage):
-            raise PipelineError(404, f"{agent_key} has no live Purple Fabric agent")
+            raise PipelineError(404, f"{agent_key} has no live Purple Fabric digital expert")
         inputs = live_inputs(case)
         fail_stale_live()
         keys = live_agent_keys(stage)
@@ -458,7 +458,7 @@ def rerun(case: dict, agent_key: str, user_id: str) -> dict:
         if stage == int(case.get("stage") or 0) and case.get("stage_status") == "stopped":
             db.execute("update cases set stage_status = 'running' where id = %s and stage_status = 'stopped'", (case["id"],))
         return {"run_id": row["id"], "row": row}
-    m = db.one(f"select * from demo_agent_runs where case_reference = %s and agent_key = %s order by attempt limit 1", (case["reference"], agent_key))
+    m = db.one("select * from demo_agent_runs where case_reference = %s and agent_key = %s order by attempt limit 1", (case["reference"], agent_key))
     if not m:
         raise LookupError(f"no mock outputs for {case['reference']} agent {agent_key}")
     prev = db.one(f"select coalesce(max(agent_version), 0) as v from {RUNS} where case_id = %s and agent_key = %s", (case["id"], agent_key))
@@ -592,11 +592,11 @@ def _actor_for(case: dict) -> str | None:
 
 
 def heal(case: dict) -> list[dict]:
-    f"""Bring a started case back to a consistent state and return rows still to finish.
+    """Bring a started case back to a consistent state and return rows still to finish.
 
     Two things can leave the rows behind the case's stage missing: the backend was
     restarted while a stage was running (the background task died), or another
-    writer cleared {RUNS} on the shared database. In mock mode both are
+    writer cleared the run rows on the shared database. In mock mode both are
     repairable from demo_agent_runs: earlier stages are re-inserted as succeeded
     (their gates are already decided), the current stage is queued again and
     finished in the background. Returns [] when nothing needed doing.
@@ -613,7 +613,7 @@ def heal(case: dict) -> list[dict]:
     for s in range(1, stage + 1 if finished else stage):        # gates already decided: restore the rows instantly
         if have.get(s):
             continue
-        for m in db.query(f"select * from demo_agent_runs where case_reference = %s and stage = %s and attempt = 1 order by agent_key", (case["reference"], s)):
+        for m in db.query("select * from demo_agent_runs where case_reference = %s and stage = %s and attempt = 1 order by agent_key", (case["reference"], s)):
             output = _rebase_windows(case["id"], m["output"]) if m["agent_key"] == "funds-trace" else m["output"]
             db.execute(
                 f"""insert into {RUNS} (client_id, case_id, screen_key, agent_key, triggered_by, status, stage, is_fallback, input, output, output_text, citations, model, started_at, ended_at)
@@ -631,7 +631,7 @@ def heal(case: dict) -> list[dict]:
     if stale:
         rows = []
         for r in stale:
-            m = db.one(f"select seconds from demo_agent_runs where id = %s", (r["demo_id"],)) if r["demo_id"] else None
+            m = db.one("select seconds from demo_agent_runs where id = %s", (r["demo_id"],)) if r["demo_id"] else None
             if not m:
                 db.execute(f"update {RUNS} set status = 'failed', ended_at = now(), error = 'lost while running' where id = %s", (r["id"],))
                 continue

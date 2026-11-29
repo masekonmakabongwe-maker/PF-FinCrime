@@ -18,14 +18,6 @@ const escapeRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 const TOKEN_RE = /\[fact:\s*([^\]]+?)\s*\]|\{\{\s*([^}]+?)\s*\}\}/g;
 
-/** Every fact / placeholder token in the draft, in order of first appearance. */
-export function tokensIn(md) {
-    const out = [];
-    const seen = new Set();
-    String(md || '').replace(TOKEN_RE, (_, a, b) => { const t = (a || b || '').trim(); if (t && !seen.has(t)) { seen.add(t); out.push(t); } return ''; });
-    return out;
-}
-
 function chip(name, missing) {
     const n = escapeHtml(name.trim());
     if (missing && missing.has(name.trim().toLowerCase())) return `<span class="md-missing" title="This detail is still missing">[${n}]</span>`;

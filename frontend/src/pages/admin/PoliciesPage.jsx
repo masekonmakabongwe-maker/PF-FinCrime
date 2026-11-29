@@ -70,7 +70,7 @@ function PolicyModal({ table, columns, row, onClose, onSaved }) {
                 <div className="mh"><div className="eyebrow">{tableName(table)}</div><h3 style={{ margin: '4px 0 0' }}>{adding ? 'Add a policy' : 'Change this policy'}</h3></div>
                 <div className="mb" style={{ maxHeight: '62vh', overflow: 'auto' }}>
                     <div className="grid g2" style={{ gap: 10 }}>{cols.map(c => <Field key={c.name} col={c} value={f[c.name]} locked={!adding && c.key} onChange={v => setF(x => ({ ...x, [c.name]: v }))} />)}</div>
-                    <p className="muted xs" style={{ margin: '10px 0 0' }}>The agents read this table on their next run, so a change applies to cases run after you save.</p>
+                    <p className="muted xs" style={{ margin: '10px 0 0' }}>The digital experts read this table on their next run, so a change applies to cases run after you save.</p>
                     {err && <div className="lerr" style={{ marginTop: 10 }}>{err}</div>}
                 </div>
                 <div className="mf"><button className="pbtn" onClick={onClose}>Cancel</button><button className="pbtn pri" disabled={busy} onClick={save}><Ic name="check" size={14} />{busy ? 'Saving…' : adding ? 'Add policy' : 'Save changes'}</button></div>
@@ -94,7 +94,7 @@ function DeleteModal({ table, row, title, onClose, onDeleted }) {
                 <div className="mh"><div className="eyebrow">{tableName(table)}</div><h3 style={{ margin: '4px 0 0' }}>Delete this policy?</h3></div>
                 <div className="mb">
                     <p style={{ margin: 0 }}><b>{title}</b></p>
-                    <p className="muted sm" style={{ margin: '8px 0 0' }}>The policy is removed from the database for good and cannot be brought back from here. The agents stop using it from their next run.</p>
+                    <p className="muted sm" style={{ margin: '8px 0 0' }}>The policy is removed from the database for good and cannot be brought back from here. The digital experts stop using it from their next run.</p>
                     {err && <div className="lerr" style={{ marginTop: 10 }}>{err}</div>}
                 </div>
                 <div className="mf"><button className="pbtn" onClick={onClose}>Keep it</button><button className="pbtn pri" style={{ background: 'var(--red)', borderColor: 'var(--red)' }} disabled={busy} onClick={go}>{busy ? 'Deleting…' : 'Delete policy'}</button></div>
@@ -140,7 +140,7 @@ function TablePolicies() {
         <div className="pf-page">
             <div className="ph">
                 <div><Crumb root="Admin console" rootTo="/admin/home" t="Bank policies" /><h1>Bank policies</h1>
-                    <div className="sub">The rules and templates the agents check every case against. Add a policy, change one or delete one.</div></div>
+                    <div className="sub">The rules and templates the digital experts check every case against. Add a policy, change one or delete one.</div></div>
                 {data?.exists && <div className="acts"><button className="pbtn pri" onClick={() => setEdit({ add: true })}><Ic name="spark" size={14} />Add policy</button></div>}
             </div>
             {err && <div className="callout red" style={{ marginBottom: 14 }}>{err}</div>}
@@ -150,7 +150,7 @@ function TablePolicies() {
                 <div className="card">
                     <div className="tabs">{data.tables.map(t => <button key={t} className={t === table ? 'on' : ''} onClick={() => { setQ(''); setMsg(''); load(t); }}>{tableName(t)}{t === table && data.exists && <span className="c">{data.count}</span>}</button>)}</div>
                     {!data.exists ? (
-                        <div className="bd"><div className="callout amber"><b>The table “{table}” is not in this database.</b><div className="sm" style={{ marginTop: 4 }}>This screen edits the policy tables the agents read. If they are kept under another name, set POLICY_TABLES in the backend settings (backend/.env) to that name and restart.</div></div></div>
+                        <div className="bd"><div className="callout amber"><b>The table “{table}” is not in this database.</b><div className="sm" style={{ marginTop: 4 }}>This screen edits the policy tables the digital experts read. If they are kept under another name, set POLICY_TABLES in the backend settings (backend/.env) to that name and restart.</div></div></div>
                     ) : (
                         <>
                             <div className="bd" style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap', paddingBottom: 0 }}>

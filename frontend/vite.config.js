@@ -5,6 +5,12 @@ import react from '@vitejs/plugin-react';
 // on :8000. In production FastAPI serves the built files from dist/ itself.
 export default defineConfig({
     plugins: [react()],
+    build: {
+        rollupOptions: {
+            // React and the router change rarely: in their own file the browser keeps them cached across releases
+            output: { manualChunks: { vendor: ['react', 'react-dom', 'react-router-dom'] } },
+        },
+    },
     server: {
         port: 5173,
         proxy: {

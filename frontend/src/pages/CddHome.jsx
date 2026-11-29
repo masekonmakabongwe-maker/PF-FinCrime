@@ -16,7 +16,7 @@ export default function CddHome() {
     const today = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
     return (
         <div className="pf-page">
-            <div className="ph"><div><div className="eyebrow">CDD · {today}</div><h1>Good day, {s.user?.display_name?.split(' ')[0]}</h1><div className="sub">{rows.length} customer reviews on this bank. The review workbench (agents, voice call, case file, SAR) opens as its own app.</div></div>
+            <div className="ph"><div><div className="eyebrow">CDD · {today}</div><h1>Good day, {s.user?.display_name?.split(' ')[0]}</h1><div className="sub">{rows.length} customer reviews on this bank. The review workbench (digital experts, voice call, case file, SAR) opens as its own app.</div></div>
                 <div className="acts"><a className="pbtn pri" href="/cdd-app/"><Ic name="cdd" size={14} />Open CDD workbench <Ic name="arrow" size={12} /></a></div></div>
             {err && <div className="callout red" style={{ marginBottom: 14 }}>{err}</div>}
             <div className="grid g4" style={{ marginBottom: 14 }}>

@@ -239,7 +239,7 @@ def _template_values(values: dict[str, Any], partial: bool) -> dict[str, Any]:
 def _unique_error(exc: Exception, what: str) -> PolicyDocError | None:
     text = str(exc)
     if "policy_templates_document_id_template_code_key" in text:
-        return PolicyDocError(409, f"This document already has a template with that code")
+        return PolicyDocError(409, "This document already has a template with that code")
     if "duplicate key" in text:
         return PolicyDocError(409, f"That {what} clashes with one already in the document")
     return None

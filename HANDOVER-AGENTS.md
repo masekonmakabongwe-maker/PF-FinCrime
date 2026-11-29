@@ -163,3 +163,21 @@ A chat launcher sits bottom-right on every signed-in page ("Ask Vigil"). Three s
 ## Obligation Check answers that arrive inside an error message (27 Nov)
 
 The Purple Fabric agents try to write their own row into `agent_runs` through a SQL tool. When that insert fails (seen on Obligation Check: an unescaped apostrophe in "bank's own"), the agent returns the database error text with its whole answer inside it. The backend now recovers the answer from that text (`purple_fabric.recover_output`, also applied to stored runs at startup by `pipeline.repair_wrapped_outputs`), and the UI does the same at display time and says the answer was recovered. The agent-side fix is still needed in Purple Fabric: escape the text, or remove the insert step, since the backend already stores every run.
+
+## Clean-up for production (28 Nov)
+
+No screen or route was changed on purpose; sign-in and the demo personas are untouched.
+
+- **Removed, unused:** `frontend/src` files `api/fraudApi.js`, `components/{Brand,Footer,LoginPage,Sidebar,TopBar}.jsx`, `components/workspace/{CaseFile,CorrespondenceTab,SummaryTab}.jsx`, `lib/correspondence.js`, `data/personas.js`, `data/referenceCase.js` (the old hard-coded demo personas; the queue's page size moved to `data/constants.js`), plus unused functions and constants in `caseStore.js`, `caseSelectors.js`, `agentReports.js`, `constants.js`, `exports.js`, `caseExports.jsx`, `markdown.js`, `caseCache.js`, `shell/modules.js`. Unused imports removed across the backend.
+- **Lint:** `npx eslint src` is clean (was 16 errors, 18 warnings). Backend: `ruff check app tests --select F` is clean except two unused variables in `policy_ingest/reader.py`, left as written.
+- **Bug fixed:** `services/intel.py` `_unknown()` had a backspace character where the word boundary `\b` was meant, so no device ever counted as the customer's known device. Known, staff and system devices are now left out of the parties, as the function's own description says. Cases already extracted keep their parties until they are extracted again.
+- **Smaller download:** the admin console and reference pages load on first use (`App.jsx`), React is in its own cached file (`vite.config.js`). First load went from 727 kB to 358 kB + 164 kB.
+- **Server:** security headers on every answer, `Cache-Control: no-store` on `/api`, long caching for hashed UI files, `API_DOCS=false` hides `/docs`; start-up repairs share one helper in `main.py`.
+- **Docker:** runs as a non-root user, has a health check, and `.dockerignore` keeps `.env`, `node_modules` and `.venv` out of the image.
+- **Before go-live:** the checklist is section 8 of `SETUP.md`.
+
+## Wording and rerun confirmation (28 Nov)
+
+- On screen the agents are called **digital experts** everywhere in the product UI, in Vigil's built-in answers, in the run error messages and in `VIGIL-AGENT-PROMPT.txt` (paste the prompt into Purple Fabric again). Code names, routes (`/agents`, `/admin/agent-settings`), database tables and the landing and CDD apps are unchanged. The timeline lane label changed from `Agent` to `Digital expert` in both `services/timeline.py` and `TimelineTab.jsx`.
+- The case tab **Agent decision gate** is now **Decision gate**.
+- **Rerun** on a digital expert's card and **Rerun case** both ask first, in `components/modals/RerunConfirmModal.jsx` (mounted in `FraudSuite.jsx`). Cancel has the focus; Escape closes it.

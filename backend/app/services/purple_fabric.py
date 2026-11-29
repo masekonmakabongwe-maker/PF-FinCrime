@@ -82,7 +82,7 @@ def case_inputs(case_id: str | None, region_code: str | None) -> dict[str, str]:
         raise ValueError("The case has no reference to send as case_id")
     bank = BANKS.get(region)
     if not bank:
-        raise ValueError(f"Your login has no agent region: '{region or 'none'}' is not one of {', '.join(BANKS)}")
+        raise ValueError(f"Your login has no digital expert region: '{region or 'none'}' is not one of {', '.join(BANKS)}")
     return {"case_id": reference, "region_code": region, "bank_name": bank}
 
 
@@ -259,7 +259,7 @@ class PurpleFabricClient:
         try:
             asset_id = asset_id_for(agent_key)
             if asset_id is None:
-                return {"success": False, "message": f"Unknown agent key: {agent_key}"}
+                return {"success": False, "message": f"Unknown digital expert key: {agent_key}"}
 
             token = await self.get_access_token(api_key, username, password)
 
@@ -315,10 +315,10 @@ class PurpleFabricClient:
         result: dict[str, Any] = {"success": False, "assetId": asset_id, "traceId": None}
         try:
             if asset_id is None:
-                return {**result, "message": f"No live Purple Fabric agent is configured for: {agent_key}"}
+                return {**result, "message": f"No live Purple Fabric digital expert is configured for: {agent_key}"}
             missing = [f for f in INPUT_FIELDS if not (inputs.get(f) or "").strip()]
             if missing:
-                return {**result, "message": f"Missing agent input: {', '.join(missing)}"}
+                return {**result, "message": f"Missing digital expert input: {', '.join(missing)}"}
 
             token = await self.get_access_token(api_key, username, password)
             parts = [(f, (None, inputs[f].strip().encode("utf-8"), "text/plain; charset=utf-8")) for f in INPUT_FIELDS]
@@ -360,7 +360,7 @@ class PurpleFabricClient:
             if isinstance(status, str):
                 status_upper = status.upper()
                 if status_upper in ("FAILED", "ERROR"):
-                    raise RuntimeError(f"Server reported agent failure: {body}")
+                    raise RuntimeError(f"Server reported digital expert failure: {body}")
                 if status_upper in ("COMPLETED", "SUCCESS"):
                     logger.info("Agent completed successfully on poll attempt %d.", attempt)
                     # If no nested string field matched, return the raw payload.
@@ -372,7 +372,7 @@ class PurpleFabricClient:
                 return fallback
 
         waited = int(self._poll_max_attempts * self._poll_interval)
-        raise TimeoutError(f"Agent execution timed out after {waited}s while polling trace ID '{trace_id}'.")
+        raise TimeoutError(f"Digital expert timed out after {waited}s while polling trace ID '{trace_id}'.")
 
 
 def run_with_inputs(agent_key: str, inputs: dict[str, str]) -> dict[str, Any]:

@@ -2,19 +2,18 @@
    CASE STORE - mirrors the database view of every case the signed-in user
    may see, and sends every action to the platform API.
 
-   The store no longer runs agents. The backend pipeline does
+   The store no longer runs digital experts. The backend pipeline does
    (GET /api/cases?suite=fraud&include=state gives the latest run per agent
    and every decision). Components subscribe with useCaseStore() and
    re-render whenever an action or a refresh calls emit().
 
    Held per case:
      - persona (findPersona): what the case list and workspace read
-       (customer, amount, channel, flags, p.a[agentKey] agent results)
-     - caseState(id): stage/gate progress, agent statuses, permissions, plus
+       (customer, amount, channel, flags, p.a[agentKey] digital expert results)
+     - caseState(id): stage/gate progress, digital expert statuses, permissions, plus
        the in-browser customer-message and correspondence drafts
    ============================================================ */
 import { useSyncExternalStore } from 'react';
-import { MESSAGES } from '../data/personas.js';
 import { SCREENS } from '../data/constants.js';
 import { formatAgentData, parseAgentJson } from '../lib/agentReports.js';
 import { formatMoney } from '../lib/fmt.js';
@@ -153,8 +152,8 @@ function agentEntryFromRun(ak, run) {
     if (st === 'queued' || st === 'running') return entry;
 
     if (st === 'failed' || st === 'cancelled') {
-        entry.finding = st === 'failed' ? 'Agent failed' : /^not run/i.test(run.error || '') ? 'Not run' : 'Stopped by user';
-        entry.desc = run.error || (st === 'failed' ? 'The agent did not return a result. Rerun it to try again.' : 'This case was stopped while this agent was running. Rerun the case to start again.');
+        entry.finding = st === 'failed' ? 'Digital expert failed' : /^not run/i.test(run.error || '') ? 'Not run' : 'Stopped by user';
+        entry.desc = run.error || (st === 'failed' ? 'The digital expert did not return a result. Rerun it to try again.' : 'This case was stopped while this digital expert was running. Rerun the case to start again.');
         entry.tone = 'block';
         entry.rawText = rawText;
         entry.fullText = rawText;
@@ -184,7 +183,7 @@ const outputOf = (p, ak) => {
 function deriveClassification(out) {
     if (!out) return null;
     const sum = out.summary || {};
-    if (typeof sum.recoverableItemCount === 'number' || typeof sum.notRecoverableItemCount === 'number') {   // live agent shape
+    if (typeof sum.recoverableItemCount === 'number' || typeof sum.notRecoverableItemCount === 'number') {   // live digital expert shape
         const yes = sum.recoverableItemCount || 0, no = sum.notRecoverableItemCount || 0;
         if (yes && no) return 'mixed';
         if (yes) return 'recoverable';
@@ -268,9 +267,6 @@ function buildPersona(row, existing) {
 function applyRowToState(p, row) {
     const id = p.id;
     const s = state[id] || (state[id] = freshState());
-    const prevGates = s.gates.slice();
-    const prevIntakeDone = s.agentStatus.caseIntake === 'done';
-    const firstLoad = s.loaded !== true;
 
     s.stage = row.stage || 0;
     s.stageStatus = row.stage_status || 'idle';
@@ -315,7 +311,7 @@ function applyRowToState(p, row) {
     const agentStatus = {};
     Object.keys(p.latestRuns || {}).forEach(ak => {
         const r = p.latestRuns[ak];
-        if (r.status === 'queued') agentStatus[ak] = 'queued';            // waiting for the agent before it: no timer yet
+        if (r.status === 'queued') agentStatus[ak] = 'queued';            // waiting for the digital expert before it: no timer yet
         else if (r.status === 'running') agentStatus[ak] = 'running';
         else if (r.status === 'succeeded') agentStatus[ak] = p.a[ak] && p.a[ak].blocked ? 'blocked' : 'done';
         else agentStatus[ak] = 'done';
@@ -428,48 +424,6 @@ export function dbAgentKey(camelKey) { return CAMEL_TO_DB[camelKey] || camelKey;
 
 /* ---------------- customer messages ---------------- */
 
-function pushMessage(p, triggerIndex, quiet) {
-    const templates = MESSAGES(p);
-    if (!templates || triggerIndex >= templates.length) return;
-    const s = state[p.id];
-    if (!s || s.messages.some(m => m.trigger === triggerIndex + 1)) return; // already drafted
-    const tmpl = templates[triggerIndex];
-    const t = new Date();
-    // Drafted, not sent - a human has to review and explicitly send every
-    // message (see sendDraftMessage). Nothing here notifies the customer.
-    s.messages.push({ text: tmpl.text, channel: tmpl.channel, suppression: !!tmpl.suppression, time: t.toTimeString().slice(0, 5), trigger: triggerIndex + 1, status: 'draft', draftedAt: t.toISOString(), sentAt: null });
-    if (!quiet) showToast(`New customer message drafted (${tmpl.channel}) - awaiting review`, 'msg', 'msg');
-}
-
-// Fires every message whose afterGate matches the screen whose gate was just
-// decided - a screen can trigger more than one message, or none at all.
-function pushMessagesForGate(p, screenIdx, quiet) {
-    const templates = MESSAGES(p);
-    if (!templates) return;
-    templates.forEach((tmpl, i) => {
-        if (tmpl.afterGate === screenIdx) pushMessage(p, i, quiet);
-    });
-}
-
-export function updateDraftMessage(p, msgIndex, text) {
-    const msg = state[p.id].messages[msgIndex];
-    if (!msg || msg.status !== 'draft') return;
-    msg.text = text;
-    emit();
-}
-
-// The only point a customer is genuinely notified. Whatever text is in the
-// draft at this moment (including any human edits) is what goes out.
-export function sendDraftMessage(p, msgIndex) {
-    const msg = state[p.id].messages[msgIndex];
-    if (!msg || msg.status !== 'draft') return;
-    if (!msg.text || !msg.text.trim()) { showToast('Message is empty - add some text before sending.', 'flag', 'flag'); return; }
-    msg.status = 'sent';
-    msg.sentAt = new Date().toISOString();
-    emit();
-    showToast(`Customer notified via ${msg.channel}`, 'msg', 'msg');
-}
-
 /* ---------------- pipeline actions (all go to the API) ---------------- */
 
 function setBusy(id, what) {
@@ -529,7 +483,7 @@ export async function rerunAgent(p, ak) {
     if (p.a[ak]) { p.a[ak].startTime = Date.now(); }
     emit();
     try {
-        await callCase(p, `/rerun/${dbAgentKey(ak)}`, undefined, 'Rerun agent');
+        await callCase(p, `/rerun/${dbAgentKey(ak)}`, undefined, 'Rerun digital expert');
     } catch {
         s.agentStatus[ak] = p.a[ak] && p.a[ak].runStatus ? (p.a[ak].blocked ? 'blocked' : 'done') : undefined;
         if (!s.agentStatus[ak]) delete s.agentStatus[ak];
@@ -637,31 +591,3 @@ export async function handleGate(p, screenIdx, action, reason, user, extra) {
 
 /* ---------------- correspondence drafts ---------------- */
 
-export function setSapsDraft(p, draft) {
-    state[p.id].sapsDraft = draft;
-    emit();
-}
-export function updateSapsDraft(p, patch) {
-    const s = state[p.id];
-    if (!s.sapsDraft) return;
-    Object.assign(s.sapsDraft, patch);
-    emit();
-}
-export function setCounterpartyDraft(p, name, draft) {
-    state[p.id].counterpartyDrafts[name] = { ...draft, status: 'draft' };
-    emit();
-}
-export function updateCounterpartyDraft(p, name, patch) {
-    const draft = state[p.id].counterpartyDrafts[name];
-    if (!draft) return;
-    Object.assign(draft, patch);
-    emit();
-}
-export function sendCounterpartyDraft(p, name) {
-    const draft = state[p.id].counterpartyDrafts[name];
-    if (!draft) return;
-    if (!draft.body || !draft.body.trim()) { showToast('Email body is empty - add some text before sending.', 'flag', 'flag'); return; }
-    draft.status = 'sent';
-    emit();
-    showToast(`Email sent to ${name}`, 'msg', 'msg');
-}

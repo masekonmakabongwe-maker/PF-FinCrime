@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import Icon from './Icon.jsx';
-import { FILLER_PAGE_SIZE } from '../data/personas.js';
+import { FILLER_PAGE_SIZE } from '../data/constants.js';
 import { SCREENS } from '../data/constants.js';
 import { useCaseStore, caseState, visiblePersonas, visibleFiller, casesLoaded } from '../store/caseStore.js';
 import { useTick } from '../hooks/useTick.js';
@@ -126,7 +126,7 @@ export default function CasesPage({ active, onOpenCase }) {
             </div>
             <div className="tablecard">
                 <table>
-                    <thead><tr><th>Customer</th><th>Urgency</th><th>SLA</th><th>Progress</th><th>Screen</th><th>Agent Recommendation</th><th>Final Human decision</th></tr></thead>
+                    <thead><tr><th>Customer</th><th>Urgency</th><th>SLA</th><th>Progress</th><th>Screen</th><th>Digital Expert Recommendation</th><th>Final Human decision</th></tr></thead>
                     <tbody id="casesTbody">
                         {rows.map(p => <PersonaRow key={p.id} p={p} onOpen={() => onOpenCase(p.id)} />)}
                         {fillerRows.map(f => <FillerRow key={f.ref} f={f} onOpen={() => onOpenCase(f.ref)} />)}

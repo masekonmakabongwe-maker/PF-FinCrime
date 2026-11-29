@@ -285,3 +285,10 @@
 @keyframes mz-view-sweep { 0% { background-position: 100% 0; } 100% { background-position: -100% 0; } }
 @keyframes mz-view-halo { 0%, 100% { box-shadow: 0 0 0 0 rgba(109, 40, 217, 0); } 50% { box-shadow: 0 0 0 5px rgba(109, 40, 217, .16); } }
 @media (prefers-reduced-motion: reduce) { .mz-view.glow { animation: none; color: var(--mz-brand); background: var(--mz-brand-soft); } }
+
+/* Rerun confirmation (components/modals/RerunConfirmModal.jsx) */
+#rerunConfirmModal .rr-ico { background: var(--amber-100); color: var(--amber-700); }
+#rerunConfirmModal .rr-lead { margin: 0 0 10px; font-size: 13.5px; line-height: 1.5; font-weight: 600; color: var(--text); }
+#rerunConfirmModal .rr-list { margin: 0 0 4px; padding-left: 18px; font-size: 13px; line-height: 1.5; color: var(--text-2); }
+#rerunConfirmModal .rr-list li + li { margin-top: 5px; }
+#rerunConfirmModal .gr-actions .btn { display: inline-flex; align-items: center; gap: 6px; }

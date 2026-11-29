@@ -8,23 +8,44 @@ Serves the JSON API under /api and, when a built React app is present
 """
 from __future__ import annotations
 
+import asyncio
 import logging
 from contextlib import asynccontextmanager
 
-import asyncio
 import httpx
-from fastapi import FastAPI, HTTPException
-from fastapi.middleware.gzip import GZipMiddleware
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import FileResponse, RedirectResponse
 
 from .config import get_settings
 from .routers import admin, assistant, auth, cases, fraud, intel, mail, messages, money_trail, obligations, overview, platform
-from .services import db, pipeline
+from .services import db, mailbox, pipeline
+from .services import intel as intel_service
 from .services.purple_fabric import PurpleFabricClient
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 logging.getLogger("httpx").setLevel(logging.WARNING)
+log = logging.getLogger(__name__)
+
+
+def _startup_step(what: str, step) -> None:
+    """Run one start-up repair. A failure is logged and never stops the server from starting."""
+    try:
+        done = step()
+        if done:
+            log.warning("startup: %s: %d", what, done)
+    except Exception:  # noqa: BLE001
+        log.exception("startup: %s failed", what)
+
+
+def _extract_missing_parties() -> int:
+    """Cases with source records but no extracted parties (Intelligence) get them now."""
+    cases_without = db.query("select id, client_id, reference, currency from cases k where not exists (select 1 from case_parties p where p.case_id = k.id) "
+                             "and exists (select 1 from case_sources s where s.case_id = k.id)")
+    for c in cases_without:
+        intel_service.extract_case(c)
+    return len(cases_without)
 
 
 @asynccontextmanager
@@ -38,34 +59,12 @@ async def lifespan(app: FastAPI):
             poll_interval_seconds=settings.poll_interval_seconds,
             poll_max_attempts=settings.poll_max_attempts,
         )
-        try:
-            repaired = pipeline.repair_wrapped_outputs()
-            if repaired:
-                logging.getLogger(__name__).warning("startup: %d agent answer(s) read out of an error message", repaired)
-        except Exception:  # noqa: BLE001
-            logging.getLogger(__name__).exception("startup: wrapped agent answers could not be repaired")
-        try:
-            copied = pipeline.mirror_history_runs()
-            if copied:
-                logging.getLogger(__name__).warning("startup: %d agent run(s) of the history cases made visible in live mode", copied)
-        except Exception:  # noqa: BLE001
-            logging.getLogger(__name__).exception("startup: history runs could not be copied")
-        try:
-            healed = pipeline.heal_all()
-            if healed:
-                logging.getLogger(__name__).warning("startup: %d case(s) healed", healed)
-        except Exception:  # noqa: BLE001
-            logging.getLogger(__name__).exception("startup heal failed")
-        try:
-            from .services import db, intel as intel_service
-            for c in db.query("select id, client_id, reference, currency from cases k where not exists (select 1 from case_parties p where p.case_id = k.id) and exists (select 1 from case_sources s where s.case_id = k.id)"):
-                intel_service.extract_case(c)
-        except Exception:  # noqa: BLE001
-            logging.getLogger(__name__).exception("startup party extraction failed")
-        poller = None
-        from .services import mailbox
-        if "imap" in mailbox.modes():                     # inbound replies: poll the mailbox in the background
-            poller = asyncio.create_task(mailbox.poll_forever())
+        _startup_step("agent answers read out of an error message", pipeline.repair_wrapped_outputs)
+        _startup_step("agent runs of the history cases made visible in live mode", pipeline.mirror_history_runs)
+        _startup_step("cases healed", pipeline.heal_all)
+        _startup_step("cases given their parties", _extract_missing_parties)
+        # inbound replies: poll the mailbox in the background
+        poller = asyncio.create_task(mailbox.poll_forever()) if "imap" in mailbox.modes() else None
         yield
         if poller:
             poller.cancel()
@@ -73,7 +72,21 @@ async def lifespan(app: FastAPI):
 
 def create_app() -> FastAPI:
     settings = get_settings()
-    app = FastAPI(title="Card Fraud Dispute Management API", version="1.0.0", lifespan=lifespan)
+    # The interactive API pages (/docs, /redoc, /openapi.json) describe every route: API_DOCS=false hides them in production.
+    docs = {} if settings.api_docs else {"docs_url": None, "redoc_url": None, "openapi_url": None}
+    app = FastAPI(title="PF FinCrime API", version="1.0.0", lifespan=lifespan, **docs)
+
+    @app.middleware("http")
+    async def security_headers(request: Request, call_next):
+        response = await call_next(request)
+        response.headers.setdefault("X-Content-Type-Options", "nosniff")
+        response.headers.setdefault("X-Frame-Options", "SAMEORIGIN")
+        response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
+        if settings.secure_cookies:                                  # the product is served over HTTPS
+            response.headers.setdefault("Strict-Transport-Security", "max-age=31536000; includeSubDomains")
+        if request.url.path.startswith("/api/"):
+            response.headers.setdefault("Cache-Control", "no-store")   # case data is never kept by a browser or a proxy
+        return response
 
     app.add_middleware(GZipMiddleware, minimum_size=1500)   # the case list is ~1 MB of JSON; gzip makes it ~100 KB
     if settings.cors_origin_list:
@@ -147,9 +160,11 @@ def create_app() -> FastAPI:
                 return page
             candidate = (dist / full_path).resolve()
             if full_path and candidate.is_file() and candidate.is_relative_to(dist):
-                return FileResponse(candidate)
+                # built files under assets/ carry a hash of their content in the name, so they can be cached for good
+                cache = "public, max-age=31536000, immutable" if full_path.startswith("assets/") else "no-cache"
+                return FileResponse(candidate, headers={"Cache-Control": cache})
             if index_file.is_file():
-                return FileResponse(index_file)
+                return FileResponse(index_file, headers={"Cache-Control": "no-cache"})   # always the current release
             raise HTTPException(status_code=404)
 
     return app

@@ -22,15 +22,11 @@ live in services/mailbox.py; it calls `ingest` with source 'email'.
 """
 from __future__ import annotations
 
-import email
-import email.policy
-import email.utils
 import logging
 import re
 from datetime import datetime, timezone
 from typing import Any
 
-from ..config import get_settings
 from . import db
 
 log = logging.getLogger(__name__)

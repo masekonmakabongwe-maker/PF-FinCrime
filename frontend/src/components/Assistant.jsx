@@ -8,7 +8,7 @@ import { api } from '../auth/api.js';
 
 export const ASSISTANT_NAME = 'Vigil';
 const CHAT_KEY = 'pf-fincrime-vigil-chat', MODE_KEY = 'pf-fincrime-vigil-mode', CONV_KEY = 'pf-fincrime-vigil-conversation';
-const AGENT_WAIT_MS = 90000;   // how long to wait for the conversational agent before showing the built-in answer
+const AGENT_WAIT_MS = 90000;   // how long to wait for the conversational digital expert before showing the built-in answer
 const MODES = [
     { id: 'corner', label: 'Corner box', d: 'M4 5h16v14H4zM12 12h7v6h-7z' },
     { id: 'side', label: 'Side panel (quarter of the window)', d: 'M4 5h16v14H4zM15 5v14' },

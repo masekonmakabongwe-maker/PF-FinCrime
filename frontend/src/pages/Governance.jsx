@@ -7,7 +7,7 @@ import { useSession } from '../auth/SessionProvider.jsx';
 import { fmtDate } from '../lib/fmt.js';
 
 const CONTROLS = [
-    ['No solely-automated decision with substantial effect', 'Agents recommend, a person confirms. Applies to fraud gates and CDD dispositions.'],
+    ['No solely-automated decision with substantial effect', 'Digital experts recommend, a person confirms. Applies to fraud gates and CDD dispositions.'],
     ['Authority by value', 'Gate 4 above the bank’s handler and senior limits needs a higher role; the server enforces it (deps/auth.py can()).'],
     ['Gate 6 sign-off', 'Closure is signed by a senior case handler or the client administrator.'],
     ['Suite and role gate on every request', 'A user only reaches the suites on their membership; every API call checks it again.'],

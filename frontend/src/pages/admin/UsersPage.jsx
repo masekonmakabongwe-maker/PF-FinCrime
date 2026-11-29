@@ -39,7 +39,7 @@ function Drawer({ user, bankSuites, onClose, onSaved, canEdit }) {
                     })}
                     <div className="eyebrow" style={{ margin: '16px 0 6px' }}>Case-run allowance</div>
                     <label className="field" style={{ marginTop: 0 }}><span>Case runs (empty = unlimited)</span><input type="number" min="0" value={limit} onChange={e => setLimit(e.target.value)} placeholder="unlimited" /></label>
-                    <div className="xs muted" style={{ marginTop: 4 }}>One case run = one case started (a case starts when it is first opened). Gate decisions, re-runs of a single agent and reading cost nothing.</div>
+                    <div className="xs muted" style={{ marginTop: 4 }}>One case run = one case started (a case starts when it is first opened). Gate decisions, re-runs of a single digital expert and reading cost nothing.</div>
                     {err && <div className="lerr" style={{ marginTop: 12 }}>{err}</div>}
                     <div className="callout brand sm" style={{ marginTop: 16 }}><b className="t">After sign-in, {(user.display_name || user.email).split(' ')[0]} will land on</b><span>{role === 'client_admin' ? 'Command centre' : lands}</span></div>
                 </div>

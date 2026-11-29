@@ -26,7 +26,6 @@ import logging
 import re
 from typing import Any
 
-from ..config import get_settings
 from . import db, stages
 
 log = logging.getLogger(__name__)
@@ -60,7 +59,7 @@ AGENT_DOES = {
     "document-generator": "drafts the filings and letters the case needs.",
 }
 STATUS_WORDS = {
-    "idle": "not started", "running": "agents are running", "awaiting_gate": "waiting for a person's decision", "escalated": "escalated and waiting for a senior case handler",
+    "idle": "not started", "running": "digital experts are running", "awaiting_gate": "waiting for a person's decision", "escalated": "escalated and waiting for a senior case handler",
     "stopped": "stopped", "closed": "closed",
 }
 
@@ -236,22 +235,22 @@ def _state_line(case: dict) -> str:
 
 # ----------------------------------------------------------------------------- how the product works
 HELP: list[tuple[tuple[str, ...], str, str, dict | None]] = [
-    (("start a case", "start case", "open a case", "begin a case", "run a case", "start the agents"), "Starting a case",
+    (("start a case", "start case", "open a case", "begin a case", "run a case", "start the agents", "start the digital experts", "start the experts"), "Starting a case",
      "Open the case from **Case queue**. A case that has not started begins by itself: Case Intake runs as soon as the case is on screen, then Recognition Check. "
      "If it does not start (for example you have read-only access), use **Start case** at the top of the case.", {"label": "Case queue", "to": "/fraud/cases"}),
     (("approve", "decide a gate", "decision gate", "gate", "sign off", "override"), "Deciding a gate",
-     "Each stage ends at a gate that a person decides. On the case, open the **Agent decision gate** tab. The gate panel on the right shows what the agents recommend, with three buttons:\n"
-     "- **Approve**: accept the recommendation; the next stage starts.\n- **Override**: decide differently from the agents.\n- **Escalate**: send it to a senior case handler.\n"
+     "Each stage ends at a gate that a person decides. On the case, open the **Decision gate** tab. The gate panel on the right shows what the digital experts recommend, with three buttons:\n"
+     "- **Approve**: accept the recommendation; the next stage starts.\n- **Override**: decide differently from the digital experts.\n- **Escalate**: send it to a senior case handler.\n"
      "You must give a reason every time. Your name, the time and the reason are recorded.", None),
     (("escalat", "take over", "senior"), "Escalated cases",
      "When a case is escalated it waits for a senior case handler. A senior opens it and presses **Take over and decide**. The case is then theirs: the gate panel shows who escalated it and why, "
      "and they Approve or Override to move the case to the next stage.", None),
     (("rerun", "re-run", "run again", "restart", "start again", "reset a case"), "Rerunning",
-     "There are two reruns.\n- **Rerun** on an agent's card runs that one agent again; agents that depend on it follow.\n"
-     "- **Rerun case** at the top of the case clears everything the earlier run produced (agent outputs, decisions, requests, documents, messages) and starts again from Case Intake.", None),
-    (("full output", "view output", "agent output", "what the agent said", "report"), "Reading an agent's output",
-     "Each agent card shows what it found, a short summary and key facts. Press **View full output** on the card for the complete report in plain English: "
-     "the recommendation, the evidence, what is missing, and what the agent did not do on its own.", None),
+     "There are two reruns.\n- **Rerun** on a digital expert's card runs that one digital expert again; digital experts that depend on it follow.\n"
+     "- **Rerun case** at the top of the case clears everything the earlier run produced (digital expert outputs, decisions, requests, documents, messages) and starts again from Case Intake.", None),
+    (("full output", "view output", "agent output", "what the agent said", "expert output", "what the expert said", "report"), "Reading a digital expert's output",
+     "Each digital expert card shows what it found, a short summary and key facts. Press **View full output** on the card for the complete report in plain English: "
+     "the recommendation, the evidence, what is missing, and what the digital expert did not do on its own.", None),
     (("money trail", "where the money", "follow the money", "recall request", "counterparty"), "Money trail",
      "The **Money trail** tab on a case shows where each payment went once Funds Trace has run: who received it, what is held, what was returned and what is still recoverable. "
      "From there you send recall and hold requests to the banks holding the money, and record their replies.", None),
@@ -259,22 +258,22 @@ HELP: list[tuple[tuple[str, ...], str, str, dict | None]] = [
      "The **Obligations** tab on a case lists what the case triggers under regulation and bank policy, each with its status and deadline, plus the documents to sign. "
      "The **Obligations** page in the menu shows every deadline across your cases, most urgent first.", {"label": "Obligations", "to": "/fraud/obligations"}),
     (("timeline", "forensic", "what happened when", "sequence of events"), "Forensic timeline",
-     "The **Forensic timeline** tab puts the bank's own records in time order: authorisations, alerts, contact notes, agent runs and decisions. Click an entry to see the record behind it.", None),
+     "The **Forensic timeline** tab puts the bank's own records in time order: authorisations, alerts, contact notes, digital expert runs and decisions. Click an entry to see the record behind it.", None),
     (("customer message", "customer thread", "communication", "email the customer", "contact the customer", "write to the customer"), "Customer communication",
      "Use the **Communication** tab, or **Customer thread** at the top of the case. Drafts are prepared at each milestone; a person reviews and sends them. Replies from the customer appear in the same thread.", None),
     (("stage", "stages", "six stages", "workflow", "process", "pipeline"), "The six stages",
      "A case moves through six stages, each closed by a person:\n"
      + "\n".join(f"- **{s['stage']}. {s['title']}**: {', '.join(AGENTS[a] for a in s['agent_keys'])}" for s in stages.STAGES)
-     + "\nThe strip at the top of the **Agent decision gate** tab shows them. A stage you have not reached shows a lock.", None),
-    (("policy", "policies", "bank policies", "rules the agents"), "Bank policies",
-     "Administrators manage the rules the agents check cases against under **Admin console > Bank policies**: add a policy, change one or delete one. A change applies to cases run after you save.",
+     + "\nThe strip at the top of the **Decision gate** tab shows them. A stage you have not reached shows a lock.", None),
+    (("policy", "policies", "bank policies", "rules the agents", "rules the digital experts", "rules the experts"), "Bank policies",
+     "Administrators manage the rules the digital experts check cases against under **Admin console > Bank policies**: add a policy, change one or delete one. A change applies to cases run after you save.",
      {"label": "Bank policies", "to": "/admin/policies"}),
-    (("reset", "demo", "restore", "clear the cases", "pre-run", "agent settings"), "Resetting the demo cases",
-     "Administrators can put a bank's demo cases back to not started under **Admin console > Agent settings**, with **Reset agent outputs**. "
-     "It removes what the runs produced and keeps the cases, the bank's records, users and policies.", {"label": "Agent settings", "to": "/admin/agent-settings"}),
+    (("reset", "demo", "restore", "clear the cases", "pre-run", "agent settings", "digital expert settings", "expert settings"), "Resetting the demo cases",
+     "Administrators can put a bank's demo cases back to not started under **Admin console > Digital expert settings**, with **Reset digital expert outputs**. "
+     "It removes what the runs produced and keeps the cases, the bank's records, users and policies.", {"label": "Digital expert settings", "to": "/admin/agent-settings"}),
     (("region", "persona", "sign in as", "switch bank", "switch user", "log in as"), "Regions and personas",
      "On the sign-in page, pick a region (South Africa, India or United Kingdom) and a persona. The case handler, senior and administrator shown belong to that region's bank. "
-     "Agents receive the region and bank of whoever is signed in.", None),
+     "Digital experts receive the region and bank of whoever is signed in.", None),
     (("intelligence", "linked cases", "ring", "shared account", "cluster"), "Intelligence",
      "The **Intelligence** page links cases that share a party: an account, device, IP address, phone, merchant or wallet. It shows clusters and why the cases are linked.",
      {"label": "Intelligence", "to": "/fraud/intel"}),
@@ -335,13 +334,13 @@ def _case_overview(case: dict, outputs: dict[str, dict]) -> dict:
     if done:
         last = done[-1]
         found = agent_lines(last, outputs[last].get("output") or {}, ccy)
-        lines.append(f"{len(done)} agent(s) have run. Latest, **{AGENTS[last]}**: {found[0] if found else 'finished.'}")
+        lines.append(f"{len(done)} digital expert(s) have run. Latest, **{AGENTS[last]}**: {found[0] if found else 'finished.'}")
     failed = [AGENTS[k] for k in AGENTS if k in outputs and outputs[k].get("status") == "failed"]
     if failed:
         lines.append(f"Failed and waiting for a rerun: {', '.join(failed)}.")
     lines.append(_next_step(case))
     return {"answer": "\n".join(lines), "sources": [_link(case)],
-            "suggestions": [f"What did the agents find on {case['reference']}?", f"Who decided what on {case['reference']}?", f"What is due on {case['reference']}?"]}
+            "suggestions": [f"What did the digital experts find on {case['reference']}?", f"Who decided what on {case['reference']}?", f"What is due on {case['reference']}?"]}
 
 
 def _next_step(case: dict) -> str:
@@ -349,16 +348,16 @@ def _next_step(case: dict) -> str:
     if case.get("status") in ("closed", "decided") or st == "closed":
         return "Nothing is waiting on this case."
     if stage == 0:
-        return "**Next:** open the case and the agents start."
+        return "**Next:** open the case and the digital experts start."
     if st == "awaiting_gate":
         row = stages.stage_row(stage) or {}
-        return f"**Next:** a {words(row.get('gate_role')).lower() or 'case handler'} decides gate {stage} ({_stage_title(stage)}) on the Agent decision gate tab."
+        return f"**Next:** a {words(row.get('gate_role')).lower() or 'case handler'} decides gate {stage} ({_stage_title(stage)}) on the Decision gate tab."
     if st == "escalated":
         return "**Next:** a senior case handler takes it over and decides the gate."
     if st == "running":
-        return "**Next:** wait for the agents to finish; the gate opens when they do."
+        return "**Next:** wait for the digital experts to finish; the gate opens when they do."
     if st == "stopped":
-        return "**Next:** rerun the failed agent from its card, or use Rerun case."
+        return "**Next:** rerun the failed digital expert from its card, or use Rerun case."
     return ""
 
 
@@ -366,9 +365,9 @@ def _case_agents(case: dict, outputs: dict[str, dict], only: str | None = None) 
     ccy = case.get("currency")
     keys = [only] if only else [k for k in AGENTS if k in outputs]
     if not keys or all(k not in outputs for k in keys):
-        what = AGENTS.get(only, "The agents") if only else "No agent"
+        what = AGENTS.get(only, "The digital experts") if only else "No digital expert"
         return {"answer": f"{what} has not run on {_who(case)} yet. The case is {_state_line(case)}.", "sources": [_link(case)]}
-    lines = [f"**{_who(case)}**" + (": what the agents found" if not only else "")]
+    lines = [f"**{_who(case)}**" + (": what the digital experts found" if not only else "")]
     for k in keys:
         run = outputs.get(k)
         if not run:
@@ -432,7 +431,7 @@ def _case_money(case: dict, outputs: dict[str, dict]) -> dict:
     if case.get("decided_refund") is not None:
         lines.append(f"- Refund decided by a person: {money(case['decided_refund'], ccy)}")
     if len(lines) == 2:
-        lines.append("The recovery agents have not run yet.")
+        lines.append("The recovery digital experts have not run yet.")
     return {"answer": "\n".join(lines), "sources": [_link(case, "money", "Money trail")]}
 
 
@@ -458,7 +457,7 @@ def _queue(text: str, cases: list[dict], user_id: str | None) -> dict | None:
         waiting = [c for c in open_ if c.get("stage_status") in ("awaiting_gate", "escalated")]
         mine = [c for c in waiting if user_id and str(c.get("assigned_to") or "") == str(user_id)] or waiting
         return _list(mine, "Cases waiting for a decision", "Nothing is waiting for a decision right now.")
-    if has("running", "in progress", "being worked", "agents working"):
+    if has("running", "in progress", "being worked", "agents working", "digital experts working", "experts working"):
         return _list([c for c in open_ if c.get("stage_status") == "running" or (int(c.get("stage") or 0) > 0 and c.get("stage_status") not in ("awaiting_gate", "escalated"))], "Cases in progress", "No case is running right now.")
     if has("not started", "new cases", "unstarted", "haven't started", "have not started"):
         return _list([c for c in open_ if int(c.get("stage") or 0) == 0], "Cases not started", "Every case has been started.")
@@ -487,7 +486,7 @@ def _queue(text: str, cases: list[dict], user_id: str | None) -> dict | None:
 
 # ----------------------------------------------------------------------------- the entry point
 CAPABILITIES = (f"I'm **{NAME}**, the assistant for PF FinCrime. I answer from your bank's own cases and from how the product works.\n"
-                "- **Cases**: where a case stands, what each agent found, who decided what, deadlines, money and recovery.\n"
+                "- **Cases**: where a case stands, what each digital expert found, who decided what, deadlines, money and recovery.\n"
                 "- **Your queue**: what is waiting for a decision, what is escalated, urgent or not started.\n"
                 "- **Using the product**: starting a case, deciding a gate, escalating, rerunning, the money trail, obligations, policies.\n"
                 "I only report what is recorded. I do not decide cases.")
@@ -601,7 +600,7 @@ def _answer(text: str, cases: list[dict], case_ref: str | None, user_id: str | N
                 return _case_agents(case, outputs, agent)
             if re.search(r"money|recover|refund|amount|how much|held|chargeback|recall|trace", text):
                 return _case_money(case, outputs)
-            if re.search(r"agent|found|find|output|result|recommend|said|say", text):
+            if re.search(r"agent|expert|found|find|output|result|recommend|said|say", text):
                 return _case_agents(case, outputs)
             if re.search(r"next|what (should|do) i|to do|action", text):
                 return {"answer": f"**{_who(case)}** is {_state_line(case)}.\n{_next_step(case)}", "sources": [_link(case)]}

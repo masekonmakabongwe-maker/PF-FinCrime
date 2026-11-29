@@ -149,7 +149,7 @@ function formatAgentData(agentKey, data) {
         else if (urgency.level === 'high') urgencyLevel = 'High';
         else if (urgency.level === 'medium') urgencyLevel = 'Medium';
         else if (urgency.level === 'low') urgencyLevel = 'Low';
-        else urgencyLevel = 'Medium'; // agent completed but didn't state a level - don't leave the SLA clock unset
+        else urgencyLevel = 'Medium'; // digital expert completed but didn't state a level - don't leave the SLA clock unset
     }
     else if (agentKey === 'recognitionCheck') {
         const res = getProp(data, 'recognitionResult', 'recognition Result') || 'Processed';
@@ -187,7 +187,7 @@ function formatAgentData(agentKey, data) {
         // first, before falling through to the generic recommendation-based path.
         if (data.applicability === 'not-applicable') {
             finding = 'Not Yet Applicable';
-            desc = data.reason || 'This agent has not yet run its normal analysis - an upstream human decision is still pending.';
+            desc = data.reason || 'This digital expert has not yet run its normal analysis - an upstream human decision is still pending.';
             tone = 'flag';
             if (materialGaps && Array.isArray(materialGaps)) reasoning = materialGaps;
         } else {
@@ -202,7 +202,7 @@ function formatAgentData(agentKey, data) {
             if (custPos) descParts.push(custPos);
             if (data.desc) descParts.push(data.desc);
 
-            desc = descParts.join(' ') || 'The agent processed the transaction and returned full analytical findings.';
+            desc = descParts.join(' ') || 'The digital expert processed the transaction and returned full analytical findings.';
 
             if (materialGaps && Array.isArray(materialGaps)) {
                 reasoning = materialGaps;
@@ -228,7 +228,7 @@ function renderRichAgentReport(data, fallbackAgentKey) {
             obj = parsed && parsed.output ? (typeof parsed.output === 'string' ? JSON.parse(parsed.output) : parsed.output) : parsed;
         } catch (e) {
             obj = recoverJson(data);                           // an answer wrapped in an error message
-            if (!obj) return renderPlainText(data);            // the agent answered in prose: show it as prose
+            if (!obj) return renderPlainText(data);            // the digital expert answered in prose: show it as prose
         }
     }
     if (!obj || typeof obj !== 'object') return renderPlainText(String(data));
@@ -247,81 +247,6 @@ function gP(o, ...keys) {
         if (o[k] !== undefined) return o[k];
     }
     return undefined;
-}
-
-function humanizeKey(key) {
-    return key
-        .replace(/([a-z0-9])([A-Z])/g, '$1 $2')
-        .replace(/[_-]+/g, ' ')
-        .replace(/\s+/g, ' ')
-        .trim()
-        .replace(/\b\w/g, c => c.toUpperCase());
-}
-
-function formatLeafValue(val) {
-    if (val === null || val === undefined || val === '') return '—';
-    if (typeof val === 'boolean') return val ? 'Yes' : 'No';
-    if (typeof val === 'number') return val.toLocaleString('en-ZA');
-    return String(val);
-}
-
-// Used when a raw value is being pulled out to serve as a section header
-// (see renderJsonAsProse below). If it already reads as prose (has spaces),
-// leave it alone - only code-identifier-shaped values ("caseRef") get the
-// camelCase/kebab/snake -> "Title Case" treatment.
-function humanizeValue(val) {
-    const str = String(val);
-    if (/\s/.test(str)) return str;
-    return humanizeKey(str);
-}
-
-// Recursively turns an arbitrary JSON object into readable, hierarchical
-// prose - section headers from key names, bullet lists for simple arrays,
-// repeated cards for arrays of objects, nested subsections for nested
-// objects. Used wherever an agent's real output doesn't match a bespoke
-// renderer's expected fields, so the fallback is never raw JSON syntax,
-// regardless of what shape a given agent's live response actually turns
-// out to have.
-function renderJsonAsProse(obj, depth) {
-    depth = depth || 0;
-    if (obj === null || obj === undefined) return '';
-    if (typeof obj !== 'object') return `<p style="font-size:12.5px;margin:0 0 6px;">${formatLeafValue(obj)}</p>`;
-
-    if (Array.isArray(obj)) {
-        if (obj.length === 0) return '<p style="color:var(--text-3);font-style:italic;font-size:12px;">None recorded.</p>';
-        const allPrimitive = obj.every(v => v === null || typeof v !== 'object');
-        if (allPrimitive) {
-            return `<ul style="margin:4px 0 12px;padding-left:20px;">${obj.map(v => `<li style="font-size:12.5px;margin-bottom:3px;color:var(--text-2);">${formatLeafValue(v)}</li>`).join('')}</ul>`;
-        }
-        return obj.map((item) => {
-            // Prefer a real label drawn from the object's own content over a
-            // meaningless "Item N" counter - most structured records name
-            // themselves one way or another.
-            const labelKey = ['title', 'name', 'label', 'field', 'id', 'ref', 'type'].find(k => item && item[k] && typeof item[k] !== 'object');
-            const header = labelKey ? humanizeValue(item[labelKey]) : null;
-            const rest = labelKey ? Object.fromEntries(Object.entries(item).filter(([k]) => k !== labelKey)) : item;
-            return `
-            <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:8px;padding:10px 12px;margin-bottom:8px;">
-                ${header ? `<div style="font-size:11.5px;font-weight:800;color:var(--purple-700);margin-bottom:4px;">${header}</div>` : ''}
-                ${renderJsonAsProse(rest, depth + 1)}
-            </div>`;
-        }).join('');
-    }
-
-    const entries = Object.entries(obj).filter(([, v]) => v !== null && v !== undefined && v !== '');
-    if (entries.length === 0) return '<p style="color:var(--text-3);font-style:italic;font-size:12px;">No further detail recorded.</p>';
-
-    return entries.map(([key, val]) => {
-        const label = humanizeKey(key);
-        if (typeof val === 'object') {
-            return `
-                <div style="margin-bottom:${depth === 0 ? 14 : 10}px;">
-                    <div style="font-size:${depth === 0 ? '13px' : '12px'};font-weight:800;color:var(--text);margin-bottom:4px;">${label}</div>
-                    ${renderJsonAsProse(val, depth + 1)}
-                </div>`;
-        }
-        return `<p style="font-size:12.5px;margin:0 0 6px;color:var(--text-2);"><b style="color:var(--text);">${label}:</b> ${formatLeafValue(val)}</p>`;
-    }).join('');
 }
 
 // Document Generator - verified against a real completed response (24 Aug,

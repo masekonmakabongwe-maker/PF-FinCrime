@@ -7,22 +7,9 @@ import { formatMoney } from './fmt.js';
 
 export const FILTERS = ['All', 'Not started', 'In progress', 'Awaiting gate', 'Needs decision', 'Done'];
 
-export const REGULATORY_CLOCKS = [
-    { label: 'Suspicious transaction report', hours: 15 * 24 },
-    { label: 'Cyber offence report', hours: 72 },
-    { label: 'Material cyber incident', hours: 24 },
-    { label: 'Internal dispute resolution', hours: 20 * 24 },
-];
-
 // Response-time targets by urgency tier (Medium/Low are 3 / 5 business days).
 const SLA_HOURS = { Critical: 4, High: 24, Medium: 72, Low: 120 };
 
-export function toneColor(tone) {
-    return tone === 'clean' ? 'var(--green-700)' : tone === 'block' ? 'var(--red-700)' : 'var(--amber-700)';
-}
-export function agentToneClass(tone) {
-    return tone === 'clean' ? 'tone-clean' : tone === 'block' ? 'tone-block' : 'tone-flag';
-}
 export function gateActionLabel(action) {
     return action === 'approve' ? 'Approved' : action === 'override' ? 'Overridden' : action === 'escalate' ? 'Escalated' : action;
 }
@@ -56,7 +43,7 @@ export function caseStatusLabel(p) {
     // Agents on the current screen still running = in progress; all finished
     // and waiting on a human = awaiting gate.
     const scr = SCREENS[s.screenIdx];
-    const ran = scr ? scr.agents.filter(ak => s.agentStatus[ak]) : [];   // agents without a run are not part of this stage's run
+    const ran = scr ? scr.agents.filter(ak => s.agentStatus[ak]) : [];   // digital experts without a run are not part of this stage's run
     const allCurrentDone = ran.length > 0 && ran.every(ak => s.agentStatus[ak] === 'done' || s.agentStatus[ak] === 'blocked');
     return allCurrentDone ? 'Awaiting gate' : 'In progress';
 }
@@ -146,10 +133,3 @@ export function getLiveCaseInfo(p) {
     return info;
 }
 
-export function progressRing(p) {
-    const s = caseState(p.id);
-    // Only the genuinely-closed deflection path uses the shorter 2-screen scale.
-    const denom = (s.closed && p.recognised) ? 2 : SCREENS.length;
-    const num = Math.min(s.screenIdx + (s.closed ? 1 : 0), denom);
-    return { num, denom, frac: Math.min(num / denom, 1) };
-}

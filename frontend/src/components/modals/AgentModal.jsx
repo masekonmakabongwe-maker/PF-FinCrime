@@ -20,7 +20,7 @@ export default function AgentModal({ target, onClose }) {
                     <div className="mh2" id="amSub">{data ? `${p.customer} · ${p.id} · ${meta.tier === 'reasoning' ? 'Reasoning tier' : 'Standard tier'}` : '—'}</div>
                     <div className="mh3" id="amTime">
                         {data && data.elapsedSeconds ? (
-                            <><Icon name="timer" size={11} /> Agent Response Time: {formatDuration(data.elapsedSeconds)}{data.completedAt ? ` · Completed ${formatWallClock(data.completedAt)}` : ''}</>
+                            <><Icon name="timer" size={11} /> Digital Expert Response Time: {formatDuration(data.elapsedSeconds)}{data.completedAt ? ` · Completed ${formatWallClock(data.completedAt)}` : ''}</>
                         ) : null}
                     </div>
                 </div>

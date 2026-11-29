@@ -198,3 +198,16 @@ def test_obligation_rows_from_the_live_agent_shape():
     assert o.instrument_code("") is None
     assert o.LIST_STATUS_OWED["internal-policy-only"] == "no" and o.LIST_STATUS_OWED["verify-first"] == "verify"
     assert o._required_rank("statutory signatory") == 2
+
+
+def test_security_and_cache_headers():
+    client = TestClient(create_app())
+    health = client.get("/api/health")
+    assert health.headers["x-content-type-options"] == "nosniff" and health.headers["x-frame-options"] == "SAMEORIGIN"
+    assert health.headers["cache-control"] == "no-store"
+
+
+def test_known_devices_are_not_flagged_as_unknown():
+    from app.services.intel import _unknown
+    assert _unknown("New / unknown") and _unknown("Unrecognised")
+    assert not _unknown("Known") and not _unknown("Staff") and not _unknown("known device") and not _unknown(None)

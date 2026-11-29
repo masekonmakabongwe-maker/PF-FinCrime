@@ -16,7 +16,8 @@ import CaseWorkspace from '../../components/workspace/CaseWorkspace.jsx';
 import ThreadDrawer from '../../components/ThreadDrawer.jsx';
 import AgentModal from '../../components/modals/AgentModal.jsx';
 import GateReasonModal from '../../components/modals/GateReasonModal.jsx';
-import { clearVisibleCases, findPersona, handleGate, setVisibleCases } from '../../store/caseStore.js';
+import RerunConfirmModal from '../../components/modals/RerunConfirmModal.jsx';
+import { clearVisibleCases, findPersona, handleGate, rerunAgent, rerunEntireCase, setVisibleCases } from '../../store/caseStore.js';
 import { api } from '../../auth/api.js';
 import { useSession } from '../../auth/SessionProvider.jsx';
 import { showToast } from '../../store/toastStore.js';
@@ -34,6 +35,7 @@ export default function FraudSuite({ user }) {
     const [threadOpen, setThreadOpen] = useState(false);
     const [agentModal, setAgentModal] = useState(null);
     const [pendingGate, setPendingGate] = useState(null);
+    const [pendingRerun, setPendingRerun] = useState(null);   // { caseId, agentKey? }: waits for the person to confirm
 
     useEffect(() => { setVisit(v => v + 1); }, [page]);
 
@@ -63,7 +65,14 @@ export default function FraudSuite({ user }) {
     const linkedId = qs.get('id'), linkedTab = qs.get('tab');
     useEffect(() => { if (routePage === 'case' && linkedId && (linkedId !== caseId || linkedTab)) { setCaseId(linkedId); setWorkspaceTab(linkedTab || 'agents'); } }, [routePage, linkedId, linkedTab]); // eslint-disable-line react-hooks/exhaustive-deps
 
-    const closeModals = () => { setAgentModal(null); setPendingGate(null); };
+    const closeModals = useCallback(() => { setAgentModal(null); setPendingGate(null); setPendingRerun(null); }, []);
+    const confirmRerun = () => {
+        const { caseId: id, agentKey } = pendingRerun;
+        const p = findPersona(id);
+        setPendingRerun(null);
+        if (!p) return;
+        if (agentKey) rerunAgent(p, agentKey); else rerunEntireCase(p);
+    };
     const confirmGate = reason => {
         const { caseId: id, screenIdx, action } = pendingGate;
         setPendingGate(null);
@@ -79,7 +88,8 @@ export default function FraudSuite({ user }) {
                     {caseId ? (
                         <CaseWorkspace caseId={caseId} user={user} tab={workspaceTab} onTabChange={setWorkspaceTab} onBack={() => navigate('cases')}
                             onOpenThread={() => setThreadOpen(true)} onOpenAgent={agentKey => setAgentModal({ caseId, agentKey })}
-                            onOpenGate={(screenIdx, action) => setPendingGate({ caseId, screenIdx, action })} />
+                            onOpenGate={(screenIdx, action) => setPendingGate({ caseId, screenIdx, action })}
+                            onRerun={agentKey => setPendingRerun({ caseId, agentKey: agentKey || null })} />
                     ) : (
                         <div className="pf-page"><div className="card noacc"><div className="bd"><h1>No active case</h1><p className="muted">Open a case from the case queue. It stays here while you work on it.</p><div className="row" style={{ justifyContent: 'center', marginTop: 14 }}><button className="pbtn pri" onClick={() => navigate('cases')}>Go to the case queue</button></div></div></div></div>
                     )}
@@ -91,9 +101,10 @@ export default function FraudSuite({ user }) {
             </main>
             <div className={`scrim${threadOpen ? ' open' : ''}`} id="scrim" onClick={() => setThreadOpen(false)}></div>
             <ThreadDrawer open={threadOpen} caseId={caseId} onClose={() => setThreadOpen(false)} />
-            <div className={`mscrim${agentModal || pendingGate ? ' open' : ''}`} id="mscrim" onClick={closeModals}></div>
+            <div className={`mscrim${agentModal || pendingGate || pendingRerun ? ' open' : ''}`} id="mscrim" onClick={closeModals}></div>
             <AgentModal target={agentModal} onClose={closeModals} />
             <GateReasonModal pending={pendingGate} onCancel={closeModals} onConfirm={confirmGate} />
+            <RerunConfirmModal pending={pendingRerun} onCancel={closeModals} onConfirm={confirmRerun} />
             <ToastStack />
         </div>
     );

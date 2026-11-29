@@ -19,7 +19,7 @@ import { renderRecord } from '../../lib/agentPlain.js';
 import { currencyPrefix, formatMoney } from '../../lib/fmt.js';
 import '../../styles/timeline.css';
 
-const LANE_CLS = { Contact: 'grey', Telco: 'red', Auth: 'red', Device: 'amber', Profile: 'amber', Card: 'blue', Payment: 'purple', Counterparty: 'green', Scheme: 'blue', Case: 'purple', Agent: 'purple', Human: 'amber', Source: 'grey' };
+const LANE_CLS = { Contact: 'grey', Telco: 'red', Auth: 'red', Device: 'amber', Profile: 'amber', Card: 'blue', Payment: 'purple', Counterparty: 'green', Scheme: 'blue', Case: 'purple', 'Digital expert': 'purple', Human: 'amber', Source: 'grey' };
 const OWN_RECORD_TABLES = ['agent_runs', 'decisions'];
 const POLL_MS = 3000;
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -369,7 +369,7 @@ export default function TimelineTab({ caseId }) {
                 <div className="ftl-tile"><div className="l">Events</div><div className="v">{data.count}</div></div>
                 <div className="ftl-tile"><div className="l">Key moments</div><div className="v">{data.key_count || 0}</div></div>
                 <div className="ftl-tile"><div className="l">First contact → containment</div><div className="v">{headline && headline.span_label ? headline.span_label : '—'}</div></div>
-                <div className="ftl-tile"><div className="l">Agents</div><div className={`v${data.runs_running ? ' live' : ''}`}>{data.runs_running ? `${data.runs_running} running` : 'idle'}</div></div>
+                <div className="ftl-tile"><div className="l">Digital experts</div><div className={`v${data.runs_running ? ' live' : ''}`}>{data.runs_running ? `${data.runs_running} running` : 'idle'}</div></div>
             </div>
             {headline && (headline.main || headline.rest) && (
                 <div className="ftl-headline"><b>{headline.main}</b>{headline.rest ? <span className="muted"> {headline.rest}</span> : null}</div>
@@ -378,7 +378,7 @@ export default function TimelineTab({ caseId }) {
                 <>
                     <KeyTrack keys={keys} gaps={gaps} selectedKey={openKey} onSelect={selectFromTrack} />
                     {pivotTime && pivotShort && (
-                        <div className="ftl-pivot muted">The {pivotTime} {pivotShort} is the pivotal event for liability. Highlighted rows below are the events the agents relied on.</div>
+                        <div className="ftl-pivot muted">The {pivotTime} {pivotShort} is the pivotal event for liability. Highlighted rows below are the events the digital experts relied on.</div>
                     )}
                 </>
             )}
@@ -396,7 +396,7 @@ export default function TimelineTab({ caseId }) {
                 <div className="ftl-tools">
                     <label className="ftl-check"><input type="checkbox" checked={keyOnly} onChange={e => setKeyOnly(e.target.checked)} /> Key events only</label>
                     <input className="ftl-search" placeholder="Search events…" value={q} onChange={e => setQ(e.target.value)} />
-                    <span className={`ftl-live${running > 0 ? ' on' : ''}`} title={running > 0 ? `${running} agent run${running === 1 ? '' : 's'} in progress` : 'No agent running'}><span className="dot" />{running > 0 ? 'Live' : 'Idle'}</span>
+                    <span className={`ftl-live${running > 0 ? ' on' : ''}`} title={running > 0 ? `${running} digital expert run${running === 1 ? '' : 's'} in progress` : 'No digital expert running'}><span className="dot" />{running > 0 ? 'Live' : 'Idle'}</span>
                     <button className="ftl-tool" title="Download the visible events as CSV" disabled={!events.length} onClick={() => exportCsv(caseRef, events.map(x => x.e))}><Icon name="download" size={12} /> Export</button>
                 </div>
             </div>
@@ -411,7 +411,7 @@ export default function TimelineTab({ caseId }) {
                 <div className="ftl-start blocked">
                     <div><b>Stage 1 has not run.</b> {data.allowed.start_blocked_by === 'case_run_limit'
                         ? <>You have used all {data.allowed.case_run_limit} of your case runs, so this case cannot be started by you. Ask your client admin to raise the limit (Admin console, Users &amp; access).</>
-                        : <>Your access is read-only on this bank, so you cannot start a case.</>} The events below are the bank&apos;s own records; agent findings and key moments appear once the case runs.</div>
+                        : <>Your access is read-only on this bank, so you cannot start a case.</>} The events below are the bank&apos;s own records; digital expert findings and key moments appear once the case runs.</div>
                 </div>
             )}
             {err && <div className="ftl-inline-err">Last refresh failed: {err}</div>}

@@ -40,10 +40,6 @@ export function invalidateCase(ref) {
     if (ref) cases.delete(ref);
 }
 
-export function clearCaseCache() {
-    cases.clear();
-}
-
 /* Opening a case fetches every tab's read model once, in parallel, so switching
    tabs costs nothing. A tab that mounts later finds its answer cached and only
    refreshes in the background. Runs once per case until the case is invalidated. */

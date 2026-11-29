@@ -42,7 +42,7 @@ export default function IntelligencePage({ active, onOpenCase }) {
     }, []);
     useEffect(() => { if (active) load(); }, [active, load]);
 
-    const syns = data?.syndicates || [];
+    const syns = useMemo(() => data?.syndicates || [], [data]);
     // ?party=type:key -> the syndicate holding that party; otherwise the first one
     useEffect(() => {
         if (!syns.length) return;
@@ -68,14 +68,14 @@ export default function IntelligencePage({ active, onOpenCase }) {
     return (
         <section className={`page${active ? ' active' : ''}`} id="page-intel">
             <div className="page-head">
-                <div><div className="page-title">Intelligence</div><div className="page-sub">Syndicates behind the bank's fraud cases, found by the parties that keep coming back.</div></div>
+                <div><div className="page-title">Intelligence</div><div className="page-sub">Syndicates behind the bank&apos;s fraud cases, found by the parties that keep coming back.</div></div>
                 <div className="row" style={{ gap: 8 }}>
                     <span className="it-how">
                         <button className="pbtn" onClick={() => setHow(h => !h)}>How this works</button>
                         {how && <div className="pop" onMouseLeave={() => setHow(false)}>
                             <b>Three rules, no magic.</b>
                             <ol>
-                                <li>Every case's records are scanned for parties: the receiving account, the merchant, an unknown device, an IP, the caller's number, a crypto wallet. Card numbers are never used.</li>
+                                <li>Every case&apos;s records are scanned for parties: the receiving account, the merchant, an unknown device, an IP, the caller&apos;s number, a crypto wallet. Card numbers are never used.</li>
                                 <li>Two cases of this bank are linked when they share a party. Parties that appear in the same cases are grouped into one syndicate.</li>
                                 <li>A syndicate is ranked by cases, customers hit, money and speed. Every link shows the record it came from; a senior can remove a wrong one.</li>
                             </ol>
@@ -87,7 +87,7 @@ export default function IntelligencePage({ active, onOpenCase }) {
             <div className="it">
                 {err && <div className="ob-inline-err" style={{ marginBottom: 10 }}>{err}</div>}
                 <div className="it-signals">
-                    <Signal bad icon="alert" v={sig ? sig.syndicates : '…'} l={sig ? <><b>{sig.alerts}</b> over the bank's threshold</> : 'active syndicates'} title="Active syndicates" />
+                    <Signal bad icon="alert" v={sig ? sig.syndicates : '…'} l={sig ? <><b>{sig.alerts}</b> over the bank&apos;s threshold</> : 'active syndicates'} title="Active syndicates" />
                     <Signal icon="trace" v={sig ? `${sig.linked_cases}` : '…'} l={sig ? <>of <b>{sig.total_cases}</b> fraud cases are linked to another</> : 'linked cases'} title="Linked cases" />
                     <Signal icon="piggy" v={sig ? fmtMoney(sig.in_play, ccy) : '…'} l={<>still disputed in <b>open</b> cases of a syndicate</>} title="Money in play" />
                     <Signal icon="timer" v={sig?.fastest ? sig.fastest.recent_30d : '…'} l={sig?.fastest ? <>new cases in 30 days · <b>{sig.fastest.name}</b></> : 'fastest growing'} title="Fastest growing" />

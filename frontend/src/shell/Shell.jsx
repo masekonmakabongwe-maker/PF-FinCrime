@@ -96,7 +96,7 @@ export default function Shell({ children }) {
                     <div className="pf-modal on" onClick={e => e.stopPropagation()}>
                         <div className="mh"><div className="eyebrow">Planned</div><h3 style={{ margin: '4px 0 0' }}>Notifications</h3></div>
                         <div className="mb">
-                            <p className="t2" style={{ margin: 0 }}>Not built yet. When it lands, this bell shows what is waiting on you: a case escalated to you, a gate above a colleague's limit, a filing due within 48 hours, and an access request if you are an administrator. Each item opens the case or the page.</p>
+                            <p className="t2" style={{ margin: 0 }}>Not built yet. When it lands, this bell shows what is waiting on you: a case escalated to you, a gate above a colleague&apos;s limit, a filing due within 48 hours, and an access request if you are an administrator. Each item opens the case or the page.</p>
                             <div className="callout brand" style={{ marginTop: 12 }}>Source: the same <code>cases</code>, <code>decisions</code> and <code>obligations</code> rows the command centre reads, filtered to the signed-in person.</div>
                         </div>
                         <div className="mf"><button className="pbtn pri" onClick={() => setMenu(null)}>Close</button></div>

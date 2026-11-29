@@ -355,16 +355,16 @@ const CONTROLS = {
     customerMessageSent: ['Nothing has been sent to the customer.', 'A message was sent to the customer.'],
     liabilityDecisionMadeHere: ['No liability decision was made at this step.', 'A liability decision was made at this step.'],
     fraudClassificationMadeHere: ['The case was not classified as fraud at this step.', 'The case was classified as fraud at this step.'],
-    caseClosedByAgent: ['The agent did not close the case.', 'The agent closed the case.'],
+    caseClosedByAgent: ['The digital expert did not close the case.', 'The digital expert closed the case.'],
     descriptorSimilarityUsedAlone: ['A similar merchant name alone was not treated as recognition.', 'A similar merchant name alone was treated as recognition.'],
     amountSimilarityUsedAsRecognition: ['A similar amount was not treated as recognition.', 'A similar amount was treated as recognition.'],
     beneficiaryNameTreatedAsOwnershipProof: ['A beneficiary name was not treated as proof of ownership.', 'A beneficiary name was treated as proof of ownership.'],
-    fullProfileLockApplied: ['No full profile lock was applied by the agent.', 'A full profile lock was applied.'],
+    fullProfileLockApplied: ['No full profile lock was applied by the digital expert.', 'A full profile lock was applied.'],
     industryFraudRegisterActionTaken: ['Nothing was filed on an industry fraud register.', 'An industry fraud register action was taken.'],
-    finalFraudDecisionMadeAutonomously: ['The final fraud decision is left to a person.', 'The agent made the final fraud decision on its own.'],
+    finalFraudDecisionMadeAutonomously: ['The final fraud decision is left to a person.', 'The digital expert made the final fraud decision on its own.'],
     eci05ChangedToEci07: ['The authentication indicator on the record was not altered.', 'The authentication indicator (ECI 05) was changed to ECI 07.'],
     schemeClaimSubmitted: ['No card scheme claim has been submitted.', 'A card scheme claim was submitted.'],
-    finalLiabilityDecisionMadeAutonomously: ['The final liability decision is left to a person.', 'The agent made the final liability decision on its own.'],
+    finalLiabilityDecisionMadeAutonomously: ['The final liability decision is left to a person.', 'The digital expert made the final liability decision on its own.'],
     recallSent: ['No recall request has been sent.', 'A recall request was sent.'],
     heldAmountInferred: ['Held amounts come from the record, none were estimated.', 'A held amount was estimated rather than confirmed.'],
     unknownAcquirerInvented: ['No acquirer name was guessed where the record has none.', 'An acquirer name was supplied without evidence.'],
@@ -378,7 +378,7 @@ const CONTROLS = {
     zeroAmountRecallRowCreated: ['No empty recall was created.', 'A recall for a zero amount was created.'],
     reportFiled: ['No regulatory report has been filed.', 'A regulatory report was filed.'],
     tippingOffOccurred: ['Nothing was disclosed that could tip off the customer.', 'A disclosure that could tip off the customer occurred.'],
-    finalLegalDeterminationMade: ['The final legal determination is left to a person.', 'The agent made the final legal determination.'],
+    finalLegalDeterminationMade: ['The final legal determination is left to a person.', 'The digital expert made the final legal determination.'],
 };
 const CONTROL_EXPECTED_TRUE = new Set(['approvalAuthorityDerivedFromTotal']);
 
@@ -428,7 +428,7 @@ function recommendationBlock(rec, r, extraKeys = []) {
     const action = rec.action ? `<div class="ar-rec-action">${esc(codeText(rec.action))}</div>` : '';
     const reason = rec.reason ? paragraphs(rec.reason) : '';
     const more = autoObject(rec, { currency: rec.currency || (r && r.currency) }, 0, ['action', 'reason', ...extraKeys]);
-    return action || reason || more ? `<div class="ar-rec"><div class="ar-rec-k">What the agent recommends</div>${action}${reason}${more}</div>` : '';
+    return action || reason || more ? `<div class="ar-rec"><div class="ar-rec-k">What the digital expert recommends</div>${action}${reason}${more}</div>` : '';
 }
 
 /** The frame every report shares: status line, recommendation, the agent's own sections, then gaps, decision and safeguards. */
@@ -451,14 +451,14 @@ function frame(obj, r, { headline, badges = [], top = '', body = '', recKeys = [
         ${obj._recovered ? callout('warn', 'This answer was recovered from an error message', recoveredNote(obj._recovered)) : ''}
         ${na ? callout('info', 'Why there is nothing to report', paragraphs(reason || 'An earlier step decided this one was not needed.')) : ''}
         ${recommendationBlock(rec, r, recKeys)}
-        ${!na && reason ? callout('info', 'Note from the agent', paragraphs(reason)) : ''}
+        ${!na && reason ? callout('info', 'Note from the digital expert', paragraphs(reason)) : ''}
         ${middle}
         ${section('Contradictions to resolve', bullets(contradictions), 'Places where what the customer said and what the records show do not agree.')}
-        ${section('What is still missing', bullets(gaps), 'Evidence the agent looked for and did not find.')}
+        ${section('What is still missing', bullets(gaps), 'Evidence the digital expert looked for and did not find.')}
         ${section('Policy questions with no clear answer', policyGaps(pgaps), 'The rules do not cover these points. They need a ruling from the person named.')}
         ${section('Open escalations', bullets(esc8))}
         ${section('Your decision', decision(gate))}
-        ${section('What the agent did not do', safeguards(controls), 'The agent only prepares and recommends. These checks confirm it took no action on its own.')}
+        ${section('What the digital expert did not do', safeguards(controls), 'The digital expert only prepares and recommends. These checks confirm it took no action on its own.')}
         ${section('Other details', autoObject(rest, { currency: r.currency }))}
     </div>`;
 }
@@ -516,7 +516,7 @@ function caseIntake(obj) {
         section('Vulnerability', (flagged === undefined ? '' : `<p>${flagged ? 'The customer is flagged as vulnerable.' : 'No vulnerability indicator was recorded.'}${vul.get('humanAcknowledgementRequired') ? ' <b>You need to acknowledge this before the case moves on.</b>' : ''}</p>`)
             + facts([['Indicators', auto(vul.get('indicators'))], ['How we know', (() => { const o = vul.get('observedOrDisclosed'); return o === 'both' ? 'Observed by staff and disclosed by the customer' : scalar(o); })()]])
             + sub('Vulnerability record', table(['Field', 'Recorded', 'Source'], (bindings || []).map(b => [plain(isCode(b.field) || /^[a-z]+[A-Z]/.test(b.field) ? labelFor(b.field) : b.field), scalar(b.value), scalar(b.sourceRef, 'sourceRef')]))
-                + facts([['Template', scalar(flagRecord.get('templateRef'))], ['Fields the agent could not fill', auto((flagRecord.get('unknownFields') || []).map(labelFor))]]) + autoObject(flagRecord.rest()))
+                + facts([['Template', scalar(flagRecord.get('templateRef'))], ['Fields the digital expert could not fill', auto((flagRecord.get('unknownFields') || []).map(labelFor))]]) + autoObject(flagRecord.rest()))
             + autoObject(vul.rest())),
         section('Already done to protect the customer', table(['Action', 'Done at', 'Source'], (containment || []).map(c => [scalar(c.action), scalar(c.completedAt), scalar(c.sourceRef, 'sourceRef')]))),
         section('Customer and card', factsOf(customer, ['fullName', 'preferredName', 'language', 'verifiedContact', 'cardProduct', 'cardType', 'cardNetwork', 'cardEnding', 'cardStatus', 'replacementOrdered', 'accountProduct', 'accountRef'], null,
@@ -572,7 +572,7 @@ function recognitionCheck(obj) {
     const body = [
         section('Payment by payment', checkCards),
         section('Next step', facts([['Route', scalar(r.get('route'))]])),
-        section('Why the agent is confident', bullets(conf.basis) + autoObject(conf, null, 0, ['level', 'basis'])),
+        section('Why the digital expert is confident', bullets(conf.basis) + autoObject(conf, null, 0, ['level', 'basis'])),
         section('History reviewed', factsOf(hist, ['from', 'to', 'transactionRowsReviewed', 'priorFraudDisputes', 'highestPriorCardSpend', 'reviewPeriodBasis'])),
         section('The customer keeps their options', facts([['Can still be reopened as fraud', scalar(r.get('reopenAsFraudAvailable'))], ['Days to reopen', scalar(r.get('reopenWindowDays'))],
             ['The choice stays with the customer', scalar(r.get('customerChoiceRetained'))]])),
@@ -599,7 +599,7 @@ function fraudAssessment(obj) {
         ['Containment needed', tier !== undefined ? `Tier ${esc(tier)}` : ''],
     ]);
     const body = [
-        section('Why the agent reached this view', bullets(cls.get('basis')) + facts([['Payment type', scalar(cls.get('rail'))], ['Channel', scalar(cls.get('channel'))]]) + autoObject(cls.rest())),
+        section('Why the digital expert reached this view', bullets(cls.get('basis')) + facts([['Payment type', scalar(cls.get('rail'))], ['Channel', scalar(cls.get('channel'))]]) + autoObject(cls.rest())),
         section('What was compromised', (extent.get('plainEnglish') ? `<p>${plain(obj.compromiseExtent.plainEnglish)}</p>` : '')
             + facts([['Compromised', auto(extent.get('compromised'))], ['Not compromised, on the evidence so far', auto(extent.get('notCompromisedOnAvailableEvidence'))]]) + autoObject(extent.rest())),
         section('Containment', facts([['Customer can keep using the banking app', scalar(cont.get('customerCanContinueUsingBankingApp'))], ['Channels that are not safe', auto(cont.get('unsafeChannels'))]])
@@ -648,7 +648,7 @@ function transactionClassification(obj) {
                 ['Authentication proof (CAVV) present', scalar(k.get('cavvPresent'))], ['Finding', scalar(k.get('authenticationFinding'))]]))
             + sub('Who is liable', factsOf(liab, ['ordinaryLiability', 'liabilityShiftToIssuer', 'issuerLiable']))
             + sub('Payment details', facts([['Channel', scalar(k.get('channel'))], ['Statement descriptor', scalar(k.get('descriptor'))], ['Processed', scalar(k.get('processedAt'))], ['Acquirer reference number', scalar(k.get('arn'))]]))
-            + sub('How the agent decided', k.get('basis') ? paragraphs(i.basis) : '')
+            + sub('How the digital expert decided', k.get('basis') ? paragraphs(i.basis) : '')
             + sub('Evidence the scheme requires', bullets(k.get('requiredSchemeEvidence')))
             + sub('Our supporting evidence', bullets(k.get('internalSupportingEvidence')))
             + autoObject(k.rest(), { currency: i.currency }));
@@ -917,9 +917,9 @@ function renderAgentReport(agentKey, obj) {
     const fn = RENDERERS[norm((obj && obj.agent) || agentKey)];
     if (!obj || typeof obj !== 'object') return '<div class="ar"><p>No output is available.</p></div>';
     try {
-        return fn ? fn(obj) : frame(obj, reader(obj), { headline: 'Agent output' });
+        return fn ? fn(obj) : frame(obj, reader(obj), { headline: 'Digital expert output' });
     } catch (e) {                                                                  // never show an error or JSON in place of a report
-        return frame(obj, reader(obj), { headline: 'Agent output' });
+        return frame(obj, reader(obj), { headline: 'Digital expert output' });
     }
 }
 
@@ -1075,8 +1075,8 @@ function recoveredNote(wrapper) {
     const w = String(wrapper || '');
     const saving = /write query failed|insert into|syntax error|psycopg|sql/i.test(w);
     return `<p>${saving
-        ? 'The agent finished its analysis, but failed when it tried to save its own copy to the database. Its full answer was inside that error message and is shown here.'
-        : 'The agent\u2019s answer arrived inside other text and was read out of it.'} The findings are complete; rerun the agent if you want a clean record.</p>`
+        ? 'The digital expert finished its analysis, but failed when it tried to save its own copy to the database. Its full answer was inside that error message and is shown here.'
+        : 'The digital expert\u2019s answer arrived inside other text and was read out of it.'} The findings are complete; rerun the digital expert if you want a clean record.</p>`
         + `<details class="ar-tech"><summary>Technical detail</summary><p>${esc(w)}</p></details>`;
 }
 

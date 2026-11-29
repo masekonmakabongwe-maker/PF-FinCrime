@@ -9,8 +9,8 @@ import { useSession } from '../auth/SessionProvider.jsx';
 import { fmtMoney } from '../lib/fmt.js';
 
 const SUITE = {
-    fraud: { name: 'Card Fraud Management', sub: 'Card fraud · governed decisioning', icon: 'fraud', home: '/fraud/home', foot: '11 agents · 6 human gates · recovery, obligations, network intelligence' },
-    cdd: { name: 'Customer Due Diligence', sub: 'KYC refresh · EDD · SAR drafting', icon: 'cdd', home: '/cdd/home', foot: '14 agents · 6 stages · voice outreach, case file, SAR writer' },
+    fraud: { name: 'Card Fraud Management', sub: 'Card fraud · governed decisioning', icon: 'fraud', home: '/fraud/home', foot: '11 digital experts · 6 human gates · recovery, obligations, network intelligence' },
+    cdd: { name: 'Customer Due Diligence', sub: 'KYC refresh · EDD · SAR drafting', icon: 'cdd', home: '/cdd/home', foot: '14 digital experts · 6 stages · voice outreach, case file, SAR writer' },
 };
 
 export default function CommandCentre() {
@@ -43,13 +43,13 @@ export default function CommandCentre() {
                 <div className="regsel" title="Bank"><Ic name="globe" size={15} /><span className="muted xs">Bank</span><b style={{ fontSize: 12.5, padding: '3px 4px' }}>{bank ? `${bank.name} · ${bank.country_code} · ${bank.currency}` : 'Browsing read-only'}</b></div>
             </div>
             <div className="ph"><div><h1>Financial crime command centre</h1>
-                <div className="sub">One workspace for fraud and customer due diligence. Each suite keeps its own case flow; agents, governance, filings and the copilot are shared.</div></div>
-                <div className="acts"><Link className="pbtn" to="/agents"><Ic name="agents" size={14} />Agent registry</Link>{bankSuites[0] && <Link className="pbtn pri" to={SUITE[bankSuites[0]].home}>Open my work <Ic name="arrow" size={12} /></Link>}</div></div>
+                <div className="sub">One workspace for fraud and customer due diligence. Each suite keeps its own case flow; digital experts, governance, filings and the copilot are shared.</div></div>
+                <div className="acts"><Link className="pbtn" to="/agents"><Ic name="agents" size={14} />Digital expert registry</Link>{bankSuites[0] && <Link className="pbtn pri" to={SUITE[bankSuites[0]].home}>Open my work <Ic name="arrow" size={12} /></Link>}</div></div>
             {err && <div className="callout red" style={{ marginBottom: 14 }}>{err}</div>}
             <div className="grid g5" style={{ marginBottom: 14 }}>
                 <Kpi l="Open cases · all suites" v={d ? open : '…'} d={Object.keys(su).map(k => `${su[k].open} ${k}`).join(' · ') || 'no cases yet'} />
                 <Kpi l="Waiting on a human decision" v={d ? waiting : '…'} d={`escalated ${Object.values(su).reduce((a, x) => a + Number(x.escalated || 0), 0)}`} />
-                <Kpi l="Agent runs today" v={d ? d.agent_runs.today : '…'} d={`${d?.agent_runs.total ?? 0} in total · ${d?.agent_runs.failed ?? 0} failed`} cls="up" />
+                <Kpi l="Digital expert runs today" v={d ? d.agent_runs.today : '…'} d={`${d?.agent_runs.total ?? 0} in total · ${d?.agent_runs.failed ?? 0} failed`} cls="up" />
                 <Kpi l="Decisions recorded" v={d ? d.decisions.total : '…'} d={`${d?.decisions.today ?? 0} today`} />
                 <Kpi l="Human override rate" v={d ? (d.decisions.total ? Math.round(d.decisions.overrides / d.decisions.total * 100) + '%' : '—') : '…'} d="overrides ÷ decisions" cls="up" />
             </div>
@@ -59,7 +59,7 @@ export default function CommandCentre() {
                     if (!on) return (
                         <div key={k} className="card modcard" style={{ opacity: .6 }}>
                             <div className="mtop"><div className="mico" style={{ background: 'var(--surface-3)', color: 'var(--muted)' }}><Ic name={m.icon} size={20} /></div><div style={{ flex: 1 }}><div className="row"><b style={{ fontSize: 15 }}>{m.name}</b><Dchip t="Not subscribed" /></div><div className="muted sm">{bank?.name}</div></div></div>
-                            <div className="bd muted sm" style={{ borderTop: '1px solid var(--border)', flex: 1, display: 'grid', placeItems: 'center', textAlign: 'center', padding: '36px 20px' }}>This suite is not part of the bank's subscription.</div>
+                            <div className="bd muted sm" style={{ borderTop: '1px solid var(--border)', flex: 1, display: 'grid', placeItems: 'center', textAlign: 'center', padding: '36px 20px' }}>This suite is not part of the bank&apos;s subscription.</div>
                         </div>
                     );
                     const recent = (d?.recent || []).filter(c => c.suite === k).slice(0, 3);
@@ -101,7 +101,7 @@ export default function CommandCentre() {
                         </div>)}</div>
                 <div className="card"><div className="hd"><h3>Shared platform services</h3></div>
                     <div className="bd" style={{ padding: 0 }}>
-                        {[['agents', 'Agent runtime', 'Purple Fabric agents, traces, retries, versions', 'From both'], ['gov', 'Governance overlay', 'Every agent call and decision logged with inputs, output, approver', 'From Fraud'], ['admin', 'Human-in-the-loop gates', 'Approve · Override · Escalate, authority by value', 'From both'], ['cdd', 'Voice outreach', 'Scoped customer calls with tipping-off and vulnerability guards', 'From CDD']].map(x => (
+                        {[['agents', 'Digital expert runtime', 'Purple Fabric digital experts, traces, retries, versions', 'From both'], ['gov', 'Governance overlay', 'Every digital expert call and decision logged with inputs, output, approver', 'From Fraud'], ['admin', 'Human-in-the-loop gates', 'Approve · Override · Escalate, authority by value', 'From both'], ['cdd', 'Voice outreach', 'Scoped customer calls with tipping-off and vulnerability guards', 'From CDD']].map(x => (
                             <div key={x[1]} className="signal"><div style={{ width: 30, height: 30, borderRadius: 8, background: 'var(--brand-soft)', color: 'var(--brand)', display: 'grid', placeItems: 'center', flex: 'none' }}><Ic name={x[0]} size={15} /></div><div style={{ flex: 1, minWidth: 0 }}><div className="b">{x[1]}</div><div className="muted sm">{x[2]}</div></div>{chip(x[3], 'line')}</div>
                         ))}
                     </div></div>

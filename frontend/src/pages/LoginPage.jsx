@@ -1,7 +1,7 @@
 /* Platform sign-in, as in the UI mock: brand panel left, form right.
    Email + password are checked by the product backend; Google appears when the
-   deployment has a Google client. With DEMO_PERSONAS on, the cards fill a seeded
-   email and the shared demo password (still checked by the server). */
+   deployment has a Google client. With DEMO_PERSONAS on, the region and persona
+   dropdowns fill a seeded email and the shared demo password (still checked by the server). */
 import { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useSession } from '../auth/SessionProvider.jsx';
@@ -21,7 +21,7 @@ const REGIONS = [
 ];
 const SUITE_NAME = { fraud: 'Fraud', cdd: 'CDD' };
 
-/** The demo personas of one region: [email, "Name · Bank"] per card. */
+/** The demo personas of one region: [email, "Name · Bank"] each. */
 function personasFor(region) {
     const both = region.suites.length > 1;
     const who = (mailbox, name) => [`${mailbox}@demo-${region.k}.test`, `${name} · ${region.bank}`];
@@ -51,6 +51,9 @@ export default function LoginPage() {
     const personas = personasFor(region);
     const activeSuite = region.suites.includes(suite) ? suite : region.suites[0];      // South Africa has the Fraud suite only
     const chooseRegion = k => { setRegionKey(k); try { localStorage.setItem(REGION_KEY, k); } catch { /* private mode */ } if (!pick) setPick('handler'); };
+    const choosePersona = v => { const [k, m] = v.split(':'); if (m) setSuite(m); setPick(k); };   // a case handler is listed once per suite
+    const chosen = pick ? personas.find(x => x.k === pick) : null;
+    const chosenUser = chosen ? (chosen.users.any || chosen.users[activeSuite]) : null;
     const [busy, setBusy] = useState(false);
     const [err, setErr] = useState(params.get('error') || loc.state?.error || '');
 
@@ -80,7 +83,8 @@ export default function LoginPage() {
                     <h2 className="ltitle">Less time gathering. <span>More time deciding.</span></h2>
                     <p className="lsub">PF FinCrime does the legwork on every case. It pulls the customer, the money and the watchlists together in seconds, so your team can spend its time on the call that matters and stand behind every decision it makes.</p>
                     <ul className="lpillars">
-                        <li><span className="lstep">Resolve</span><div><b>Card Fraud Management</b><small>Takes a disputed payment from the customer's first call to the refund, the recovery and the reports that follow.</small></div></li>
+                        <li><span className="lstep">Prevent</span><div><b>Shield <em>Preview</em></b><small>Finds the gaps in your payment systems that let fraud through, and shows why they are there, before a case ever reaches your team.</small></div></li>
+                        <li><span className="lstep">Resolve</span><div><b>Card Fraud Management</b><small>Takes a disputed payment from the customer&apos;s first call to the refund, the recovery and the reports that follow.</small></div></li>
                         <li><span className="lstep">Review</span><div><b>Customer Due Diligence</b><small>Checks each customer against watchlists and risk signals, and hands the analyst a recommendation with every source attached.</small></div></li>
                     </ul>
                     <div className="lfoot"><span>Built on Purple Fabric by Intellect Design Arena.</span><a href="/">About PF FinCrime</a></div>
@@ -100,31 +104,35 @@ export default function LoginPage() {
                                 <button className="pbtn lbtn" type="button" onClick={google}>Continue with Google</button>
                             </>
                         )}
-                        <div className="xs muted" style={{ marginTop: 12 }}>No account yet? Your institution's administrator creates it and gives you a temporary password.</div>
+                        <div className="xs muted" style={{ marginTop: 12 }}>No account yet? Your institution&apos;s administrator creates it and gives you a temporary password.</div>
                         {s.config.demo_personas && (
                             <div className="pdemo">
                                 <div className="eyebrow">Demo personas · pick a region and a persona, then sign in</div>
-                                <div className="pregion" role="radiogroup" aria-label="Region">
-                                    {REGIONS.map(r => (
-                                        <button type="button" key={r.k} role="radio" title={`${r.bank} · ${r.code}`} aria-checked={regionKey === r.k} className={regionKey === r.k ? 'on' : ''} onClick={() => chooseRegion(r.k)}>
-                                            <b>{r.name}</b><small>{r.bank}</small>
-                                        </button>
-                                    ))}
+                                <div className="pselects">
+                                    <label className="field"><span>Region</span>
+                                        <select id="demoRegion" value={regionKey} onChange={e => chooseRegion(e.target.value)}>
+                                            {REGIONS.map(r => <option key={r.k} value={r.k}>{r.name} · {r.bank}</option>)}
+                                        </select>
+                                    </label>
+                                    <label className="field"><span>Persona</span>
+                                        <select id="demoPersona" value={pick ? (chosen.users.any ? pick : `${pick}:${activeSuite}`) : ''} onChange={e => choosePersona(e.target.value)}>
+                                            <option value="" disabled>Choose a persona</option>
+                                            {personas.flatMap(p => (p.users.any
+                                                ? [<option key={p.k} value={p.k}>{p.t} · {p.users.any[1].split(' · ')[0]}</option>]
+                                                : region.suites.map(m => <option key={`${p.k}:${m}`} value={`${p.k}:${m}`}>{p.t}{region.suites.length > 1 ? `, ${SUITE_NAME[m]}` : ''} · {p.users[m][1].split(' · ')[0]}</option>)))}
+                                        </select>
+                                    </label>
                                 </div>
-                                {personas.map(p => {
-                                    const u = p.users.any || p.users[activeSuite];
-                                    return (
-                                        <div key={p.k} role="button" tabIndex={0} className={`pcard2${pick === p.k ? ' on' : ''}`} onClick={() => setPick(p.k)}>
-                                            <span className="av">{initials(u[1].split(' · ')[0])}</span>
-                                            <span style={{ flex: 1, minWidth: 0 }}>
-                                                <b>{p.t}</b><small className="ps">{p.sub}</small><small>{u[1]}</small>
-                                                {p.users.fraud && region.suites.length > 1 && <span className="pmod">{region.suites.map(m => <button type="button" key={m} className={activeSuite === m ? 'on' : ''} onClick={e => { e.stopPropagation(); setSuite(m); setPick(p.k); }}>{SUITE_NAME[m]}</button>)}</span>}
-                                                <small className="pd">{p.d}</small>
-                                            </span>
-                                        </div>
-                                    );
-                                })}
-                                <div className="xs muted" style={{ marginTop: 10 }}>Demo accounts share the password <code>{DEMO_PASSWORD}</code>. Set DEMO_PERSONAS=false on the server to hide these cards.</div>
+                                {chosen && (
+                                    <div className="pcard2 on" aria-live="polite">
+                                        <span className="av">{initials(chosenUser[1].split(' · ')[0])}</span>
+                                        <span style={{ flex: 1, minWidth: 0 }}>
+                                            <b>{chosen.t}</b><small className="ps">{chosen.users.any ? chosen.sub : `${SUITE_NAME[activeSuite]} suite`}</small><small>{chosenUser[1]}</small>
+                                            <small className="pd">{chosen.d}</small>
+                                        </span>
+                                    </div>
+                                )}
+                                <div className="xs muted" style={{ marginTop: 10 }}>Demo accounts share the password <code>{DEMO_PASSWORD}</code>. Set DEMO_PERSONAS=false on the server to hide this section.</div>
                             </div>
                         )}
                     </form>

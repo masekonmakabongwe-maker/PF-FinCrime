@@ -16,8 +16,8 @@
       wrapper scrolls sideways; the button column is sticky on wide screens.
    4. "Not owed (N), and why": collapsed by default; three meanings of not
       owed (law not in force, safeguard met, in force but not triggered).
-   5. Gate 6 panel when the case waits at stage 6: a checklist and the
-      Approve / Override / Escalate buttons (via onOpenGate(5, action)).
+   5. When the case waits at stage 6: a pointer to the gate 6 decision on the
+      Decision gate tab.
    Before stage 6 (provisional) the tab keeps the plain clock list.
    Clicking a row's button opens DocumentDrawer. */
 import { useCallback, useEffect, useMemo, useState } from 'react';
@@ -187,14 +187,11 @@ function Chevron({ open }) {
     return <svg className={`ob-chev${open ? ' open' : ''}`} width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18" /></svg>;
 }
 
-function Mark({ ok }) { return <span className={`ob-mark ${ok ? 'ok' : 'warn'}`}>{ok ? <Icon name="check" size={11} /> : '!'}</span>; }
-
 /**
  * props: caseId; initialDocumentId (opens that document's drawer at once);
- * onOpenGate(screenIdx, action) and allowed (caseState(id).allowed) from the
- * workspace, used only by the gate 6 panel.
+ * onGoToDecision() takes the person to the gate 6 decision on the Agent decision gate tab.
  */
-export default function ObligationsTab({ caseId, initialDocumentId, onOpenGate, allowed, onGoToDecision}) {
+export default function ObligationsTab({ caseId, initialDocumentId, onGoToDecision }) {
     const ref = dbCaseReference(caseId);
     const [data, setData] = useState(() => getCached(ref, 'obligations') || null);
     const [err, setErr] = useState(null);
@@ -271,10 +268,6 @@ export default function ObligationsTab({ caseId, initialDocumentId, onOpenGate, 
 
     // gate 6
     const atGate6 = !provisional && Number(kase.stage) === 6 && kase.stage_status === 'awaiting_gate';
-    const gates = allowed && allowed.gates;
-    const mayDecide = !!(gates && (gates[6] || gates['6']));
-    const mayEscalate = allowed && allowed.escalate !== undefined ? !!allowed.escalate : true;
-    const gate = act => { if (onOpenGate) onOpenGate(5, act); };
 
     return (
         <div className="ob">
@@ -390,7 +383,7 @@ export default function ObligationsTab({ caseId, initialDocumentId, onOpenGate, 
 
             {atGate6 && (
                 <div className="mz-human open" style={{ marginTop: 14 }}><Icon name="user" size={14} /><b>Gate 06 is waiting for a decision</b>
-                    <span>Close the case on Agent decision gate, where the checklist and the decision are.</span>
+                    <span>Close the case on Decision gate, where the checklist and the decision are.</span>
                     {onGoToDecision && <span className="acts"><button type="button" className="mz-btn sm" onClick={onGoToDecision}>Go to the decision</button></span>}
                 </div>
             )}

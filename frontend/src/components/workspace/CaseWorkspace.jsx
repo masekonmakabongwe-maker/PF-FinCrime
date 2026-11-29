@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import LinkedFlag from './LinkedFlag.jsx';
 import { getCached, prefetchCase, setCached } from '../../lib/caseCache.js';
 import { api } from '../../auth/api.js';
@@ -11,36 +11,20 @@ import ObligationsTab from './ObligationsTab.jsx';    // platform feature F3 (re
 import CommunicationTab from './CommunicationTab.jsx';  // every email on the case
 import { downloadGeneratedDocumentsPdf } from './caseExports.jsx';
 import { SCREENS } from '../../data/constants.js';
-import { useCaseStore, caseState, findFiller, findPersona, isRestoring, autoStartCase, rerunEntireCase, setActiveStageTab, startCaseIfNew, stopCase } from '../../store/caseStore.js';
+import { useCaseStore, caseState, findFiller, findPersona, isRestoring, autoStartCase, setActiveStageTab, startCaseIfNew, stopCase } from '../../store/caseStore.js';
 import { useTick } from '../../hooks/useTick.js';
 import { formatWallClock } from '../../lib/agentReports.js';
 import {
-    formatSlaCountdown, getLiveCaseInfo, getLiveVulnerability, isGenuinelyDone, progressRing, slaInfo, slaToneSuffix,
+    formatSlaCountdown, getLiveCaseInfo, getLiveVulnerability, isGenuinelyDone, slaInfo,
 } from '../../lib/caseSelectors.js';
 
-const RING_CIRC = 138.2;
-// Case Actions, Correspondence and Case Details are no longer tabs; their
-// components stay in place (CaseFile, CorrespondenceTab, SummaryTab) unused.
 const TABS = [
-    { id: 'agents', label: 'Agent decision gate', panelId: 'wbScroll' },
+    { id: 'agents', label: 'Decision gate', panelId: 'wbScroll' },
     { id: 'timeline', label: 'Forensic timeline', panelId: 'wbTimelinePanel' },
     { id: 'money', label: 'Money trail', panelId: 'wbMoneyPanel' },
     { id: 'obligations', label: 'Obligations', panelId: 'wbObligationsPanel' },
     { id: 'communication', label: 'Communication', panelId: 'wbCommunicationPanel' },
 ];
-
-function ProgressRing({ frac, label }) {
-    return (
-        <div className="ring-wrap">
-            <svg width="52" height="52" viewBox="0 0 52 52">
-                <defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stopColor="#8B4FF0" /><stop offset="100%" stopColor="#2A0A50" /></linearGradient></defs>
-                <circle className="ring-track" cx="26" cy="26" r="22" fill="none" strokeWidth="4" />
-                <circle className="ring-fill" id="ringFill" cx="26" cy="26" r="22" fill="none" strokeWidth="4" strokeDasharray={RING_CIRC} style={{ strokeDashoffset: (RING_CIRC * (1 - frac)).toFixed(1) }} />
-            </svg>
-            <div className="ring-label" id="ringLabel">{label}</div>
-        </div>
-    );
-}
 
 // Drafts waiting to be sent plus customer replies not yet read, from the server thread.
 function ThreadBadge({ caseId }) {
@@ -72,35 +56,25 @@ function RunStrip({ p }) {
     const s = caseState(p.id);
     const scr = SCREENS[s.screenIdx];
     if (s.closed) return <div className="mz-run green" id="dStatusBanner"><Icon name="check" size={14} /><b>Closed.</b><span>{p.recognised ? 'Deflected: recognised as the customer’s own.' : 'Every stage decided.'}</span></div>;
-    if (s.escalated) { const e = SCREENS[s.escalatedAt]; return <div className="mz-run red" id="dStatusBanner"><Icon name="alert" size={14} /><b>Escalated at stage 0{e.n} · {e.title}.</b><span>Waiting for a senior decision; no agent moves it on.</span></div>; }
+    if (s.escalated) { const e = SCREENS[s.escalatedAt]; return <div className="mz-run red" id="dStatusBanner"><Icon name="alert" size={14} /><b>Escalated at stage 0{e.n} · {e.title}.</b><span>Waiting for a senior decision; no digital expert moves it on.</span></div>; }
     if (s.stopped) return <div className="mz-run red" id="dStatusBanner"><Icon name="alert" size={14} /><b>Stopped at stage 0{scr.n} · {scr.title}.</b><span>Rerun the case to start again.</span></div>;
-    if (isRestoring(s)) return <div className="mz-run" id="dStatusBanner"><span className="mz-spin" /><b>Restoring stage {s.stage}.</b><span>The agent results are being rebuilt.</span></div>;
+    if (isRestoring(s)) return <div className="mz-run" id="dStatusBanner"><span className="mz-spin" /><b>Restoring stage {s.stage}.</b><span>The digital expert results are being rebuilt.</span></div>;
     if (!s.stage || Object.keys(s.agentStatus).length === 0) {
         const limited = s.allowed && s.allowed.start === false && s.allowed.start_blocked_by === 'case_run_limit';
         return <div className="mz-run" id="dStatusBanner"><Icon name="clock" size={14} /><b>Not started.</b><span>{s.busy === 'Start case' ? 'Starting Case Intake…' : limited ? 'Case-run limit reached: ask your client admin.' : s.allowed && s.allowed.start === true ? 'The case starts by itself when you open it. If it has not, press Start case.' : 'You have read-only access to this case.'}</span></div>;
     }
     const anyRunning = Object.values(s.agentStatus).some(st => st === 'running' || st === 'queued');
     if (!anyRunning && s.stageStatus === 'awaiting_gate') return <div className="mz-run open" id="dStatusBanner"><Icon name="user" size={14} /><b>Stage 0{scr.n} · {scr.title}</b><span>waiting for your decision · {scr.sub}</span></div>;
-    return <div className="mz-run" id="dStatusBanner"><span className="mz-spin" /><b>Stage 0{scr.n} · {scr.title}</b><span>agents working · {scr.sub}</span></div>;
+    return <div className="mz-run" id="dStatusBanner"><span className="mz-spin" /><b>Stage 0{scr.n} · {scr.title}</b><span>digital experts working · {scr.sub}</span></div>;
 }
 
 const initials = name => String(name || '?').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
-
-function InfoBox({ amount, channel, region }) {
-    return (
-        <div className="wb-info" id="dInfoBox">
-            <div className="wb-info-item"><div className="il">Disputed amount</div><div className="iv">{amount}</div></div>
-            <div className="wb-info-item"><div className="il">Channel</div><div className="iv">{channel}</div></div>
-            {region && <div className="wb-info-item"><div className="il">Region</div><div className="iv">{region}</div></div>}
-        </div>
-    );
-}
 
 /**
  * Single-case workspace. A real case shows the agent pipeline and its tabs;
  * a filler case (queue volume only) shows a read-only placeholder.
  */
-export default function CaseWorkspace({ caseId, user, tab, onTabChange, onBack, onOpenThread, onOpenAgent, onOpenGate }) {
+export default function CaseWorkspace({ caseId, user, tab, onTabChange, onBack, onOpenThread, onOpenAgent, onOpenGate, onRerun }) {
     useEffect(() => { if (caseId) prefetchCase(caseId, api); }, [caseId]);   // every tab's data once, in parallel
     useCaseStore();
     useTick(60000, !!caseId); // keeps the SLA pill current
@@ -112,13 +86,8 @@ export default function CaseWorkspace({ caseId, user, tab, onTabChange, onBack, 
     const notStarted = !!(s && !s.closed && (s.stage || 0) === 0 && Object.keys(s.agentStatus).length === 0);
     useEffect(() => { if (p && notStarted) autoStartCase(p.id); }, [p && p.id, notStarted]);   // eslint-disable-line react-hooks/exhaustive-deps
 
-    const rerun = () => {
-        if (window.confirm(`Rerun the entire case for ${p.customer}? This clears every agent's output and every human decision recorded so far, and starts the case again from Case Intake.`)) {
-            rerunEntireCase(p);
-        }
-    };
+    const rerun = () => onRerun();   // the whole case; the suite asks for confirmation first (RerunConfirmModal)
 
-    const ring = p ? progressRing(p) : { num: 0, denom: 6, frac: 0 };
     // Case Intake's figures once it has run; the case row's until then.
     const live = p ? getLiveCaseInfo(p) : null;
     const info = p
@@ -126,12 +95,12 @@ export default function CaseWorkspace({ caseId, user, tab, onTabChange, onBack, 
         : { amount: 'Not yet reported', channel: '—' };
 
     let tabBody = null;
-    if (filler) tabBody = <div className="filler-empty">No agent activity for this case.</div>;
-    else if (p && activeTab === 'agents') tabBody = <AgentsTab p={p} user={user} onOpenAgent={onOpenAgent} onOpenGate={onOpenGate} onDownloadDocuments={() => downloadGeneratedDocumentsPdf(p)} />;
+    if (filler) tabBody = <div className="filler-empty">No digital expert activity for this case.</div>;
+    else if (p && activeTab === 'agents') tabBody = <AgentsTab p={p} user={user} onOpenAgent={onOpenAgent} onOpenGate={onOpenGate} onRerun={onRerun} onDownloadDocuments={() => downloadGeneratedDocumentsPdf(p)} />;
     else if (p && activeTab === 'timeline') tabBody = <TimelineTab caseId={p.id} />;
     else if (p && activeTab === 'money') tabBody = <MoneyTrailTab caseId={p.id} stage={s ? s.stage : 0} />;
     else if (p && activeTab === 'communication') tabBody = <CommunicationTab caseId={p.id} onOpenMoneyTrail={() => onTabChange('money')} onOpenThread={onOpenThread} />;
-    else if (p && activeTab === 'obligations') tabBody = <ObligationsTab caseId={p.id} onOpenGate={onOpenGate} allowed={s ? s.allowed : null} onGoToDecision={() => { setActiveStageTab(p, 5); onTabChange('agents'); }} />;
+    else if (p && activeTab === 'obligations') tabBody = <ObligationsTab caseId={p.id} onGoToDecision={() => { setActiveStageTab(p, 5); onTabChange('agents'); }} />;
 
     return (
         <div className={`workspace mzws${caseId ? ' active' : ''}`} id="workspace">
@@ -156,8 +125,8 @@ export default function CaseWorkspace({ caseId, user, tab, onTabChange, onBack, 
                                         title={s.allowed && s.allowed.start === false ? (s.allowed.start_blocked_by === 'case_run_limit' ? `Case-run limit reached (${s.allowed.case_run_limit} used): ask your client admin` : 'Read-only access') : 'Run stage 01 (spends one case run)'}
                                         onClick={() => startCaseIfNew(p.id)}>▶ Start case</button>
                                 )}
-                                <button className="mz-btn" id="rerunCaseBtn" title="Rerun every agent for this case from the start" disabled={!p || !!(s && s.busy) || !(s && ((s.stage || 0) > 0 || Object.keys(s.agentStatus).length > 0))} onClick={rerun}><Icon name="refresh" size={13} />Rerun case</button>
-                                <button className="mz-btn warn" id="stopCaseBtn" title="Stop the agents that are running now" disabled={!p || s.stopped || s.closed || !!s.busy || !(s && (Object.values(s.agentStatus || {}).includes('running') || s.stageStatus === 'running'))} onClick={() => stopCase(p)}>{s && s.stopped ? 'Stopped' : 'Stop case'}</button>
+                                <button className="mz-btn" id="rerunCaseBtn" title="Rerun every digital expert for this case from the start" disabled={!p || !!(s && s.busy) || !(s && ((s.stage || 0) > 0 || Object.keys(s.agentStatus).length > 0))} onClick={rerun}><Icon name="refresh" size={13} />Rerun case</button>
+                                <button className="mz-btn warn" id="stopCaseBtn" title="Stop the digital experts that are running now" disabled={!p || s.stopped || s.closed || !!s.busy || !(s && (Object.values(s.agentStatus || {}).includes('running') || s.stageStatus === 'running'))} onClick={() => stopCase(p)}>{s && s.stopped ? 'Stopped' : 'Stop case'}</button>
                             </div>
                         </div>
                         {p && (() => {

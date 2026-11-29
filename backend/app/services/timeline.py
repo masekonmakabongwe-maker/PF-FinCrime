@@ -42,7 +42,7 @@ SOURCE_SYSTEM = {
     "mno_feed_log": "Mobile network SIM-change feed", "device_ip_log": "Device and IP log", "sca_log": "SCA and 3-D Secure log", "otp_delivery_log": "OTP delivery log",
     "sms_alert_log": "SMS gateway", "pre_debit_sms_log": "SMS gateway", "visa_fraud_reports": "Visa fraud reporting", "delivery_confirmations": "Courier confirmations",
     "counterparty_chain": "Counterparty correspondence", "counterparty_replies": "Counterparty correspondence", "cases": "Bank case platform",
-    f"{RUNS}": "Agent run", "decisions": "Human decision",
+    f"{RUNS}": "Digital expert run", "decisions": "Human decision",
 }
 PROFILE_SOURCE_LANE = {"Card Management": "Card", "Case Management": "Case", "Alert Service": "Profile", "Digital Banking": "Profile"}
 
@@ -234,7 +234,7 @@ def build(case_id: str) -> dict:
     for r in runs:
         at = r["ended_at"] or r["started_at"]
         label = r["agent_key"].replace("-", " ").replace("_", " ").title()
-        events.append({"at": at, "lane": "Agent", "source": f"{RUNS}", "kind": "agent",
+        events.append({"at": at, "lane": "Digital expert", "source": f"{RUNS}", "kind": "agent",
                        "title": f"{label} · {r['status']}" + (" · fallback" if r.get("is_fallback") else ""),
                        "detail": (r.get("output_text") or "")[:240], "record": {"table": f"{RUNS}", "id": r["id"]},
                        "is_key": False, "key_reason": None, "amount": None, "currency": None, "status": r["status"], "screen_key": r["screen_key"]})
@@ -322,7 +322,7 @@ def build(case_id: str) -> dict:
         headline = {"main": f"From {g0['from_short'].lower()} to {g0['to_short'].lower()}: {g0['label']}.",
                     "rest": " · ".join(f"{g['from_short'].lower()} to {g['to_short'].lower()}: {g['label']}" for g in gaps[1:4]),
                     "span_seconds": sum(g["seconds"] for g in gaps), "span_label": _human(sum(g["seconds"] for g in gaps))}
-    lanes = sorted({e["lane"] for e in events}, key=lambda l: ["Contact", "Telco", "Auth", "Device", "Profile", "Card", "Payment", "Counterparty", "Scheme", "Case", "Agent", "Human", "Source"].index(l) if l in ["Contact", "Telco", "Auth", "Device", "Profile", "Card", "Payment", "Counterparty", "Scheme", "Case", "Agent", "Human", "Source"] else 99)
+    lanes = sorted({e["lane"] for e in events}, key=lambda l: ["Contact", "Telco", "Auth", "Device", "Profile", "Card", "Payment", "Counterparty", "Scheme", "Case", "Digital expert", "Human", "Source"].index(l) if l in ["Contact", "Telco", "Auth", "Device", "Profile", "Card", "Payment", "Counterparty", "Scheme", "Case", "Digital expert", "Human", "Source"] else 99)
     # a run is "live" only while it is recent; a queued row left behind by an old test does not keep the screen polling
     now = datetime.now(timezone.utc)
     live = sum(1 for r in runs if r["status"] in ("queued", "running") and r["started_at"] and (now - _dt(r["started_at"])).total_seconds() < 1800)

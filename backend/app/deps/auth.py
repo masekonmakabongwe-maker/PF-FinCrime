@@ -20,7 +20,6 @@ from typing import Any, Callable, Optional
 
 from fastapi import Depends, Header, HTTPException, Request, status
 
-from ..config import get_settings
 from ..services import db
 from ..services.security import SESSION_COOKIE, token_hash
 

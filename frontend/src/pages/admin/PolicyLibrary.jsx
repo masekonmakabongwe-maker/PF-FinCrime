@@ -379,7 +379,7 @@ export default function PolicyLibrary() {
         <div className="pf-page">
             <div className="ph">
                 <div><Crumb root="Admin console" rootTo="/admin/home" t="Bank policies" /><h1>Bank policies</h1>
-                    <div className="sub">The policy documents of each bank and the rules and templates the agents check that bank's cases against. Upload a new document, correct a draft, approve it.</div></div>
+                    <div className="sub">The policy documents of each bank and the rules and templates the digital experts check that bank&apos;s cases against. Upload a new document, correct a draft, approve it.</div></div>
                 <div className="acts"><button className="pbtn pri" onClick={() => setUpload(true)}><Ic name="policy" size={14} />Upload policy document</button></div>
             </div>
             {err && <div className="callout red" style={{ marginBottom: 14 }}>{err}</div>}

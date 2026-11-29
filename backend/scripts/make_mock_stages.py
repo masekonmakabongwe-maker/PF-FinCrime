@@ -1138,7 +1138,7 @@ def decisions(ctx: Ctx, outputs: dict[str, dict]) -> list[dict]:
         d.append({"stage": 4, "action": "approve", "rationale": f"Provisional refund of {money(refund)} approved" + ("; vulnerable customer, refund first." if p == "SA-004" else "; phishing deception is not gross negligence.") + f" Amount above the handler limit of {money(HANDLER_LIMIT)}, decided at senior level.",
                   "decided_role": "senior_case_handler", "decided_refund": refund})
     d.append({"stage": 5, "action": "approve", "rationale": ("Chargeback packs approved for submission." if outputs["chargeback-preparation"]["applicability"] == "applicable" else "No chargeback route; ") + ("recall and hold requests released for sending." if outputs["recall-and-repatriation"]["applicability"] == "applicable" else " No recall needed."), "decided_role": "case_handler"})
-    d.append({"stage": 6, "action": "approve", "rationale": "Obligations confirmed" + (f"; section 29 report assigned to the AML compliance officer, customer letter held until filed." if outputs["obligation-check"]["communicationRestriction"]["tippingOff"] else "; no statutory report owed.") + " Documents released for human review; case decided.", "decided_role": "client_admin"})
+    d.append({"stage": 6, "action": "approve", "rationale": "Obligations confirmed" + ("; section 29 report assigned to the AML compliance officer, customer letter held until filed." if outputs["obligation-check"]["communicationRestriction"]["tippingOff"] else "; no statutory report owed.") + " Documents released for human review; case decided.", "decided_role": "client_admin"})
     return d
 
 

@@ -1,5 +1,5 @@
 /* Agent decision gate tab. The six stages sit in one strip across the full width; the panel
-   under it shows ONE stage at a time (its agents' cards and the human decision), with the gate
+   under it shows ONE stage at a time (its digital experts' cards and the human decision), with the gate
    panel beside it. The panel follows the case as it progresses and switches in place when a
    stage is picked from the strip. A stage the case has not reached is locked.
    All data, gate rules and actions are the live ones. */
@@ -10,7 +10,7 @@ import { gateSixSummary } from './ObligationsTab.jsx';
 import Icon from '../Icon.jsx';
 import RichHtml from '../RichHtml.jsx';
 import { AGENTS, GATE_MIN_RANK, SCREENS } from '../../data/constants.js';
-import { caseState, isRestoring, rerunAgent, setActiveStageTab, takeCase } from '../../store/caseStore.js';
+import { caseState, isRestoring, setActiveStageTab, takeCase } from '../../store/caseStore.js';
 import { formatDuration, formatLiveClock, formatWallClock } from '../../lib/agentReports.js';
 import { gateActionLabel } from '../../lib/caseSelectors.js';
 
@@ -33,7 +33,7 @@ export function stageState(p, idx) {
     return 'locked';
 }
 
-export const STAGE_LABEL = { approved: 'Decided', escalated: 'Escalated', open: 'Waiting for your decision', running: 'Agents working', locked: 'Not reached', skipped: 'Did not run' };
+export const STAGE_LABEL = { approved: 'Decided', escalated: 'Escalated', open: 'Waiting for your decision', running: 'Digital experts working', locked: 'Not reached', skipped: 'Did not run' };
 
 function LiveTimer({ startTime }) {
     const [, tick] = useState(0);
@@ -48,7 +48,7 @@ function Lock({ size = 12 }) {
 }
 
 /* "View full output" draws the eye once: a soft purple gradient moves across it the first time an
-   agent's result is shown, then it stays a plain steady colour. Remembered per result on this
+   digital expert's result is shown, then it stays a plain steady colour. Remembered per result on this
    browser, so switching stages or reopening the case does not replay it. */
 const SEEN_KEY = 'pf-fincrime-output-seen';
 function readSeen() { try { return JSON.parse(localStorage.getItem(SEEN_KEY) || '{}') || {}; } catch { return {}; } }
@@ -73,7 +73,7 @@ function ViewOutputButton({ id, onClick }) {
     );
 }
 
-function AgentCard({ p, agentKey, onOpenAgent, onDownloadDocuments }) {
+function AgentCard({ p, agentKey, onOpenAgent, onRerun, onDownloadDocuments }) {
     const meta = AGENTS[agentKey];
     const data = p.a[agentKey] || {};
     const s = caseState(p.id);
@@ -82,7 +82,7 @@ function AgentCard({ p, agentKey, onOpenAgent, onDownloadDocuments }) {
     // Agents of a stage run one at a time: a queued agent waits for the one listed before it.
     const scr = SCREENS.find(x => x.agents.includes(agentKey));
     const before = scr ? scr.agents.slice(0, scr.agents.indexOf(agentKey)).filter(ak => s.agentStatus[ak] === 'running' || s.agentStatus[ak] === 'queued').pop() : null;
-    const waitingOn = before && AGENTS[before] ? AGENTS[before].label : 'the agent before it';
+    const waitingOn = before && AGENTS[before] ? AGENTS[before].label : 'the digital expert before it';
     const finished = st === 'done' || st === 'blocked';
     const isDocGen = agentKey === 'documentGenerator';
     const tone = st === 'blocked' ? 'red' : (TONE[data.tone] || 'green');
@@ -97,7 +97,7 @@ function AgentCard({ p, agentKey, onOpenAgent, onDownloadDocuments }) {
                 {st === 'running' && <span className="mz-chip blue"><span className="d" />Running · <LiveTimer startTime={data.startTime} /></span>}
                 {finished && <span className={`mz-chip ${tone}`}><span className="d" />{st === 'blocked' ? 'Gate closed' : isDocGen ? 'Ready' : tone === 'green' ? 'Done' : 'Flagged'}</span>}
             </div>
-            {st === 'pending' && <div className="mz-wait">{restoring ? 'Rebuilding this agent’s result…' : 'Waiting on the stage before it.'}</div>}
+            {st === 'pending' && <div className="mz-wait">{restoring ? 'Rebuilding this digital expert’s result…' : 'Waiting on the stage before it.'}</div>}
             {st === 'queued' && <div className="mz-wait">Waiting for {waitingOn} to finish. Its timer starts when it starts.</div>}
             {st === 'running' && <div className="mz-thinking"><span className="mz-spin" />{isDocGen ? 'Generating the document package…' : 'Reading the evidence and reasoning…'}</div>}
             {finished && (
@@ -117,7 +117,7 @@ function AgentCard({ p, agentKey, onOpenAgent, onDownloadDocuments }) {
                             {isDocGen
                                 ? <button className="mz-link" onClick={onDownloadDocuments}><Icon name="download" size={12} />Download PDF</button>
                                 : <ViewOutputButton id={`${p.id}:${agentKey}:${data.completedAt || ''}`} onClick={() => onOpenAgent(agentKey)} />}
-                            <button className="mz-link" title="Rerun this agent" onClick={() => rerunAgent(p, agentKey)}><Icon name="refresh" size={12} />Rerun</button>
+                            <button className="mz-link" title="Rerun this digital expert" onClick={() => onRerun(agentKey)}><Icon name="refresh" size={12} />Rerun</button>
                         </span>
                     </div>
                 </>
@@ -127,7 +127,7 @@ function AgentCard({ p, agentKey, onOpenAgent, onDownloadDocuments }) {
 }
 
 /* The human decision that closes a stage: recorded, waiting (with the live permission rules), escalated, or not yet. */
-function HumanDecision({ p, idx, state, user, onOpenGate }) {
+function HumanDecision({ p, idx, state }) {
     const s = caseState(p.id);
     const scr = SCREENS[idx];
     if (state === 'approved') {
@@ -155,7 +155,7 @@ function HumanDecision({ p, idx, state, user, onOpenGate }) {
             </div>
         );
     }
-    if (state === 'running') return <div className="mz-human"><Icon name="user" size={14} /><b>Human decision</b><span>Opens when the agents finish.</span></div>;
+    if (state === 'running') return <div className="mz-human"><Icon name="user" size={14} /><b>Human decision</b><span>Opens when the digital experts finish.</span></div>;
     if (state === 'skipped') return <div className="mz-human"><Icon name="user" size={14} /><b>Human decision</b><span>This stage did not run for this case.</span></div>;
     return <div className="mz-human"><Icon name="clock" size={14} /><b>Human decision</b><span>{s.stopped ? 'The case is stopped. Rerun it to continue.' : 'Locked until the stage before it is decided.'}</span></div>;
 }
@@ -164,7 +164,7 @@ const STATE_CHIP = {
     approved: s => <span className="mz-chip green"><span className="d" />{s}</span>,
     escalated: () => <span className="mz-chip red"><span className="d" />Escalated</span>,
     open: () => <span className="mz-chip gold"><span className="d" />Waiting for a decision</span>,
-    running: () => <span className="mz-chip blue"><span className="d" />Agents running</span>,
+    running: () => <span className="mz-chip blue"><span className="d" />Digital experts running</span>,
     locked: () => <span className="mz-chip">Not reached</span>,
     skipped: () => <span className="mz-chip">Did not run</span>,
 };
@@ -172,7 +172,7 @@ const STATE_CHIP = {
 /** A stage can be opened from the strip once the case has reached it. */
 const reachable = state => state !== 'locked' && state !== 'skipped';
 
-export default function AgentsTab({ p, user, onOpenAgent, onOpenGate, onDownloadDocuments }) {
+export default function AgentsTab({ p, user, onOpenAgent, onOpenGate, onRerun, onDownloadDocuments }) {
     const s = caseState(p.id);
     const states = SCREENS.map((_, i) => stageState(p, i));
     const decided = states.filter(x => x === 'approved').length;
@@ -188,8 +188,8 @@ export default function AgentsTab({ p, user, onOpenAgent, onOpenGate, onDownload
     const lockedWhy = n => (states[n] === 'skipped' ? 'This stage did not run for this case' : `Locked: opens when stage 0${n} is decided`);
     return (
         <div className="mz-journey mz-gatepage">
-            <div className="mz-jhead"><div style={{ flex: 1, minWidth: 240 }}><div className="t">What the agents did, stage by stage</div>
-                <div className="s">Each stage runs one or two agents, and each says what it found. A person decides before the stage closes.</div></div></div>
+            <div className="mz-jhead"><div style={{ flex: 1, minWidth: 240 }}><div className="t">What the digital experts did, stage by stage</div>
+                <div className="s">Each stage runs one or two digital experts, and each says what it found. A person decides before the stage closes.</div></div></div>
             <div className="mz-prog" role="tablist" aria-label="Stages">
                 {SCREENS.map((x, n) => {
                     const open = reachable(states[n]) || n === current;
@@ -202,7 +202,7 @@ export default function AgentsTab({ p, user, onOpenAgent, onOpenGate, onDownload
                     );
                 })}
             </div>
-            <div className="mz-count-line">{decided} of 6 stages decided · {ran} agent{ran === 1 ? '' : 's'} have run on this case</div>
+            <div className="mz-count-line">{decided} of 6 stages decided · {ran} digital expert{ran === 1 ? '' : 's'} have run on this case</div>
             <div className="mz-gatecols">
                 <section className={`mz-st single ${state}`} id={`mz-st-${scr.n}`} role="tabpanel" aria-label={scr.title}>
                     <header className="mz-st-h">
@@ -219,9 +219,9 @@ export default function AgentsTab({ p, user, onOpenAgent, onOpenGate, onDownload
                         {deflected ? (
                             <div className="mz-callout green"><b>Case deflected: recognised as the customer&apos;s own</b>{(p.a.recognitionCheck && p.a.recognitionCheck.finding) || 'The disputed items are the customer’s own spend.'} Stages 03 to 06 do not run for a deflected case.</div>
                         ) : (
-                            <div className="mz-agents">{scr.agents.map(ak => <AgentCard key={`${scr.id}-${ak}`} p={p} agentKey={ak} onOpenAgent={onOpenAgent} onDownloadDocuments={onDownloadDocuments} />)}</div>
+                            <div className="mz-agents">{scr.agents.map(ak => <AgentCard key={`${scr.id}-${ak}`} p={p} agentKey={ak} onOpenAgent={onOpenAgent} onRerun={onRerun} onDownloadDocuments={onDownloadDocuments} />)}</div>
                         )}
-                        <HumanDecision p={p} idx={i} state={state} user={user} onOpenGate={onOpenGate} />
+                        <HumanDecision p={p} idx={i} state={state} />
                     </div>
                 </section>
                 <aside className="mz-gateside"><DecisionPanel p={p} user={user} onOpenGate={onOpenGate} stageIdx={i} /></aside>
@@ -264,7 +264,7 @@ export function DecisionPanel({ p, user, onOpenGate, stageIdx }) {
             <div className={`mz-gate-h ${STATE_HEAD[state]}`}>
                 <div className="row1"><span className="eyebrow">Gate 0{scr.n} · {scr.gateRole}</span>{STATE_CHIP[state](gateActionLabel(s.gates[idx]) || 'Decided')}</div>
                 <div className="ttl">{deflected ? 'Recognition review' : scr.title}</div>
-                <div className="sub">{deflected ? 'Proceed as fraud, or show the customer' : scr.sub} · agents: {scr.agents.map(ak => AGENTS[ak].label).join(', ')}</div>
+                <div className="sub">{deflected ? 'Proceed as fraud, or show the customer' : scr.sub} · digital experts: {scr.agents.map(ak => AGENTS[ak].label).join(', ')}</div>
             </div>
             <div className="mz-gate-b">
                 {(state === 'approved' || state === 'escalated') && (
@@ -280,8 +280,8 @@ export function DecisionPanel({ p, user, onOpenGate, stageIdx }) {
                         {s.escalation[idx].takenBy ? `Taken over by ${s.escalation[idx].takenBy}. Add your decision below and the case moves to the next stage.` : 'Add your decision below and the case moves to the next stage.'}
                     </div>
                 )}
-                {state === 'running' && <div className="mz-callout blue"><b>Agents are still working</b>The decision opens as soon as every agent on this stage has finished.</div>}
-                {state === 'locked' && <div className="mz-callout">{s.stopped ? 'The case is stopped. Rerun it to continue.' : Object.keys(s.agentStatus || {}).length === 0 ? 'The agents have not started on this case yet. Press Start case.' : `Locked until gate 0${idx} is decided.`}</div>}
+                {state === 'running' && <div className="mz-callout blue"><b>Digital experts are still working</b>The decision opens as soon as every digital expert on this stage has finished.</div>}
+                {state === 'locked' && <div className="mz-callout">{s.stopped ? 'The case is stopped. Rerun it to continue.' : Object.keys(s.agentStatus || {}).length === 0 ? 'The digital experts have not started on this case yet. Press Start case.' : `Locked until gate 0${idx} is decided.`}</div>}
                 {state === 'skipped' && <div className="mz-callout">This stage did not run for this case.</div>}
                 {deflected && state !== 'locked' && <div className="mz-callout green" style={{ marginTop: 10 }}><b>Recognised as the customer&apos;s own</b>Approving here closes the case as deflected. Stages 03 to 06 do not run.</div>}
 
@@ -299,7 +299,7 @@ export function DecisionPanel({ p, user, onOpenGate, stageIdx }) {
 
                 {findings.length > 0 && !deflected && (
                     <>
-                        <div className="mz-eyebrow">{state === 'open' ? 'Recommendation' : 'What the agents found'}</div>
+                        <div className="mz-eyebrow">{state === 'open' ? 'Recommendation' : 'What the digital experts found'}</div>
                         {findings.map(ak => {
                             const d = p.a[ak] || {};
                             const t = s.agentStatus[ak] === 'blocked' ? 'red' : (tone[d.tone] || 'green');
@@ -316,7 +316,7 @@ export function DecisionPanel({ p, user, onOpenGate, stageIdx }) {
                     <>
                         {scr.gateAuthority && <div className="mz-note">{scr.gateAuthority}.</div>}
                         {!mayApprove && <div className="mz-callout amber" style={{ marginTop: 10 }}><b>Needs {GATE_MIN_RANK[idx] >= 3 ? 'a senior case handler or the client administrator' : scr.gateRole}</b>You are signed in as {user ? user.name : 'someone else'}. You can escalate it.</div>}
-                        <div className="mz-callout gold" style={{ marginTop: 10 }}><b>A person decides</b>Agents recommend. Your name, the time and your reason are recorded against this decision.</div>
+                        <div className="mz-callout gold" style={{ marginTop: 10 }}><b>A person decides</b>Digital experts recommend. Your name, the time and your reason are recorded against this decision.</div>
                     </>
                 )}
             </div>

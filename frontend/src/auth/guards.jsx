@@ -73,8 +73,8 @@ export function NoAccess({ what }) {
         <Shell>
             <div className="pf-page"><div className="card noacc"><div className="bd">
                 <div className="naico"><Ic name="lock" size={26} /></div>
-                <h1>You don't have access to {what}</h1>
-                <p className="muted">{s.membership ? `Your role at ${s.membership.client.name} (${s.membership.role.replace(/_/g, ' ')}) does not include it.` : 'Your account does not include it.'} Access is managed by your bank's administrator.</p>
+                <h1>You don&apos;t have access to {what}</h1>
+                <p className="muted">{s.membership ? `Your role at ${s.membership.client.name} (${s.membership.role.replace(/_/g, ' ')}) does not include it.` : 'Your account does not include it.'} Access is managed by your bank&apos;s administrator.</p>
                 <div className="row" style={{ justifyContent: 'center', marginTop: 14 }}><a className="pbtn pri" href={s.landing}>Go to my home <Ic name="arrow" size={12} /></a></div>
                 <div className="xs muted" style={{ marginTop: 16 }}>Signed in as {s.user?.display_name} · {s.user?.email}</div>
             </div></div></div>

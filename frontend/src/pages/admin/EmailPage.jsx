@@ -35,7 +35,7 @@ export default function EmailPage() {
     return (
         <div className="pf-page">
             <div className="ph"><div><Crumb root="Admin console" rootTo="/admin/home" t="Email" /><h1>Email</h1>
-                <div className="sub">Recovery requests go out by email and the counterparties' replies come back to the right case on their own. This page shows whether that is working.</div></div>
+                <div className="sub">Recovery requests go out by email and the counterparties&apos; replies come back to the right case on their own. This page shows whether that is working.</div></div>
                 <div className="acts"><button className="pbtn" onClick={load} disabled={busy}>Refresh</button></div></div>
             {err && <div className="callout red" style={{ marginBottom: 12 }}>{err}</div>}
             {note && <div className="callout" style={{ marginBottom: 12 }}>{note}</div>}

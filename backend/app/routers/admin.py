@@ -273,13 +273,13 @@ def list_policies(table: Optional[str] = None, actor: Actor = Depends(_admin_any
     return {"tables": names, "region": region, **data}
 
 
-class PolicyBody(BaseModel):
+class PolicyRowBody(BaseModel):
     key: Optional[dict[str, Any]] = None
     values: dict[str, Any] = Field(default_factory=dict)
 
 
 @router.post("/policies/{table}", status_code=201)
-def add_policy(table: str, body: PolicyBody, actor: Actor = Depends(_admin_any_bank)):
+def add_policy(table: str, body: PolicyRowBody, actor: Actor = Depends(_admin_any_bank)):
     _may_edit_policies(actor)
     region, restrict = _policy_scope(actor)
     try:
@@ -289,7 +289,7 @@ def add_policy(table: str, body: PolicyBody, actor: Actor = Depends(_admin_any_b
 
 
 @router.post("/policies/{table}/update")
-def update_policy(table: str, body: PolicyBody, actor: Actor = Depends(_admin_any_bank)):
+def update_policy(table: str, body: PolicyRowBody, actor: Actor = Depends(_admin_any_bank)):
     _may_edit_policies(actor)
     region, restrict = _policy_scope(actor)
     try:
@@ -299,7 +299,7 @@ def update_policy(table: str, body: PolicyBody, actor: Actor = Depends(_admin_an
 
 
 @router.post("/policies/{table}/delete")
-def delete_policy(table: str, body: PolicyBody, actor: Actor = Depends(_admin_any_bank)):
+def delete_policy(table: str, body: PolicyRowBody, actor: Actor = Depends(_admin_any_bank)):
     """Deletes one policy row for good. The deleted row is returned so the screen can show what was removed."""
     _may_edit_policies(actor)
     region, restrict = _policy_scope(actor)
@@ -326,13 +326,13 @@ def agent_settings(actor: Actor = Depends(_admin_any_bank)):
     return {"mode": pipeline.mode(), "banks": banks, "can_reset": bool(actor.user.platform_admin or (actor.membership and actor.membership.role == "client_admin"))}
 
 
-class ResetBody(BaseModel):
+class ResetOutputsBody(BaseModel):
     client_id: Optional[str] = None      # one bank; left out, every bank the caller may reset
     confirm: bool = False
 
 
 @router.post("/agent-settings/reset")
-def reset_agent_outputs(body: ResetBody, actor: Actor = Depends(_admin_any_bank)):
+def reset_agent_outputs(body: ResetOutputsBody, actor: Actor = Depends(_admin_any_bank)):
     """Demo cases back to "not started": agent outputs, decisions, requests, documents and obligations are removed."""
     _may_edit_policies(actor)
     if not body.confirm:

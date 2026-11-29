@@ -99,7 +99,7 @@ export default function ThreadDrawer({ open, caseId, onClose }) {
             </div>
             <div className="thread-foot">
                 <textarea className="msg-draft-edit" rows={3} placeholder="Write to the customer…" value={compose} onChange={e => setCompose(e.target.value)} />
-                <div className="msg-draft-actions"><span className="msg-draft-hint">Saved as a draft first. The customer's email replies appear here.</span>
+                <div className="msg-draft-actions"><span className="msg-draft-hint">Saved as a draft first. The customer&apos;s email replies appear here.</span>
                     <button className="btn primary pill-btn" disabled={busy === 'compose' || !compose.trim()} onClick={write}>Add draft</button></div>
             </div>
         </aside>

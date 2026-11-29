@@ -22,7 +22,6 @@ export default function ModulesPage() {
         try { const p = { ...policy }; ['handler_limit', 'senior_limit'].forEach(k => { if (p[k] !== '' && p[k] != null) p[k] = Number(p[k]); }); await api('/api/admin/client', { method: 'PUT', body: { policy: p } }); setMsg('Saved. New limits apply to the next decision.'); s.refresh(); }
         catch (e) { setErr(e.message); }
     };
-    const seats = {};
     return (
         <div className="pf-page">
             <div className="ph"><div><Crumb root="Admin console" rootTo="/admin/home" t="Modules & bank settings" /><h1>{c?.name || 'Modules & bank settings'}</h1><div className="sub">What this bank has subscribed to, and the policy every decision is checked against.</div></div></div>
@@ -38,7 +37,7 @@ export default function ModulesPage() {
                 <div className="card"><div className="hd"><h3>Bank record</h3></div><div className="bd"><dl className="kv"><dt>Name</dt><dd>{c.name}</dd><dt>Slug</dt><dd className="mono">{c.slug}</dd><dt>Country</dt><dd>{c.country_code}</dd><dt>Currency</dt><dd>{c.currency}</dd><dt>Active</dt><dd>{c.is_active ? 'Yes' : 'No'}</dd></dl></div></div>
             )}
             <div className="card" style={{ marginTop: 14 }}><div className="hd"><h3>Policy</h3><span className="muted xs">clients.settings.policy</span></div><div className="bd">
-                <p className="muted sm" style={{ margin: '0 0 8px' }}>The gate-4 limits decide which refunds a case handler and a senior may approve on their own; above them the case escalates. The rest is reference text the agents and letters use.</p>
+                <p className="muted sm" style={{ margin: '0 0 8px' }}>The gate-4 limits decide which refunds a case handler and a senior may approve on their own; above them the case escalates. The rest is reference text the digital experts and letters use.</p>
                 <div className="grid g2">{FIELDS.map(f => <label key={f[0]} className="field"><span>{f[1]}</span><input type={f[2]} value={policy[f[0]] ?? ''} readOnly={!canEdit} onChange={e => setPolicy(p => ({ ...p, [f[0]]: e.target.value }))} /></label>)}</div>
                 {err && <div className="lerr" style={{ marginTop: 10 }}>{err}</div>}
                 {msg && <div className="callout green" style={{ marginTop: 10 }}>{msg}</div>}

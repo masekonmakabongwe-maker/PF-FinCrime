@@ -254,7 +254,7 @@ function ReplyCard({ u, hop, allowed, busy, onConfirm, onReject }) {
             {over && (
                 <div className="mt-reply-over">
                     <div><Icon name="alert" size={12} /> <b>The reply says {formatMoney(stated, hop.currency)} {parsed.status}, but at most {formatMoney(room, hop.currency)} can be {parsed.status} at {hop.institution || 'this desk'}.</b></div>
-                    <div className="muted">{formatMoney(hop.amount, hop.currency)} reached it{hop.moved_on_amount ? `, ${formatMoney(hop.moved_on_amount, hop.currency)} moved on to the next hop` : ''}{already && field === 'amountHeld' ? `, ${formatMoney(already, hop.currency)} is already secured` : ''}. Check the desk's figure, then confirm the right amount or reject the reply.</div>
+                    <div className="muted">{formatMoney(hop.amount, hop.currency)} reached it{hop.moved_on_amount ? `, ${formatMoney(hop.moved_on_amount, hop.currency)} moved on to the next hop` : ''}{already && field === 'amountHeld' ? `, ${formatMoney(already, hop.currency)} is already secured` : ''}. Check the desk&apos;s figure, then confirm the right amount or reject the reply.</div>
                     <label className="mt-over-row">Amount {parsed.status}
                         <input className="mt-input" inputMode="decimal" placeholder={String(room)} value={fix} onChange={e => setFix(e.target.value)} />
                         <button type="button" className="mz-link" onClick={() => setFix(String(room))}>Use {formatMoney(room, hop.currency)}</button>

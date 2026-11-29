@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client';
 import './styles/site.css';
 import './styles/react-root.css';
 import './styles/pf.css';
-import './styles/agent-report.css';   // plain-English agent reports and the key facts on agent cards
+import './styles/agent-report.css';   // plain-English digital expert reports and the key facts on digital expert cards
 import './styles/myday.css';          // My day
 import './styles/assistant.css';      // Vigil, the assistant
 import App from './App.jsx';

@@ -22,17 +22,6 @@ export function destinations(s) {
     return out;
 }
 
-/** Where this session lands after sign-in (mock: oversight → command centre, single-suite → their suite). */
-export function landingFor(s) {
-    if (!s.me) return '/login';
-    if (!s.memberships.length) return s.platformAdmin ? '/admin/home' : '/pending';
-    const d = destinations(s);
-    if (d.includes('platform')) return '/home';
-    if (d.includes('fraud')) return '/fraud/home';
-    if (d.includes('cdd')) return '/cdd/home';
-    return '/admin/home';
-}
-
 /** Module of a path. */
 export function moduleOf(pathname) {
     if (pathname.startsWith('/fraud')) return 'fraud';
@@ -52,7 +41,7 @@ export function navFor(mod, s) {
         ...(s.membership?.suites?.includes('fraud') || (s.platformAdmin && s.clientId) ? [{ to: '/fraud/home', t: 'Card Fraud Management', i: 'fraud', sub: 'Suite', x: true }] : []),
         ...(s.membership?.suites?.includes('cdd') || (s.platformAdmin && s.clientId) ? [{ to: '/cdd/home', t: 'Customer Due Diligence', i: 'cdd', sub: 'Suite', x: true }] : []),
         { g: 'Shared services' },
-        { to: '/agents', t: 'Agent registry', i: 'agents', c: 26 },
+        { to: '/agents', t: 'Digital expert registry', i: 'agents', c: 26 },
         { to: '/gov', t: 'Governance & audit', i: 'gov' },
     ];
     if (mod === 'fraud') return [
@@ -86,8 +75,8 @@ export function navFor(mod, s) {
         { to: '/admin/sso', t: 'Single sign-on', i: 'key' },
         { to: '/admin/email', t: 'Email', i: 'log' },
         ...(s.platformAdmin ? [{ to: '/admin/platform', t: 'Banks & regions', i: 'globe' }] : []),
-        { g: 'Agents' },
-        { to: '/admin/agent-settings', t: 'Agent settings', i: 'gear' },
+        { g: 'Digital experts' },
+        { to: '/admin/agent-settings', t: 'Digital expert settings', i: 'gear' },
         { g: 'Assurance' },
         { to: '/gov', t: 'Governance & audit', i: 'gov' },
     ];

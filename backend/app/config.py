@@ -67,6 +67,8 @@ class Settings(BaseSettings):
     assistant_asset_id: str = ""
     # Conversational agents are called with the workspace id in the x-platform-workspaceid header.
     purplefabric_workspace_id: str = ""
+    # The interactive API pages (/docs, /redoc, /openapi.json). Set API_DOCS=false in production.
+    api_docs: bool = True
     # Comma-separated origins allowed to call the API cross-origin (only needed
     # when the UI is hosted separately from the API).
     cors_origins: str = ""

@@ -20,7 +20,6 @@ mailbox). Without SMTP_HOST a sent message is recorded, not emailed, and says so
 from __future__ import annotations
 
 import logging
-from datetime import datetime, timezone
 from typing import Any
 
 from ..config import get_settings

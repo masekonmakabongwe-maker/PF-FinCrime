@@ -54,7 +54,7 @@ def _unknown(trust: Any) -> bool:
     t = norm(trust)
     if not t:
         return False
-    return not re.search(r"(" + "|".join(TRUSTED) + r")", t)
+    return not re.search(r"\b(" + "|".join(TRUSTED) + r")\b", t)
 
 
 # ----------------------------------------------------------------------------- extraction

@@ -71,7 +71,7 @@ async def test_invoke_agent_happy_path_sends_multipart_and_polls():
 async def test_unknown_agent_key():
     client = make_client(lambda r: httpx.Response(500))
     result = await client.invoke_agent("nope", {}, [], "k", "u", "p")
-    assert result == {"success": False, "message": "Unknown agent key: nope"}
+    assert result == {"success": False, "message": "Unknown digital expert key: nope"}
 
 
 async def test_auth_failure_is_reported_not_raised():
@@ -102,7 +102,7 @@ async def test_agent_failure_status_and_timeout():
 
     failed = await make_client(handler_factory({"status": "FAILED"})).invoke_agent(
         "caseIntake", {}, [CaseFile(b"x", "a.pdf")], "k", "u", "p")
-    assert failed["success"] is False and "Server reported agent failure" in failed["message"]
+    assert failed["success"] is False and "Server reported digital expert failure" in failed["message"]
 
     timed_out = await make_client(handler_factory({"status": "RUNNING"}), poll_max_attempts=2).invoke_agent(
         "caseIntake", {}, [CaseFile(b"x", "a.pdf")], "k", "u", "p")
@@ -185,7 +185,7 @@ async def test_invoke_with_inputs_sends_three_text_fields_in_order():
 async def test_invoke_with_inputs_refuses_unknown_agent_and_missing_input():
     client = make_client(lambda r: httpx.Response(500))
     no_agent = await client.invoke_with_inputs("documentGenerator", case_inputs("C1", "AFR-SA"), "k", "u", "p")
-    assert no_agent["success"] is False and "No live Purple Fabric agent" in no_agent["message"]
+    assert no_agent["success"] is False and "No live Purple Fabric digital expert" in no_agent["message"]
     missing = await client.invoke_with_inputs("caseIntake", {"case_id": "C1", "region_code": "AFR-SA"}, "k", "u", "p")
     assert missing["success"] is False and "bank_name" in missing["message"]
 

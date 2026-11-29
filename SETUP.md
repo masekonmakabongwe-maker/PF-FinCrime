@@ -173,3 +173,27 @@ Code: `backend/app/services/policy_admin.py`, routes in `backend/app/routers/adm
 mock), gate decisions, money-trail requests and replies, generated documents, obligations and customer messages
 for those cases. It keeps the cases, the bank's own records, and the cases that are not demo cases: the South
 Africa history cases (back-fill) and the seeded sample rows. Code: `backend/app/services/demo_reset.py`.
+
+## 8. Going to production: checklist
+
+The code is ready; these are settings and steps, none of them done yet. All are in `backend/.env`
+(or the host's environment variables) unless stated.
+
+| Step | Setting | Why |
+|---|---|---|
+| Serve over HTTPS and say so | `SECURE_COOKIES=true`, `APP_URL=https://your-address` | Session cookies are then sent over HTTPS only, and browsers are told to always use HTTPS |
+| Keep sessions across restarts | `AUTH_SECRET=` 32+ random characters, kept secret | Without it a new secret is made at every start and everyone is signed out |
+| Remove the demo sign-ins | `DEMO_PERSONAS=false`, then disable or delete the seeded demo users (Admin console > Users) | The login page stops showing persona cards and the shared demo password stops being useful. Left on for now on purpose |
+| Hide the API description pages | `API_DOCS=false` | `/docs`, `/redoc` and `/openapi.json` list every route |
+| Close cross-origin access | `CORS_ORIGINS=` empty when the UI and API share one address (the Docker image does) | Only needed when the UI is hosted somewhere else |
+| New credentials | New Purple Fabric password and API key, database password, SMTP/IMAP password, Supabase service key | The values in the handover `.env` have been shared in files and chats |
+| Secrets out of the code folder | Give the values to the host as environment variables; do not ship `backend/.env` | `.gitignore` and `.dockerignore` already keep it out of git and out of the image |
+| Database scripts | Run `db/*.sql` in order on the production database, through `014` | The app does not create tables itself |
+| Agents | `AGENT_MODE=live`; check the nine asset ids in `backend/app/services/purple_fabric.py` and `ASSISTANT_ASSET_ID`, `PURPLEFABRIC_WORKSPACE_ID` | Mock mode replays stored demo answers |
+| CDD workbench address | `CDD_APP_URL=` its public address | The default points at localhost |
+
+Build and run with the `Dockerfile` at the top of the project: it builds the UI, serves it together with
+the API from one process, runs as an ordinary user, and reports its health on `/api/health`.
+
+What the server already does by itself: security headers on every answer, no browser caching of case data,
+long-lived caching of the built UI files, sign-in lockout after repeated failures, session timeouts.
