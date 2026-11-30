@@ -46,6 +46,8 @@ def _get_pool() -> psycopg2.pool.ThreadedConnectionPool:
                     # On Vercel several function instances can be alive at once and each has its own pool:
                     # 20 each would use up the Supabase pooler's client limit. DB_POOL_MAX still overrides.
                     size = 4
+                if get_settings().serverless:
+                    dsn = _transaction_pooler_dsn(dsn)
                 _pool = psycopg2.pool.ThreadedConnectionPool(1, size, dsn=dsn, connect_timeout=15, sslmode="require")
                 # psycopg2 closes a returned connection whenever `minconn` are already idle, so with
                 # minconn=1 every parallel request opened a fresh connection to the pooler (about 2 s
@@ -53,6 +55,27 @@ def _get_pool() -> psycopg2.pool.ThreadedConnectionPool:
                 # every connection up to maxconn without opening 20 at startup.
                 _pool.minconn = size
     return _pool
+
+
+def _transaction_pooler_dsn(dsn: str) -> str:
+    """On Vercel, use Supabase's transaction pooler (port 6543) instead of the session pooler (5432).
+
+    The session pooler allows 15 clients in all, shared with the Purple Fabric digital experts'
+    database tool. Each warm function instance keeps its own connections open, so a few instances
+    used up the 15 and the experts failed with EMAXCONNSESSION. The transaction pooler has no such
+    limit, and every statement here runs in autocommit mode, which is what it needs.
+    DB_SESSION_POOLER=true keeps the address exactly as given.
+    """
+    if (os.environ.get("DB_SESSION_POOLER") or "").strip().lower() in ("1", "true", "yes"):
+        return dsn
+    try:
+        parts = psycopg2.extensions.parse_dsn(dsn)
+    except psycopg2.Error:
+        return dsn
+    if not parts.get("host", "").endswith(".pooler.supabase.com") or str(parts.get("port") or "5432") != "5432":
+        return dsn
+    parts["port"] = "6543"
+    return psycopg2.extensions.make_dsn(**parts)
 
 
 @contextmanager
