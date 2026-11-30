@@ -1,10 +1,10 @@
 /* PF FinCrime landing site: shared behaviour.
-   Every "Sign in" link points at PRODUCT_URL, the deployed product UI mock (product-site/).
-   When the landing site is opened locally (file:// or localhost) the links are rewritten to the
+   Every "Sign in" link points at PRODUCT_URL: the sign-in page of this same site (/login).
+   When the landing site is opened straight from disk (file://) the links are rewritten to the
    local copy, ../product-site/index.html, so the flow works offline too. */
 (function () {
-  var PRODUCT_URL = 'https://fincrime-pf.vercel.app/';
-  var local = location.protocol === 'file:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  var PRODUCT_URL = '/login';
+  var local = location.protocol === 'file:';
   document.addEventListener('DOMContentLoaded', function () {
     if (!local) return;
     document.querySelectorAll('a[href="' + PRODUCT_URL + '"]').forEach(function (a) { a.href = '../product-site/index.html'; });
