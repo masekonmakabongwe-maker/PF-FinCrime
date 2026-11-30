@@ -1,0 +1,11 @@
+{
+  "screeningRequest": {
+    "customerId": "CB-20038038"
+  },
+  "customerScreen": {
+    "result": "CLEAR",
+    "highestMatchScore": 0.15
+  },
+  "counterpartyScreens": [],
+  "surfacedConcerns": []
+}

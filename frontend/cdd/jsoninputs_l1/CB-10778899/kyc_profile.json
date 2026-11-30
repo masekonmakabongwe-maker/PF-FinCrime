@@ -1,0 +1,98 @@
+{
+  "$schema": "Raw internal KYC vault record.",
+  "$contract": {
+    "input_shape": "Raw vault record",
+    "agent_must_produce": "structured.kyc payload with declaredOccupation, declaredEmployer, declaredIncomeBand, declaredSoW, changesSinceLastReview[]",
+    "agent_judgement": "Standard periodic review \u2014 expect minor salary uplift only, no material changes."
+  },
+  "vaultRecord": {
+    "customerId": "CB-10778899",
+    "customerType": "INDIVIDUAL",
+    "recordVersion": 4,
+    "lastModifiedAt": "DAY-T-1300d",
+    "personalIdentity": {
+      "title": "Ms",
+      "firstName": "Rachel",
+      "middleName": null,
+      "lastName": "Thompson",
+      "dateOfBirth": "1974-XX-XX",
+      "ageBand": "50-55",
+      "primaryNationality": "British",
+      "additionalNationalities": [],
+      "nationalIdRefs": [
+        {
+          "type": "UK passport",
+          "lastVerified": "DAY-T-5200d"
+        }
+      ]
+    },
+    "addressHistory": [
+      {
+        "addressType": "RESIDENTIAL_PRIMARY",
+        "line1": "31 Oak Street",
+        "city": "Wakefield",
+        "postcode": "WF1 3NP",
+        "country": "UK",
+        "effectiveFrom": "DAY-T-5200d",
+        "effectiveTo": null,
+        "verifiedAt": "DAY-T-5200d"
+      }
+    ],
+    "occupationHistory": [
+      {
+        "declaredOccupation": "Secondary School Head of Year",
+        "declaredEmployer": "Wakefield Council",
+        "declaredIncomeBand": "\u00a337,320 \u2013 \u00a347,320",
+        "declaredIncomeAmount": 42320,
+        "effectiveFrom": "DAY-T-5200d",
+        "effectiveTo": "DAY-T-400d"
+      },
+      {
+        "declaredOccupation": "Secondary School Head of Year",
+        "declaredEmployer": "Wakefield Council",
+        "declaredIncomeBand": "\u00a342,000 \u2013 \u00a350,000",
+        "declaredIncomeAmount": 46000,
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "wealthDeclarations": [
+      {
+        "declaredNetWorth": 112000,
+        "declaredSourceOfWealth": "Salaried employment + pension + ISA",
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "productHoldings": [
+      {
+        "productCode": "RETAIL_CA",
+        "openedAt": "DAY-T-5200d",
+        "status": "active"
+      },
+      {
+        "productCode": "ISA_CASH",
+        "openedAt": "DAY-T-4900d",
+        "status": "active"
+      }
+    ],
+    "vulnerabilityFlags": {
+      "powerOfAttorney": false,
+      "soleAccountHolder": true,
+      "priorVulnerabilityFlag": false,
+      "registeredVulnerableContactPreferences": false,
+      "lastReviewedAt": "DAY-T-5200d"
+    },
+    "consentToVoiceContact": true,
+    "preferredContactChannel": "EMAIL",
+    "reviewHistory": [
+      {
+        "reviewType": "onboarding",
+        "reviewDate": "DAY-T-5200d",
+        "outcome": "low-risk",
+        "rating": "Low"
+      }
+    ],
+    "knownAssociates": []
+  }
+}

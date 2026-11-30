@@ -1,0 +1,39 @@
+/* PF FinCrime platform colours for the CDD workbench.
+   The workbench is unchanged. This file only gives its design tokens (declared in App.css)
+   the values the rest of the platform uses (frontend/src/styles/pf.css and the landing
+   site's assets/tokens.css), so both suites look like one product. Remove the import in
+   main.jsx to get the workbench's original colours back. */
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap");
+
+:root {
+  /* brand purples */
+  --pf-purple-900: #2a0a50;
+  --pf-purple-500: #6d28d9;
+  --pf-purple-400: #a879f2;
+  --pf-purple-300: #c4b5fd;
+  --pf-purple-200: #e7e3f3;
+  --pf-purple-100: #eee7fc;
+  --pf-purple-050: #f8f6fe;
+
+  /* text and lines */
+  --pf-ink-900: #150f26;
+  --pf-ink-700: #4a4560;
+  --pf-ink-500: #7d7894;
+  --pf-ink-300: #b9b3cc;
+  --pf-ink-200: #e7e3f3;
+  --pf-ink-100: #efedf7;
+
+  --pf-bg-canvas: #f6f5fc;
+
+  /* status */
+  --pf-status-ok:     #2e7d52;
+  --pf-status-warn:   #b86e0a;
+  --pf-status-danger: #b53d2a;
+
+  /* type */
+  --pf-font-sans: "Outfit", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --pf-font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+
+  --pf-shadow-xs: 0 1px 2px rgba(46,10,107,0.06);
+  --pf-shadow-sm: 0 2px 8px rgba(46,10,107,0.05);
+}

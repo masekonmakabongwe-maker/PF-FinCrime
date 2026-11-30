@@ -1,0 +1,98 @@
+{
+  "$schema": "Raw internal KYC vault record.",
+  "$contract": {
+    "input_shape": "Raw vault record",
+    "agent_must_produce": "structured.kyc payload",
+    "agent_judgement": "Standard periodic review \u2014 minor salary uplift only."
+  },
+  "vaultRecord": {
+    "customerId": "CB-20036036",
+    "customerType": "INDIVIDUAL",
+    "recordVersion": 4,
+    "lastModifiedAt": "DAY-T-447d",
+    "personalIdentity": {
+      "title": "Ms",
+      "firstName": "Yuki",
+      "middleName": null,
+      "lastName": "Tanaka",
+      "dateOfBirth": "1993-XX-XX",
+      "ageBand": "30-35",
+      "primaryNationality": "British",
+      "additionalNationalities": [],
+      "nationalIdRefs": [
+        {
+          "type": "UK passport",
+          "lastVerified": "DAY-T-1790d"
+        }
+      ]
+    },
+    "addressHistory": [
+      {
+        "addressType": "RESIDENTIAL_PRIMARY",
+        "line1": "10 Gresham Street",
+        "city": "London",
+        "postcode": "EC2V 7JD",
+        "country": "UK",
+        "effectiveFrom": "DAY-T-1790d",
+        "effectiveTo": null,
+        "verifiedAt": "DAY-T-1790d"
+      }
+    ],
+    "occupationHistory": [
+      {
+        "declaredOccupation": "Data Scientist",
+        "declaredEmployer": "Lloyds Banking Group",
+        "declaredIncomeBand": "\u00a358,640\u2013\u00a366,640",
+        "declaredIncomeAmount": 61640,
+        "effectiveFrom": "DAY-T-1790d",
+        "effectiveTo": "DAY-T-400d"
+      },
+      {
+        "declaredOccupation": "Data Scientist",
+        "declaredEmployer": "Lloyds Banking Group",
+        "declaredIncomeBand": "\u00a361,000\u2013\u00a375,000",
+        "declaredIncomeAmount": 67000,
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "wealthDeclarations": [
+      {
+        "declaredNetWorth": 39000,
+        "declaredSourceOfWealth": "Salaried employment + RSUs",
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "productHoldings": [
+      {
+        "productCode": "RETAIL_CA",
+        "openedAt": "DAY-T-1790d",
+        "status": "active"
+      },
+      {
+        "productCode": "ISA_CASH",
+        "openedAt": "DAY-T-1490d",
+        "status": "active"
+      }
+    ],
+    "vulnerabilityFlags": {
+      "powerOfAttorney": false,
+      "soleAccountHolder": true,
+      "priorVulnerabilityFlag": false,
+      "registeredVulnerableContactPreferences": false,
+      "lastReviewedAt": "DAY-T-1790d"
+    },
+    "consentToVoiceContact": true,
+    "preferredContactChannel": "EMAIL",
+    "reviewHistory": [
+      {
+        "reviewType": "onboarding",
+        "reviewDate": "DAY-T-1790d",
+        "outcome": "low-risk",
+        "rating": "Low"
+      }
+    ],
+    "knownAssociates": []
+  }
+}

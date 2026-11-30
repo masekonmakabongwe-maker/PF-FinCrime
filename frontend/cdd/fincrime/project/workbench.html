@@ -1,0 +1,2830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>FinCrime · CDD Workbench</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+/* ============================================================
+   Purple Fabric — Colors & Type
+   Foundation tokens. Import in any HTML file:
+     <link rel="stylesheet" href="colors_and_type.css">
+   ============================================================ */
+
+@import url("https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700;800;900&display=swap");
+
+:root {
+  /* --- Brand purples ---------------------------------------- */
+  /* Single primary purple. 800/700/600 retained as aliases of 900
+     so existing rules keep working; visually the brand is now one
+     deep purple plus the lavender support ramp. */
+  --pf-purple-900: #2E0A6B; /* PRIMARY — only purple in the brand */
+  --pf-purple-800: #2E0A6B; /* alias → 900 */
+  --pf-purple-700: #2E0A6B; /* alias → 900 */
+  --pf-purple-600: #2E0A6B; /* alias → 900 */
+  --pf-purple-500: #8A57D6; /* mid purple — illustrative only */
+  --pf-purple-400: #B89DD9; /* lavender — muted-on-dark, accent dot */
+  --pf-purple-300: #D4C4E8; /* soft lavender */
+  --pf-purple-200: #E8E2F2; /* chip / pill background */
+  --pf-purple-100: #F0EDF7; /* tint background */
+  --pf-purple-050: #F8F6FB; /* subtle wash background */
+
+  /* --- Neutrals -------------------------------------------- */
+  --pf-ink-900:    #1A1A1A; /* body copy, dark text */
+  --pf-ink-700:    #3A3A3A; /* secondary text */
+  --pf-ink-500:    #6B6B6B; /* tertiary text */
+  --pf-ink-300:    #B8B8B8; /* placeholders, disabled */
+  --pf-ink-200:    #DCDCDC; /* hairline / divider */
+  --pf-ink-100:    #EFEFEF; /* surface alt */
+  --pf-white:      #FFFFFF;
+
+  /* --- Footer dark green ----------------------------------- */
+  --pf-forest-900: #0A2818; /* deep green footer bg */
+  --pf-forest-700: #14422A; /* alt footer */
+  --pf-forest-accent: #2E8B5C; /* the green "p" mark in dark logo */
+
+  /* --- Illustration palette (Digital Experts mascots) ------ */
+  --pf-illus-tan:    #D9A45F; /* mascot body / accents */
+  --pf-illus-leaf:   #A8D5A8; /* foliage */
+  --pf-illus-leaf-2: #6FB57E; /* darker foliage */
+  --pf-illus-cream:  #F5EFE3; /* mascot face highlight */
+
+  /* --- Semantic ------------------------------------------- */
+  --pf-bg:           var(--pf-white);
+  --pf-bg-muted:     var(--pf-purple-050);
+  --pf-bg-tint:      var(--pf-purple-100);
+  --pf-bg-chip:      var(--pf-purple-200);
+  --pf-bg-inverse:   var(--pf-purple-900);
+  --pf-bg-footer:    var(--pf-forest-900);
+
+  --pf-fg:           var(--pf-ink-900);
+  --pf-fg-muted:     var(--pf-ink-500);
+  --pf-fg-secondary: var(--pf-ink-700);
+  --pf-fg-on-purple: var(--pf-white);
+  --pf-fg-on-purple-muted: var(--pf-purple-400);
+
+  --pf-accent:       var(--pf-purple-900);
+  --pf-accent-hover: var(--pf-purple-900);
+  --pf-link:         var(--pf-purple-900);
+  --pf-divider:      var(--pf-purple-200);
+  --pf-border:       var(--pf-ink-200);
+  --pf-border-purple:var(--pf-purple-300);
+
+  /* --- Status (used sparingly; brand stays purple) -------- */
+  --pf-success: #2E8B5C;
+  --pf-warning: #C77A0E;
+  --pf-danger:  #B53D2A;
+  --pf-info:    var(--pf-purple-900);
+
+  /* --- Type --------------------------------------------- */
+  --pf-font-sans:    "Rubik", "Mulish", -apple-system, BlinkMacSystemFont,
+                      "Segoe UI", Roboto, sans-serif;
+  --pf-font-display: "Rubik", "Mulish", sans-serif;
+  --pf-font-mono:    ui-monospace, "SFMono-Regular", "JetBrains Mono",
+                      "Menlo", "Consolas", monospace;
+
+  /* Display weights — Rubik 800/900 reads as the brand "fat geometric" */
+  --pf-w-display:    800; /* hero / mega headline */
+  --pf-w-heading:    700; /* h1 / h2 */
+  --pf-w-subheading: 600; /* h3 / h4, eyebrow */
+  --pf-w-body:       400;
+  --pf-w-bold:       600;
+
+  /* Type scale — desktop */
+  --pf-fs-mega:    96px; /* slide title / billboard */
+  --pf-fs-h1:      72px; /* hero on web */
+  --pf-fs-h2:      48px;
+  --pf-fs-h3:      32px;
+  --pf-fs-h4:      24px;
+  --pf-fs-h5:      20px;
+  --pf-fs-body-lg: 18px;
+  --pf-fs-body:    16px;
+  --pf-fs-body-sm: 14px;
+  --pf-fs-caption: 12px;
+
+  --pf-lh-tight:   1.05;
+  --pf-lh-snug:    1.2;
+  --pf-lh-normal:  1.45;
+  --pf-lh-loose:   1.6;
+
+  --pf-tracking-tight: -0.02em;
+  --pf-tracking-wide:  0.06em;
+
+  /* --- Radii ---------------------------------------------- */
+  --pf-r-xs:  4px;
+  --pf-r-sm:  8px;
+  --pf-r-md:  12px;
+  --pf-r-lg:  16px;  /* cards */
+  --pf-r-xl:  20px;  /* feature cards (Tech Stack tiles) */
+  --pf-r-2xl: 28px;
+  --pf-r-pill: 999px;
+
+  /* --- Spacing scale (4-base) ----------------------------- */
+  --pf-sp-1:  4px;
+  --pf-sp-2:  8px;
+  --pf-sp-3:  12px;
+  --pf-sp-4:  16px;
+  --pf-sp-5:  20px;
+  --pf-sp-6:  24px;
+  --pf-sp-8:  32px;
+  --pf-sp-10: 40px;
+  --pf-sp-12: 48px;
+  --pf-sp-16: 64px;
+  --pf-sp-20: 80px;
+  --pf-sp-24: 96px;
+
+  /* --- Shadows (gentle, lavender-tinted) ------------------ */
+  --pf-shadow-xs: 0 1px 2px rgba(46, 10, 107, 0.06);
+  --pf-shadow-sm: 0 2px 6px rgba(46, 10, 107, 0.06);
+  --pf-shadow-md: 0 8px 20px rgba(46, 10, 107, 0.08);
+  --pf-shadow-lg: 0 16px 40px rgba(46, 10, 107, 0.12);
+  --pf-shadow-focus: 0 0 0 3px rgba(63, 16, 144, 0.25);
+
+  /* --- Borders ------------------------------------------- */
+  --pf-border-w: 1px;
+  --pf-border-card: 1px solid var(--pf-purple-300);
+
+  /* --- Motion ------------------------------------------- */
+  --pf-ease:        cubic-bezier(0.2, 0.8, 0.2, 1);
+  --pf-ease-out:    cubic-bezier(0.0, 0.0, 0.2, 1);
+  --pf-dur-fast:    140ms;
+  --pf-dur-base:    220ms;
+  --pf-dur-slow:    420ms;
+}
+
+/* ============================================================
+   Type primitives — semantic classes
+   ============================================================ */
+
+.pf-mega,
+.pf-h1,
+.pf-h2,
+.pf-h3,
+.pf-h4,
+.pf-h5,
+.pf-eyebrow,
+.pf-body,
+.pf-body-lg,
+.pf-body-sm,
+.pf-caption,
+.pf-code {
+  font-family: var(--pf-font-sans);
+  color: var(--pf-fg);
+  margin: 0;
+}
+
+.pf-mega {
+  font-family: var(--pf-font-display);
+  font-weight: var(--pf-w-display);
+  font-size: var(--pf-fs-mega);
+  line-height: var(--pf-lh-tight);
+  letter-spacing: var(--pf-tracking-tight);
+  color: var(--pf-purple-800);
+}
+
+.pf-h1 {
+  font-family: var(--pf-font-display);
+  font-weight: var(--pf-w-display);
+  font-size: var(--pf-fs-h1);
+  line-height: var(--pf-lh-tight);
+  letter-spacing: var(--pf-tracking-tight);
+  color: var(--pf-purple-800);
+}
+
+.pf-h2 {
+  font-weight: var(--pf-w-heading);
+  font-size: var(--pf-fs-h2);
+  line-height: var(--pf-lh-snug);
+  letter-spacing: var(--pf-tracking-tight);
+}
+
+.pf-h3 {
+  font-weight: var(--pf-w-heading);
+  font-size: var(--pf-fs-h3);
+  line-height: var(--pf-lh-snug);
+}
+
+.pf-h4 {
+  font-weight: var(--pf-w-subheading);
+  font-size: var(--pf-fs-h4);
+  line-height: var(--pf-lh-snug);
+}
+
+.pf-h5 {
+  font-weight: var(--pf-w-subheading);
+  font-size: var(--pf-fs-h5);
+  line-height: var(--pf-lh-snug);
+}
+
+.pf-eyebrow {
+  font-weight: var(--pf-w-subheading);
+  font-size: var(--pf-fs-body-sm);
+  letter-spacing: var(--pf-tracking-wide);
+  text-transform: uppercase;
+  color: var(--pf-purple-800);
+}
+
+.pf-body-lg {
+  font-weight: var(--pf-w-body);
+  font-size: var(--pf-fs-body-lg);
+  line-height: var(--pf-lh-loose);
+  color: var(--pf-ink-900);
+}
+
+.pf-body {
+  font-weight: var(--pf-w-body);
+  font-size: var(--pf-fs-body);
+  line-height: var(--pf-lh-loose);
+  color: var(--pf-ink-900);
+}
+
+.pf-body-sm {
+  font-weight: var(--pf-w-body);
+  font-size: var(--pf-fs-body-sm);
+  line-height: var(--pf-lh-normal);
+  color: var(--pf-ink-700);
+}
+
+.pf-caption {
+  font-weight: var(--pf-w-body);
+  font-size: var(--pf-fs-caption);
+  line-height: var(--pf-lh-normal);
+  color: var(--pf-ink-500);
+}
+
+.pf-code {
+  font-family: var(--pf-font-mono);
+  font-size: 0.92em;
+  background: var(--pf-purple-100);
+  color: var(--pf-purple-800);
+  padding: 0.1em 0.35em;
+  border-radius: var(--pf-r-xs);
+}
+
+/* ============================================================
+   Default doc styles for any HTML using these tokens
+   ============================================================ */
+html { font-family: var(--pf-font-sans); color: var(--pf-fg); background: var(--pf-bg); }
+h1 { font: var(--pf-w-display) var(--pf-fs-h1)/var(--pf-lh-tight) var(--pf-font-display); color: var(--pf-purple-800); letter-spacing: var(--pf-tracking-tight); }
+h2 { font: var(--pf-w-heading) var(--pf-fs-h2)/var(--pf-lh-snug) var(--pf-font-sans); }
+h3 { font: var(--pf-w-heading) var(--pf-fs-h3)/var(--pf-lh-snug) var(--pf-font-sans); }
+h4 { font: var(--pf-w-subheading) var(--pf-fs-h4)/var(--pf-lh-snug) var(--pf-font-sans); }
+p  { font: var(--pf-w-body) var(--pf-fs-body)/var(--pf-lh-loose) var(--pf-font-sans); color: var(--pf-ink-900); }
+a  { color: var(--pf-link); text-decoration: none; }
+a:hover { color: var(--pf-purple-700); text-decoration: underline; }
+
+</style>
+<style>
+/* Purple Fabric · FinCrime CDD Workbench
+   ────────────────────────────────────────────────────────────
+   - Manual trigger only. UI orchestrates all agents.
+   - Tier 1 in parallel, Tier 2 sequential.
+   - Aggregate JSON cached in localStorage per case.
+   - No backend; AgentAPI returns mocked payloads.
+   ──────────────────────────────────────────────────────────── */
+
+:root {
+  --pf-bg-canvas: #FAFAFB;
+  --pf-status-ok: #2E8B5C;
+  --pf-status-warn: #C77A0E;
+  --pf-status-info: var(--pf-purple-900);
+  --pf-status-danger: #B53D2A;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  background: var(--pf-bg-canvas);
+  color: var(--pf-fg);
+  font-family: var(--pf-font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── App shell ─────────────────────────────────────────── */
+
+.app {
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 32px;
+  background: var(--pf-white);
+  border-bottom: 1px solid var(--pf-divider);
+}
+.topbar .logo {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--pf-r-sm);
+  object-fit: contain;
+}
+.topbar .brand-name {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  font-size: 17px;
+  color: var(--pf-ink-900);
+}
+.topbar .brand-sub {
+  color: var(--pf-ink-500);
+  font-size: 13px;
+  border-left: 1px solid var(--pf-divider);
+  padding-left: 16px;
+  margin-left: 4px;
+}
+.topbar .spacer { flex: 1; }
+.topbar .user-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px 8px 8px;
+  background: var(--pf-purple-050);
+  border-radius: var(--pf-r-pill);
+  border: 1px solid var(--pf-divider);
+  font-size: 13px;
+  color: var(--pf-ink-700);
+}
+.topbar .user-avatar {
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  background: var(--pf-purple-900);
+  color: white;
+  display: grid; place-items: center;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* ─── Two-column main ───────────────────────────────────── */
+
+.main {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  min-height: 0;
+}
+
+.queue {
+  padding: 28px 20px;
+  background: var(--pf-white);
+  border-right: 1px solid var(--pf-divider);
+  overflow-y: auto;
+}
+.queue-heading {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+  color: var(--pf-ink-500);
+  margin-bottom: 14px;
+  display: flex; justify-content: space-between;
+  align-items: center;
+}
+.queue-heading .count {
+  font-variant-numeric: tabular-nums;
+  background: var(--pf-purple-100);
+  color: var(--pf-purple-900);
+  padding: 2px 8px;
+  border-radius: var(--pf-r-pill);
+  font-size: 11px;
+  letter-spacing: 0;
+}
+
+.case-row {
+  text-align: left;
+  width: 100%;
+  background: white;
+  border: 1px solid transparent;
+  border-radius: var(--pf-r-md);
+  padding: 14px 14px;
+  margin-bottom: 6px;
+  cursor: pointer;
+  transition: all 0.18s var(--pf-ease);
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  gap: 12px;
+  align-items: start;
+}
+.case-row:hover { background: var(--pf-purple-050); }
+.case-row.selected {
+  background: var(--pf-purple-050);
+  border-color: var(--pf-purple-300);
+}
+.case-avatar {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: var(--pf-purple-200);
+  color: var(--pf-purple-900);
+  display: grid; place-items: center;
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.02em;
+}
+.case-row.selected .case-avatar {
+  background: var(--pf-purple-900);
+  color: white;
+}
+.case-name {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--pf-ink-900);
+  margin-bottom: 2px;
+}
+.case-meta {
+  font-size: 12px;
+  color: var(--pf-ink-500);
+  display: flex; gap: 6px; align-items: center;
+}
+.case-meta .dot { width: 3px; height: 3px; border-radius: 50%; background: var(--pf-ink-300); }
+.case-id {
+  font-family: var(--pf-font-mono);
+  font-size: 11px;
+  color: var(--pf-ink-500);
+  margin-top: 4px;
+}
+.case-status-tag {
+  display: inline-block;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-top: 6px;
+  padding: 2px 7px;
+  border-radius: var(--pf-r-pill);
+  font-weight: 600;
+}
+.case-status-tag.idle { background: var(--pf-ink-100); color: var(--pf-ink-700); }
+.case-status-tag.running { background: var(--pf-purple-100); color: var(--pf-purple-900); }
+.case-status-tag.done { background: rgba(46,139,92,0.12); color: var(--pf-status-ok); }
+.case-status-tag.attention { background: rgba(199,122,14,0.12); color: var(--pf-status-warn); }
+
+/* ─── Workbench ─────────────────────────────────────────── */
+
+.workbench {
+  padding: 32px 40px 80px;
+  max-width: 1080px;
+  width: 100%;
+  margin: 0 auto;
+  overflow-y: auto;
+}
+
+.case-header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 20px;
+  align-items: start;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--pf-divider);
+  margin-bottom: 28px;
+}
+.case-header h1 {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--pf-ink-900);
+  margin: 0 0 6px;
+}
+.case-header .case-desc {
+  color: var(--pf-ink-500);
+  font-size: 14px;
+}
+.case-header .pill-row {
+  display: flex; gap: 8px; flex-wrap: wrap;
+  margin-top: 12px;
+}
+.pill {
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: var(--pf-r-pill);
+  background: var(--pf-purple-100);
+  color: var(--pf-purple-900);
+  font-weight: 500;
+}
+.pill.outline {
+  background: transparent;
+  border: 1px solid var(--pf-divider);
+  color: var(--pf-ink-700);
+}
+
+.cta-group {
+  display: flex; gap: 10px;
+  align-items: center;
+}
+.btn {
+  display: inline-flex;
+  align-items: center; gap: 8px;
+  padding: 12px 22px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-radius: var(--pf-r-pill);
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  transition: all 0.18s var(--pf-ease);
+  font-family: inherit;
+}
+.btn.primary {
+  background: var(--pf-purple-900);
+  color: white;
+}
+.btn.primary:hover { transform: translateY(-1px); box-shadow: var(--pf-shadow-md); }
+.btn.primary:disabled { background: var(--pf-ink-300); cursor: not-allowed; transform: none; box-shadow: none; }
+.btn.outline {
+  background: transparent;
+  color: var(--pf-purple-900);
+  border-color: var(--pf-purple-900);
+}
+.btn.outline:hover { background: var(--pf-purple-050); }
+.btn.ghost {
+  background: transparent;
+  color: var(--pf-ink-700);
+  border-color: transparent;
+}
+.btn.ghost:hover { background: var(--pf-ink-100); }
+.btn .arrow { font-size: 14px; }
+
+/* ─── Section ───────────────────────────────────────────── */
+
+.section {
+  margin-bottom: 36px;
+}
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.section-eyebrow {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--pf-purple-900);
+  font-weight: 600;
+}
+.section-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--pf-ink-900);
+  letter-spacing: -0.01em;
+  margin-top: 2px;
+}
+.section-aside {
+  font-size: 12px;
+  color: var(--pf-ink-500);
+}
+
+/* ─── Agent card grid ───────────────────────────────────── */
+
+.agent-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+.agent-card {
+  background: white;
+  border: 1px solid var(--pf-ink-200);
+  border-radius: var(--pf-r-md);
+  padding: 16px;
+  position: relative;
+  transition: all 0.2s var(--pf-ease);
+  min-height: 124px;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+}
+.agent-card.idle { opacity: 0.6; }
+.agent-card.running { border-color: var(--pf-purple-400); box-shadow: var(--pf-shadow-sm); }
+.agent-card.complete { border-color: var(--pf-purple-300); background: white; }
+.agent-card.skipped { opacity: 0.45; background: var(--pf-ink-100); }
+.agent-card:hover.complete { box-shadow: var(--pf-shadow-md); transform: translateY(-1px); }
+
+.agent-card .agent-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.agent-card .agent-name {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+  color: var(--pf-ink-500);
+}
+.agent-card .agent-status {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--pf-ink-300);
+}
+.agent-card.running .agent-status {
+  background: var(--pf-purple-900);
+  animation: pulse 1.1s var(--pf-ease) infinite;
+}
+.agent-card.complete .agent-status.ok { background: var(--pf-status-ok); }
+.agent-card.complete .agent-status.warn { background: var(--pf-status-warn); }
+.agent-card.complete .agent-status.info { background: var(--pf-status-info); }
+.agent-card.complete .agent-status.danger { background: var(--pf-status-danger); }
+
+.agent-card .agent-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--pf-ink-900);
+  letter-spacing: -0.01em;
+  margin-bottom: 4px;
+}
+.agent-card .agent-source {
+  font-size: 12px;
+  color: var(--pf-ink-500);
+  line-height: 1.4;
+}
+.agent-card .agent-headline {
+  margin-top: auto;
+  padding-top: 12px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--pf-ink-900);
+}
+.agent-card .agent-headline.ok { color: var(--pf-status-ok); }
+.agent-card .agent-headline.warn { color: var(--pf-status-warn); }
+.agent-card .agent-headline.info { color: var(--pf-purple-900); }
+.agent-card .agent-headline.danger { color: var(--pf-status-danger); }
+.agent-card .agent-timing {
+  font-size: 11px;
+  color: var(--pf-ink-500);
+  margin-top: 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.7); }
+}
+
+/* Skeleton shimmer while running */
+.skeleton-line {
+  height: 8px;
+  background: linear-gradient(90deg, var(--pf-ink-100) 0%, var(--pf-purple-100) 50%, var(--pf-ink-100) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite linear;
+  border-radius: 4px;
+  margin-top: 6px;
+}
+.skeleton-line.short { width: 50%; }
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ─── Voice panel ───────────────────────────────────────── */
+
+.voice-panel {
+  background: linear-gradient(180deg, #faf8ff 0%, white 100%);
+  border: 1px solid var(--pf-purple-300);
+  border-radius: var(--pf-r-lg);
+  padding: 24px;
+  margin-bottom: 36px;
+  overflow: hidden;
+  animation: slideIn 0.4s var(--pf-ease);
+}
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(8px); max-height: 0; }
+  to { opacity: 1; transform: translateY(0); max-height: 1400px; }
+}
+
+.voice-head {
+  display: flex; gap: 18px;
+  align-items: center;
+  margin-bottom: 18px;
+}
+.voice-avatar {
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  background: var(--pf-purple-900);
+  color: white;
+  display: grid; place-items: center;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  position: relative;
+}
+.voice-avatar.active::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid var(--pf-purple-300);
+  animation: ring 1.5s var(--pf-ease) infinite;
+}
+@keyframes ring {
+  0% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(1.45); opacity: 0; }
+}
+.voice-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--pf-ink-900);
+  margin-bottom: 3px;
+}
+.voice-sub {
+  font-size: 13px;
+  color: var(--pf-ink-500);
+}
+.voice-timer {
+  margin-left: auto;
+  font-family: var(--pf-font-mono);
+  font-size: 14px;
+  color: var(--pf-purple-900);
+  font-weight: 600;
+  background: var(--pf-purple-100);
+  padding: 6px 12px;
+  border-radius: var(--pf-r-sm);
+}
+
+.voice-questions {
+  background: white;
+  border: 1px solid var(--pf-divider);
+  border-radius: var(--pf-r-md);
+  padding: 14px 18px;
+  margin-bottom: 18px;
+}
+.voice-questions .qh {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--pf-ink-500);
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+.voice-questions ol { margin: 0; padding-left: 18px; }
+.voice-questions li {
+  font-size: 13px;
+  color: var(--pf-ink-700);
+  margin-bottom: 8px;
+  line-height: 1.55;
+}
+.voice-questions li:last-child { margin-bottom: 0; }
+.voice-questions li.answered {
+  color: var(--pf-ink-300);
+  text-decoration: line-through;
+  text-decoration-color: var(--pf-purple-300);
+  text-decoration-thickness: 1px;
+}
+
+.transcript {
+  max-height: 460px;
+  overflow-y: auto;
+  padding-right: 8px;
+}
+.turn {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 14px;
+  animation: turnIn 0.3s var(--pf-ease);
+}
+@keyframes turnIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.turn .turn-avatar {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: grid; place-items: center;
+  font-size: 11px;
+  font-weight: 600;
+}
+.turn.agent .turn-avatar { background: var(--pf-purple-900); color: white; }
+.turn.customer .turn-avatar { background: var(--pf-purple-100); color: var(--pf-purple-900); }
+.turn .turn-body { flex: 1; }
+.turn .turn-meta {
+  font-size: 11px;
+  color: var(--pf-ink-500);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 3px;
+}
+.turn .turn-text {
+  font-size: 14px;
+  color: var(--pf-ink-900);
+  line-height: 1.55;
+}
+.turn .typing {
+  display: inline-block;
+  width: 6px; height: 1em;
+  background: var(--pf-purple-900);
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  animation: blink 0.8s infinite;
+}
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+.voice-suppressed {
+  background: rgba(199,122,14,0.06);
+  border: 1px solid rgba(199,122,14,0.2);
+  border-radius: var(--pf-r-md);
+  padding: 16px 20px;
+  margin-bottom: 36px;
+}
+.voice-suppressed .vs-head {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--pf-status-warn);
+  margin-bottom: 4px;
+}
+.voice-suppressed .vs-body {
+  font-size: 13px;
+  color: var(--pf-ink-700);
+  line-height: 1.5;
+}
+
+/* ─── Final case file ───────────────────────────────────── */
+
+.case-file {
+  background: white;
+  border: 1px solid var(--pf-purple-300);
+  border-radius: var(--pf-r-lg);
+  padding: 32px;
+  margin-top: 8px;
+  animation: slideIn 0.4s var(--pf-ease);
+}
+.case-file .cf-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--pf-divider);
+  margin-bottom: 24px;
+}
+.case-file h2 {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--pf-ink-900);
+  letter-spacing: -0.02em;
+  margin: 0 0 6px;
+}
+.case-file .cf-id {
+  font-family: var(--pf-font-mono);
+  font-size: 12px;
+  color: var(--pf-ink-500);
+}
+.disposition-badge {
+  padding: 8px 16px;
+  border-radius: var(--pf-r-pill);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.disposition-badge.escalate { background: rgba(199,122,14,0.12); color: var(--pf-status-warn); }
+.disposition-badge.auto-close { background: rgba(46,139,92,0.12); color: var(--pf-status-ok); }
+.disposition-badge.exit-sar { background: rgba(181,61,42,0.12); color: var(--pf-status-danger); }
+
+.cf-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px 36px;
+  margin-bottom: 28px;
+}
+.cf-field { }
+.cf-field .label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 600;
+  color: var(--pf-ink-500);
+  margin-bottom: 6px;
+}
+.cf-field .value {
+  font-size: 14px;
+  color: var(--pf-ink-900);
+  line-height: 1.55;
+}
+.cf-field .value.mono {
+  font-family: var(--pf-font-mono);
+  font-size: 13px;
+}
+
+.cf-section { margin-bottom: 24px; }
+.cf-section h3 {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 600;
+  color: var(--pf-ink-500);
+  margin: 0 0 10px;
+}
+.cf-section p {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--pf-ink-900);
+  margin: 0;
+}
+.cf-section ul {
+  margin: 0; padding: 0;
+  list-style: none;
+}
+.cf-section li {
+  font-size: 13px;
+  color: var(--pf-ink-700);
+  padding: 8px 0;
+  border-bottom: 1px solid var(--pf-divider);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 16px;
+  align-items: center;
+}
+.cf-section li:last-child { border-bottom: none; }
+.cf-section li .src {
+  font-family: var(--pf-font-mono);
+  font-size: 11px;
+  color: var(--pf-purple-900);
+  background: var(--pf-purple-100);
+  padding: 2px 8px;
+  border-radius: var(--pf-r-sm);
+  white-space: nowrap;
+}
+
+/* ─── Aggregate JSON drawer ─────────────────────────────── */
+
+.json-fab {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  z-index: 50;
+  display: inline-flex;
+  align-items: center; gap: 8px;
+  padding: 12px 18px;
+  background: var(--pf-ink-900);
+  color: white;
+  border: none;
+  border-radius: var(--pf-r-pill);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: var(--pf-shadow-lg);
+  font-family: var(--pf-font-mono);
+}
+.json-fab:hover { background: var(--pf-purple-900); }
+
+.json-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 560px;
+  max-width: 90vw;
+  background: white;
+  border-left: 1px solid var(--pf-divider);
+  box-shadow: var(--pf-shadow-lg);
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  animation: drawerIn 0.3s var(--pf-ease);
+}
+@keyframes drawerIn {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+.json-drawer .jh {
+  padding: 18px 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--pf-divider);
+}
+.json-drawer .jh h3 {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--pf-ink-900);
+  margin: 0;
+}
+.json-drawer .jclose {
+  background: none; border: none;
+  font-size: 22px;
+  color: var(--pf-ink-500);
+  cursor: pointer;
+  line-height: 1;
+}
+.json-drawer pre {
+  flex: 1;
+  margin: 0;
+  padding: 22px;
+  overflow: auto;
+  background: var(--pf-ink-100);
+  font-size: 12px;
+  font-family: var(--pf-font-mono);
+  line-height: 1.55;
+  color: var(--pf-ink-900);
+}
+.json-drawer .json-sub {
+  padding: 12px 22px;
+  background: var(--pf-purple-050);
+  font-size: 11px;
+  color: var(--pf-ink-500);
+  border-top: 1px solid var(--pf-divider);
+  display: flex; gap: 12px;
+  align-items: center;
+}
+.json-drawer .json-sub kbd {
+  background: white;
+  border: 1px solid var(--pf-divider);
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-size: 10px;
+}
+
+/* ─── Empty state ───────────────────────────────────────── */
+
+.empty {
+  display: grid;
+  place-items: center;
+  height: 60vh;
+  color: var(--pf-ink-500);
+  font-size: 14px;
+  text-align: center;
+}
+.empty .empty-mark {
+  width: 48px; height: 48px;
+  border-radius: var(--pf-r-md);
+  background: var(--pf-purple-100);
+  color: var(--pf-purple-900);
+  display: grid; place-items: center;
+  font-size: 22px;
+  margin-bottom: 14px;
+}
+
+/* ─── Aggregate state strip ─────────────────────────────── */
+
+.run-status-strip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+  background: var(--pf-purple-050);
+  border: 1px solid var(--pf-purple-200);
+  border-radius: var(--pf-r-md);
+  margin-bottom: 28px;
+  font-size: 13px;
+}
+.run-status-strip .rs-spinner {
+  width: 14px; height: 14px;
+  border: 2px solid var(--pf-purple-300);
+  border-top-color: var(--pf-purple-900);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.run-status-strip .rs-label {
+  font-weight: 600;
+  color: var(--pf-ink-900);
+}
+.run-status-strip .rs-detail {
+  color: var(--pf-ink-700);
+}
+.run-status-strip .rs-elapsed {
+  margin-left: auto;
+  font-family: var(--pf-font-mono);
+  color: var(--pf-purple-900);
+  font-size: 12px;
+}
+
+</style>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+<div id="root"></div>
+
+<script>
+// Mock dataset for FinCrime CDD workbench.
+// All five personas live here. Persona 3 (CB-48271905) is fully wired;
+// the others are stubs whose dispositions are switchable via the Tweaks panel.
+// The UI orchestrates agents and aggregates results — no DB, no server.
+
+window.PERSONAS = [
+  {
+    id: "CB-48271905",
+    name: "Adaeze Okonkwo",
+    displayInitials: "AO",
+    segment: "Premier",
+    reviewType: "periodic",
+    reviewTypeLabel: "Periodic refresh · 4-year cycle",
+    riskRating: "Medium",
+    tenure: "7y 2m",
+    age: 47,
+    address: "Flat 14B, Brindley House, Canary Wharf, London E14",
+    occupation: "Investment Consultant",
+    employer: "Meridian Advisory Partners Ltd",
+    income: "£165,000 p.a.",
+    netWorth: "£1.1M",
+    sourceOfWealth: "Consulting income + inherited overseas property",
+    lastReview: "4 years ago",
+    expectedDisposition: "escalate-with-voice",
+    summary: "Periodic refresh. Income +68% vs inflows +214%. Two undeclared Nigerian NEDs surfaced.",
+    persona: 3,
+    fullyWired: true,
+  },
+  {
+    id: "CB-72049183",
+    name: "Marcus Whitfield",
+    displayInitials: "MW",
+    segment: "Standard",
+    reviewType: "periodic",
+    reviewTypeLabel: "Periodic refresh · 5-year cycle",
+    riskRating: "Low",
+    tenure: "12y 4m",
+    age: 38,
+    expectedDisposition: "auto-close",
+    summary: "Periodic refresh. No material changes. All Tier 1 clean. Auto-close path.",
+    persona: 1,
+    fullyWired: false,
+  },
+  {
+    id: "CB-39184720",
+    name: "Sarah Bennett",
+    displayInitials: "SB",
+    segment: "Standard",
+    reviewType: "event-driven",
+    reviewTypeLabel: "Event-driven · address change",
+    riskRating: "Medium",
+    tenure: "5y 8m",
+    age: 41,
+    expectedDisposition: "escalate-no-voice",
+    summary: "Event-driven on address change. Adverse media hit at 0.78 relevance. No voice — escalate to L2.",
+    persona: 2,
+    fullyWired: false,
+  },
+  {
+    id: "CB-91827364",
+    name: "Edith Pemberton",
+    displayInitials: "EP",
+    segment: "Standard",
+    reviewType: "periodic",
+    reviewTypeLabel: "Periodic refresh · 3-year cycle",
+    riskRating: "Medium",
+    tenure: "22y 1m",
+    age: 81,
+    expectedDisposition: "vulnerable-route-to-human",
+    summary: "Periodic refresh. Vulnerability indicators trigger — route to specialist human team.",
+    persona: 4,
+    fullyWired: false,
+  },
+  {
+    id: "CB-50398172",
+    name: "James Harrington",
+    displayInitials: "JH",
+    segment: "Premier",
+    reviewType: "targeted",
+    reviewTypeLabel: "Targeted · post-TM alert",
+    riskRating: "High",
+    tenure: "9y 6m",
+    age: 52,
+    expectedDisposition: "tipping-off-suppress-voice",
+    summary: "Targeted from TM alert. Tipping-off risk — voice suppressed. Escalate to MLRO.",
+    persona: 5,
+    fullyWired: false,
+  },
+];
+
+// Persona 3 — full agent outputs (paste-ready from the spec)
+window.PERSONA3_OUTPUTS = {
+  trigger: {
+    agent: "TriggerAgent",
+    caseId: "case-P3-001",
+    createdAt: "DAY1-T+0s",
+    reviewType: "periodic",
+    originType: "scheduled",
+    originRef: "manual-trigger · analyst initiated",
+    customerId: "CB-48271905",
+    customerSegment: "retail",
+    customerSnapshot: {
+      name: "Adaeze Okonkwo",
+      ageBand: "45-50",
+      tenureYears: 7.2,
+      lastReviewDate: "DAY-T-1460d",
+      currentRiskRating: "Medium",
+    },
+    flags: { vulnerability: false, tippingOffRisk: false, vipBand: true },
+    urgency: "normal",
+  },
+  kyc_profile: {
+    agent: "KYCProfileAgent",
+    status: "complete",
+    elapsedMs: 1320,
+    summary: "Customer self-declared income +68% and net worth +162% in past 18 months. SoW narrative updated to reference inherited overseas property.",
+    structured: {
+      tenureYears: 7.2,
+      lastReviewDate: "DAY-T-1460d",
+      declaredOccupation: "Investment Consultant",
+      declaredEmployer: "Meridian Advisory Partners Ltd",
+      declaredIncomeBand: "£160,000 – £170,000",
+      declaredSoW: "Consulting income + inherited overseas property",
+      changesSinceLastReview: [
+        { field: "declaredIncome", from: "£98,000", to: "£165,000", changedAt: "DAY-T-547d" },
+        { field: "declaredNetWorth", from: "£420,000", to: "£1,100,000", changedAt: "DAY-T-490d" },
+        { field: "declaredSoW", from: "Consulting income", to: "Consulting income + inherited overseas property", changedAt: "DAY-T-490d" },
+      ],
+    },
+    citations: [{ source: "Internal KYC Vault", ref: "vault-CB-48271905" }],
+    headline: "3 declared changes",
+    severity: "info",
+  },
+  transactions: {
+    agent: "TransactionAgent",
+    status: "complete",
+    elapsedMs: 3120,
+    summary: "Inflows £892K over 12m — far above declared £165K income. YoY inflow growth +214% materially exceeds declared income uplift +68%. International ratio 27%, new corridors include Lagos and Dubai.",
+    structured: {
+      inflows12m: 892000,
+      outflows12m: 781200,
+      avgMonthlyBalance: 42800,
+      internationalTransferRatio: 0.27,
+      newCounterparties: 8,
+      geoCorridors: ["UK domestic", "Nigeria", "UAE", "Switzerland"],
+      yoyDeltaPct: { inflows: 214, outflows: 178 },
+      anomalies: [{
+        type: "income-vs-velocity-inconsistency",
+        severity: "medium",
+        evidence: "Declared income +68% YoY but inflows +214% YoY",
+        deltaPct: 146,
+      }],
+    },
+    citations: [{ source: "Core Banking Transaction Store", ref: "txn-window-CB-48271905-12m" }],
+    headline: "146pp gap inflow vs income",
+    severity: "warn",
+  },
+  pep: {
+    agent: "PEPAgent",
+    status: "complete",
+    elapsedMs: 1080,
+    summary: "Zero PEP / RCA matches across Dow Jones and ComplyAdvantage.",
+    structured: { screened: true, matches: [], confidence: 0, sourcesChecked: ["Dow Jones RiskCenter", "ComplyAdvantage"] },
+    citations: [{ source: "Dow Jones RiskCenter" }, { source: "ComplyAdvantage" }],
+    headline: "Clean",
+    severity: "ok",
+  },
+  sanctions: {
+    agent: "SanctionsAgent",
+    status: "complete",
+    elapsedMs: 1810,
+    summary: "Zero sanctions matches across customer and 22 counterparties.",
+    structured: { screened: true, matches: [], counterpartiesChecked: 22, maxFuzzyMatchScore: 0.31, sourcesChecked: ["OFSI", "OFAC", "UN", "EU consolidated"] },
+    citations: [{ source: "OFSI consolidated list" }, { source: "OFAC SDN list" }],
+    headline: "Clean · 22 counterparties",
+    severity: "ok",
+  },
+  adverse_media: {
+    agent: "AdverseMediaAgent",
+    status: "complete",
+    elapsedMs: 2010,
+    summary: "Zero relevant adverse media. 2 same-name articles filtered as low-relevance.",
+    structured: { hits: [], filteredCount: 2, sourcesQueried: ["Dow Jones Factiva", "LexisNexis", "open web"] },
+    citations: [{ source: "Dow Jones Factiva" }, { source: "LexisNexis" }],
+    headline: "Clean · 2 filtered",
+    severity: "ok",
+  },
+  companies_house: {
+    agent: "CompaniesHouseAgent",
+    status: "complete",
+    elapsedMs: 1140,
+    summary: "2 active non-exec directorships in Nigerian entities, both appointed in past 14 months — AFTER last CDD review. Not declared on KYC profile.",
+    structured: {
+      directorships: [
+        { companyName: "Lagos Capital Advisory (Nigeria)", companyNumber: "RC-NG-1234567", status: "active", appointmentDate: "DAY-T-431d", role: "Non-Executive Director" },
+        { companyName: "Sahara Energy Partners (Nigeria)", companyNumber: "RC-NG-7654321", status: "active", appointmentDate: "DAY-T-198d", role: "Non-Executive Director" },
+      ],
+      newAppointmentsSinceLastReview: 2,
+    },
+    citations: [{ source: "UK Companies House" }, { source: "Nigerian CAC (partner feed)" }],
+    headline: "2 undeclared directorships",
+    severity: "warn",
+  },
+  external_signals: {
+    agent: "ExternalSignalsAgent",
+    status: "complete",
+    elapsedMs: 1880,
+    summary: "Electoral roll matches. 1 UK property owned. No offshore-leak presence. £420K of declared net worth not visible in UK public records — would be explained by declared inherited overseas property.",
+    structured: {
+      electoralRoll: { match: true, confidence: 0.94 },
+      landRegistry: { propertiesOwned: [{ address: "Flat 14B, Brindley House, Canary Wharf", equity: 680000, lastValuation: 980000 }] },
+      offshoreLeaks: { presence: false, datasetsChecked: ["ICIJ Offshore Leaks", "Panama Papers", "Pandora Papers"] },
+      inconsistenciesDetected: [{ type: "declared-net-worth-vs-uk-asset-footprint", severity: "low", evidence: "£420K unaccounted in UK records — plausibly inherited overseas property" }],
+    },
+    citations: [{ source: "Electoral Roll" }, { source: "HM Land Registry" }, { source: "ICIJ Offshore Leaks" }],
+    headline: "£420K unaccounted (UK)",
+    severity: "info",
+  },
+  vulnerability: {
+    agent: "VulnerabilityAgent",
+    status: "complete",
+    elapsedMs: 720,
+    isVulnerable: false,
+    vulnerabilityScore: 0.04,
+    indicators: [],
+    recommendedRouting: "automated",
+    summary: "Age 47, Premier customer, no POA, no prior flags. Not vulnerable. Voice contact permitted.",
+    headline: "Not vulnerable",
+    severity: "ok",
+  },
+  risk_scoring: {
+    agent: "RiskScoringAgent",
+    status: "complete",
+    elapsedMs: 1450,
+    currentRating: "Medium",
+    proposedRating: "Medium-Hold-Pending-SOW",
+    delta: "hold",
+    policyTriggers: [
+      { rule: "income-vs-velocity-inconsistency > 50pp", evidence: "+214% inflows vs +68% income (146pp delta)" },
+      { rule: "undeclared-corporate-appointments-post-review", evidence: "2 Nigerian NEDs post-last-review, not on KYC profile" },
+    ],
+    narrative: "146pp gap between declared income growth and observed inflow growth requires explanation. Two undeclared NEDs partially explain — typical fee income sources — but cannot be quantified from public sources. Declared inherited overseas property is plausible but unverifiable from UK records. Recommend hold pending SOW clarification.",
+    summary: "Proposed: Medium — Hold pending SOW clarification.",
+    headline: "Hold · pending SOW",
+    severity: "warn",
+  },
+  pre_call: {
+    agent: "PreCallAgent",
+    status: "complete",
+    elapsedMs: 980,
+    shouldCall: true,
+    rationale: "Risk Scoring proposed Hold pending SOW. Public-source data cannot resolve inheritance property or fully reconcile income-vs-velocity. Customer not vulnerable. Case is manual-trigger (no tipping-off risk). Voice authorised with 3 scoped questions.",
+    residualQuestions: [
+      { id: "q1", topic: "source_of_wealth", question: "Could you tell me a bit about any other professional roles or board positions you've taken on in the past two years? We want to make sure our records reflect your current arrangements.", context: "Companies House shows 2 Nigerian NED appointments post-last-review, not declared on KYC." },
+      { id: "q2", topic: "transaction_purpose", question: "We've noticed your account activity has been more international over the past year — particularly transfers from Nigeria and Dubai. Could you help us understand what these are for?", context: "27% international ratio vs 4% prior; Lagos and Dubai counterparties." },
+      { id: "q3", topic: "source_of_wealth", question: "Your records mention inherited overseas property as a source of wealth. Could you describe what that consists of so we can update our records?", context: "£420K of declared net worth not visible in UK Land Registry." },
+    ],
+    guardrails: { noTippingOff: true, noFinancialAdvice: true, maxDurationSec: 300, endIfRefused: true },
+    gateChecks: { riskActionWarranted: true, publicSourceGap: true, notVulnerable: true, notTippingOff: true, consentToVoice: true },
+    headline: "Voice authorised · 3 questions",
+    severity: "info",
+  },
+  voice_transcript: [
+    { speaker: "agent", text: "Hi, this is the Customer Verification team at the bank. Am I speaking with Adaeze Okonkwo?", t: 0 },
+    { speaker: "customer", text: "Yes, speaking.", t: 4 },
+    { speaker: "agent", text: "Thanks. We're carrying out a routine periodic verification on your account today. It should only take a few minutes — is now a good time to talk?", t: 6 },
+    { speaker: "customer", text: "Yes, that's fine. Go ahead.", t: 12 },
+    { speaker: "agent", text: "Thank you. Could you tell me a bit about any other professional roles or board positions you've taken on in the past two years? We want to make sure our records reflect your current arrangements.", t: 15 },
+    { speaker: "customer", text: "Yes, of course. About 14 months ago I took on a non-executive director role at Lagos Capital Advisory in Nigeria, and more recently — six months back — at Sahara Energy Partners, also Nigeria-based. Both are non-executive, no day-to-day responsibilities. The combined fees come to about £60,000 a year.", t: 24 },
+    { speaker: "agent", text: "That's helpful, thank you. We've noticed your account activity has been more international over the past year — particularly transfers from Nigeria and Dubai. Could you help us understand what these are for?", t: 47 },
+    { speaker: "customer", text: "Sure. The Lagos transfers are mostly the directorship fees I just mentioned. The Dubai transfers are property rental income — I have a flat in Dubai that I rent out. That's been on my account since I bought it about three years ago, but the rental yield has gone up because the tenant agreed to a longer lease and a higher rate.", t: 58 },
+    { speaker: "agent", text: "Understood. And one more — your records mention inherited overseas property as a source of wealth. Could you describe what that consists of so we can update our records?", t: 85 },
+    { speaker: "customer", text: "Yes — my mother passed away in 2024 and I inherited her family property in Lagos. It's been in the family for several decades. The valuation is around £380,000. There's also a small piece of land outside Abuja, valued around £40,000. So roughly £420,000 in inherited property in Nigeria.", t: 98 },
+    { speaker: "agent", text: "Thank you, that's really helpful. Just to make sure I've captured everything: two non-exec directorships in Nigeria worth around £60,000 a year combined, rental income from a Dubai flat, and inherited property in Nigeria worth around £420,000. Is that right?", t: 125 },
+    { speaker: "customer", text: "Yes, that's correct.", t: 140 },
+    { speaker: "agent", text: "Perfect. We'll update your records based on what you've told us today. There's nothing further you need to do from your side — thank you for taking the time to speak with us.", t: 142 },
+    { speaker: "customer", text: "No problem. Thank you.", t: 151 },
+  ],
+  post_call: {
+    agent: "PostCallAgent",
+    status: "complete",
+    elapsedMs: 1240,
+    disposition: "escalate",
+    finalRiskRating: "Medium",
+    voiceEvidenceUsed: true,
+    customerContactStatus: "completed-cooperatively",
+    outstandingItems: [
+      "L2 to confirm directorship documentation (board appointment letters, fee payment evidence)",
+      "Verify Nigerian property valuations through partner data feed",
+      "Update KYC profile with disclosed corporate appointments and inherited assets",
+      "Reassess risk rating once documentary verification complete",
+    ],
+    rationale: "Voice evidence resolved the income-vs-velocity gap: customer cooperatively disclosed two Nigerian NED appointments (consistent with Companies House) and Dubai rental income explaining the international transaction ratio. Inheritance accounts for the £420K previously unaccounted in UK records. Narrative now reconciles. However, the customer's failure to declare the Nigerian directorships on the KYC profile is a process gap requiring L2 review — not auto-close. Risk rating held at Medium pending L2 confirmation.",
+    headline: "Escalate to L2",
+    severity: "warn",
+  },
+  report: {
+    agent: "ReportWriterAgent",
+    status: "complete",
+    elapsedMs: 1620,
+    caseId: "case-P3-001",
+    disposition: "escalate",
+    riskRating: { prior: "Medium", proposed: "Medium (held pending L2 documentary verification)" },
+    evidenceIndex: [
+      { claim: "Customer self-declared income +68% YoY", sources: ["kyc_profile"] },
+      { claim: "Customer self-declared net worth +162% YoY", sources: ["kyc_profile"] },
+      { claim: "Inflows £892K over 12m", sources: ["transactions"] },
+      { claim: "Inflow YoY growth +214%", sources: ["transactions"] },
+      { claim: "International transfer ratio 27% vs 4% prior", sources: ["transactions"] },
+      { claim: "No PEP / RCA matches", sources: ["pep"] },
+      { claim: "No sanctions matches across 22 counterparties", sources: ["sanctions"] },
+      { claim: "No relevant adverse media", sources: ["adverse_media"] },
+      { claim: "Two undeclared Nigerian NED directorships", sources: ["companies_house"] },
+      { claim: "£420K of declared net worth not visible in UK records", sources: ["external_signals"] },
+      { claim: "NED fees combined c.£60K p.a.", sources: ["voice_call"] },
+      { claim: "Inherited Nigerian property c.£420K", sources: ["voice_call"] },
+    ],
+  },
+};
+
+</script>
+<script>
+// Agent caller layer.
+// Today each function returns a Promise that resolves with a canned mock payload
+// after a realistic delay. Tomorrow, swap the body for `fetch(externalUrl)`.
+// The UI orchestrates these calls — there is no orchestrator agent.
+
+(function () {
+  const D = window.PERSONA3_OUTPUTS;
+
+  // Tiny helper — resolve after `ms` with `value`.
+  const wait = (ms, value) => new Promise(r => setTimeout(() => r(value), ms));
+
+  // Per-agent stubs. Each takes a Case envelope (and optionally other inputs).
+  // Real impl will be: return fetch(BASE + '/agents/kyc', { body: JSON.stringify({case}) }).then(r=>r.json())
+  window.AgentAPI = {
+    // Trigger is manual now — UI builds the case envelope directly.
+    buildCaseEnvelope(persona) {
+      const env = JSON.parse(JSON.stringify(D.trigger));
+      env.customerId = persona.id;
+      env.customerSegment = persona.segment.toLowerCase();
+      env.customerSnapshot.name = persona.name;
+      env.createdAt = new Date().toISOString();
+      env.originRef = "manual-trigger · analyst initiated";
+      return env;
+    },
+
+    // --- Tier 1 (called in parallel by the UI) ---
+    kyc_profile:      c => wait(1320, D.kyc_profile),
+    transactions:     c => wait(3120, D.transactions),
+    pep:              c => wait(1080, D.pep),
+    sanctions:        c => wait(1810, D.sanctions),
+    adverse_media:    c => wait(2010, D.adverse_media),
+    companies_house:  c => wait(1140, D.companies_house),
+    external_signals: c => wait(1880, D.external_signals),
+
+    // --- Tier 2 (sequential — each consumes aggregate so far) ---
+    vulnerability: (c, t1) => wait(720, D.vulnerability),
+    risk_scoring:  (c, t1) => wait(1450, D.risk_scoring),
+    pre_call:      (c, t1, vuln, risk) => wait(980, D.pre_call),
+
+    // --- Voice (only if pre_call.shouldCall && all guardrails clear) ---
+    voice_transcript: () => D.voice_transcript,
+
+    // --- Post-call + report ---
+    post_call:     (...args) => wait(1240, D.post_call),
+    report_writer: (...args) => wait(1620, D.report),
+  };
+
+  // Tweakable dispositions for the stub personas.
+  // The UI reads dispositionOverride from tweaks; we shape the agent outputs accordingly.
+  window.shapeForDisposition = function (disposition) {
+    // Returns a partial map of agent outputs that override the Persona 3 base.
+    const base = {};
+    switch (disposition) {
+      case "auto-close":
+        return {
+          kyc_profile: { ...D.kyc_profile, summary: "No material changes since last review.", structured: { ...D.kyc_profile.structured, changesSinceLastReview: [] }, headline: "No changes", severity: "ok" },
+          transactions: { ...D.transactions, summary: "Stable behavioural profile. YoY inflows -2%.", structured: { ...D.transactions.structured, anomalies: [], yoyDeltaPct: { inflows: -2, outflows: 1 }, internationalTransferRatio: 0.04 }, headline: "Stable · no anomalies", severity: "ok" },
+          companies_house: { ...D.companies_house, summary: "No new directorships.", structured: { directorships: [], newAppointmentsSinceLastReview: 0 }, headline: "Clean", severity: "ok" },
+          risk_scoring: { ...D.risk_scoring, proposedRating: "Low", delta: "decrease", policyTriggers: [], narrative: "No triggers fired. Customer profile stable. Recommend rating reduction to Low.", summary: "Proposed: reduce to Low.", headline: "Reduce · to Low", severity: "ok" },
+          pre_call: { ...D.pre_call, shouldCall: false, rationale: "No residual gaps. Auto-close path.", residualQuestions: [], gateChecks: { ...D.pre_call.gateChecks, riskActionWarranted: false }, headline: "No call needed", severity: "ok" },
+          post_call: { ...D.post_call, disposition: "auto-close", voiceEvidenceUsed: false, customerContactStatus: "not-contacted", outstandingItems: [], rationale: "All Tier 1 evidence clean, no policy triggers fired. Auto-close. Next periodic review scheduled.", headline: "Auto-close", severity: "ok" },
+          report: { ...D.report, disposition: "auto-close", riskRating: { prior: "Medium", proposed: "Low" } },
+        };
+      case "escalate-no-voice":
+        return {
+          adverse_media: { ...D.adverse_media, summary: "1 adverse media hit at 0.78 relevance — minor regulatory infraction at prior employer.", structured: { hits: [{ headline: "FCA fines firm £200K over governance lapse", source: "FT.com", relevance: 0.78, severity: "medium" }], filteredCount: 0, sourcesQueried: ["Dow Jones Factiva", "LexisNexis", "open web"] }, headline: "1 hit · 0.78 relevance", severity: "warn" },
+          risk_scoring: { ...D.risk_scoring, proposedRating: "Medium-High", delta: "increase", narrative: "Adverse media hit warrants escalation. No voice path — case requires documentary review by L2.", headline: "Increase · Medium-High", severity: "warn" },
+          pre_call: { ...D.pre_call, shouldCall: false, rationale: "Adverse media issue cannot be resolved by phone — requires documentary review. Route directly to L2.", residualQuestions: [], headline: "Skip voice · route L2", severity: "info" },
+          post_call: { ...D.post_call, disposition: "escalate", voiceEvidenceUsed: false, customerContactStatus: "not-contacted", rationale: "Adverse media finding routed to L2 for documentary review.", headline: "Escalate to L2", severity: "warn" },
+          report: { ...D.report, disposition: "escalate", riskRating: { prior: "Medium", proposed: "Medium-High pending L2" } },
+        };
+      case "vulnerable-route-to-human":
+        return {
+          vulnerability: { ...D.vulnerability, isVulnerable: true, vulnerabilityScore: 0.82, indicators: ["age > 75", "sole account holder", "POA registered 6m ago", "transaction velocity drop -64%"], recommendedRouting: "specialist-human", summary: "Multiple vulnerability indicators triggered. Route to Vulnerable Customer team.", headline: "Vulnerable · route human", severity: "warn" },
+          pre_call: { ...D.pre_call, shouldCall: false, rationale: "Vulnerability gate failed. Voice contact suppressed. Route to specialist Vulnerable Customer team.", residualQuestions: [], gateChecks: { ...D.pre_call.gateChecks, notVulnerable: false }, headline: "Voice suppressed · vulnerable", severity: "warn" },
+          post_call: { ...D.post_call, disposition: "escalate", voiceEvidenceUsed: false, customerContactStatus: "route-to-vulnerable-team", outstandingItems: ["Vulnerable Customer specialist to lead next contact", "Document call handling preferences", "Update vulnerability flag on profile"], rationale: "Vulnerability detected. Case handed to specialist team, not automated.", headline: "Route · Vulnerable team", severity: "warn" },
+          report: { ...D.report, disposition: "escalate", riskRating: { prior: "Medium", proposed: "Medium (held — vulnerable customer pathway)" } },
+        };
+      case "tipping-off-suppress-voice":
+        return {
+          // Trigger sets tipping-off flag for this disposition.
+          pep: D.pep, sanctions: D.sanctions, adverse_media: D.adverse_media,
+          risk_scoring: { ...D.risk_scoring, proposedRating: "High", delta: "increase", narrative: "Case originated from TM alert. Tipping-off risk in play. Recommend escalate to MLRO.", headline: "Increase · High", severity: "warn" },
+          pre_call: { ...D.pre_call, shouldCall: false, rationale: "Tipping-off gate failed — case originated from TM alert. Voice contact suppressed under POCA 2002. Route to MLRO.", residualQuestions: [], gateChecks: { ...D.pre_call.gateChecks, notTippingOff: false }, headline: "Voice suppressed · tipping-off", severity: "warn" },
+          post_call: { ...D.post_call, disposition: "exit-sar", voiceEvidenceUsed: false, customerContactStatus: "suppressed-tipping-off", outstandingItems: ["MLRO to assess for SAR submission", "Internal-only review — no customer contact", "Preserve audit chain integrity"], rationale: "Tipping-off risk. No customer contact. Routed to MLRO for SAR consideration.", headline: "Exit / SAR · MLRO", severity: "danger" },
+          report: { ...D.report, disposition: "exit-sar", riskRating: { prior: "High", proposed: "High (MLRO review)" } },
+        };
+      default:
+        return {}; // 'escalate-with-voice' — Persona 3 base
+    }
+  };
+})();
+
+</script>
+<script type="text/babel" data-presets="env,react">
+
+// tweaks-panel.jsx
+// Reusable Tweaks shell + form-control helpers.
+//
+// Owns the host protocol (listens for __activate_edit_mode / __deactivate_edit_mode,
+// posts __edit_mode_available / __edit_mode_set_keys / __edit_mode_dismissed) so
+// individual prototypes don't re-roll it. Ships a consistent set of controls so you
+// don't hand-draw <input type="range">, segmented radios, steppers, etc.
+//
+// Usage (in an HTML file that loads React + Babel):
+//
+//   const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+//     "primaryColor": "#D97757",
+//     "palette": ["#D97757", "#29261b", "#f6f4ef"],
+//     "fontSize": 16,
+//     "density": "regular",
+//     "dark": false
+//   }/*EDITMODE-END*/;
+//
+//   function App() {
+//     const [t, setTweak] = useTweaks(TWEAK_DEFAULTS);
+//     return (
+//       <div style={{ fontSize: t.fontSize, color: t.primaryColor }}>
+//         Hello
+//         <TweaksPanel>
+//           <TweakSection label="Typography" />
+//           <TweakSlider label="Font size" value={t.fontSize} min={10} max={32} unit="px"
+//                        onChange={(v) => setTweak('fontSize', v)} />
+//           <TweakRadio  label="Density" value={t.density}
+//                        options={['compact', 'regular', 'comfy']}
+//                        onChange={(v) => setTweak('density', v)} />
+//           <TweakSection label="Theme" />
+//           <TweakColor  label="Primary" value={t.primaryColor}
+//                        options={['#D97757', '#2A6FDB', '#1F8A5B', '#7A5AE0']}
+//                        onChange={(v) => setTweak('primaryColor', v)} />
+//           <TweakColor  label="Palette" value={t.palette}
+//                        options={[['#D97757', '#29261b', '#f6f4ef'],
+//                                  ['#475569', '#0f172a', '#f1f5f9']]}
+//                        onChange={(v) => setTweak('palette', v)} />
+//           <TweakToggle label="Dark mode" value={t.dark}
+//                        onChange={(v) => setTweak('dark', v)} />
+//         </TweaksPanel>
+//       </div>
+//     );
+//   }
+//
+// ─────────────────────────────────────────────────────────────────────────────
+
+const __TWEAKS_STYLE = `
+  .twk-panel{position:fixed;right:16px;bottom:16px;z-index:2147483646;width:280px;
+    max-height:calc(100vh - 32px);display:flex;flex-direction:column;
+    transform:scale(var(--dc-inv-zoom,1));transform-origin:bottom right;
+    background:rgba(250,249,247,.78);color:#29261b;
+    -webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);
+    border:.5px solid rgba(255,255,255,.6);border-radius:14px;
+    box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 12px 40px rgba(0,0,0,.18);
+    font:11.5px/1.4 ui-sans-serif,system-ui,-apple-system,sans-serif;overflow:hidden}
+  .twk-hd{display:flex;align-items:center;justify-content:space-between;
+    padding:10px 8px 10px 14px;cursor:move;user-select:none}
+  .twk-hd b{font-size:12px;font-weight:600;letter-spacing:.01em}
+  .twk-x{appearance:none;border:0;background:transparent;color:rgba(41,38,27,.55);
+    width:22px;height:22px;border-radius:6px;cursor:default;font-size:13px;line-height:1}
+  .twk-x:hover{background:rgba(0,0,0,.06);color:#29261b}
+  .twk-body{padding:2px 14px 14px;display:flex;flex-direction:column;gap:10px;
+    overflow-y:auto;overflow-x:hidden;min-height:0;
+    scrollbar-width:thin;scrollbar-color:rgba(0,0,0,.15) transparent}
+  .twk-body::-webkit-scrollbar{width:8px}
+  .twk-body::-webkit-scrollbar-track{background:transparent;margin:2px}
+  .twk-body::-webkit-scrollbar-thumb{background:rgba(0,0,0,.15);border-radius:4px;
+    border:2px solid transparent;background-clip:content-box}
+  .twk-body::-webkit-scrollbar-thumb:hover{background:rgba(0,0,0,.25);
+    border:2px solid transparent;background-clip:content-box}
+  .twk-row{display:flex;flex-direction:column;gap:5px}
+  .twk-row-h{flex-direction:row;align-items:center;justify-content:space-between;gap:10px}
+  .twk-lbl{display:flex;justify-content:space-between;align-items:baseline;
+    color:rgba(41,38,27,.72)}
+  .twk-lbl>span:first-child{font-weight:500}
+  .twk-val{color:rgba(41,38,27,.5);font-variant-numeric:tabular-nums}
+
+  .twk-sect{font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+    color:rgba(41,38,27,.45);padding:10px 0 0}
+  .twk-sect:first-child{padding-top:0}
+
+  .twk-field{appearance:none;box-sizing:border-box;width:100%;min-width:0;height:26px;padding:0 8px;
+    border:.5px solid rgba(0,0,0,.1);border-radius:7px;
+    background:rgba(255,255,255,.6);color:inherit;font:inherit;outline:none}
+  .twk-field:focus{border-color:rgba(0,0,0,.25);background:rgba(255,255,255,.85)}
+  select.twk-field{padding-right:22px;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path fill='rgba(0,0,0,.5)' d='M0 0h10L5 6z'/></svg>");
+    background-repeat:no-repeat;background-position:right 8px center}
+
+  .twk-slider{appearance:none;-webkit-appearance:none;width:100%;height:4px;margin:6px 0;
+    border-radius:999px;background:rgba(0,0,0,.12);outline:none}
+  .twk-slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;
+    width:14px;height:14px;border-radius:50%;background:#fff;
+    border:.5px solid rgba(0,0,0,.12);box-shadow:0 1px 3px rgba(0,0,0,.2);cursor:default}
+  .twk-slider::-moz-range-thumb{width:14px;height:14px;border-radius:50%;
+    background:#fff;border:.5px solid rgba(0,0,0,.12);box-shadow:0 1px 3px rgba(0,0,0,.2);cursor:default}
+
+  .twk-seg{position:relative;display:flex;padding:2px;border-radius:8px;
+    background:rgba(0,0,0,.06);user-select:none}
+  .twk-seg-thumb{position:absolute;top:2px;bottom:2px;border-radius:6px;
+    background:rgba(255,255,255,.9);box-shadow:0 1px 2px rgba(0,0,0,.12);
+    transition:left .15s cubic-bezier(.3,.7,.4,1),width .15s}
+  .twk-seg.dragging .twk-seg-thumb{transition:none}
+  .twk-seg button{appearance:none;position:relative;z-index:1;flex:1;border:0;
+    background:transparent;color:inherit;font:inherit;font-weight:500;min-height:22px;
+    border-radius:6px;cursor:default;padding:4px 6px;line-height:1.2;
+    overflow-wrap:anywhere}
+
+  .twk-toggle{position:relative;width:32px;height:18px;border:0;border-radius:999px;
+    background:rgba(0,0,0,.15);transition:background .15s;cursor:default;padding:0}
+  .twk-toggle[data-on="1"]{background:#34c759}
+  .twk-toggle i{position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;
+    background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .15s}
+  .twk-toggle[data-on="1"] i{transform:translateX(14px)}
+
+  .twk-num{display:flex;align-items:center;box-sizing:border-box;min-width:0;height:26px;padding:0 0 0 8px;
+    border:.5px solid rgba(0,0,0,.1);border-radius:7px;background:rgba(255,255,255,.6)}
+  .twk-num-lbl{font-weight:500;color:rgba(41,38,27,.6);cursor:ew-resize;
+    user-select:none;padding-right:8px}
+  .twk-num input{flex:1;min-width:0;height:100%;border:0;background:transparent;
+    font:inherit;font-variant-numeric:tabular-nums;text-align:right;padding:0 8px 0 0;
+    outline:none;color:inherit;-moz-appearance:textfield}
+  .twk-num input::-webkit-inner-spin-button,.twk-num input::-webkit-outer-spin-button{
+    -webkit-appearance:none;margin:0}
+  .twk-num-unit{padding-right:8px;color:rgba(41,38,27,.45)}
+
+  .twk-btn{appearance:none;height:26px;padding:0 12px;border:0;border-radius:7px;
+    background:rgba(0,0,0,.78);color:#fff;font:inherit;font-weight:500;cursor:default}
+  .twk-btn:hover{background:rgba(0,0,0,.88)}
+  .twk-btn.secondary{background:rgba(0,0,0,.06);color:inherit}
+  .twk-btn.secondary:hover{background:rgba(0,0,0,.1)}
+
+  .twk-swatch{appearance:none;-webkit-appearance:none;width:56px;height:22px;
+    border:.5px solid rgba(0,0,0,.1);border-radius:6px;padding:0;cursor:default;
+    background:transparent;flex-shrink:0}
+  .twk-swatch::-webkit-color-swatch-wrapper{padding:0}
+  .twk-swatch::-webkit-color-swatch{border:0;border-radius:5.5px}
+  .twk-swatch::-moz-color-swatch{border:0;border-radius:5.5px}
+
+  .twk-chips{display:flex;gap:6px}
+  .twk-chip{position:relative;appearance:none;flex:1;min-width:0;height:46px;
+    padding:0;border:0;border-radius:6px;overflow:hidden;cursor:default;
+    box-shadow:0 0 0 .5px rgba(0,0,0,.12),0 1px 2px rgba(0,0,0,.06);
+    transition:transform .12s cubic-bezier(.3,.7,.4,1),box-shadow .12s}
+  .twk-chip:hover{transform:translateY(-1px);
+    box-shadow:0 0 0 .5px rgba(0,0,0,.18),0 4px 10px rgba(0,0,0,.12)}
+  .twk-chip[data-on="1"]{box-shadow:0 0 0 1.5px rgba(0,0,0,.85),
+    0 2px 6px rgba(0,0,0,.15)}
+  .twk-chip>span{position:absolute;top:0;bottom:0;right:0;width:34%;
+    display:flex;flex-direction:column;box-shadow:-1px 0 0 rgba(0,0,0,.1)}
+  .twk-chip>span>i{flex:1;box-shadow:0 -1px 0 rgba(0,0,0,.1)}
+  .twk-chip>span>i:first-child{box-shadow:none}
+  .twk-chip svg{position:absolute;top:6px;left:6px;width:13px;height:13px;
+    filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}
+`;
+
+// ── useTweaks ───────────────────────────────────────────────────────────────
+// Single source of truth for tweak values. setTweak persists via the host
+// (__edit_mode_set_keys → host rewrites the EDITMODE block on disk).
+function useTweaks(defaults) {
+  const [values, setValues] = React.useState(defaults);
+  // Accepts either setTweak('key', value) or setTweak({ key: value, ... }) so a
+  // useState-style call doesn't write a "[object Object]" key into the persisted
+  // JSON block.
+  const setTweak = React.useCallback((keyOrEdits, val) => {
+    const edits = typeof keyOrEdits === 'object' && keyOrEdits !== null
+      ? keyOrEdits : { [keyOrEdits]: val };
+    setValues((prev) => ({ ...prev, ...edits }));
+    window.parent.postMessage({ type: '__edit_mode_set_keys', edits }, '*');
+    // Same-window signal so in-page listeners (deck-stage rail thumbnails)
+    // can react — the parent message only reaches the host, not peers.
+    window.dispatchEvent(new CustomEvent('tweakchange', { detail: edits }));
+  }, []);
+  return [values, setTweak];
+}
+
+// ── TweaksPanel ─────────────────────────────────────────────────────────────
+// Floating shell. Registers the protocol listener BEFORE announcing
+// availability — if the announce ran first, the host's activate could land
+// before our handler exists and the toolbar toggle would silently no-op.
+// The close button posts __edit_mode_dismissed so the host's toolbar toggle
+// flips off in lockstep; the host echoes __deactivate_edit_mode back which
+// is what actually hides the panel.
+function TweaksPanel({ title = 'Tweaks', noDeckControls = false, children }) {
+  const [open, setOpen] = React.useState(false);
+  const dragRef = React.useRef(null);
+  // Auto-inject a rail toggle when a <deck-stage> is on the page. The
+  // toggle drives the deck's per-viewer _railVisible via window message;
+  // state is mirrored from the same localStorage key the deck reads so
+  // the control reflects reality across reloads. The mechanism is the
+  // message — authors who want custom placement can post it directly
+  // and pass noDeckControls to suppress this one.
+  const hasDeckStage = React.useMemo(
+    () => typeof document !== 'undefined' && !!document.querySelector('deck-stage'),
+    [],
+  );
+  // Hide the toggle until the host has actually enabled the rail (the
+  // __omelette_rail_enabled window message, posted only when the
+  // omelette_deck_rail_enabled flag is on for this user). The initial read
+  // covers TweaksPanel mounting after the message already arrived; the
+  // listener covers the common case of mounting first.
+  const [railEnabled, setRailEnabled] = React.useState(
+    () => hasDeckStage && !!document.querySelector('deck-stage')?._railEnabled,
+  );
+  React.useEffect(() => {
+    if (!hasDeckStage || railEnabled) return undefined;
+    const onMsg = (e) => {
+      if (e.data && e.data.type === '__omelette_rail_enabled') setRailEnabled(true);
+    };
+    window.addEventListener('message', onMsg);
+    return () => window.removeEventListener('message', onMsg);
+  }, [hasDeckStage, railEnabled]);
+  const [railVisible, setRailVisible] = React.useState(() => {
+    try { return localStorage.getItem('deck-stage.railVisible') !== '0'; } catch (e) { return true; }
+  });
+  const toggleRail = (on) => {
+    setRailVisible(on);
+    window.postMessage({ type: '__deck_rail_visible', on }, '*');
+  };
+  const offsetRef = React.useRef({ x: 16, y: 16 });
+  const PAD = 16;
+
+  const clampToViewport = React.useCallback(() => {
+    const panel = dragRef.current;
+    if (!panel) return;
+    const w = panel.offsetWidth, h = panel.offsetHeight;
+    const maxRight = Math.max(PAD, window.innerWidth - w - PAD);
+    const maxBottom = Math.max(PAD, window.innerHeight - h - PAD);
+    offsetRef.current = {
+      x: Math.min(maxRight, Math.max(PAD, offsetRef.current.x)),
+      y: Math.min(maxBottom, Math.max(PAD, offsetRef.current.y)),
+    };
+    panel.style.right = offsetRef.current.x + 'px';
+    panel.style.bottom = offsetRef.current.y + 'px';
+  }, []);
+
+  React.useEffect(() => {
+    if (!open) return;
+    clampToViewport();
+    if (typeof ResizeObserver === 'undefined') {
+      window.addEventListener('resize', clampToViewport);
+      return () => window.removeEventListener('resize', clampToViewport);
+    }
+    const ro = new ResizeObserver(clampToViewport);
+    ro.observe(document.documentElement);
+    return () => ro.disconnect();
+  }, [open, clampToViewport]);
+
+  React.useEffect(() => {
+    const onMsg = (e) => {
+      const t = e?.data?.type;
+      if (t === '__activate_edit_mode') setOpen(true);
+      else if (t === '__deactivate_edit_mode') setOpen(false);
+    };
+    window.addEventListener('message', onMsg);
+    window.parent.postMessage({ type: '__edit_mode_available' }, '*');
+    return () => window.removeEventListener('message', onMsg);
+  }, []);
+
+  const dismiss = () => {
+    setOpen(false);
+    window.parent.postMessage({ type: '__edit_mode_dismissed' }, '*');
+  };
+
+  const onDragStart = (e) => {
+    const panel = dragRef.current;
+    if (!panel) return;
+    const r = panel.getBoundingClientRect();
+    const sx = e.clientX, sy = e.clientY;
+    const startRight = window.innerWidth - r.right;
+    const startBottom = window.innerHeight - r.bottom;
+    const move = (ev) => {
+      offsetRef.current = {
+        x: startRight - (ev.clientX - sx),
+        y: startBottom - (ev.clientY - sy),
+      };
+      clampToViewport();
+    };
+    const up = () => {
+      window.removeEventListener('mousemove', move);
+      window.removeEventListener('mouseup', up);
+    };
+    window.addEventListener('mousemove', move);
+    window.addEventListener('mouseup', up);
+  };
+
+  if (!open) return null;
+  return (
+    <>
+      <style>{__TWEAKS_STYLE}</style>
+      <div ref={dragRef} className="twk-panel" data-noncommentable=""
+           style={{ right: offsetRef.current.x, bottom: offsetRef.current.y }}>
+        <div className="twk-hd" onMouseDown={onDragStart}>
+          <b>{title}</b>
+          <button className="twk-x" aria-label="Close tweaks"
+                  onMouseDown={(e) => e.stopPropagation()}
+                  onClick={dismiss}>✕</button>
+        </div>
+        <div className="twk-body">
+          {children}
+          {hasDeckStage && railEnabled && !noDeckControls && (
+            <TweakSection label="Deck">
+              <TweakToggle label="Thumbnail rail" value={railVisible} onChange={toggleRail} />
+            </TweakSection>
+          )}
+        </div>
+      </div>
+    </>
+  );
+}
+
+// ── Layout helpers ──────────────────────────────────────────────────────────
+
+function TweakSection({ label, children }) {
+  return (
+    <>
+      <div className="twk-sect">{label}</div>
+      {children}
+    </>
+  );
+}
+
+function TweakRow({ label, value, children, inline = false }) {
+  return (
+    <div className={inline ? 'twk-row twk-row-h' : 'twk-row'}>
+      <div className="twk-lbl">
+        <span>{label}</span>
+        {value != null && <span className="twk-val">{value}</span>}
+      </div>
+      {children}
+    </div>
+  );
+}
+
+// ── Controls ────────────────────────────────────────────────────────────────
+
+function TweakSlider({ label, value, min = 0, max = 100, step = 1, unit = '', onChange }) {
+  return (
+    <TweakRow label={label} value={`${value}${unit}`}>
+      <input type="range" className="twk-slider" min={min} max={max} step={step}
+             value={value} onChange={(e) => onChange(Number(e.target.value))} />
+    </TweakRow>
+  );
+}
+
+function TweakToggle({ label, value, onChange }) {
+  return (
+    <div className="twk-row twk-row-h">
+      <div className="twk-lbl"><span>{label}</span></div>
+      <button type="button" className="twk-toggle" data-on={value ? '1' : '0'}
+              role="switch" aria-checked={!!value}
+              onClick={() => onChange(!value)}><i /></button>
+    </div>
+  );
+}
+
+function TweakRadio({ label, value, options, onChange }) {
+  const trackRef = React.useRef(null);
+  const [dragging, setDragging] = React.useState(false);
+  // The active value is read by pointer-move handlers attached for the lifetime
+  // of a drag — ref it so a stale closure doesn't fire onChange for every move.
+  const valueRef = React.useRef(value);
+  valueRef.current = value;
+
+  // Segments wrap mid-word once per-segment width runs out. The track is
+  // ~248px (280 panel − 28 body pad − 4 seg pad), each button loses 12px
+  // to its own padding, and 11.5px system-ui averages ~6.3px/char — so 2
+  // options fit ~16 chars each, 3 fit ~10. Past that (or >3 options), fall
+  // back to a dropdown rather than wrap.
+  const labelLen = (o) => String(typeof o === 'object' ? o.label : o).length;
+  const maxLen = options.reduce((m, o) => Math.max(m, labelLen(o)), 0);
+  const fitsAsSegments = maxLen <= ({ 2: 16, 3: 10 }[options.length] ?? 0);
+  if (!fitsAsSegments) {
+    // <select> emits strings — map back to the original option value so the
+    // fallback stays type-preserving (numbers, booleans) like the segment path.
+    const resolve = (s) => {
+      const m = options.find((o) => String(typeof o === 'object' ? o.value : o) === s);
+      return m === undefined ? s : typeof m === 'object' ? m.value : m;
+    };
+    return <TweakSelect label={label} value={value} options={options}
+                        onChange={(s) => onChange(resolve(s))} />;
+  }
+  const opts = options.map((o) => (typeof o === 'object' ? o : { value: o, label: o }));
+  const idx = Math.max(0, opts.findIndex((o) => o.value === value));
+  const n = opts.length;
+
+  const segAt = (clientX) => {
+    const r = trackRef.current.getBoundingClientRect();
+    const inner = r.width - 4;
+    const i = Math.floor(((clientX - r.left - 2) / inner) * n);
+    return opts[Math.max(0, Math.min(n - 1, i))].value;
+  };
+
+  const onPointerDown = (e) => {
+    setDragging(true);
+    const v0 = segAt(e.clientX);
+    if (v0 !== valueRef.current) onChange(v0);
+    const move = (ev) => {
+      if (!trackRef.current) return;
+      const v = segAt(ev.clientX);
+      if (v !== valueRef.current) onChange(v);
+    };
+    const up = () => {
+      setDragging(false);
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerup', up);
+    };
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', up);
+  };
+
+  return (
+    <TweakRow label={label}>
+      <div ref={trackRef} role="radiogroup" onPointerDown={onPointerDown}
+           className={dragging ? 'twk-seg dragging' : 'twk-seg'}>
+        <div className="twk-seg-thumb"
+             style={{ left: `calc(2px + ${idx} * (100% - 4px) / ${n})`,
+                      width: `calc((100% - 4px) / ${n})` }} />
+        {opts.map((o) => (
+          <button key={o.value} type="button" role="radio" aria-checked={o.value === value}>
+            {o.label}
+          </button>
+        ))}
+      </div>
+    </TweakRow>
+  );
+}
+
+function TweakSelect({ label, value, options, onChange }) {
+  return (
+    <TweakRow label={label}>
+      <select className="twk-field" value={value} onChange={(e) => onChange(e.target.value)}>
+        {options.map((o) => {
+          const v = typeof o === 'object' ? o.value : o;
+          const l = typeof o === 'object' ? o.label : o;
+          return <option key={v} value={v}>{l}</option>;
+        })}
+      </select>
+    </TweakRow>
+  );
+}
+
+function TweakText({ label, value, placeholder, onChange }) {
+  return (
+    <TweakRow label={label}>
+      <input className="twk-field" type="text" value={value} placeholder={placeholder}
+             onChange={(e) => onChange(e.target.value)} />
+    </TweakRow>
+  );
+}
+
+function TweakNumber({ label, value, min, max, step = 1, unit = '', onChange }) {
+  const clamp = (n) => {
+    if (min != null && n < min) return min;
+    if (max != null && n > max) return max;
+    return n;
+  };
+  const startRef = React.useRef({ x: 0, val: 0 });
+  const onScrubStart = (e) => {
+    e.preventDefault();
+    startRef.current = { x: e.clientX, val: value };
+    const decimals = (String(step).split('.')[1] || '').length;
+    const move = (ev) => {
+      const dx = ev.clientX - startRef.current.x;
+      const raw = startRef.current.val + dx * step;
+      const snapped = Math.round(raw / step) * step;
+      onChange(clamp(Number(snapped.toFixed(decimals))));
+    };
+    const up = () => {
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerup', up);
+    };
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', up);
+  };
+  return (
+    <div className="twk-num">
+      <span className="twk-num-lbl" onPointerDown={onScrubStart}>{label}</span>
+      <input type="number" value={value} min={min} max={max} step={step}
+             onChange={(e) => onChange(clamp(Number(e.target.value)))} />
+      {unit && <span className="twk-num-unit">{unit}</span>}
+    </div>
+  );
+}
+
+// Relative-luminance contrast pick — checkmarks drawn over a swatch need to
+// read on both #111 and #fafafa without per-option configuration. Hex input
+// only (#rgb / #rrggbb); named or rgb()/hsl() colors fall through to "light".
+function __twkIsLight(hex) {
+  const h = String(hex).replace('#', '');
+  const x = h.length === 3 ? h.replace(/./g, (c) => c + c) : h.padEnd(6, '0');
+  const n = parseInt(x.slice(0, 6), 16);
+  if (Number.isNaN(n)) return true;
+  const r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+  return r * 299 + g * 587 + b * 114 > 148000;
+}
+
+const __TwkCheck = ({ light }) => (
+  <svg viewBox="0 0 14 14" aria-hidden="true">
+    <path d="M3 7.2 5.8 10 11 4.2" fill="none" strokeWidth="2.2"
+          strokeLinecap="round" strokeLinejoin="round"
+          stroke={light ? 'rgba(0,0,0,.78)' : '#fff'} />
+  </svg>
+);
+
+// TweakColor — curated color/palette picker. Each option is either a single
+// hex string or an array of 1-5 hex strings; the card adapts — a lone color
+// renders solid, a palette renders colors[0] as the hero (left ~2/3) with the
+// rest stacked in a sharp column on the right. onChange emits the
+// option in the shape it was passed (string stays string, array stays array).
+// Without options it falls back to the native color input for back-compat.
+function TweakColor({ label, value, options, onChange }) {
+  if (!options || !options.length) {
+    return (
+      <div className="twk-row twk-row-h">
+        <div className="twk-lbl"><span>{label}</span></div>
+        <input type="color" className="twk-swatch" value={value}
+               onChange={(e) => onChange(e.target.value)} />
+      </div>
+    );
+  }
+  // Native <input type=color> emits lowercase hex per the HTML spec, so
+  // compare case-insensitively. String() guards JSON.stringify(undefined),
+  // which returns the primitive undefined (no .toLowerCase).
+  const key = (o) => String(JSON.stringify(o)).toLowerCase();
+  const cur = key(value);
+  return (
+    <TweakRow label={label}>
+      <div className="twk-chips" role="radiogroup">
+        {options.map((o, i) => {
+          const colors = Array.isArray(o) ? o : [o];
+          const [hero, ...rest] = colors;
+          const sup = rest.slice(0, 4);
+          const on = key(o) === cur;
+          return (
+            <button key={i} type="button" className="twk-chip" role="radio"
+                    aria-checked={on} data-on={on ? '1' : '0'}
+                    aria-label={colors.join(', ')} title={colors.join(' · ')}
+                    style={{ background: hero }}
+                    onClick={() => onChange(o)}>
+              {sup.length > 0 && (
+                <span>
+                  {sup.map((c, j) => <i key={j} style={{ background: c }} />)}
+                </span>
+              )}
+              {on && <__TwkCheck light={__twkIsLight(hero)} />}
+            </button>
+          );
+        })}
+      </div>
+    </TweakRow>
+  );
+}
+
+function TweakButton({ label, onClick, secondary = false }) {
+  return (
+    <button type="button" className={secondary ? 'twk-btn secondary' : 'twk-btn'}
+            onClick={onClick}>{label}</button>
+  );
+}
+
+Object.assign(window, {
+  useTweaks, TweaksPanel, TweakSection, TweakRow,
+  TweakSlider, TweakToggle, TweakRadio, TweakSelect,
+  TweakText, TweakNumber, TweakColor, TweakButton,
+});
+
+</script>
+<script type="text/babel" data-presets="env,react">
+/* Purple Fabric · FinCrime CDD Workbench — main React app */
+const { useState, useEffect, useRef, useMemo, useCallback } = React;
+
+// ─── Agent catalogue (display) ─────────────────────────────
+const TIER1 = [
+  { key: "kyc_profile",      name: "KYC Profile",      source: "Internal KYC vault" },
+  { key: "transactions",     name: "Transactions",     source: "Core banking · 12m" },
+  { key: "pep",              name: "PEP",              source: "Dow Jones · ComplyAdvantage" },
+  { key: "sanctions",        name: "Sanctions",        source: "OFSI · OFAC · UN · EU" },
+  { key: "adverse_media",    name: "Adverse Media",    source: "Factiva · LexisNexis" },
+  { key: "companies_house",  name: "Companies House",  source: "UK CH · partner feeds" },
+  { key: "external_signals", name: "External Signals", source: "Electoral · Land Reg · ICIJ" },
+];
+const TIER2 = [
+  { key: "vulnerability", name: "Vulnerability",  source: "Profile signals · gating" },
+  { key: "risk_scoring",  name: "Risk Scoring",   source: "Firm policy · rating delta" },
+  { key: "pre_call",      name: "Pre-Call",       source: "Gaps · scoped questions" },
+];
+const TIER3 = [
+  { key: "post_call",     name: "Post-Call",      source: "Integrate · final call" },
+  { key: "report",        name: "Report Writer",  source: "Case file · citations" },
+];
+
+// ─── Tweaks defaults ───────────────────────────────────────
+const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "playbackSpeed": 1.0,
+  "dispositionOverride": "as-persona"
+}/*EDITMODE-END*/;
+
+// ─── localStorage cache helpers ────────────────────────────
+const cacheKey = (id) => `pf-cdd-case-${id}`;
+const loadCase = (id) => { try { return JSON.parse(localStorage.getItem(cacheKey(id))) || null; } catch { return null; } };
+const saveCase = (id, data) => localStorage.setItem(cacheKey(id), JSON.stringify(data));
+const clearCase = (id) => localStorage.removeItem(cacheKey(id));
+
+// ─── Helpers ───────────────────────────────────────────────
+const fmt = (ms) => ms < 1000 ? `${ms}ms` : `${(ms/1000).toFixed(1)}s`;
+const fmtTime = (s) => {
+  const m = Math.floor(s/60).toString().padStart(2,'0');
+  const sec = (s%60).toString().padStart(2,'0');
+  return `${m}:${sec}`;
+};
+
+// ─── Top bar ───────────────────────────────────────────────
+function TopBar() {
+  return (
+    <header className="topbar">
+      <img className="logo" src="data:image/png;base64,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" alt="Purple Fabric" />
+      <div className="brand-name">Purple Fabric</div>
+      <div className="brand-sub">FinCrime · CDD Workbench</div>
+      <div className="spacer"></div>
+      <div className="user-chip">
+        <div className="user-avatar">RM</div>
+        Rhea Malhotra · L1 Analyst
+      </div>
+    </header>
+  );
+}
+
+// ─── Queue ─────────────────────────────────────────────────
+function Queue({ personas, selectedId, onSelect, caseStates }) {
+  return (
+    <aside className="queue" data-screen-label="01 Queue">
+      <div className="queue-heading">
+        <span>My queue</span>
+        <span className="count">{personas.length}</span>
+      </div>
+      {personas.map(p => {
+        const state = caseStates[p.id]?.phase || "idle";
+        let tag = "idle", tagText = "Awaiting trigger";
+        if (state === "done") {
+          const disp = caseStates[p.id]?.aggregate?.report?.disposition;
+          if (disp === "auto-close") { tag = "done"; tagText = "Auto-closed"; }
+          else if (disp === "exit-sar") { tag = "attention"; tagText = "Exit / SAR"; }
+          else { tag = "attention"; tagText = "Escalated"; }
+        } else if (state !== "idle") {
+          tag = "running"; tagText = "In progress";
+        }
+        return (
+          <button
+            key={p.id}
+            className={`case-row ${p.id === selectedId ? "selected" : ""}`}
+            onClick={() => onSelect(p.id)}
+          >
+            <div className="case-avatar">{p.displayInitials}</div>
+            <div>
+              <div className="case-name">{p.name}</div>
+              <div className="case-meta">
+                <span>{p.segment}</span>
+                <span className="dot"></span>
+                <span>{p.riskRating}</span>
+                <span className="dot"></span>
+                <span>{p.reviewType}</span>
+              </div>
+              <div className="case-id">{p.id}</div>
+              <span className={`case-status-tag ${tag}`}>{tagText}</span>
+            </div>
+          </button>
+        );
+      })}
+    </aside>
+  );
+}
+
+// ─── Agent card ────────────────────────────────────────────
+function AgentCard({ def, runState, onOpen }) {
+  // runState: 'idle' | 'running' | 'complete' | 'skipped'
+  const sev = runState?.output?.severity || "info";
+  return (
+    <div
+      className={`agent-card ${runState?.status || "idle"}`}
+      onClick={() => runState?.status === "complete" && onOpen(def.key)}
+    >
+      <div className="agent-head">
+        <div className="agent-name">{def.name}</div>
+        <div className={`agent-status ${sev}`}></div>
+      </div>
+      <div className="agent-title">{def.name === "Companies House" ? "Companies House" : def.name}</div>
+      <div className="agent-source">{def.source}</div>
+      {runState?.status === "running" && (
+        <>
+          <div className="skeleton-line"></div>
+          <div className="skeleton-line short"></div>
+        </>
+      )}
+      {runState?.status === "complete" && (
+        <>
+          <div className={`agent-headline ${sev}`}>{runState.output.headline || "Complete"}</div>
+          <div className="agent-timing">{fmt(runState.output.elapsedMs || 0)}</div>
+        </>
+      )}
+      {runState?.status === "skipped" && (
+        <div className="agent-headline">Not invoked</div>
+      )}
+    </div>
+  );
+}
+
+// ─── Voice panel ───────────────────────────────────────────
+function VoicePanel({ persona, preCall, transcript, playback, onComplete }) {
+  const [shownTurns, setShownTurns] = useState(0);
+  const [typing, setTyping] = useState(false);
+  const containerRef = useRef(null);
+
+  useEffect(() => {
+    if (!transcript) return;
+    setShownTurns(0);
+    let i = 0;
+    let cancelled = false;
+    function next() {
+      if (cancelled) return;
+      if (i >= transcript.length) { onComplete && onComplete(); return; }
+      setTyping(true);
+      const turn = transcript[i];
+      // delay scales by character count, sped up by playback factor
+      const delay = Math.max(450, turn.text.length * 22) / playback;
+      setTimeout(() => {
+        if (cancelled) return;
+        setTyping(false);
+        setShownTurns(i + 1);
+        i++;
+        // pause between turns
+        setTimeout(next, 320 / playback);
+      }, delay);
+    }
+    next();
+    return () => { cancelled = true; };
+  }, [transcript, playback]);
+
+  useEffect(() => {
+    if (containerRef.current) {
+      containerRef.current.scrollTop = containerRef.current.scrollHeight;
+    }
+  }, [shownTurns]);
+
+  const lastTurn = shownTurns > 0 ? transcript[shownTurns - 1] : null;
+  const callT = lastTurn ? lastTurn.t : 0;
+
+  // map answered questions to greyed-out state by topic
+  const topicsAnswered = useMemo(() => {
+    const set = new Set();
+    for (let i = 0; i < shownTurns; i++) {
+      const turn = transcript[i];
+      if (turn.speaker === "customer") {
+        if (i >= 5) set.add("q1");
+        if (i >= 7) set.add("q2");
+        if (i >= 9) set.add("q3");
+      }
+    }
+    return set;
+  }, [shownTurns, transcript]);
+
+  return (
+    <div className="voice-panel" data-screen-label="03 Voice call">
+      <div className="voice-head">
+        <div className="voice-avatar active">{persona.displayInitials}</div>
+        <div>
+          <div className="voice-title">Voice call · {persona.name}</div>
+          <div className="voice-sub">Live · WebRTC · 3 scoped questions · 5-minute hard cap</div>
+        </div>
+        <div className="voice-timer">{fmtTime(callT)}</div>
+      </div>
+
+      <div className="voice-questions">
+        <div className="qh">Pre-call scope · authorised questions</div>
+        <ol>
+          {preCall.residualQuestions.map(q => (
+            <li key={q.id} className={topicsAnswered.has(q.id) ? "answered" : ""}>
+              {q.question}
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <div className="transcript" ref={containerRef}>
+        {transcript.slice(0, shownTurns).map((turn, i) => (
+          <div key={i} className={`turn ${turn.speaker}`}>
+            <div className="turn-avatar">
+              {turn.speaker === "agent" ? "AI" : persona.displayInitials}
+            </div>
+            <div className="turn-body">
+              <div className="turn-meta">{turn.speaker === "agent" ? "Voice Agent" : persona.name.split(" ")[0]}</div>
+              <div className="turn-text">{turn.text}</div>
+            </div>
+          </div>
+        ))}
+        {typing && shownTurns < transcript.length && (
+          <div className={`turn ${transcript[shownTurns].speaker}`}>
+            <div className="turn-avatar">
+              {transcript[shownTurns].speaker === "agent" ? "AI" : persona.displayInitials}
+            </div>
+            <div className="turn-body">
+              <div className="turn-meta">{transcript[shownTurns].speaker === "agent" ? "Voice Agent" : persona.name.split(" ")[0]}</div>
+              <div className="turn-text"><span className="typing"></span></div>
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+// ─── Voice suppressed banner ───────────────────────────────
+function VoiceSuppressed({ rationale }) {
+  return (
+    <div className="voice-suppressed" data-screen-label="03 Voice suppressed">
+      <div className="vs-head">Voice contact suppressed</div>
+      <div className="vs-body">{rationale}</div>
+    </div>
+  );
+}
+
+// ─── Case file output ──────────────────────────────────────
+function CaseFile({ persona, agg }) {
+  const report = agg.report;
+  const postCall = agg.post_call;
+  const dispClass = report.disposition === "auto-close" ? "auto-close"
+                   : report.disposition === "exit-sar" ? "exit-sar"
+                   : "escalate";
+  const dispLabel = report.disposition === "auto-close" ? "Auto-close"
+                   : report.disposition === "exit-sar" ? "Exit / SAR"
+                   : "Escalate to L2";
+
+  return (
+    <div className="case-file" data-screen-label="04 Case file">
+      <div className="cf-head">
+        <div>
+          <h2>CDD case file</h2>
+          <div className="cf-id">{report.caseId} · generated {new Date().toLocaleString()}</div>
+        </div>
+        <div className={`disposition-badge ${dispClass}`}>{dispLabel}</div>
+      </div>
+
+      <div className="cf-grid">
+        <div className="cf-field">
+          <div className="label">Customer</div>
+          <div className="value">{persona.name}</div>
+          <div className="value mono" style={{color:"var(--pf-ink-500)", marginTop:4}}>{persona.id}</div>
+        </div>
+        <div className="cf-field">
+          <div className="label">Trigger</div>
+          <div className="value">{persona.reviewTypeLabel}</div>
+        </div>
+        <div className="cf-field">
+          <div className="label">Risk rating</div>
+          <div className="value">{report.riskRating.prior} → <b>{report.riskRating.proposed}</b></div>
+        </div>
+        <div className="cf-field">
+          <div className="label">Voice evidence</div>
+          <div className="value">{postCall.voiceEvidenceUsed ? "Yes · transcript embedded" : "None · " + (postCall.customerContactStatus || "not contacted")}</div>
+        </div>
+      </div>
+
+      <div className="cf-section">
+        <h3>Rationale</h3>
+        <p>{postCall.rationale}</p>
+      </div>
+
+      {postCall.outstandingItems?.length > 0 && (
+        <div className="cf-section">
+          <h3>Outstanding for L2</h3>
+          <ul>
+            {postCall.outstandingItems.map((it, i) => (
+              <li key={i}>
+                <span>{it}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      <div className="cf-section">
+        <h3>Evidence index · every claim cited</h3>
+        <ul>
+          {report.evidenceIndex.map((e, i) => (
+            <li key={i}>
+              <span>{e.claim}</span>
+              <span className="src">{e.sources.join(" · ")}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}
+
+// ─── Agent detail modal (simple overlay) ───────────────────
+function AgentDetailModal({ agentKey, agentDef, output, onClose }) {
+  if (!output) return null;
+  return (
+    <div className="json-drawer" style={{width:680}}>
+      <div className="jh">
+        <h3>{agentDef.name} · agent output</h3>
+        <button className="jclose" onClick={onClose}>×</button>
+      </div>
+      <pre>{JSON.stringify(output, null, 2)}</pre>
+      <div className="json-sub">
+        <span>Cached locally · external endpoint will replace this stub</span>
+      </div>
+    </div>
+  );
+}
+
+Object.assign(window, { TopBar, Queue, AgentCard, VoicePanel, VoiceSuppressed, CaseFile, AgentDetailModal, TIER1, TIER2, TIER3, TWEAK_DEFAULTS, cacheKey, loadCase, saveCase, clearCase, fmt, fmtTime });
+
+</script>
+<script type="text/babel" data-presets="env,react">
+/* Main app — orchestrator (no orchestrator agent; UI runs the show) */
+const { useState, useEffect, useRef, useMemo } = React;
+
+function useTweaksLocal(defaults) {
+  const [t, setT] = useState(defaults);
+  const setTweak = (a, b) => {
+    setT(prev => {
+      const next = typeof a === "string" ? { ...prev, [a]: b } : { ...prev, ...a };
+      window.parent.postMessage({ type: "__edit_mode_set_keys", edits: next }, "*");
+      return next;
+    });
+  };
+  return [t, setTweak];
+}
+
+function App() {
+  const [tweaks, setTweak] = useTweaksLocal(TWEAK_DEFAULTS);
+  const [tweaksOpen, setTweaksOpen] = useState(false);
+  const [selectedId, setSelectedId] = useState(window.PERSONAS[0].id);
+  const [caseStates, setCaseStates] = useState({});  // { [personaId]: { phase, agents, aggregate } }
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [agentDetail, setAgentDetail] = useState(null);
+  const cancelRef = useRef({});
+
+  // Tweaks toolbar protocol
+  useEffect(() => {
+    const onMsg = (e) => {
+      if (e.data?.type === "__activate_edit_mode") setTweaksOpen(true);
+      if (e.data?.type === "__deactivate_edit_mode") setTweaksOpen(false);
+    };
+    window.addEventListener("message", onMsg);
+    window.parent.postMessage({ type: "__edit_mode_available" }, "*");
+    return () => window.removeEventListener("message", onMsg);
+  }, []);
+
+  // Restore cached cases on mount
+  useEffect(() => {
+    const restored = {};
+    for (const p of window.PERSONAS) {
+      const cached = loadCase(p.id);
+      if (cached) restored[p.id] = cached;
+    }
+    setCaseStates(restored);
+  }, []);
+
+  const persona = window.PERSONAS.find(p => p.id === selectedId);
+  const cs = caseStates[selectedId] || { phase: "idle", agents: {}, aggregate: null };
+
+  const setCS = (personaId, updater) => {
+    setCaseStates(prev => {
+      const cur = prev[personaId] || { phase: "idle", agents: {}, aggregate: { agents: {} } };
+      const next = typeof updater === "function" ? updater(cur) : updater;
+      saveCase(personaId, next);
+      return { ...prev, [personaId]: next };
+    });
+  };
+
+  // Resolve which output map to use for a persona based on tweak/expected disposition
+  function resolveDispositionMap(persona) {
+    const tweak = tweaks.dispositionOverride;
+    const target = (tweak === "as-persona") ? persona.expectedDisposition : tweak;
+    return window.shapeForDisposition(target);
+  }
+  function pickOutput(persona, agentKey, override) {
+    return override[agentKey] || window.PERSONA3_OUTPUTS[agentKey];
+  }
+
+  async function startReview(personaId) {
+    const persona = window.PERSONAS.find(p => p.id === personaId);
+    const override = resolveDispositionMap(persona);
+    const target = (tweaks.dispositionOverride === "as-persona") ? persona.expectedDisposition : tweaks.dispositionOverride;
+    const speed = Math.max(0.25, Number(tweaks.playbackSpeed) || 1);
+    const ms = (x) => x / speed;
+
+    cancelRef.current[personaId] = false;
+    const cancelled = () => cancelRef.current[personaId];
+
+    // Phase 0 — build envelope
+    const envelope = window.AgentAPI.buildCaseEnvelope(persona);
+    setCS(personaId, {
+      phase: "tier1",
+      target,
+      agents: Object.fromEntries([...TIER1, ...TIER2, ...TIER3].map(a => [a.key, { status: "idle" }])),
+      aggregate: { envelope, agents: {} },
+    });
+
+    // Phase 1 — Tier 1 in parallel
+    const tier1 = TIER1.map(def => {
+      // start status -> running
+      setTimeout(() => {
+        if (cancelled()) return;
+        setCS(personaId, cur => ({ ...cur, agents: { ...cur.agents, [def.key]: { status: "running" } } }));
+      }, 60);
+
+      const out = pickOutput(persona, def.key, override);
+      const elapsed = ms(out.elapsedMs || 1000);
+      return new Promise(resolve => setTimeout(() => {
+        if (cancelled()) return resolve();
+        setCS(personaId, cur => ({
+          ...cur,
+          agents: { ...cur.agents, [def.key]: { status: "complete", output: out } },
+          aggregate: { ...cur.aggregate, agents: { ...cur.aggregate.agents, [def.key]: out } },
+        }));
+        resolve();
+      }, elapsed));
+    });
+    await Promise.all(tier1);
+    if (cancelled()) return;
+
+    // Phase 2 — Tier 2 sequential: vulnerability → risk_scoring → pre_call
+    for (const def of TIER2) {
+      setCS(personaId, cur => ({ ...cur, phase: "tier2", agents: { ...cur.agents, [def.key]: { status: "running" } } }));
+      const out = pickOutput(persona, def.key, override);
+      await new Promise(r => setTimeout(r, ms(out.elapsedMs || 1000)));
+      if (cancelled()) return;
+      setCS(personaId, cur => ({
+        ...cur,
+        agents: { ...cur.agents, [def.key]: { status: "complete", output: out } },
+        aggregate: { ...cur.aggregate, agents: { ...cur.aggregate.agents, [def.key]: out } },
+      }));
+    }
+
+    // Phase 3 — voice gate
+    const preCall = pickOutput(persona, "pre_call", override);
+    if (preCall.shouldCall) {
+      const transcript = window.AgentAPI.voice_transcript();
+      setCS(personaId, cur => ({
+        ...cur,
+        phase: "voice",
+        voiceTranscript: transcript,
+        voicePreCall: preCall,
+      }));
+      // Wait until voice panel finishes
+      await new Promise(resolve => {
+        const checker = setInterval(() => {
+          const c = loadCase(personaId);
+          if (c?.voiceComplete || cancelled()) { clearInterval(checker); resolve(); }
+        }, 200);
+      });
+      if (cancelled()) return;
+      setCS(personaId, cur => ({
+        ...cur,
+        aggregate: { ...cur.aggregate, voice_transcript: transcript },
+      }));
+    } else {
+      setCS(personaId, cur => ({ ...cur, phase: "voice-skip", voicePreCall: preCall }));
+      await new Promise(r => setTimeout(r, ms(800)));
+    }
+
+    // Phase 4 — post-call + report sequential
+    for (const def of TIER3) {
+      setCS(personaId, cur => ({ ...cur, phase: "tier3", agents: { ...cur.agents, [def.key]: { status: "running" } } }));
+      const out = pickOutput(persona, def.key === "report" ? "report" : def.key, override);
+      await new Promise(r => setTimeout(r, ms(out.elapsedMs || 1200)));
+      if (cancelled()) return;
+      setCS(personaId, cur => ({
+        ...cur,
+        agents: { ...cur.agents, [def.key]: { status: "complete", output: out } },
+        aggregate: { ...cur.aggregate, agents: { ...cur.aggregate.agents, [def.key]: out } },
+      }));
+    }
+
+    setCS(personaId, cur => ({ ...cur, phase: "done" }));
+  }
+
+  function resetCase(personaId) {
+    cancelRef.current[personaId] = true;
+    clearCase(personaId);
+    setCaseStates(prev => {
+      const next = { ...prev };
+      delete next[personaId];
+      return next;
+    });
+  }
+
+  function onVoiceComplete(personaId) {
+    setCS(personaId, cur => ({ ...cur, voiceComplete: true }));
+  }
+
+  // Build aggregate snapshot
+  const aggregate = useMemo(() => {
+    if (!cs.aggregate) return null;
+    const snapshot = {
+      caseId: cs.aggregate.envelope?.caseId,
+      customerId: persona?.id,
+      trigger: cs.aggregate.envelope,
+      tier1: {},
+      tier2: {},
+      voice: cs.aggregate.voice_transcript ? { transcript: cs.aggregate.voice_transcript } : null,
+      report: cs.aggregate.agents?.report || null,
+      post_call: cs.aggregate.agents?.post_call || null,
+    };
+    for (const a of TIER1) if (cs.aggregate.agents?.[a.key]) snapshot.tier1[a.key] = cs.aggregate.agents[a.key];
+    for (const a of TIER2) if (cs.aggregate.agents?.[a.key]) snapshot.tier2[a.key] = cs.aggregate.agents[a.key];
+    return snapshot;
+  }, [cs.aggregate, persona]);
+
+  // Status strip text
+  let stripLabel = "Idle";
+  let stripDetail = "Press Start review to orchestrate all agents.";
+  let stripSpinner = false;
+  if (cs.phase === "tier1") { stripLabel = "Tier 1 · running in parallel"; stripDetail = "7 data agents fanning out across internal and external sources"; stripSpinner = true; }
+  else if (cs.phase === "tier2") { stripLabel = "Tier 2 · reasoning"; stripDetail = "Vulnerability → Risk Scoring → Pre-Call"; stripSpinner = true; }
+  else if (cs.phase === "voice") { stripLabel = "Voice contact in progress"; stripDetail = "Live customer conversation, scoped to authorised questions"; stripSpinner = true; }
+  else if (cs.phase === "voice-skip") { stripLabel = "Voice contact skipped"; stripDetail = cs.voicePreCall?.rationale || "Routed without voice"; }
+  else if (cs.phase === "tier3") { stripLabel = "Finalising"; stripDetail = "Post-call integration → Report writer"; stripSpinner = true; }
+  else if (cs.phase === "done") { stripLabel = "Complete"; stripDetail = "Aggregate JSON cached locally · ready for L2 handoff"; }
+
+  return (
+    <div className="app">
+      <TopBar />
+      <div className="main">
+        <Queue
+          personas={window.PERSONAS}
+          selectedId={selectedId}
+          onSelect={setSelectedId}
+          caseStates={caseStates}
+        />
+        <main className="workbench" data-screen-label="02 Workbench">
+          <div className="case-header">
+            <div>
+              <h1>{persona.name}</h1>
+              <div className="case-desc">{persona.summary}</div>
+              <div className="pill-row">
+                <span className="pill">{persona.reviewTypeLabel}</span>
+                <span className="pill outline">Risk · {persona.riskRating}</span>
+                <span className="pill outline">Tenure · {persona.tenure}</span>
+                <span className="pill outline">Customer · {persona.id}</span>
+              </div>
+            </div>
+            <div className="cta-group">
+              {cs.phase === "idle" && (
+                <button className="btn primary" onClick={() => startReview(persona.id)}>
+                  Start review <span className="arrow">↗</span>
+                </button>
+              )}
+              {cs.phase !== "idle" && (
+                <button className="btn ghost" onClick={() => resetCase(persona.id)}>
+                  Reset case
+                </button>
+              )}
+            </div>
+          </div>
+
+          {cs.phase !== "idle" && (
+            <div className="run-status-strip">
+              {stripSpinner && <div className="rs-spinner"></div>}
+              <div className="rs-label">{stripLabel}</div>
+              <div className="rs-detail">· {stripDetail}</div>
+            </div>
+          )}
+
+          {cs.phase === "idle" && (
+            <div className="empty">
+              <div>
+                <div className="empty-mark">▶</div>
+                <div>Manual trigger. Press Start review to fan out the agents for {persona.name.split(" ")[0]}.</div>
+              </div>
+            </div>
+          )}
+
+          {cs.phase !== "idle" && (
+            <>
+              <section className="section">
+                <div className="section-head">
+                  <div>
+                    <div className="section-eyebrow">Tier 1 · Data collection</div>
+                    <div className="section-title">Internal + external evidence (parallel)</div>
+                  </div>
+                  <div className="section-aside">7 agents · UI fan-out</div>
+                </div>
+                <div className="agent-grid">
+                  {TIER1.map(def => (
+                    <AgentCard key={def.key} def={def} runState={cs.agents[def.key]} onOpen={(k) => setAgentDetail(k)} />
+                  ))}
+                </div>
+              </section>
+
+              <section className="section">
+                <div className="section-head">
+                  <div>
+                    <div className="section-eyebrow">Tier 2 · Reasoning</div>
+                    <div className="section-title">Gating, scoring, scope setting</div>
+                  </div>
+                  <div className="section-aside">Sequential · each consumes prior</div>
+                </div>
+                <div className="agent-grid">
+                  {TIER2.map(def => (
+                    <AgentCard key={def.key} def={def} runState={cs.agents[def.key]} onOpen={(k) => setAgentDetail(k)} />
+                  ))}
+                </div>
+              </section>
+
+              {cs.phase === "voice" && cs.voiceTranscript && (
+                <VoicePanel
+                  persona={persona}
+                  preCall={cs.voicePreCall}
+                  transcript={cs.voiceTranscript}
+                  playback={Math.max(0.25, Number(tweaks.playbackSpeed) || 1)}
+                  onComplete={() => onVoiceComplete(persona.id)}
+                />
+              )}
+              {(cs.phase === "voice-skip" || (["tier3","done"].includes(cs.phase) && !cs.aggregate?.voice_transcript)) && cs.voicePreCall && !cs.voicePreCall.shouldCall && (
+                <VoiceSuppressed rationale={cs.voicePreCall.rationale} />
+              )}
+
+              {(cs.phase === "tier3" || cs.phase === "done") && (
+                <section className="section">
+                  <div className="section-head">
+                    <div>
+                      <div className="section-eyebrow">Tier 3 · Synthesis</div>
+                      <div className="section-title">Post-call integration + case file</div>
+                    </div>
+                    <div className="section-aside">Sequential</div>
+                  </div>
+                  <div className="agent-grid">
+                    {TIER3.map(def => (
+                      <AgentCard key={def.key} def={def} runState={cs.agents[def.key]} onOpen={(k) => setAgentDetail(k)} />
+                    ))}
+                  </div>
+                </section>
+              )}
+
+              {cs.phase === "done" && aggregate?.report && (
+                <CaseFile persona={persona} agg={aggregate} />
+              )}
+            </>
+          )}
+        </main>
+      </div>
+
+      {drawerOpen && (
+        <div className="json-drawer">
+          <div className="jh">
+            <h3>Aggregate JSON · cached in localStorage</h3>
+            <button className="jclose" onClick={() => setDrawerOpen(false)}>×</button>
+          </div>
+          <pre>{aggregate ? JSON.stringify(aggregate, null, 2) : "// No run yet for this case."}</pre>
+          <div className="json-sub">
+            <span>Key: <kbd>{cacheKey(persona.id)}</kbd></span>
+          </div>
+        </div>
+      )}
+
+      {agentDetail && cs.agents[agentDetail]?.output && (
+        <AgentDetailModal
+          agentKey={agentDetail}
+          agentDef={[...TIER1, ...TIER2, ...TIER3].find(a => a.key === agentDetail)}
+          output={cs.agents[agentDetail].output}
+          onClose={() => setAgentDetail(null)}
+        />
+      )}
+
+      <button className="json-fab" onClick={() => setDrawerOpen(true)}>
+        {`{ }`} Aggregate JSON
+      </button>
+
+      {tweaksOpen && (
+        <TweaksPanel onClose={() => { setTweaksOpen(false); window.parent.postMessage({ type: "__edit_mode_dismissed" }, "*"); }}>
+          <TweakSection label="Run behaviour">
+            <TweakSlider label="Playback speed" value={tweaks.playbackSpeed} onChange={v => setTweak("playbackSpeed", v)} min={0.5} max={4} step={0.25} unit="×" />
+          </TweakSection>
+          <TweakSection label="Disposition override">
+            <TweakSelect
+              label="Override"
+              value={tweaks.dispositionOverride}
+              onChange={v => setTweak("dispositionOverride", v)}
+              options={[
+                { value: "as-persona", label: "Use each persona's expected path" },
+                { value: "auto-close", label: "Auto-close (Persona 1)" },
+                { value: "escalate-no-voice", label: "Escalate, no voice (Persona 2)" },
+                { value: "escalate-with-voice", label: "Escalate with voice (Persona 3)" },
+                { value: "vulnerable-route-to-human", label: "Vulnerable, route to human (Persona 4)" },
+                { value: "tipping-off-suppress-voice", label: "Tipping-off, suppress voice (Persona 5)" },
+              ]}
+            />
+          </TweakSection>
+        </TweaksPanel>
+      )}
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+
+</script>
+</body>
+</html>

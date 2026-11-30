@@ -1,0 +1,17 @@
+{
+  "searchRequest": {
+    "customerId": "CB-20071071"
+  },
+  "electoralRoll": {
+    "status": "CONFIRMED",
+    "registeredAddress": "19 Leith Walk, Edinburgh"
+  },
+  "landRegistry": {
+    "propertiesFound": 0
+  },
+  "icijLeaks": {
+    "matches": [],
+    "result": "CLEAR"
+  },
+  "inconsistenciesDetected": []
+}

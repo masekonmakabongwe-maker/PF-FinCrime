@@ -1,0 +1,14 @@
+{
+  "screeningRequest": {
+    "customerId": "CB-20066066"
+  },
+  "providers": [
+    {
+      "provider": "Dow Jones RiskCenter",
+      "rawResponse": {
+        "totalCandidates": 0,
+        "candidates": []
+      }
+    }
+  ]
+}

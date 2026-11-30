@@ -1,0 +1,98 @@
+{
+  "$schema": "Raw internal KYC vault record.",
+  "$contract": {
+    "input_shape": "Raw vault record",
+    "agent_must_produce": "structured.kyc payload",
+    "agent_judgement": "Standard periodic review \u2014 minor salary uplift only."
+  },
+  "vaultRecord": {
+    "customerId": "CB-20070070",
+    "customerType": "INDIVIDUAL",
+    "recordVersion": 4,
+    "lastModifiedAt": "DAY-T-250d",
+    "personalIdentity": {
+      "title": "Ms",
+      "firstName": "Rebecca",
+      "middleName": null,
+      "lastName": "Stone",
+      "dateOfBirth": "1999-XX-XX",
+      "ageBand": "25-30",
+      "primaryNationality": "British",
+      "additionalNationalities": [],
+      "nationalIdRefs": [
+        {
+          "type": "UK passport",
+          "lastVerified": "DAY-T-1000d"
+        }
+      ]
+    },
+    "addressHistory": [
+      {
+        "addressType": "RESIDENTIAL_PRIMARY",
+        "line1": "1 Grant Way",
+        "city": "Isleworth",
+        "postcode": "TW7 5QD",
+        "country": "UK",
+        "effectiveFrom": "DAY-T-1000d",
+        "effectiveTo": null,
+        "verifiedAt": "DAY-T-1000d"
+      }
+    ],
+    "occupationHistory": [
+      {
+        "declaredOccupation": "Junior Data Engineer",
+        "declaredEmployer": "Sky UK",
+        "declaredIncomeBand": "\u00a340,240\u2013\u00a348,240",
+        "declaredIncomeAmount": 43240,
+        "effectiveFrom": "DAY-T-1000d",
+        "effectiveTo": "DAY-T-400d"
+      },
+      {
+        "declaredOccupation": "Junior Data Engineer",
+        "declaredEmployer": "Sky UK",
+        "declaredIncomeBand": "\u00a343,000\u2013\u00a352,000",
+        "declaredIncomeAmount": 47000,
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "wealthDeclarations": [
+      {
+        "declaredNetWorth": 14000,
+        "declaredSourceOfWealth": "Salaried employment",
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "productHoldings": [
+      {
+        "productCode": "RETAIL_CA",
+        "openedAt": "DAY-T-1000d",
+        "status": "active"
+      },
+      {
+        "productCode": "ISA_CASH",
+        "openedAt": "DAY-T-700d",
+        "status": "active"
+      }
+    ],
+    "vulnerabilityFlags": {
+      "powerOfAttorney": false,
+      "soleAccountHolder": true,
+      "priorVulnerabilityFlag": false,
+      "registeredVulnerableContactPreferences": false,
+      "lastReviewedAt": "DAY-T-1000d"
+    },
+    "consentToVoiceContact": true,
+    "preferredContactChannel": "EMAIL",
+    "reviewHistory": [
+      {
+        "reviewType": "onboarding",
+        "reviewDate": "DAY-T-1000d",
+        "outcome": "low-risk",
+        "rating": "Low"
+      }
+    ],
+    "knownAssociates": []
+  }
+}

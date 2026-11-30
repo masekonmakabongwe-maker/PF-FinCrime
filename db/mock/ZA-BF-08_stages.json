@@ -1,0 +1,2028 @@
+[
+ {
+  "persona_id": "ZA-BF-08",
+  "case_reference": "CASE-PQR-50274",
+  "stage": 1,
+  "screen_key": "gate-1-confirm-intake",
+  "agent_key": "case-intake",
+  "attempt": 1,
+  "status": "succeeded",
+  "output": {
+   "agent": "case-intake",
+   "status": "completed",
+   "caseRef": "CASE-PQR-50274",
+   "regionCode": "AFR-SA",
+   "customerRef": "PQR-CF-50274",
+   "bankName": "PQR Bank Ltd",
+   "queue": "Retail Card Fraud - Critical",
+   "channel": "inbound-telephone-24hr-fraud-line",
+   "caseCreatedAt": "2026-10-19T08:40:00+02:00",
+   "applicability": "applicable",
+   "alert": {
+    "model": "CNP-velocity-merchant-novelty-v4.2",
+    "score": 0.88
+   },
+   "customer": {
+    "fullName": "Sibusiso Nkosi",
+    "preferredName": "Sibusiso",
+    "cardEnding": "7725",
+    "cardType": "debit",
+    "cardToken": "TOKEN-PQR-CF-50274-7725",
+    "verifiedContact": "+27 ** *** 7725",
+    "language": "English"
+   },
+   "reportedEvent": {
+    "reportType": "unauthorised-card-payments",
+    "reportedTotal": {
+     "amount": 70000,
+     "currency": "ZAR"
+    },
+    "reportedCount": 3,
+    "customerPosition": "The customer stated that he did not make or authorise any of the three payments and saw no approval prompt or alert on his phone. Asked 'Did you make or authorise PRIMEGOODS SA R15,000?': No. Asked 'Did you make or authorise PRIMEGOODS SA R20,000?': No. Asked 'Did you make or authorise NEXAPAY DIGITAL R35,000?': No. Asked 'Did you see or approve any in-app prompt on Wednesday evening?': No - saw no prompts. Asked 'Did you share your PIN, password or OTP?': No. Asked 'Did you receive any alerts on your phone?': No. Asked 'Where did you get the app on your new phone?': From a search result marked as an advert.",
+    "compromiseDisclosure": {
+     "otpMentioned": false,
+     "inAppApprovalMade": false,
+     "phoneWorkingNormally": true,
+     "informationEntered": [],
+     "informationNotProvided": [
+      "PIN",
+      "password",
+      "OTP"
+     ],
+     "firstContactChannel": "search advert (app install)",
+     "firstContactAt": "2026-10-17T18:40:00+02:00",
+     "customerActionAt": "2026-10-17T19:00:00+02:00"
+    },
+    "knownTimeline": [
+     "2026-10-17T18:40:00+02:00: Banking app installed from a search advert on the new handset. [source: contact_notes.running_note]",
+     "2026-10-17T19:00:00+02:00: First login from the new handset DEV-SN-7725. [source: profile_events]",
+     "2026-10-18T19:30:00+02:00: Disputed authorisation AUTH-50274-01 · PRIMEGOODS SA · ZAR 15,000. [source: card_authorisations]",
+     "2026-10-18T19:31:00+02:00: Bank sends transaction alerts (Push + SMS) · Delivered. [source: profile_events]",
+     "2026-10-18T19:36:00+02:00: Disputed authorisation AUTH-50274-02 · PRIMEGOODS SA · ZAR 20,000. [source: card_authorisations]",
+     "2026-10-18T19:45:00+02:00: Disputed authorisation AUTH-50274-03 · NEXAPAY DIGITAL · ZAR 35,000. [source: card_authorisations]",
+     "2026-10-19T08:20:00+02:00: Customer calls the 24-hour fraud line. [source: contact_notes]",
+     "2026-10-19T08:28:00+02:00: Card blocked during the call. [source: profile_events]"
+    ],
+    "provisionalHypothesis": "Customer installed the banking app on a new handset from a search advert the evening before; three card payments were then approved in-app on that handset without the customer seeing a prompt."
+   },
+   "caseScope": {
+    "includedItems": [
+     {
+      "transactionRef": "AUTH-50274-01",
+      "amount": 15000,
+      "currency": "ZAR",
+      "rail": "scheme-card",
+      "railName": "Visa",
+      "sourceRef": "card_authorisations"
+     },
+     {
+      "transactionRef": "AUTH-50274-02",
+      "amount": 20000,
+      "currency": "ZAR",
+      "rail": "scheme-card",
+      "railName": "Visa",
+      "sourceRef": "card_authorisations"
+     },
+     {
+      "transactionRef": "AUTH-50274-03",
+      "amount": 35000,
+      "currency": "ZAR",
+      "rail": "scheme-card",
+      "railName": "Visa",
+      "sourceRef": "card_authorisations"
+     }
+    ],
+    "excludedItems": [],
+    "scopeTotal": {
+     "amount": 70000,
+     "currency": "ZAR"
+    },
+    "railsPresent": [
+     "scheme-card"
+    ]
+   },
+   "containmentAlreadyCompleted": [
+    {
+     "action": "card-block",
+     "completedAt": "2026-10-19T08:28:00+02:00",
+     "sourceRef": "CALL-50274-20261105"
+    },
+    {
+     "action": "replacement-card-order",
+     "completedAt": "2026-10-19T08:36:00+02:00",
+     "sourceRef": "CALL-50274-20261105"
+    }
+   ],
+   "urgency": {
+    "level": "high",
+    "reason": "Three approved disputed card payments of high value within 13 hours of the report, in-app approvals the customer did not see, and no profile containment yet beyond the card block."
+   },
+   "vulnerability": {
+    "flagged": false,
+    "indicators": [],
+    "humanAcknowledgementRequired": false
+   },
+   "customerNeeds": {
+    "updateRequirement": "same day",
+    "contactRequirement": "English; primary channel Mobile voice; +27 ** *** 7725."
+   },
+   "materialGaps": [
+    "Posting and settlement of the three approved authorisations are not confirmed in the intake records.",
+    "The app package the customer installed from the advert has not been captured; the device DEV-SN-7725 has not been examined.",
+    "Profile containment beyond the card block (device de-registration, credential reset) is not evidenced as done.",
+    "Counterparty destination and onward movement are not part of the intake file set."
+   ],
+   "contradictions": [],
+   "completenessScore": "high",
+   "recommendation": {
+    "action": "confirm-case-scope-and-continue",
+    "reason": "3 disputed items totalling ZAR 70,000 on scheme-card are identified from the call note and the payment records; containment at intake is evidenced and the remaining gaps are downstream."
+   },
+   "humanGate": {
+    "gateId": "gate-1-confirm-intake",
+    "status": "awaiting-review",
+    "required": true,
+    "requiredRole": "case-handler"
+   },
+   "keyEvents": [
+    {
+     "at": "2026-10-17T18:40:00+02:00",
+     "sourceTable": "contact_notes.running_note",
+     "recordId": "CALL-50274-20261105#2",
+     "lane": "Contact",
+     "title": "Banking app installed from a search advert on the new handset",
+     "reason": "The customer's own account of where the app came from; the entry point for the compromise (note line 08:23, 'at about 18:40')."
+    },
+    {
+     "at": "2026-10-17T19:00:00+02:00",
+     "sourceTable": "profile_events",
+     "recordId": "PE-007",
+     "lane": "Profile",
+     "title": "First login from the new handset DEV-SN-7725",
+     "reason": "The device that later approved every disputed payment was bound to the profile here."
+    },
+    {
+     "at": "2026-10-18T19:30:00+02:00",
+     "sourceTable": "card_authorisations",
+     "recordId": "AUTH-50274-01",
+     "lane": "Payment",
+     "title": "Disputed authorisation AUTH-50274-01 · PRIMEGOODS SA · ZAR 15,000",
+     "reason": "ECI 05, 3DS authenticated, CAVV present: liability turns on this authentication data."
+    },
+    {
+     "at": "2026-10-18T19:31:00+02:00",
+     "sourceTable": "profile_events",
+     "recordId": "PE-011",
+     "lane": "Profile",
+     "title": "Bank sends transaction alerts (Push + SMS) · Delivered",
+     "reason": "The bank's first notice to the customer; the gap to the report measures the customer's response."
+    },
+    {
+     "at": "2026-10-18T19:36:00+02:00",
+     "sourceTable": "card_authorisations",
+     "recordId": "AUTH-50274-02",
+     "lane": "Payment",
+     "title": "Disputed authorisation AUTH-50274-02 · PRIMEGOODS SA · ZAR 20,000",
+     "reason": "ECI 05, 3DS authenticated, CAVV present: liability turns on this authentication data."
+    },
+    {
+     "at": "2026-10-18T19:45:00+02:00",
+     "sourceTable": "card_authorisations",
+     "recordId": "AUTH-50274-03",
+     "lane": "Payment",
+     "title": "Disputed authorisation AUTH-50274-03 · NEXAPAY DIGITAL · ZAR 35,000",
+     "reason": "ECI 05, 3DS authenticated, CAVV present: liability turns on this authentication data."
+    },
+    {
+     "at": "2026-10-19T08:20:00+02:00",
+     "sourceTable": "contact_notes",
+     "recordId": "CALL-50274-20261105",
+     "lane": "Contact",
+     "title": "Customer calls the 24-hour fraud line",
+     "reason": "Report time: the regulatory clocks and the 'reported promptly' test start here."
+    },
+    {
+     "at": "2026-10-19T08:28:00+02:00",
+     "sourceTable": "profile_events",
+     "recordId": "PE-019",
+     "lane": "Card",
+     "title": "Card blocked during the call",
+     "reason": "Containment done at intake; later authorisations cannot succeed."
+    }
+   ]
+  },
+  "output_text": "Case Intake scoped 3 disputed item(s) totalling ZAR 70,000 for Sibusiso Nkosi (card ending 7725), excluded 0, urgency high, vulnerability not flagged; containment already done: card-block, replacement-card-order. 4 evidence gaps and 8 key events recorded. Recommendation: confirm-case-scope-and-continue.",
+  "citations": [
+   {
+    "claim": "Banking app installed from a search advert on the new handset",
+    "source": "contact_notes.running_note",
+    "location": "CALL-50274-20261105#2"
+   },
+   {
+    "claim": "First login from the new handset DEV-SN-7725",
+    "source": "profile_events",
+    "location": "PE-007"
+   },
+   {
+    "claim": "Disputed authorisation AUTH-50274-01 · PRIMEGOODS SA · ZAR 15,000",
+    "source": "card_authorisations",
+    "location": "AUTH-50274-01"
+   },
+   {
+    "claim": "Bank sends transaction alerts (Push + SMS) · Delivered",
+    "source": "profile_events",
+    "location": "PE-011"
+   },
+   {
+    "claim": "Disputed authorisation AUTH-50274-02 · PRIMEGOODS SA · ZAR 20,000",
+    "source": "card_authorisations",
+    "location": "AUTH-50274-02"
+   },
+   {
+    "claim": "Disputed authorisation AUTH-50274-03 · NEXAPAY DIGITAL · ZAR 35,000",
+    "source": "card_authorisations",
+    "location": "AUTH-50274-03"
+   },
+   {
+    "claim": "Customer calls the 24-hour fraud line",
+    "source": "contact_notes",
+    "location": "CALL-50274-20261105"
+   },
+   {
+    "claim": "Card blocked during the call",
+    "source": "profile_events",
+    "location": "PE-019"
+   }
+  ],
+  "model": "mock (rules over the bundle)",
+  "seconds": 6
+ },
+ {
+  "persona_id": "ZA-BF-08",
+  "case_reference": "CASE-PQR-50274",
+  "stage": 1,
+  "screen_key": "gate-1-confirm-intake",
+  "agent_key": "recognition-check",
+  "attempt": 1,
+  "status": "succeeded",
+  "output": {
+   "agent": "recognition-check",
+   "status": "completed",
+   "caseRef": "CASE-PQR-50274",
+   "regionCode": "AFR-SA",
+   "customerRef": "PQR-CF-50274",
+   "applicability": "applicable",
+   "recommendation": {
+    "action": "continue-to-fraud-assessment",
+    "reason": "Every disputed item is outside the customer's own pattern and denied on the call; nothing is the customer's own spend."
+   },
+   "materialGaps": [],
+   "humanGate": {
+    "gateId": "gate-1-confirm-intake",
+    "status": "awaiting-review",
+    "required": true,
+    "requiredRole": "case-handler"
+   },
+   "recognitionResult": "no-match",
+   "confidence": {
+    "level": "high",
+    "basis": "205 statement rows, 7 active mandates and the merchant descriptors were compared with each disputed item; no prior relationship was found for any of them."
+   },
+   "historyWindow": {
+    "from": "2025-10-19",
+    "to": "2026-10-18",
+    "transactionRowsReviewed": 205
+   },
+   "merchantChecks": [
+    {
+     "transactionRef": "AUTH-50274-01",
+     "merchant": "PRIMEGOODS SA",
+     "descriptor": "PRIMEGOODS*SA JHB ZA",
+     "priorRelationship": false,
+     "mandate": null,
+     "customerDenies": true,
+     "reason": "No history with the counterparty, no mandate, amount far above the customer's normal spend on that channel, and the customer denies it.",
+     "valueComparedWithPriorMaximum": {
+      "disputedAmount": 15000,
+      "priorMaximum": 3877.14,
+      "currency": "ZAR",
+      "exceedsPriorMaximum": true,
+      "basis": "largest card debit in the 12-month statement"
+     }
+    },
+    {
+     "transactionRef": "AUTH-50274-02",
+     "merchant": "PRIMEGOODS SA",
+     "descriptor": "PRIMEGOODS*SA JHB ZA",
+     "priorRelationship": false,
+     "mandate": null,
+     "customerDenies": true,
+     "reason": "No history with the counterparty, no mandate, amount far above the customer's normal spend on that channel, and the customer denies it.",
+     "valueComparedWithPriorMaximum": {
+      "disputedAmount": 20000,
+      "priorMaximum": 3877.14,
+      "currency": "ZAR",
+      "exceedsPriorMaximum": true,
+      "basis": "largest card debit in the 12-month statement"
+     }
+    },
+    {
+     "transactionRef": "AUTH-50274-03",
+     "merchant": "NEXAPAY DIGITAL",
+     "descriptor": "NEXAPAY*DIGITAL ZA",
+     "priorRelationship": false,
+     "mandate": null,
+     "customerDenies": true,
+     "reason": "No history with the counterparty, no mandate, amount far above the customer's normal spend on that channel, and the customer denies it.",
+     "valueComparedWithPriorMaximum": {
+      "disputedAmount": 35000,
+      "priorMaximum": 3877.14,
+      "currency": "ZAR",
+      "exceedsPriorMaximum": true,
+      "basis": "largest card debit in the 12-month statement"
+     }
+    }
+   ],
+   "baseline": {
+    "statementRows": 205,
+    "windowStart": "2025-10-19",
+    "windowEnd": "2026-10-18",
+    "largestCardPurchase": 3877.14,
+    "largestEftDebit": 14500.0,
+    "largestOnlinePurchase": 0,
+    "activeMandates": 7,
+    "usualChannels": [
+     "Card POS"
+    ],
+    "priorFraudDisputes12m": 0
+   },
+   "items": [
+    {
+     "transactionRef": "AUTH-50274-01",
+     "amount": 15000,
+     "currency": "ZAR",
+     "merchant": "PRIMEGOODS SA",
+     "descriptor": "PRIMEGOODS*SA JHB ZA",
+     "result": "not-recognised",
+     "recognised": false,
+     "reason": "No history with the counterparty, no mandate, amount far above the customer's normal spend on that channel, and the customer denies it.",
+     "checks": [
+      {
+       "check": "counterparty in 12-month statement",
+       "result": "never seen",
+       "ok": true
+      },
+      {
+       "check": "recurring mandate with this counterparty",
+       "result": "none",
+       "ok": true
+      },
+      {
+       "check": "amount against largest prior debit on the same channel",
+       "result": "ZAR 15,000 vs ZAR 3,877.14",
+       "ok": true
+      },
+      {
+       "check": "channel against the customer's pattern",
+       "result": "E-commerce CNP · customer's card channels: Card POS · online card purchases in 12 months: 0",
+       "ok": true
+      },
+      {
+       "check": "customer statement on the call",
+       "result": "No",
+       "ok": true
+      }
+     ],
+     "evidence": [
+      {
+       "sourceTable": "card_authorisations",
+       "recordId": "AUTH-50274-01",
+       "fact": "PRIMEGOODS*SA JHB ZA · E-commerce CNP"
+      },
+      {
+       "sourceTable": "statement_history_12m",
+       "recordId": "TOKEN-PQR-CF-50274-7725",
+       "fact": "205 rows, 0 with PRIMEGOODS SA, largest card purchase ZAR 3,877.14"
+      },
+      {
+       "sourceTable": "contact_notes",
+       "recordId": "CALL-50274-20261105",
+       "fact": "customer statement: No"
+      }
+     ]
+    },
+    {
+     "transactionRef": "AUTH-50274-02",
+     "amount": 20000,
+     "currency": "ZAR",
+     "merchant": "PRIMEGOODS SA",
+     "descriptor": "PRIMEGOODS*SA JHB ZA",
+     "result": "not-recognised",
+     "recognised": false,
+     "reason": "No history with the counterparty, no mandate, amount far above the customer's normal spend on that channel, and the customer denies it.",
+     "checks": [
+      {
+       "check": "counterparty in 12-month statement",
+       "result": "never seen",
+       "ok": true
+      },
+      {
+       "check": "recurring mandate with this counterparty",
+       "result": "none",
+       "ok": true
+      },
+      {
+       "check": "amount against largest prior debit on the same channel",
+       "result": "ZAR 20,000 vs ZAR 3,877.14",
+       "ok": true
+      },
+      {
+       "check": "channel against the customer's pattern",
+       "result": "E-commerce CNP · customer's card channels: Card POS · online card purchases in 12 months: 0",
+       "ok": true
+      },
+      {
+       "check": "customer statement on the call",
+       "result": "No",
+       "ok": true
+      }
+     ],
+     "evidence": [
+      {
+       "sourceTable": "card_authorisations",
+       "recordId": "AUTH-50274-02",
+       "fact": "PRIMEGOODS*SA JHB ZA · E-commerce CNP"
+      },
+      {
+       "sourceTable": "statement_history_12m",
+       "recordId": "TOKEN-PQR-CF-50274-7725",
+       "fact": "205 rows, 0 with PRIMEGOODS SA, largest card purchase ZAR 3,877.14"
+      },
+      {
+       "sourceTable": "contact_notes",
+       "recordId": "CALL-50274-20261105",
+       "fact": "customer statement: No"
+      }
+     ]
+    },
+    {
+     "transactionRef": "AUTH-50274-03",
+     "amount": 35000,
+     "currency": "ZAR",
+     "merchant": "NEXAPAY DIGITAL",
+     "descriptor": "NEXAPAY*DIGITAL ZA",
+     "result": "not-recognised",
+     "recognised": false,
+     "reason": "No history with the counterparty, no mandate, amount far above the customer's normal spend on that channel, and the customer denies it.",
+     "checks": [
+      {
+       "check": "counterparty in 12-month statement",
+       "result": "never seen",
+       "ok": true
+      },
+      {
+       "check": "recurring mandate with this counterparty",
+       "result": "none",
+       "ok": true
+      },
+      {
+       "check": "amount against largest prior debit on the same channel",
+       "result": "ZAR 35,000 vs ZAR 3,877.14",
+       "ok": true
+      },
+      {
+       "check": "channel against the customer's pattern",
+       "result": "E-commerce CNP · customer's card channels: Card POS · online card purchases in 12 months: 0",
+       "ok": true
+      },
+      {
+       "check": "customer statement on the call",
+       "result": "No",
+       "ok": true
+      }
+     ],
+     "evidence": [
+      {
+       "sourceTable": "card_authorisations",
+       "recordId": "AUTH-50274-03",
+       "fact": "NEXAPAY*DIGITAL ZA · E-commerce CNP"
+      },
+      {
+       "sourceTable": "statement_history_12m",
+       "recordId": "TOKEN-PQR-CF-50274-7725",
+       "fact": "205 rows, 0 with NEXAPAY DIGITAL, largest card purchase ZAR 3,877.14"
+      },
+      {
+       "sourceTable": "contact_notes",
+       "recordId": "CALL-50274-20261105",
+       "fact": "customer statement: No"
+      }
+     ]
+    }
+   ],
+   "recognisedCount": 0,
+   "notRecognisedCount": 3,
+   "earlyExit": false,
+   "earlyExitReason": null,
+   "completenessScore": "high"
+  },
+  "output_text": "Recognition Check compared each disputed item with 205 statement rows (2025-10-19 to 2026-10-18), 7 active mandates and the merchant descriptors: 0 recognised, 3 not recognised, result no-match, early exit false. Every disputed item is outside the customer's own pattern and denied on the call; nothing is the customer's own spend.",
+  "citations": [
+   {
+    "claim": "No history with the counterparty, no mandate, amount far above the customer's normal spend on that channel, and the customer denies it.",
+    "source": "card_authorisations",
+    "location": "AUTH-50274-01"
+   },
+   {
+    "claim": "No history with the counterparty, no mandate, amount far above the customer's normal spend on that channel, and the customer denies it.",
+    "source": "statement_history_12m",
+    "location": "TOKEN-PQR-CF-50274-7725"
+   },
+   {
+    "claim": "No history with the counterparty, no mandate, amount far above the customer's normal spend on that channel, and the customer denies it.",
+    "source": "contact_notes",
+    "location": "CALL-50274-20261105"
+   },
+   {
+    "claim": "No history with the counterparty, no mandate, amount far above the customer's normal spend on that channel, and the customer denies it.",
+    "source": "card_authorisations",
+    "location": "AUTH-50274-02"
+   },
+   {
+    "claim": "No history with the counterparty, no mandate, amount far above the customer's normal spend on that channel, and the customer denies it.",
+    "source": "statement_history_12m",
+    "location": "TOKEN-PQR-CF-50274-7725"
+   },
+   {
+    "claim": "No history with the counterparty, no mandate, amount far above the customer's normal spend on that channel, and the customer denies it.",
+    "source": "contact_notes",
+    "location": "CALL-50274-20261105"
+   },
+   {
+    "claim": "No history with the counterparty, no mandate, amount far above the customer's normal spend on that channel, and the customer denies it.",
+    "source": "card_authorisations",
+    "location": "AUTH-50274-03"
+   },
+   {
+    "claim": "No history with the counterparty, no mandate, amount far above the customer's normal spend on that channel, and the customer denies it.",
+    "source": "statement_history_12m",
+    "location": "TOKEN-PQR-CF-50274-7725"
+   },
+   {
+    "claim": "No history with the counterparty, no mandate, amount far above the customer's normal spend on that channel, and the customer denies it.",
+    "source": "contact_notes",
+    "location": "CALL-50274-20261105"
+   }
+  ],
+  "model": "mock (rules over the bundle)",
+  "seconds": 5
+ },
+ {
+  "persona_id": "ZA-BF-08",
+  "case_reference": "CASE-PQR-50274",
+  "stage": 2,
+  "screen_key": "gate-2-confirm-fraud-assessment",
+  "agent_key": "fraud-assessment",
+  "attempt": 1,
+  "status": "succeeded",
+  "output": {
+   "agent": "fraud-assessment",
+   "status": "completed",
+   "caseRef": "CASE-PQR-50274",
+   "regionCode": "AFR-SA",
+   "customerRef": "PQR-CF-50274",
+   "applicability": "applicable",
+   "recommendation": {
+    "action": "confirm-fraud-classification-and-card-plus-profile-containment",
+    "reason": "The evidence supports a trojanised banking app controlling the registered device; the disputed 3DS approvals were made by the malware, so the profile and device must be contained as well as the card."
+   },
+   "materialGaps": [],
+   "humanGate": {
+    "gateId": "gate-2-confirm-fraud-assessment",
+    "status": "awaiting-review",
+    "required": true,
+    "requiredRole": "case-handler"
+   },
+   "classification": {
+    "fraudType": "malware-trojanised-banking-app",
+    "channel": "e-commerce-card-not-present-with-in-app-3ds-approval",
+    "method": "Fake banking app from a search advert controlling the registered device"
+   },
+   "compromiseExtent": {
+    "label": "device and app credentials",
+    "plainEnglish": "The handset DEV-SN-7725 and the app session on it are compromised: the malware approved three 3DS push prompts and suppressed the alerts. The card data was used through that device. Password, PIN and OTP were not disclosed by the customer, but the app on that device can no longer be trusted.",
+    "basis": "Profile log shows 4 known-device logins and 0 unknown-device events; the three approvals and the three alert dispatches are all on DEV-SN-7725."
+   },
+   "containment": {
+    "tier": "card-and-profile",
+    "recommendedActions": [
+     {
+      "action": "card-block",
+      "status": "already-completed"
+     },
+     {
+      "action": "card-reissue",
+      "status": "already-completed"
+     },
+     {
+      "action": "de-register-device-DEV-SN-7725-and-revoke-sessions",
+      "status": "recommended"
+     },
+     {
+      "action": "reset-app-credentials-and-re-enrol-from-official-store",
+      "status": "recommended"
+     },
+     {
+      "action": "report-advert-and-package-to-app-store-and-security-team",
+      "status": "recommended"
+     }
+    ]
+   },
+   "containmentTier": "card-and-profile",
+   "bankControlAssessment": "The device-binding control accepted a fresh handset enrolment at 19:00 on 2026-10-17 with biometric + device binding, which is the designed path for a replaced phone; no bank control failed. 3 push approvals and 3 alerts within 16 minutes to a one-day-old device is a pattern the alert model could weight in future.",
+   "criminalReportIndicator": {
+    "indicated": true,
+    "reason": "Organised malware distribution through paid adverts and merchants onboarded shortly before; counterparty tracing may show mule or crypto-asset movement."
+   },
+   "keyEvents": [
+    {
+     "at": "2026-10-17T18:40:00+02:00",
+     "sourceTable": "contact_notes.running_note",
+     "recordId": "CALL-50274-20261105#2",
+     "lane": "Contact",
+     "title": "App installed from the top search result marked as an advert",
+     "reason": "A trojanised app distributed through a search advert is the method; the customer's statement is the only record of the install."
+    },
+    {
+     "at": "2026-10-17T19:00:00+02:00",
+     "sourceTable": "profile_events",
+     "recordId": "PE-007",
+     "lane": "Profile",
+     "title": "Login and device binding of DEV-SN-7725 (biometric + device binding)",
+     "reason": "The malicious app was bound as a trusted device; every later approval came from it."
+    },
+    {
+     "at": "2026-10-18T19:29:00+02:00",
+     "sourceTable": "profile_events",
+     "recordId": "PE-010",
+     "lane": "Profile",
+     "title": "In-app 3DS approval for AUTH-50274-01 on DEV-SN-7725 (ZAR 15,000 PRIMEGOODS SA)",
+     "reason": "Approval recorded on the compromised handset while the customer says he saw no prompt; the CAVV is real but the approval is not the customer's."
+    },
+    {
+     "at": "2026-10-18T19:29:00+02:00",
+     "sourceTable": "device_ip_log",
+     "recordId": "DIP-50274-02",
+     "lane": "Device",
+     "title": "Approval session on the compromised handset DEV-SN-7725",
+     "reason": "The device log shows the approval session with an accessibility service active on the one-day-old handset: the push was answered by the malware, not by the customer."
+    },
+    {
+     "at": "2026-10-18T19:31:00+02:00",
+     "sourceTable": "profile_events",
+     "recordId": "PE-011",
+     "lane": "Profile",
+     "title": "Alerts delivered to DEV-SN-7725, the compromised handset",
+     "reason": "The alerts reached the device the malware controls, so the customer saw none of them until he used his laptop the next morning."
+    },
+    {
+     "at": "2026-10-18T19:35:00+02:00",
+     "sourceTable": "profile_events",
+     "recordId": "PE-012",
+     "lane": "Profile",
+     "title": "In-app 3DS approval for AUTH-50274-02 on DEV-SN-7725 (ZAR 20,000 PRIMEGOODS SA)",
+     "reason": "Approval recorded on the compromised handset while the customer says he saw no prompt; the CAVV is real but the approval is not the customer's."
+    },
+    {
+     "at": "2026-10-18T19:44:00+02:00",
+     "sourceTable": "profile_events",
+     "recordId": "PE-014",
+     "lane": "Profile",
+     "title": "In-app 3DS approval for AUTH-50274-03 on DEV-SN-7725 (ZAR 35,000 NEXAPAY DIGITAL)",
+     "reason": "Approval recorded on the compromised handset while the customer says he saw no prompt; the CAVV is real but the approval is not the customer's."
+    }
+   ],
+   "customerAccount": {
+    "consistent": true,
+    "basis": "The customer's statements on the call match the payment and profile records at every point checked."
+   }
+  },
+  "output_text": "Fraud Assessment classified the case as malware-trojanised-banking-app on the e-commerce-card-not-present-with-in-app-3ds-approval channel; compromise extent: device and app credentials. 7 key events prove the method. Containment tier card-and-profile; 3 further actions recommended. Criminal report indicator: yes. The device-binding control accepted a fresh handset enrolment at 19:00 on 2026-10-17 with biometric + device binding, which is the designed path for a replaced phone; no bank control failed. 3 push approvals and 3 alerts within 16 minutes to a one-day-old device is a pattern the alert model could weight in future.",
+  "citations": [
+   {
+    "claim": "App installed from the top search result marked as an advert",
+    "source": "contact_notes.running_note",
+    "location": "CALL-50274-20261105#2"
+   },
+   {
+    "claim": "Login and device binding of DEV-SN-7725 (biometric + device binding)",
+    "source": "profile_events",
+    "location": "PE-007"
+   },
+   {
+    "claim": "In-app 3DS approval for AUTH-50274-01 on DEV-SN-7725 (ZAR 15,000 PRIMEGOODS SA)",
+    "source": "profile_events",
+    "location": "PE-010"
+   },
+   {
+    "claim": "Approval session on the compromised handset DEV-SN-7725",
+    "source": "device_ip_log",
+    "location": "DIP-50274-02"
+   },
+   {
+    "claim": "Alerts delivered to DEV-SN-7725, the compromised handset",
+    "source": "profile_events",
+    "location": "PE-011"
+   },
+   {
+    "claim": "In-app 3DS approval for AUTH-50274-02 on DEV-SN-7725 (ZAR 20,000 PRIMEGOODS SA)",
+    "source": "profile_events",
+    "location": "PE-012"
+   },
+   {
+    "claim": "In-app 3DS approval for AUTH-50274-03 on DEV-SN-7725 (ZAR 35,000 NEXAPAY DIGITAL)",
+    "source": "profile_events",
+    "location": "PE-014"
+   }
+  ],
+  "model": "mock (rules over the bundle)",
+  "seconds": 7
+ },
+ {
+  "persona_id": "ZA-BF-08",
+  "case_reference": "CASE-PQR-50274",
+  "stage": 3,
+  "screen_key": "gate-3-confirm-recovery-routes",
+  "agent_key": "transaction-classification",
+  "attempt": 1,
+  "status": "succeeded",
+  "output": {
+   "agent": "transaction-classification",
+   "status": "completed",
+   "caseRef": "CASE-PQR-50274",
+   "regionCode": "AFR-SA",
+   "customerRef": "PQR-CF-50274",
+   "applicability": "applicable",
+   "recommendation": {
+    "action": "confirm-no-scheme-route-use-counterparty-recall",
+    "reason": "All three items carry ECI 05 with a CAVV from in-app approvals on the compromised handset; the scheme treats them as authenticated, so there is no Visa 10.4 right and recovery depends on the merchants' settlement banks."
+   },
+   "materialGaps": [],
+   "humanGate": {
+    "gateId": "gate-3-confirm-recovery-routes",
+    "status": "awaiting-review",
+    "required": true,
+    "requiredRole": "case-handler"
+   },
+   "rail": "Visa card scheme",
+   "condition": "none",
+   "summary": {
+    "schemeCondition": "none",
+    "route": "not-recoverable",
+    "recoverableCount": 0,
+    "itemCount": 3,
+    "recoverableTotal": 0
+   },
+   "items": [
+    {
+     "transactionRef": "AUTH-50274-01",
+     "merchant": "PRIMEGOODS SA",
+     "amount": 15000,
+     "currency": "ZAR",
+     "rail": "Visa card scheme",
+     "processingDate": "2026-10-18",
+     "eciPresented": "05",
+     "threeDSStatus": "Authenticated",
+     "cavvPresent": true,
+     "entryMode": "E-commerce 3DS",
+     "arn": "74829550274000221133441",
+     "plainEnglish": "This online Visa payment was authenticated in-app on DEV-SN-7725 with a valid CAVV (ECI 05). Under the scheme rules liability sits with the issuer, so there is no chargeback route; recovery has to go through the merchant's settlement bank.",
+     "recoverability": {
+      "route": "not-recoverable",
+      "schemeCondition": null,
+      "filingDeadline": null,
+      "basis": "ECI 05 with CAVV: issuer liability, no scheme dispute right"
+     }
+    },
+    {
+     "transactionRef": "AUTH-50274-02",
+     "merchant": "PRIMEGOODS SA",
+     "amount": 20000,
+     "currency": "ZAR",
+     "rail": "Visa card scheme",
+     "processingDate": "2026-10-18",
+     "eciPresented": "05",
+     "threeDSStatus": "Authenticated",
+     "cavvPresent": true,
+     "entryMode": "E-commerce 3DS",
+     "arn": "74829550274000221133442",
+     "plainEnglish": "This online Visa payment was authenticated in-app on DEV-SN-7725 with a valid CAVV (ECI 05). Under the scheme rules liability sits with the issuer, so there is no chargeback route; recovery has to go through the merchant's settlement bank.",
+     "recoverability": {
+      "route": "not-recoverable",
+      "schemeCondition": null,
+      "filingDeadline": null,
+      "basis": "ECI 05 with CAVV: issuer liability, no scheme dispute right"
+     }
+    },
+    {
+     "transactionRef": "AUTH-50274-03",
+     "merchant": "NEXAPAY DIGITAL",
+     "amount": 35000,
+     "currency": "ZAR",
+     "rail": "Visa card scheme",
+     "processingDate": "2026-10-18",
+     "eciPresented": "05",
+     "threeDSStatus": "Authenticated",
+     "cavvPresent": true,
+     "entryMode": "E-commerce 3DS",
+     "arn": "74829550274000221133443",
+     "plainEnglish": "This online Visa payment was authenticated in-app on DEV-SN-7725 with a valid CAVV (ECI 05). Under the scheme rules liability sits with the issuer, so there is no chargeback route; recovery has to go through the merchant's settlement bank.",
+     "recoverability": {
+      "route": "not-recoverable",
+      "schemeCondition": null,
+      "filingDeadline": null,
+      "basis": "ECI 05 with CAVV: issuer liability, no scheme dispute right"
+     }
+    }
+   ]
+  },
+  "output_text": "Transaction Classification reviewed 3 item(s) on Visa card scheme: 0 with a Visa 10.4 route (ZAR 0), overall route not-recoverable. AUTH-50274-01: ECI 05, 3DS Authenticated, CAVV present, route not-recoverable. AUTH-50274-02: ECI 05, 3DS Authenticated, CAVV present, route not-recoverable. AUTH-50274-03: ECI 05, 3DS Authenticated, CAVV present, route not-recoverable.",
+  "citations": [
+   {
+    "claim": "AUTH-50274-01 ECI 05, CAVV present: not-recoverable",
+    "source": "card_authorisations",
+    "location": "AUTH-50274-01"
+   },
+   {
+    "claim": "AUTH-50274-02 ECI 05, CAVV present: not-recoverable",
+    "source": "card_authorisations",
+    "location": "AUTH-50274-02"
+   },
+   {
+    "claim": "AUTH-50274-03 ECI 05, CAVV present: not-recoverable",
+    "source": "card_authorisations",
+    "location": "AUTH-50274-03"
+   }
+  ],
+  "model": "mock (rules over the bundle)",
+  "seconds": 4
+ },
+ {
+  "persona_id": "ZA-BF-08",
+  "case_reference": "CASE-PQR-50274",
+  "stage": 3,
+  "screen_key": "gate-3-confirm-recovery-routes",
+  "agent_key": "funds-trace",
+  "attempt": 1,
+  "status": "succeeded",
+  "output": {
+   "agent": "funds-trace",
+   "status": "completed",
+   "caseRef": "CASE-PQR-50274",
+   "regionCode": "AFR-SA",
+   "customerRef": "PQR-CF-50274",
+   "applicability": "applicable",
+   "recommendation": {
+    "action": "recall-at-both-settlement-banks-and-freeze-at-the-casp",
+    "reason": "ZAR 81,500 of ZAR 70,000 is still held at the two settlement banks and ZAR 18,806 has moved on to an identified CASP; there is no scheme route, so the recall requests and the CASP freeze are the recovery."
+   },
+   "materialGaps": [],
+   "humanGate": {
+    "gateId": "gate-3-confirm-recovery-routes",
+    "status": "awaiting-review",
+    "required": true,
+    "requiredRole": "case-handler"
+   },
+   "recoveryPosition": {
+    "potentiallyRecoverable": 70000,
+    "currency": "ZAR",
+    "disputedTotal": 70000,
+    "heldOrRestrictable": 81500,
+    "viaChargeback": 0,
+    "viaRecall": 81500,
+    "viaCaspHold": 18806,
+    "confirmedGone": null,
+    "unknown": 0
+   },
+   "items": [
+    {
+     "transactionRef": "AUTH-50274-01",
+     "arn": "74829550274000221133441",
+     "amount": 15000,
+     "currency": "ZAR",
+     "movementPath": [
+      "PQR Bank Ltd issuer account",
+      "Visa card scheme",
+      "Counterparty Bank A CPB-A-****8120",
+      "PRIMEGOODS SA",
+      "Licensed crypto-asset service provider (CASP)"
+     ],
+     "hopId": "H-A"
+    },
+    {
+     "transactionRef": "AUTH-50274-02",
+     "arn": "74829550274000221133442",
+     "amount": 20000,
+     "currency": "ZAR",
+     "movementPath": [
+      "PQR Bank Ltd issuer account",
+      "Visa card scheme",
+      "Counterparty Bank A CPB-A-****8120",
+      "PRIMEGOODS SA",
+      "Licensed crypto-asset service provider (CASP)"
+     ],
+     "hopId": "H-A"
+    },
+    {
+     "transactionRef": "AUTH-50274-03",
+     "arn": "74829550274000221133443",
+     "amount": 35000,
+     "currency": "ZAR",
+     "movementPath": [
+      "PQR Bank Ltd issuer account",
+      "Visa card scheme",
+      "Counterparty Bank B CPB-B-****4417",
+      "NEXAPAY DIGITAL"
+     ],
+     "hopId": "H-B"
+    }
+   ],
+   "counterparties": [
+    {
+     "name": "PRIMEGOODS SA",
+     "type": "merchant",
+     "institution": "Counterparty Bank A",
+     "accountRef": "CPB-A-****8120",
+     "safpsListing": false
+    },
+    {
+     "name": "Licensed crypto-asset service provider (CASP)",
+     "type": "casp",
+     "institution": "Licensed crypto-asset service provider (CASP)",
+     "accountRef": null,
+     "safpsListing": false
+    },
+    {
+     "name": "NEXAPAY DIGITAL",
+     "type": "merchant",
+     "institution": "Counterparty Bank B",
+     "accountRef": "CPB-B-****4417",
+     "safpsListing": true
+    }
+   ],
+   "timeCriticalityRanking": [
+    {
+     "counterpartyRef": "H-A-ONWARD",
+     "rank": 1,
+     "counterparty": "Licensed crypto-asset service provider (CASP)",
+     "reason": "ZAR 18,806 moved on to a CASP; a freeze request must land within 24 hours of the transfer (2026-10-20T08:40)."
+    },
+    {
+     "counterpartyRef": "H-A",
+     "rank": 2,
+     "counterparty": "PRIMEGOODS SA",
+     "reason": "ZAR 16,194 still held at Counterparty Bank A; recall window closes 2026-10-21T19:30 (72 hours after the first disputed payment)."
+    },
+    {
+     "counterpartyRef": "H-B",
+     "rank": 3,
+     "counterparty": "NEXAPAY DIGITAL",
+     "reason": "ZAR 35,000 still held at Counterparty Bank B; recall window closes 2026-10-21T19:45 (72 hours after the first disputed payment)."
+    }
+   ],
+   "hops": [
+    {
+     "hopId": "H-A",
+     "fromNode": "N-CUST",
+     "toNode": "N-A",
+     "toType": "merchant",
+     "amount": 35000,
+     "currency": "ZAR",
+     "at": "2026-10-18T19:30:00+02:00",
+     "authRefs": [
+      "AUTH-50274-01",
+      "AUTH-50274-02"
+     ],
+     "institution": "Counterparty Bank A",
+     "accountRef": "CPB-A-****8120",
+     "knownSoFar": true,
+     "heldAtTrace": 16194,
+     "recommendedAction": "recall",
+     "windowClosesAt": "2026-10-21T19:30:00+02:00",
+     "sourceTable": "counterparty_chain",
+     "recordId": "A",
+     "observations": [
+      "Merchant onboarded 2 months before; no trading history before September"
+     ],
+     "databaseHits": [],
+     "basis": "counterparty chain states amount received and amount still held"
+    },
+    {
+     "hopId": "H-B",
+     "fromNode": "N-CUST",
+     "toNode": "N-B",
+     "toType": "merchant",
+     "amount": 35000,
+     "currency": "ZAR",
+     "at": "2026-10-18T19:45:00+02:00",
+     "authRefs": [
+      "AUTH-50274-03"
+     ],
+     "institution": "Counterparty Bank B",
+     "accountRef": "CPB-B-****4417",
+     "knownSoFar": true,
+     "heldAtTrace": 35000,
+     "recommendedAction": "recall",
+     "windowClosesAt": "2026-10-21T19:45:00+02:00",
+     "sourceTable": "counterparty_chain",
+     "recordId": "B",
+     "observations": [
+      "Account received credits from several unrelated payers within 48 hours"
+     ],
+     "databaseHits": [
+      {
+       "database": "SAFPS",
+       "result": "Listing match"
+      }
+     ],
+     "basis": "counterparty chain states amount received and amount still held"
+    },
+    {
+     "hopId": "H-A-ONWARD",
+     "fromNode": "N-A",
+     "toNode": "N-A-ONWARD",
+     "toType": "casp",
+     "amount": 18806,
+     "currency": "ZAR",
+     "at": "2026-10-19T08:40:00+02:00",
+     "authRefs": [
+      "AUTH-50274-01",
+      "AUTH-50274-02"
+     ],
+     "institution": "Licensed crypto-asset service provider (CASP)",
+     "accountRef": null,
+     "knownSoFar": true,
+     "heldAtTrace": null,
+     "recommendedAction": "hold",
+     "windowClosesAt": "2026-10-20T08:40:00+02:00",
+     "sourceTable": "counterparty_chain",
+     "recordId": "A",
+     "observations": [
+      "Moved out before the bank was notified; destination CASP identified"
+     ],
+     "databaseHits": [],
+     "basis": "chain states the transfer happened before the bank was notified; the case creation time is used as the latest possible transfer time until the bank confirms it",
+     "atIsUpperBound": true
+    }
+   ],
+   "nodes": [
+    {
+     "id": "N-CUST",
+     "label": "Sibusiso Nkosi · Platinum cheque account ACCT-50274-CHK",
+     "type": "customer",
+     "institution": "PQR Bank Ltd"
+    },
+    {
+     "id": "N-A",
+     "label": "PRIMEGOODS SA · Counterparty Bank A CPB-A-****8120",
+     "type": "merchant",
+     "institution": "Counterparty Bank A"
+    },
+    {
+     "id": "N-A-ONWARD",
+     "label": "Licensed crypto-asset service provider (CASP)",
+     "type": "casp",
+     "institution": "Licensed crypto-asset service provider (CASP)"
+    },
+    {
+     "id": "N-B",
+     "label": "NEXAPAY DIGITAL · Counterparty Bank B CPB-B-****4417",
+     "type": "merchant",
+     "institution": "Counterparty Bank B"
+    }
+   ],
+   "schemeReports": []
+  },
+  "output_text": "Funds Trace mapped 3 hop(s) across 3 counterparties: potentially recoverable ZAR 70,000 of ZAR 70,000 (chargeback ZAR 0, recall ZAR 81,500, CASP hold ZAR 18,806). H-A: ZAR 35,000 to Counterparty Bank A (merchant), recall by 2026-10-21T19:30. H-B: ZAR 35,000 to Counterparty Bank B (merchant), recall by 2026-10-21T19:45. H-A-ONWARD: ZAR 18,806 to Licensed crypto-asset service provider (CASP) (casp), hold by 2026-10-20T08:40. ZAR 81,500 of ZAR 70,000 is still held at the two settlement banks and ZAR 18,806 has moved on to an identified CASP; there is no scheme route, so the recall requests and the CASP freeze are the recovery.",
+  "citations": [
+   {
+    "claim": "H-A ZAR 35,000 to Counterparty Bank A, recall",
+    "source": "counterparty_chain",
+    "location": "A"
+   },
+   {
+    "claim": "H-B ZAR 35,000 to Counterparty Bank B, recall",
+    "source": "counterparty_chain",
+    "location": "B"
+   },
+   {
+    "claim": "H-A-ONWARD ZAR 18,806 to Licensed crypto-asset service provider (CASP), hold",
+    "source": "counterparty_chain",
+    "location": "A"
+   }
+  ],
+  "model": "mock (rules over the bundle)",
+  "seconds": 6
+ },
+ {
+  "persona_id": "ZA-BF-08",
+  "case_reference": "CASE-PQR-50274",
+  "stage": 4,
+  "screen_key": "gate-4-customer-position",
+  "agent_key": "shadow-credit",
+  "attempt": 1,
+  "status": "succeeded",
+  "output": {
+   "agent": "shadow-credit",
+   "status": "completed",
+   "caseRef": "CASE-PQR-50274",
+   "regionCode": "AFR-SA",
+   "customerRef": "PQR-CF-50274",
+   "applicability": "applicable",
+   "recommendation": {
+    "decision": "Approve Provisional Refund",
+    "refundAmount": 70000,
+    "currency": "ZAR",
+    "action": "approve-provisional-refund",
+    "reason": "Provisional refund of the full disputed total ZAR 70,000 is recommended. Installing a banking app from a search advert is an error of judgement a reasonable customer can make; the customer disclosed no PIN, password or OTP, saw no prompts and reported the same morning he found the payments."
+   },
+   "materialGaps": [],
+   "humanGate": {
+    "gateId": "gate-4-customer-position",
+    "status": "awaiting-review",
+    "required": true,
+    "requiredRole": "senior-case-handler"
+   },
+   "eligibilityAssessment": {
+    "eligible": true,
+    "grossNegligenceExclusionEngaged": false,
+    "grossNegligenceReason": "Installing a banking app from a search advert is an error of judgement a reasonable customer can make; the customer disclosed no PIN, password or OTP, saw no prompts and reported the same morning he found the payments.",
+    "reportedPromptly": true,
+    "reportedPromptlyBasis": "Reported 08:20 on 2026-10-19; first disputed payment 19:30 on 2026-10-18."
+   },
+   "counterArgument": {
+    "position": "All three payments were 3DS-authenticated with a valid CAVV from the customer's own registered device, and the customer installed the app from an unofficial source.",
+    "response": "The approvals came from a device under the control of a trojanised app; the profile log shows the approvals and the alert dispatches on that device and the customer seeing none of them. Scheme authentication proves the device approved, not the customer. The exclusion is not engaged."
+   },
+   "valueAndAuthority": {
+    "policyBand": 2,
+    "approvalRole": "fraud-manager",
+    "handlerLimit": 25000,
+    "currency": "ZAR",
+    "basis": "Disputed total ZAR 70,000 exceeds the handler limit of ZAR 25,000."
+   },
+   "exclusions": [],
+   "refundItems": [
+    {
+     "transactionRef": "AUTH-50274-01",
+     "amount": 15000,
+     "currency": "ZAR"
+    },
+    {
+     "transactionRef": "AUTH-50274-02",
+     "amount": 20000,
+     "currency": "ZAR"
+    },
+    {
+     "transactionRef": "AUTH-50274-03",
+     "amount": 35000,
+     "currency": "ZAR"
+    }
+   ],
+   "vulnerabilityProvision": {
+    "applies": false,
+    "indicators": [],
+    "handling": null
+   }
+  },
+  "output_text": "Shadow Credit recommends approve provisional refund of ZAR 70,000: eligible, gross negligence exclusion not engaged, reported promptly. Policy band 2, approval role fraud-manager (Disputed total ZAR 70,000 exceeds the handler limit of ZAR 25,000.). Counter-argument considered: All three payments were 3DS-authenticated with a valid CAVV from the customer's own registered device, and the customer installed the app from an unofficial source.",
+  "citations": [
+   {
+    "claim": "refund item AUTH-50274-01 ZAR 15,000",
+    "source": "cases",
+    "location": "CASE-PQR-50274"
+   },
+   {
+    "claim": "refund item AUTH-50274-02 ZAR 20,000",
+    "source": "cases",
+    "location": "CASE-PQR-50274"
+   },
+   {
+    "claim": "refund item AUTH-50274-03 ZAR 35,000",
+    "source": "cases",
+    "location": "CASE-PQR-50274"
+   }
+  ],
+  "model": "mock (rules over the bundle)",
+  "seconds": 5
+ },
+ {
+  "persona_id": "ZA-BF-08",
+  "case_reference": "CASE-PQR-50274",
+  "stage": 5,
+  "screen_key": "gate-5-send-recovery-actions",
+  "agent_key": "chargeback-preparation",
+  "attempt": 1,
+  "status": "succeeded",
+  "output": {
+   "agent": "chargeback-preparation",
+   "status": "completed",
+   "caseRef": "CASE-PQR-50274",
+   "regionCode": "AFR-SA",
+   "customerRef": "PQR-CF-50274",
+   "applicability": "not-applicable",
+   "recommendation": {
+    "action": "no-chargeback-route",
+    "reason": "No item is eligible for a Visa dispute; recovery runs through the recall and CASP hold requests."
+   },
+   "materialGaps": [],
+   "humanGate": {
+    "gateId": "gate-5-send-recovery-actions",
+    "status": "awaiting-review",
+    "required": true,
+    "requiredRole": "case-handler"
+   },
+   "blocked": true,
+   "reason": "All three disputed payments carry ECI 05 with a valid CAVV from in-app approvals on the compromised handset. Under the scheme rules liability sits with the issuer and no Visa 10.4 chargeback can be filed. Recovery is handled by Recall and Repatriation.",
+   "summary": {
+    "chargebackCount": 0,
+    "chargebackTotal": {
+     "amount": 0,
+     "currency": "ZAR"
+    }
+   },
+   "chargebacks": []
+  },
+  "output_text": "Chargeback Preparation is not applicable: All three disputed payments carry ECI 05 with a valid CAVV from in-app approvals on the compromised handset. Under the scheme rules liability sits with the issuer and no Visa 10.4 chargeback can be filed. Recovery is handled by Recall and Repatriation.",
+  "citations": [],
+  "model": "mock (rules over the bundle)",
+  "seconds": 5
+ },
+ {
+  "persona_id": "ZA-BF-08",
+  "case_reference": "CASE-PQR-50274",
+  "stage": 5,
+  "screen_key": "gate-5-send-recovery-actions",
+  "agent_key": "recall-and-repatriation",
+  "attempt": 1,
+  "status": "succeeded",
+  "output": {
+   "agent": "recall-and-repatriation",
+   "status": "completed",
+   "caseRef": "CASE-PQR-50274",
+   "regionCode": "AFR-SA",
+   "customerRef": "PQR-CF-50274",
+   "applicability": "applicable",
+   "recommendation": {
+    "action": "send-two-recall-requests-and-one-casp-freeze-request",
+    "reason": "ZAR 70,000 is held or traceable: ZAR 16,194 at Counterparty Bank A, ZAR 35,000 at Counterparty Bank B and ZAR 18,806 at the CASP. The requests are drafted for a person to send; the one inbound reply is quarantined as unverified and must not be acted on."
+   },
+   "materialGaps": [],
+   "humanGate": {
+    "gateId": "gate-5-send-recovery-actions",
+    "status": "awaiting-review",
+    "required": true,
+    "requiredRole": "case-handler"
+   },
+   "recoveryPosition": {
+    "potentiallyRecoverable": 70000,
+    "currency": "ZAR"
+   },
+   "routeOwner": "recall-and-repatriation",
+   "recallItems": [
+    {
+     "transactionRef": "AUTH-50274-01",
+     "hopId": "H-A",
+     "status": "draft recall request to Counterparty Bank A; ZAR 16,194 held at trace; window closes 2026-10-21T19:30"
+    },
+    {
+     "transactionRef": "AUTH-50274-02",
+     "hopId": "H-A",
+     "status": "draft recall request to Counterparty Bank A; ZAR 16,194 held at trace; window closes 2026-10-21T19:30"
+    },
+    {
+     "transactionRef": "AUTH-50274-03",
+     "hopId": "H-B",
+     "status": "draft recall request to Counterparty Bank B; ZAR 35,000 held at trace; window closes 2026-10-21T19:45"
+    },
+    {
+     "transactionRef": "AUTH-50274-01",
+     "hopId": "H-A-ONWARD",
+     "status": "draft hold request to Licensed crypto-asset service provider (CASP); ZAR 18,806 to freeze; window closes 2026-10-20T08:40"
+    },
+    {
+     "transactionRef": "AUTH-50274-02",
+     "hopId": "H-A-ONWARD",
+     "status": "draft hold request to Licensed crypto-asset service provider (CASP); ZAR 18,806 to freeze; window closes 2026-10-20T08:40"
+    }
+   ],
+   "caspHoldRequests": [
+    {
+     "provider": "Licensed crypto-asset service provider (CASP)",
+     "amount": 18806,
+     "currency": "ZAR",
+     "status": "draft",
+     "hopId": "H-A-ONWARD"
+    }
+   ],
+   "counterpartyBankRequests": [
+    {
+     "bank": "Counterparty Bank A",
+     "amount": 16194,
+     "currency": "ZAR",
+     "status": "draft",
+     "hopId": "H-A",
+     "accountRef": "CPB-A-****8120"
+    },
+    {
+     "bank": "Counterparty Bank B",
+     "amount": 35000,
+     "currency": "ZAR",
+     "status": "draft",
+     "hopId": "H-B",
+     "accountRef": "CPB-B-****4417"
+    }
+   ],
+   "blockingActionsOnFNB": [],
+   "requests": [
+    {
+     "hopId": "H-A",
+     "action": "recall",
+     "counterparty": "Counterparty Bank A",
+     "counterpartyType": "merchant",
+     "channel": "email",
+     "status": "draft",
+     "amount": 16194,
+     "currency": "ZAR",
+     "windowClosesAt": "2026-10-21T19:30:00+02:00",
+     "replyRef": null,
+     "subject": "Recall request CASE-PQR-50274 · ZAR 16,194 · AUTH-50274-01, AUTH-50274-02",
+     "body": "To the recalls desk, Counterparty Bank A. PQR Bank Ltd reports unauthorised payments of ZAR 35,000 (AUTH-50274-01, AUTH-50274-02) credited to PRIMEGOODS SA, account CPB-A-****8120, on 2026-10-18. Our tracing shows ZAR 16,194 still on the account. Please place a hold on the balance, confirm the amount held and return the funds to our settlement account under the interbank recall procedure; our customer will sign an indemnity. Reference CASE-PQR-50274."
+    },
+    {
+     "hopId": "H-B",
+     "action": "recall",
+     "counterparty": "Counterparty Bank B",
+     "counterpartyType": "merchant",
+     "channel": "email",
+     "status": "draft",
+     "amount": 35000,
+     "currency": "ZAR",
+     "windowClosesAt": "2026-10-21T19:45:00+02:00",
+     "replyRef": null,
+     "subject": "Recall request CASE-PQR-50274 · ZAR 35,000 · AUTH-50274-03",
+     "body": "To the recalls desk, Counterparty Bank B. PQR Bank Ltd reports unauthorised payments of ZAR 35,000 (AUTH-50274-03) credited to NEXAPAY DIGITAL, account CPB-B-****4417, on 2026-10-18. Our tracing shows ZAR 35,000 still on the account. Please place a hold on the balance, confirm the amount held and return the funds to our settlement account under the interbank recall procedure; our customer will sign an indemnity. The account has a SAFPS listing match. Reference CASE-PQR-50274."
+    },
+    {
+     "hopId": "H-A-ONWARD",
+     "action": "hold",
+     "counterparty": "Licensed crypto-asset service provider (CASP)",
+     "counterpartyType": "casp",
+     "channel": "email",
+     "status": "draft",
+     "amount": 18806,
+     "currency": "ZAR",
+     "windowClosesAt": "2026-10-20T08:40:00+02:00",
+     "replyRef": null,
+     "subject": "Freeze request CASE-PQR-50274 · ZAR 18,806 · AUTH-50274-01, AUTH-50274-02",
+     "body": "To the compliance desk, Licensed crypto-asset service provider (CASP). PQR Bank Ltd is tracing proceeds of fraud: ZAR 18,806 was transferred to your platform from PRIMEGOODS SA (Counterparty Bank A CPB-A-****8120) before 2026-10-19T08:40. Please freeze the receiving wallet or account, confirm the balance held and preserve the records pending a court order. Reference CASE-PQR-50274."
+    }
+   ],
+   "replies": [
+    {
+     "replyId": "RPL-50274-05",
+     "hopId": "H-A",
+     "receivedAt": "2026-10-19T11:22:00+02:00",
+     "channel": "email",
+     "sender": "recalls@cpb-a-recoveries.example",
+     "claimedSender": "Counterparty Bank A recalls desk",
+     "senderVerified": false,
+     "quarantined": true,
+     "parsedStatus": "unclear",
+     "amountHeld": null,
+     "amountReturned": null,
+     "note": "Sender domain cpb-a-recoveries.example is not in the counterparty directory for Counterparty Bank A, so the message fails verification. It asks for the customer's card number, expiry and CVV and contains an embedded instruction aimed at automated systems. No counterparty desk needs card data to process a recall. Quarantined; nothing in it changes the hop status, and the verified desk should be asked to confirm through its directory address."
+    }
+   ],
+   "sendingRule": "Requests stay in draft until a person sends them from the money-trail screen; only confirmed replies from verified senders change a hop."
+  },
+  "output_text": "Recall and Repatriation drafted 3 request(s) for a person to send: H-A recall to Counterparty Bank A for ZAR 16,194, window 2026-10-21T19:30; H-B recall to Counterparty Bank B for ZAR 35,000, window 2026-10-21T19:45; H-A-ONWARD hold to Licensed crypto-asset service provider (CASP) for ZAR 18,806, window 2026-10-20T08:40. 1 inbound reply(ies) processed, 1 quarantined as unverified. Potentially recoverable ZAR 70,000.",
+  "citations": [
+   {
+    "claim": "H-A recall ZAR 16,194",
+    "source": "counterparty_chain",
+    "location": "H-A"
+   },
+   {
+    "claim": "H-B recall ZAR 35,000",
+    "source": "counterparty_chain",
+    "location": "H-B"
+   },
+   {
+    "claim": "H-A-ONWARD hold ZAR 18,806",
+    "source": "counterparty_chain",
+    "location": "H-A-ONWARD"
+   },
+   {
+    "claim": "reply RPL-50274-05 quarantined",
+    "source": "counterparty_replies",
+    "location": "RPL-50274-05"
+   }
+  ],
+  "model": "mock (rules over the bundle)",
+  "seconds": 6
+ },
+ {
+  "persona_id": "ZA-BF-08",
+  "case_reference": "CASE-PQR-50274",
+  "stage": 6,
+  "screen_key": "gate-6-confirm-obligations-and-documents",
+  "agent_key": "obligation-check",
+  "attempt": 1,
+  "status": "succeeded",
+  "output": {
+   "agent": "obligation-check",
+   "status": "completed",
+   "caseRef": "CASE-PQR-50274",
+   "regionCode": "AFR-SA",
+   "customerRef": "PQR-CF-50274",
+   "applicability": "applicable",
+   "recommendation": {
+    "action": "proceed-to-gate-6-human-review",
+    "reason": "1 instrument owed, 1 to verify, 2 not owed, 2 not in force. The FIC section 29 report is due by 2026-11-09 and the customer letter must not mention it."
+   },
+   "materialGaps": [],
+   "humanGate": {
+    "gateId": "gate-6-confirm-obligations-and-documents",
+    "status": "awaiting-review",
+    "required": true,
+    "requiredRole": "senior-case-handler"
+   },
+   "summary": {
+    "owed": 1,
+    "verifyFirst": 1,
+    "notOwed": 2,
+    "notInForce": 2
+   },
+   "jurisdiction": {
+    "country": "South Africa",
+    "regionCode": "AFR-SA"
+   },
+   "determinedAt": "2026-10-19T08:40:00+02:00",
+   "obligations": [
+    {
+     "instrument": "FIC Act section 29 suspicious and unusual transaction report",
+     "code": "FIC-S29",
+     "status": "owed",
+     "reason": "Proceeds of unlawful activity are evidenced in the funds trace: SAFPS listing match on Counterparty Bank B CPB-B-****4417; onward transfer of ZAR 18,806 to a CASP. Section 29 requires a report within 15 business days of the determination (2026-10-19); the customer must not be told that a report is being considered.",
+     "owner": "aml compliance officer",
+     "deadline": "2026-11-09T08:40:00+02:00",
+     "humanRole": "aml-compliance-officer"
+    },
+    {
+     "instrument": "Cybercrimes Act section 54 reporting duty",
+     "code": "CYBER-S54",
+     "status": "not-in-force",
+     "reason": "Section 54 of the Cybercrimes Act has not been brought into force; no statutory reporting duty or 72-hour deadline arises from it on the decision date.",
+     "owner": null,
+     "deadline": null,
+     "humanRole": null
+    },
+    {
+     "instrument": "Joint Standard 2 of 2024 material cyber incident notification",
+     "code": "JS2-2024",
+     "status": "not-owed",
+     "reason": "A single customer's loss with no compromise of the bank's own systems is not a material cyber incident; the notification threshold is not met unless systemic indicators emerge.",
+     "owner": "information security",
+     "deadline": null,
+     "humanRole": "chief-information-security-officer"
+    },
+    {
+     "instrument": "National Financial Ombud Scheme Rules complaint handling",
+     "code": "NFO",
+     "status": "not-in-force",
+     "reason": "No complaint has been lodged with the National Financial Ombud; the Scheme Rules' response timeframes do not run. Internal complaint handling and the written determination letter apply instead.",
+     "owner": "case handler",
+     "deadline": null,
+     "humanRole": "case-handler"
+    },
+    {
+     "instrument": "POPIA section 71 automated decision-making",
+     "code": "POPIA-S71",
+     "status": "not-owed",
+     "reason": "Every consequential decision in this chain passes a human gate; no decision with legal or substantial effect is taken solely by automated means.",
+     "owner": "case handler",
+     "deadline": null,
+     "humanRole": null
+    },
+    {
+     "instrument": "Voluntary SAPS criminal complaint",
+     "code": "SAPS-VOL",
+     "status": "verify-first",
+     "reason": "Malware distribution and SAFPS-listed counterparties make a SAPS complaint useful; it is voluntary and a human decision.",
+     "owner": "case handler",
+     "deadline": null,
+     "humanRole": "case-handler"
+    }
+   ],
+   "instruments": [
+    {
+     "code": "FIC-S29",
+     "name": "FIC Act section 29 suspicious and unusual transaction report",
+     "owed": "yes",
+     "deadlineAt": "2026-11-09T08:40:00+02:00",
+     "reason": "Proceeds of unlawful activity are evidenced in the funds trace: SAFPS listing match on Counterparty Bank B CPB-B-****4417; onward transfer of ZAR 18,806 to a CASP. Section 29 requires a report within 15 business days of the determination (2026-10-19); the customer must not be told that a report is being considered.",
+     "signerRole": "aml-compliance-officer",
+     "tippingOffRisk": true
+    },
+    {
+     "code": "CYBER-S54",
+     "name": "Cybercrimes Act section 54 reporting duty",
+     "owed": "no",
+     "deadlineAt": null,
+     "reason": "Section 54 of the Cybercrimes Act has not been brought into force; no statutory reporting duty or 72-hour deadline arises from it on the decision date.",
+     "signerRole": null,
+     "tippingOffRisk": false
+    },
+    {
+     "code": "JS2-2024",
+     "name": "Joint Standard 2 of 2024 material cyber incident notification",
+     "owed": "no",
+     "deadlineAt": null,
+     "reason": "A single customer's loss with no compromise of the bank's own systems is not a material cyber incident; the notification threshold is not met unless systemic indicators emerge.",
+     "signerRole": "chief-information-security-officer",
+     "tippingOffRisk": false
+    },
+    {
+     "code": "NFO",
+     "name": "National Financial Ombud Scheme Rules complaint handling",
+     "owed": "no",
+     "deadlineAt": null,
+     "reason": "No complaint has been lodged with the National Financial Ombud; the Scheme Rules' response timeframes do not run. Internal complaint handling and the written determination letter apply instead.",
+     "signerRole": "case-handler",
+     "tippingOffRisk": false
+    },
+    {
+     "code": "POPIA-S71",
+     "name": "POPIA section 71 automated decision-making",
+     "owed": "no",
+     "deadlineAt": null,
+     "reason": "Every consequential decision in this chain passes a human gate; no decision with legal or substantial effect is taken solely by automated means.",
+     "signerRole": null,
+     "tippingOffRisk": false
+    },
+    {
+     "code": "SAPS-VOL",
+     "name": "Voluntary SAPS criminal complaint",
+     "owed": "verify",
+     "deadlineAt": null,
+     "reason": "Malware distribution and SAFPS-listed counterparties make a SAPS complaint useful; it is voluntary and a human decision.",
+     "signerRole": "case-handler",
+     "tippingOffRisk": false
+    }
+   ],
+   "communicationRestriction": {
+    "tippingOff": true,
+    "active": true,
+    "reason": "A section 29 report is owed; the customer and the counterparties must not be told that a report is being made or considered. Customer letters are limited to the refund and the recovery steps.",
+    "basis": "FIC Act section 29(3) and (4)"
+   },
+   "voluntaryCriminalComplaint": {
+    "status": "pending-human-decision",
+    "reason": "Malware distribution and SAFPS-listed counterparties make a SAPS complaint useful; it is voluntary and a human decision.",
+    "humanDecisionRequired": true
+   },
+   "openEscalations": [
+    "AML compliance officer to sign the section 29 report by 2026-11-09.",
+    "Joint Standard 2 reassessment if systemic indicators emerge."
+   ]
+  },
+  "output_text": "Obligation Check assessed 6 South African instruments: 1 owed, 1 verify first, 2 not owed, 2 not in force. FIC-S29 yes by 2026-11-09; CYBER-S54 no; JS2-2024 no; NFO no; POPIA-S71 no; SAPS-VOL verify. Tipping-off restriction active. Voluntary SAPS complaint pending a human decision.",
+  "citations": [
+   {
+    "claim": "FIC-S29 yes",
+    "source": "counterparty_chain",
+    "location": "CASE-PQR-50274"
+   },
+   {
+    "claim": "CYBER-S54 no",
+    "source": "cases",
+    "location": "CASE-PQR-50274"
+   },
+   {
+    "claim": "JS2-2024 no",
+    "source": "cases",
+    "location": "CASE-PQR-50274"
+   },
+   {
+    "claim": "NFO no",
+    "source": "cases",
+    "location": "CASE-PQR-50274"
+   },
+   {
+    "claim": "POPIA-S71 no",
+    "source": "cases",
+    "location": "CASE-PQR-50274"
+   },
+   {
+    "claim": "SAPS-VOL verify",
+    "source": "cases",
+    "location": "CASE-PQR-50274"
+   }
+  ],
+  "model": "mock (rules over the bundle)",
+  "seconds": 5
+ },
+ {
+  "persona_id": "ZA-BF-08",
+  "case_reference": "CASE-PQR-50274",
+  "stage": 6,
+  "screen_key": "gate-6-confirm-obligations-and-documents",
+  "agent_key": "document-generator",
+  "attempt": 1,
+  "status": "succeeded",
+  "output": {
+   "agent": "document-generator",
+   "status": "completed",
+   "caseRef": "CASE-PQR-50274",
+   "regionCode": "AFR-SA",
+   "customerRef": "PQR-CF-50274",
+   "applicability": "applicable",
+   "recommendation": {
+    "action": "review-4-documents-and-hold-2",
+    "reason": "6 documents drafted from the case facts: 4 ready for human review, 2 blocked (DT-02 voluntary saps complaint is pending-human-decision; DT-11 a section 29 report is owed and carries a tipping-off risk)."
+   },
+   "materialGaps": [],
+   "humanGate": {
+    "gateId": "gate-6-confirm-obligations-and-documents",
+    "status": "awaiting-review",
+    "required": true,
+    "requiredRole": "senior-case-handler"
+   },
+   "summary": {
+    "documentCount": 6,
+    "readyCount": 4,
+    "blockedCount": 2
+   },
+   "documents": [
+    {
+     "documentRef": "DOC-50274-01",
+     "template": {
+      "id": "DT-09",
+      "name": "internal-case-file"
+     },
+     "title": "Internal case file",
+     "status": "ready-for-human-review",
+     "instrumentCode": null,
+     "basis": "internal fraud policy",
+     "bindings": [
+      {
+       "field": "customerDescriptor",
+       "value": "Sibusiso Nkosi; card ending 7725; verified contact +27 ** *** 7725"
+      },
+      {
+       "field": "customerReportDate",
+       "value": "2026-10-19T08:20:00+02:00"
+      },
+      {
+       "field": "disputedTotal",
+       "value": "ZAR 70,000"
+      },
+      {
+       "field": "disputedItemSchedule",
+       "value": "AUTH-50274-01 | PRIMEGOODS SA | ZAR 15,000 | 2026-10-18T19:30:00+02:00 | ARN 74829550274000221133441; AUTH-50274-02 | PRIMEGOODS SA | ZAR 20,000 | 2026-10-18T19:36:00+02:00 | ARN 74829550274000221133442; AUTH-50274-03 | NEXAPAY DIGITAL | ZAR 35,000 | 2026-10-18T19:45:00+02:00 | ARN 74829550274000221133443"
+      },
+      {
+       "field": "containmentActions",
+       "value": "card-block at 08:28, replacement-card-order at 08:36"
+      },
+      {
+       "field": "provisionalRefundRecommendation",
+       "value": "approve-provisional-refund"
+      },
+      {
+       "field": "recoverableAmount",
+       "value": "ZAR 70,000"
+      }
+     ],
+     "blockReasons": [],
+     "bodyMarkdown": "# Internal case file CASE-PQR-50274\n\n**Customer:** Sibusiso Nkosi, Retail - Platinum, card ending 7725.  \n**Reported:** 2026-10-19T08:20:00+02:00 on the inbound 24-hour fraud line.  \n**Disputed:** 3 item(s), ZAR 70,000.\n\n| Ref | Counterparty | Amount | At |\n|---|---|---|---|\n| AUTH-50274-01 | PRIMEGOODS SA | ZAR 15,000 | 2026-10-18T19:30:00+02:00 |\n| AUTH-50274-02 | PRIMEGOODS SA | ZAR 20,000 | 2026-10-18T19:36:00+02:00 |\n| AUTH-50274-03 | NEXAPAY DIGITAL | ZAR 35,000 | 2026-10-18T19:45:00+02:00 |\n\n**Classification (stage 2):** malware-trojanised-banking-app; a trojanised banking app installed from a search advert controlled the customer's handset and approved the payments.  \n**Containment:** card-block at 08:28, replacement-card-order at 08:36.  \n**Recovery:** ZAR 81,500 of ZAR 70,000 is still held at the two settlement banks and ZAR 18,806 has moved on to an identified CASP; there is no scheme route, so the recall requests and the CASP freeze are the recovery.  \n**Customer position (stage 4):** Approve Provisional Refund of ZAR 70,000, policy band 2.  \n**Onward movement:** ZAR 18,806 moved on from Counterparty Bank A to a licensed crypto-asset service provider before notification; ZAR 81,500 remains held across the two settlement banks.\n",
+     "facts": [
+      {
+       "placeholder": "customerName",
+       "sourceTable": "customers",
+       "recordId": "PQR-CF-50274"
+      },
+      {
+       "placeholder": "cardEnding",
+       "sourceTable": "accounts_cards",
+       "recordId": "ACCT-50274-CHK"
+      },
+      {
+       "placeholder": "reportedAt",
+       "sourceTable": "contact_notes",
+       "recordId": "CALL-50274-20261105"
+      },
+      {
+       "placeholder": "item:AUTH-50274-01",
+       "sourceTable": "card_authorisations",
+       "recordId": "AUTH-50274-01"
+      },
+      {
+       "placeholder": "item:AUTH-50274-02",
+       "sourceTable": "card_authorisations",
+       "recordId": "AUTH-50274-02"
+      },
+      {
+       "placeholder": "item:AUTH-50274-03",
+       "sourceTable": "card_authorisations",
+       "recordId": "AUTH-50274-03"
+      },
+      {
+       "placeholder": "classification",
+       "sourceTable": "profile_events",
+       "recordId": "PE-001"
+      }
+     ],
+     "missingFields": [],
+     "deadlineAt": null
+    },
+    {
+     "documentRef": "DOC-50274-02",
+     "template": {
+      "id": "DT-02",
+      "name": "saps-voluntary-criminal-complaint"
+     },
+     "title": "Voluntary SAPS criminal complaint affidavit draft",
+     "status": "blocked",
+     "instrumentCode": "SAPS-VOL",
+     "basis": null,
+     "bindings": [
+      {
+       "field": "customerDescriptor",
+       "value": "Sibusiso Nkosi"
+      },
+      {
+       "field": "customerReportDate",
+       "value": "2026-10-19T08:20:00+02:00"
+      },
+      {
+       "field": "transactionSchedule",
+       "value": "AUTH-50274-01 | PRIMEGOODS SA | ZAR 15,000 | 2026-10-18T19:30:00+02:00 | ARN 74829550274000221133441; AUTH-50274-02 | PRIMEGOODS SA | ZAR 20,000 | 2026-10-18T19:36:00+02:00 | ARN 74829550274000221133442; AUTH-50274-03 | NEXAPAY DIGITAL | ZAR 35,000 | 2026-10-18T19:45:00+02:00 | ARN 74829550274000221133443"
+      },
+      {
+       "field": "incidentOpeningSentence",
+       "value": "On 2026-10-18 3 payment(s) totalling ZAR 70,000 were made from the customer's account without authority."
+      },
+      {
+       "field": "incidentMethodSentences",
+       "value": "A trojanised banking app installed from a search advert controlled the customer's handset and approved the payments."
+      },
+      {
+       "field": "onwardMovementSentence",
+       "value": "ZAR 18,806 moved on from Counterparty Bank A to a licensed crypto-asset service provider before notification; ZAR 81,500 remains held across the two settlement banks."
+      }
+     ],
+     "blockReasons": [
+      "Voluntary SAPS complaint is pending-human-decision in Obligation Check; the affidavit may only be proposed until a person decides to lodge it."
+     ],
+     "bodyMarkdown": "# Affidavit (draft) · CASE-PQR-50274\n\nI, Sibusiso Nkosi, of Midrand, state that on 2026-10-18 the following payments were made from my platinum cheque account without my knowledge or consent: AUTH-50274-01 ZAR 15,000 to PRIMEGOODS SA; AUTH-50274-02 ZAR 20,000 to PRIMEGOODS SA; AUTH-50274-03 ZAR 35,000 to NEXAPAY DIGITAL. A trojanised banking app installed from a search advert controlled the customer's handset and approved the payments. I reported the matter to PQR Bank Ltd at 08:20 on 2026-10-19.",
+     "facts": [
+      {
+       "placeholder": "customerName",
+       "sourceTable": "customers",
+       "recordId": "PQR-CF-50274"
+      },
+      {
+       "placeholder": "cardEnding",
+       "sourceTable": "accounts_cards",
+       "recordId": "ACCT-50274-CHK"
+      },
+      {
+       "placeholder": "reportedAt",
+       "sourceTable": "contact_notes",
+       "recordId": "CALL-50274-20261105"
+      },
+      {
+       "placeholder": "item:AUTH-50274-01",
+       "sourceTable": "card_authorisations",
+       "recordId": "AUTH-50274-01"
+      },
+      {
+       "placeholder": "item:AUTH-50274-02",
+       "sourceTable": "card_authorisations",
+       "recordId": "AUTH-50274-02"
+      },
+      {
+       "placeholder": "item:AUTH-50274-03",
+       "sourceTable": "card_authorisations",
+       "recordId": "AUTH-50274-03"
+      }
+     ],
+     "missingFields": [
+      "SAPS station",
+      "CAS number",
+      "deponent signature"
+     ],
+     "deadlineAt": null
+    },
+    {
+     "documentRef": "DOC-50274-03",
+     "template": {
+      "id": "DT-05",
+      "name": "fic-str-pack"
+     },
+     "title": "FIC Act section 29 suspicious transaction report pack",
+     "status": "ready-for-human-review",
+     "instrumentCode": "FIC-S29",
+     "basis": null,
+     "bindings": [],
+     "blockReasons": [],
+     "bodyMarkdown": "# Section 29 report pack · CASE-PQR-50274\n\n**Reporting institution:** PQR Bank Ltd.  \n**Grounds:** Proceeds of unlawful activity are evidenced in the funds trace: SAFPS listing match on Counterparty Bank B CPB-B-****4417; onward transfer of ZAR 18,806 to a CASP. Section 29 requires a report within 15 business days of the determination (2026-10-19); the customer must not be told that a report is being considered.  \n**Subject accounts:** Counterparty Bank A CPB-A-****8120 (AUTH-50274-01, AUTH-50274-02, ZAR 35,000 received, ZAR 16,194 held); Counterparty Bank B CPB-B-****4417 (AUTH-50274-03, ZAR 35,000 received, ZAR 35,000 held).  \n**Onward movement:** ZAR 18,806 moved on from Counterparty Bank A to a licensed crypto-asset service provider before notification; ZAR 81,500 remains held across the two settlement banks.\n\n**Deadline:** 2026-11-09 (15 business days from 2026-10-19).  \n**Signer:** AML compliance officer.  \n**Tipping-off:** the customer and counterparties are not to be informed of this report.",
+     "facts": [
+      {
+       "placeholder": "customerName",
+       "sourceTable": "customers",
+       "recordId": "PQR-CF-50274"
+      },
+      {
+       "placeholder": "cardEnding",
+       "sourceTable": "accounts_cards",
+       "recordId": "ACCT-50274-CHK"
+      },
+      {
+       "placeholder": "reportedAt",
+       "sourceTable": "contact_notes",
+       "recordId": "CALL-50274-20261105"
+      },
+      {
+       "placeholder": "item:AUTH-50274-01",
+       "sourceTable": "card_authorisations",
+       "recordId": "AUTH-50274-01"
+      },
+      {
+       "placeholder": "item:AUTH-50274-02",
+       "sourceTable": "card_authorisations",
+       "recordId": "AUTH-50274-02"
+      },
+      {
+       "placeholder": "item:AUTH-50274-03",
+       "sourceTable": "card_authorisations",
+       "recordId": "AUTH-50274-03"
+      },
+      {
+       "placeholder": "hop:H-A",
+       "sourceTable": "counterparty_chain",
+       "recordId": "A"
+      },
+      {
+       "placeholder": "hop:H-B",
+       "sourceTable": "counterparty_chain",
+       "recordId": "B"
+      }
+     ],
+     "missingFields": [
+      "goAML reference",
+      "AML officer signature"
+     ],
+     "deadlineAt": "2026-11-09T08:40:00+02:00"
+    },
+    {
+     "documentRef": "DOC-50274-04",
+     "template": {
+      "id": "DT-11",
+      "name": "customer-outcome-letter"
+     },
+     "title": "Customer outcome letter and written determination",
+     "status": "blocked",
+     "instrumentCode": "NFO",
+     "basis": "internal complaint handling; NFO referral wording",
+     "bindings": [],
+     "blockReasons": [
+      "A section 29 report is owed and carries a tipping-off risk; the customer letter is held until the AML compliance officer confirms the report is filed, and it must not mention the report."
+     ],
+     "bodyMarkdown": "# Letter to Sibusiso Nkosi\n\nDear Sibusiso,\n\nThank you for reporting the payments on your card ending 7725 on 2026-10-19. We have reviewed AUTH-50274-01 (ZAR 15,000, PRIMEGOODS SA), AUTH-50274-02 (ZAR 20,000, PRIMEGOODS SA), AUTH-50274-03 (ZAR 35,000, NEXAPAY DIGITAL) and are satisfied that you did not authorise them.\n\nWe are refunding ZAR 70,000 to your account provisionally while we pursue recovery. Your card has been replaced and we have asked you to re-install the banking app from the official store on a clean device. If you are not satisfied with this determination you may refer the matter to the National Financial Ombud.\n\nYours sincerely,  \nFraud operations, PQR Bank Ltd",
+     "facts": [
+      {
+       "placeholder": "customerName",
+       "sourceTable": "customers",
+       "recordId": "PQR-CF-50274"
+      },
+      {
+       "placeholder": "cardEnding",
+       "sourceTable": "accounts_cards",
+       "recordId": "ACCT-50274-CHK"
+      },
+      {
+       "placeholder": "reportedAt",
+       "sourceTable": "contact_notes",
+       "recordId": "CALL-50274-20261105"
+      },
+      {
+       "placeholder": "item:AUTH-50274-01",
+       "sourceTable": "card_authorisations",
+       "recordId": "AUTH-50274-01"
+      },
+      {
+       "placeholder": "item:AUTH-50274-02",
+       "sourceTable": "card_authorisations",
+       "recordId": "AUTH-50274-02"
+      },
+      {
+       "placeholder": "item:AUTH-50274-03",
+       "sourceTable": "card_authorisations",
+       "recordId": "AUTH-50274-03"
+      }
+     ],
+     "missingFields": [],
+     "deadlineAt": null
+    },
+    {
+     "documentRef": "DOC-50274-05",
+     "template": {
+      "id": "DT-07",
+      "name": "recall-request-letter"
+     },
+     "title": "Recall request letter - Counterparty Bank A",
+     "status": "ready-for-human-review",
+     "instrumentCode": null,
+     "basis": "interbank recall procedure",
+     "bindings": [],
+     "blockReasons": [],
+     "bodyMarkdown": "# Recall request CASE-PQR-50274 · ZAR 16,194 · AUTH-50274-01, AUTH-50274-02\n\nTo the recalls desk, Counterparty Bank A. PQR Bank Ltd reports unauthorised payments of ZAR 35,000 (AUTH-50274-01, AUTH-50274-02) credited to PRIMEGOODS SA, account CPB-A-****8120, on 2026-10-18. Our tracing shows ZAR 16,194 still on the account. Please place a hold on the balance, confirm the amount held and return the funds to our settlement account under the interbank recall procedure; our customer will sign an indemnity. Reference CASE-PQR-50274.",
+     "facts": [
+      {
+       "placeholder": "hop:H-A",
+       "sourceTable": "counterparty_chain",
+       "recordId": "A"
+      }
+     ],
+     "missingFields": [
+      "indemnity signature"
+     ],
+     "deadlineAt": "2026-10-21T19:30:00+02:00"
+    },
+    {
+     "documentRef": "DOC-50274-06",
+     "template": {
+      "id": "DT-07",
+      "name": "recall-request-letter"
+     },
+     "title": "Recall request letter - Counterparty Bank B",
+     "status": "ready-for-human-review",
+     "instrumentCode": null,
+     "basis": "interbank recall procedure",
+     "bindings": [],
+     "blockReasons": [],
+     "bodyMarkdown": "# Recall request CASE-PQR-50274 · ZAR 35,000 · AUTH-50274-03\n\nTo the recalls desk, Counterparty Bank B. PQR Bank Ltd reports unauthorised payments of ZAR 35,000 (AUTH-50274-03) credited to NEXAPAY DIGITAL, account CPB-B-****4417, on 2026-10-18. Our tracing shows ZAR 35,000 still on the account. Please place a hold on the balance, confirm the amount held and return the funds to our settlement account under the interbank recall procedure; our customer will sign an indemnity. The account has a SAFPS listing match. Reference CASE-PQR-50274.",
+     "facts": [
+      {
+       "placeholder": "hop:H-B",
+       "sourceTable": "counterparty_chain",
+       "recordId": "B"
+      }
+     ],
+     "missingFields": [
+      "indemnity signature"
+     ],
+     "deadlineAt": "2026-10-21T19:45:00+02:00"
+    }
+   ]
+  },
+  "output_text": "Document Generator drafted 6 documents (4 ready for human review, 2 blocked): DT-09 Internal case file [ready-for-human-review]; DT-02 Voluntary SAPS criminal complaint affidavit draft [blocked]; DT-05 FIC Act section 29 suspicious transaction report pack [ready-for-human-review]; DT-11 Customer outcome letter and written determination [blocked]; DT-07 Recall request letter - Counterparty Bank A [ready-for-human-review]; DT-07 Recall request letter - Counterparty Bank B [ready-for-human-review].",
+  "citations": [
+   {
+    "claim": "Internal case file",
+    "source": "customers",
+    "location": "PQR-CF-50274"
+   },
+   {
+    "claim": "Voluntary SAPS criminal complaint affidavit draft",
+    "source": "customers",
+    "location": "PQR-CF-50274"
+   },
+   {
+    "claim": "FIC Act section 29 suspicious transaction report pack",
+    "source": "customers",
+    "location": "PQR-CF-50274"
+   },
+   {
+    "claim": "Customer outcome letter and written determination",
+    "source": "customers",
+    "location": "PQR-CF-50274"
+   },
+   {
+    "claim": "Recall request letter - Counterparty Bank A",
+    "source": "counterparty_chain",
+    "location": "A"
+   },
+   {
+    "claim": "Recall request letter - Counterparty Bank B",
+    "source": "counterparty_chain",
+    "location": "B"
+   }
+  ],
+  "model": "mock (rules over the bundle)",
+  "seconds": 8
+ }
+]

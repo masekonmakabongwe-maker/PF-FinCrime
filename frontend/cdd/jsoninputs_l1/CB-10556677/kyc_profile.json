@@ -1,0 +1,98 @@
+{
+  "$schema": "Raw internal KYC vault record.",
+  "$contract": {
+    "input_shape": "Raw vault record",
+    "agent_must_produce": "structured.kyc payload with declaredOccupation, declaredEmployer, declaredIncomeBand, declaredSoW, changesSinceLastReview[]",
+    "agent_judgement": "Standard periodic review \u2014 expect minor salary uplift only, no material changes."
+  },
+  "vaultRecord": {
+    "customerId": "CB-10556677",
+    "customerType": "INDIVIDUAL",
+    "recordVersion": 4,
+    "lastModifiedAt": "DAY-T-303d",
+    "personalIdentity": {
+      "title": "Ms",
+      "firstName": "Sophie",
+      "middleName": null,
+      "lastName": "Green",
+      "dateOfBirth": "1999-XX-XX",
+      "ageBand": "25-30",
+      "primaryNationality": "British",
+      "additionalNationalities": [],
+      "nationalIdRefs": [
+        {
+          "type": "UK passport",
+          "lastVerified": "DAY-T-1215d"
+        }
+      ]
+    },
+    "addressHistory": [
+      {
+        "addressType": "RESIDENTIAL_PRIMARY",
+        "line1": "5 Peckham High Street",
+        "city": "London",
+        "postcode": "SE15 5EB",
+        "country": "UK",
+        "effectiveFrom": "DAY-T-1215d",
+        "effectiveTo": null,
+        "verifiedAt": "DAY-T-1215d"
+      }
+    ],
+    "occupationHistory": [
+      {
+        "declaredOccupation": "Graphic Designer",
+        "declaredEmployer": "WPP Group",
+        "declaredIncomeBand": "\u00a326,280 \u2013 \u00a336,280",
+        "declaredIncomeAmount": 31280,
+        "effectiveFrom": "DAY-T-1215d",
+        "effectiveTo": "DAY-T-400d"
+      },
+      {
+        "declaredOccupation": "Graphic Designer",
+        "declaredEmployer": "WPP Group",
+        "declaredIncomeBand": "\u00a330,000 \u2013 \u00a338,000",
+        "declaredIncomeAmount": 34000,
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "wealthDeclarations": [
+      {
+        "declaredNetWorth": 12000,
+        "declaredSourceOfWealth": "Salaried employment",
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "productHoldings": [
+      {
+        "productCode": "RETAIL_CA",
+        "openedAt": "DAY-T-1215d",
+        "status": "active"
+      },
+      {
+        "productCode": "ISA_CASH",
+        "openedAt": "DAY-T-915d",
+        "status": "active"
+      }
+    ],
+    "vulnerabilityFlags": {
+      "powerOfAttorney": false,
+      "soleAccountHolder": true,
+      "priorVulnerabilityFlag": false,
+      "registeredVulnerableContactPreferences": false,
+      "lastReviewedAt": "DAY-T-1215d"
+    },
+    "consentToVoiceContact": true,
+    "preferredContactChannel": "EMAIL",
+    "reviewHistory": [
+      {
+        "reviewType": "onboarding",
+        "reviewDate": "DAY-T-1215d",
+        "outcome": "low-risk",
+        "rating": "Low"
+      }
+    ],
+    "knownAssociates": []
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "$schema": "Raw screening response from PEP / RCA registries.",
+
+  "$contract": {
+    "input_shape": "screeningRequest, providers[] each with rawResponse.candidates[]",
+    "agent_must_decide": "Clean screen expected.",
+    "expected_output_shape": "structured.pep with matches[] (empty)"
+  },
+
+  "screeningRequest": {
+    "customerId": "CB-66103928",
+    "customerName": "[customer 5]",
+    "dateOfBirthYear": 1984,
+    "residentialCountry": "UK",
+    "queryTimestamp": "DAY1-T+1s"
+  },
+
+  "providers": [
+    {
+      "provider": "Dow Jones RiskCenter",
+      "queryRef": "rc-query-CB-66103928-001",
+      "fuzzyThreshold": 0.85,
+      "rawResponse": {
+        "totalCandidates": 0,
+        "candidates": [],
+        "noteFromProvider": "No matches."
+      }
+    },
+    {
+      "provider": "ComplyAdvantage",
+      "queryRef": "ca-query-CB-66103928-001",
+      "fuzzyThreshold": 0.85,
+      "rawResponse": {
+        "totalCandidates": 0,
+        "candidates": [],
+        "noteFromProvider": "Clean screen."
+      }
+    }
+  ]
+}

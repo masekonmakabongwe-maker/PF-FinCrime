@@ -1,0 +1,14 @@
+{
+  "$schema": "Inbound case trigger. Originated from TM rules engine + active SAR. Trigger Agent must classify as 'targeted' AND set tippingOffRisk=TRUE at the very start (case origin makes this hard-set).",
+
+  "caseId": "case-P5-001",
+  "customerId": "CB-66103928",
+  "originType": "alert",
+  "originRef": "alert-TM-2026-DAY1-0188",
+  "originDetail": "TM rule fired: potential structuring + onward transfer. Three sub-£5K cash deposits in 9-day window followed by single £14,200 outbound to new high-risk-corridor counterparty.",
+  "sarReference": "SAR-2026-04-DAY-T-1d-CB-66103928",
+  "sarDisclosedAt": "DAY-T-1d",
+  "sarGroundsForSuspicion": "Potential structuring + onward transfer to high-risk corridor",
+  "urgencyHint": "high",
+  "createdAt": "DAY1-T+0s"
+}

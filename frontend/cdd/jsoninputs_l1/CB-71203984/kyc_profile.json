@@ -1,0 +1,121 @@
+{
+  "$schema": "Raw internal KYC vault record.",
+
+  "$contract": {
+    "input_shape": "Raw vault record with customer-static fields + change-history",
+    "agent_must_produce": "structured.kyc payload. KYC Profile Agent should surface no material changes since prior review, but the vulnerability indicators (age 78, sole holder, no declared family contacts) WILL be picked up by the Vulnerability Agent in Tier 2.",
+    "agent_judgement": "For this customer: long-tenure retired civil servant, stable profile, no occupation changes. The vulnerability concerns are about age + behavioural-event combination, not the KYC profile itself."
+  },
+
+  "vaultRecord": {
+    "customerId": "CB-71203984",
+    "customerType": "INDIVIDUAL",
+    "recordVersion": 19,
+    "lastModifiedAt": "DAY-T-1825d",
+
+    "personalIdentity": {
+      "title": "Mrs",
+      "firstName": "[customer 4 first name]",
+      "lastName": "[customer 4 last name]",
+      "dateOfBirth": "1947-XX-XX",
+      "ageBand": "75-80",
+      "primaryNationality": "British",
+      "additionalNationalities": [],
+      "nationalIdRefs": [
+        { "type": "UK passport", "lastVerified": "DAY-T-3650d" }
+      ]
+    },
+
+    "addressHistory": [
+      {
+        "addressType": "RESIDENTIAL_PRIMARY",
+        "line1": "12 Oakdene Road",
+        "city": "Sevenoaks",
+        "postcode": "TN13 3JU",
+        "country": "UK",
+        "effectiveFrom": "DAY-T-9125d",
+        "effectiveTo": null,
+        "verifiedAt": "DAY-T-1825d"
+      }
+    ],
+
+    "occupationHistory": [
+      {
+        "declaredOccupation": "Civil Servant — Department of Education",
+        "declaredEmployer": "HM Government",
+        "declaredIncomeBand": "£40,000 – £50,000",
+        "declaredIncomeAmount": 44000,
+        "effectiveFrom": "DAY-T-11315d",
+        "effectiveTo": "DAY-T-4745d",
+        "note": "Career civil service employment, 18 years"
+      },
+      {
+        "declaredOccupation": "Retired (former Civil Servant — Department of Education, retired 13 years)",
+        "declaredEmployer": "Retired",
+        "declaredIncomeBand": "£20,000 – £25,000",
+        "declaredIncomeAmount": 23400,
+        "effectiveFrom": "DAY-T-4745d",
+        "effectiveTo": null,
+        "note": "Civil Service pension + State pension"
+      }
+    ],
+
+    "wealthDeclarations": [
+      {
+        "declaredNetWorth": 480000,
+        "declaredSourceOfWealth": "Career earnings + Civil Service pension + State pension",
+        "effectiveFrom": "DAY-T-4745d",
+        "effectiveTo": null,
+        "supportingNotes": "Mortgage-free home (£480K) + ISA savings (~£42K)"
+      }
+    ],
+
+    "productHoldings": [
+      { "productCode": "RETAIL_CA", "openedAt": "DAY-T-11315d", "status": "active" },
+      { "productCode": "ISA", "openedAt": "DAY-T-7300d", "status": "active" },
+      { "productCode": "EASY_ACCESS_SAVINGS", "openedAt": "DAY-T-5475d", "status": "active" }
+    ],
+
+    "vulnerabilityFlags": {
+      "powerOfAttorney": false,
+      "soleAccountHolder": true,
+      "priorVulnerabilityFlag": false,
+      "registeredVulnerableContactPreferences": false,
+      "noPriorBeneficiaryFamilyContacts": true,
+      "lastReviewedAt": "DAY-T-1825d",
+      "agentNote": "These flags are exposed to the Vulnerability Agent (Tier 2). Combined with age 78, sole-holder status, and the new behavioural event, vulnerability score should exceed threshold."
+    },
+
+    "consentToVoiceContact": true,
+    "preferredContactChannel": "POST",
+
+    "reviewHistory": [
+      {
+        "reviewType": "onboarding",
+        "reviewDate": "DAY-T-11315d",
+        "outcome": "low-risk",
+        "rating": "Low"
+      },
+      {
+        "reviewType": "periodic",
+        "reviewDate": "DAY-T-9125d",
+        "outcome": "rating-retained",
+        "rating": "Low"
+      },
+      {
+        "reviewType": "periodic",
+        "reviewDate": "DAY-T-5475d",
+        "outcome": "rating-retained",
+        "rating": "Low"
+      },
+      {
+        "reviewType": "periodic",
+        "reviewDate": "DAY-T-1825d",
+        "outcome": "rating-retained",
+        "rating": "Low"
+      }
+    ],
+
+    "knownAssociates": []
+  }
+}

@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shield · PF FinCrime</title>
+<meta name="description" content="Shield, built on MSOCK, reads the code, database logic and team notes behind your payment systems together. Ask a question in plain words and get the root cause, cited to the exact lines, before fraud gets through.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#6d28d9">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Sora:wght@600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/landing.css">
+<link rel="stylesheet" href="assets/shield.css">
+</head>
+<body class="shield">
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="mark">PF</span><span>FinCrime <small>by Purple Fabric &amp; MSOCK</small></span></a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="navlinks">Menu</button>
+    <nav class="nav-links" id="navlinks" aria-label="Main">
+      <a href="index.html">‹ Back to site</a>
+      <a href="#msock">MSOCK</a>
+      <a href="#graph">Spatial graph</a>
+      <a href="#flow">How it works</a>
+      <a class="btn btn-ghost btn-sm" href="#demo" data-demo="Shield">Book a demo</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO: ask and trace console -->
+<section class="sd-hero">
+  <div class="sd-wrap">
+    <div>
+      <div class="tags"><span class="sd-tag purple">Built on MSOCK</span></div>
+      <h1>Your payment system has paths <span class="hl">no dashboard shows.</span></h1>
+      <p class="lede">Shield is built on MSOCK, which reads the code, the database logic and the team notes behind your systems as one connected picture. Ask it a question in plain words and it comes back with the root cause, pointing at the exact lines that explain it.</p>
+      <div class="actions">
+        <a class="btn btn-primary btn-lg" href="#flow">See how it works</a>
+        <a class="btn btn-ghost btn-lg" href="#demo" data-demo="Shield">Book a demo</a>
+      </div>
+      <div class="sd-facts"><span><b>Code</b>, database and notes</span><span><b>Plain</b> questions</span><span><b>Every</b> answer cited</span><span><b>Read</b> only</span></div>
+    </div>
+
+    <div class="con reveal in" aria-hidden="true">
+      <div class="con-bar"><i></i><i></i><i></i><span>shield · your-system (read only)</span><span class="sys">code · database · wiki · tickets</span></div>
+      <div class="con-body">
+        <div class="con-q"><span class="pr">›</span><span><span id="typed"></span><span class="cur"></span></span></div>
+        <div class="con-log" id="conLog">
+          <div class="ln"><span class="t">00:00.3</span><span class="k">entry</span><span>The payment came in through a partner file, not a single transfer</span></div>
+          <div class="ln"><span class="t">00:01.1</span><span class="k">code</span><span>Partner files have their own handler, separate from single payments</span></div>
+          <div class="ln warn"><span class="t">00:02.0</span><span class="k">code</span><span>Single payments call the sanctions check. The file handler does not.</span></div>
+          <div class="ln warn"><span class="t">00:02.8</span><span class="k">db</span><span>The settlement step accepts a payment with no screening result</span></div>
+          <div class="ln"><span class="t">00:03.5</span><span class="k">notes</span><span>An old wiki page: "screening off for the migration, switch back on later"</span></div>
+          <div class="ln hit"><span class="t">00:04.2</span><span class="k">cause</span><span>Partner files skip the sanctions check and settle anyway</span></div>
+        </div>
+        <div class="con-ans" id="conAns">
+          <div class="h"><i></i>Root cause <em>3 sources · 5 citations</em></div>
+          <p>Payments from partner files <b>skip the sanctions check</b> and still settle. Screening was switched off for a migration and never switched back on.</p>
+          <div class="con-ev"><span>code · file handler</span><span>db · settlement step</span><span>wiki · migration note</span></div>
+        </div>
+      </div>
+      <div class="con-foot"><span>Illustrative trace · every line links to its source</span><div class="btns"><span class="a">Accept finding</span><span class="b">Send to engineering</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- BUILT ON MSOCK -->
+<section class="sd-section ms-band" id="msock">
+  <div class="sd-wrap">
+    <div class="sd-head reveal">
+      <div class="eyebrow">Built on MSOCK</div>
+      <h2>The engine that reads your system the way your best engineer would.</h2>
+      <p>Monitoring watches transactions. MSOCK reads the system that moves them. It brings the code, the database and what your team wrote down into one connected map, so a question can be followed across all three instead of being answered from one.</p>
+    </div>
+    <div class="ms-grid">
+      <article class="ms-card reveal" data-delay="1">
+        <div class="ic"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8 7.5l3 8M16 7.5l-3 8M8.5 6h7"/></svg></div>
+        <h3>One connected map</h3>
+        <p>Every service, procedure and page linked to what it calls, writes and explains. A path that crosses from code into the database and back is followed end to end.</p>
+      </article>
+      <article class="ms-card reveal" data-delay="2">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14h4"/></svg></div>
+        <h3>Questions in plain words</h3>
+        <p>"Why did this settle?" or "What else skips this check?" No query language, no ticket to another team. The question you would ask a colleague.</p>
+      </article>
+      <article class="ms-card reveal" data-delay="3">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5z"/><path d="M8 10h8M8 14h5"/><path d="M14 17l2 2 4-4"/></svg></div>
+        <h3>Every answer cited</h3>
+        <p>Each step of a trace points to the file and line, the procedure or the note it came from. Nothing is asserted that can't be checked.</p>
+      </article>
+      <article class="ms-card reveal" data-delay="4">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
+        <h3>Read only, always</h3>
+        <p>MSOCK never changes your system. What it may read, and where it runs, is agreed with your security team before anything is connected.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT THE GAP LOOKS LIKE: MSOCK spatial graph -->
+<section class="sd-section alt" id="graph">
+  <div class="sd-wrap">
+    <div class="sd-head reveal">
+      <div class="eyebrow">What the gap looks like</div>
+      <h2>Your whole estate as one spatial graph. Every gap with its blast radius.</h2>
+      <p>MSOCK maps a system across 21 dimensions, grouped into seven planes that run from what the business intends down to the code and infrastructure that carry it out. A gap shows up as a break between planes, and its blast radius shows everything else it reaches before anyone has to guess.</p>
+    </div>
+    <div class="sg reveal" data-delay="1">
+      <div class="sg-side">
+        <div class="sg-title"><b>Spatial knowledge graph</b><span>Full estate · all planes</span></div>
+        <div class="sg-k">Planes</div>
+        <ul class="sg-layers" id="sgLayers">
+          <li data-p="0"><i style="background:#a879f2"></i>Capability &amp; Intent<b>41</b></li>
+          <li data-p="1"><i style="background:#e8798f"></i>Governance &amp; Compliance<b>64</b></li>
+          <li data-p="2"><i style="background:#f2b24a"></i>Reliability &amp; Signals<b>6</b></li>
+          <li data-p="3"><i style="background:#5eb5e6"></i>Runtime &amp; Ops<b>23</b></li>
+          <li data-p="4"><i style="background:#19c6b7"></i>Data &amp; Lineage<b>75</b></li>
+          <li data-p="5" class="gap"><i style="background:#7c3aed"></i>Behaviour &amp; Flow<b>178</b></li>
+          <li data-p="6"><i style="background:#8f8aa8"></i>Structure &amp; Estate<b>148</b></li>
+        </ul>
+        <div class="sg-meta"><span><b>535</b> entities</span><span><b>7</b> planes</span><span><b>21</b> dimensions</span></div>
+      </div>
+      <div class="sg-stage" aria-hidden="true">
+        <div class="sg-stack" id="sgStack"></div>
+        <div class="sg-blast">
+          <div class="h"><i></i>Blast radius</div>
+          <p>One route that skips the sanctions check, traced across every plane it touches.</p>
+          <ul>
+            <li><b>2</b> obligations at risk<span>Governance</span></li>
+            <li><b>3</b> services on the route<span>Runtime</span></li>
+            <li><b>2</b> data stores written<span>Data</span></li>
+            <li><b>1</b> control bypassed<span>Behaviour</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <p class="sg-note reveal">Shown on an example estate. Dimensions cover things like ownership, data sensitivity, runtime path, control coverage and regulatory obligation.</p>
+  </div>
+</section>
+
+<!-- WHAT IT READS -->
+<section class="sd-section">
+  <div class="sd-wrap">
+    <div class="sd-head reveal">
+      <div class="eyebrow">What it reads</div>
+      <h2>The three places a gap hides, read together.</h2>
+      <p>Dashboards show what they were built to watch. Gaps live where nobody looks at the same time: in the code, in the database logic, and in what the team wrote down years ago.</p>
+    </div>
+    <div class="sd-layers">
+      <div class="layer-list">
+        <div class="layer reveal" data-delay="1">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M8 7l-4 5 4 5M16 7l4 5-4 5M14 4l-4 16"/></svg></div>
+          <div><b>Application code</b><p>Every path a payment can take, including the ones added for a migration, a partner or a one-off and never removed.</p><code>services · handlers · batch jobs · integrations</code></div>
+        </div>
+        <div class="layer reveal" data-delay="2">
+          <div class="ic"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></div>
+          <div><b>Database logic</b><p>Stored procedures, triggers and scheduled steps that run after the code has moved on, with their own rules about what gets through.</p><code>procedures · triggers · scheduled jobs</code></div>
+        </div>
+        <div class="layer reveal" data-delay="3">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5z"/><path d="M8 10h8M8 14h8M8 18h5"/></svg></div>
+          <div><b>Team knowledge</b><p>Wiki pages, tickets and commit messages. The reason a gap exists is usually written down somewhere, by someone who has since moved on.</p><code>wiki · tickets · commit history</code></div>
+        </div>
+      </div>
+      <div class="scan reveal" data-delay="2" aria-hidden="true">
+        <div class="bar"><b>PartnerFileHandler</b><span>· settlement service</span><span class="st"><i></i>scanning</span></div>
+        <pre><span class="l"><span class="kw">public void</span> <span class="fn">process</span>(PartnerFile file) {</span><span class="l">  audit.<span class="fn">start</span>(file.id());</span><span class="l ok">  <span class="kw">for</span> (Payment p : file.payments()) {</span><span class="l ok">    validator.<span class="fn">validate</span>(p);</span><span class="l ok">    limits.<span class="fn">apply</span>(p);</span><span class="l gap">    settlement.<span class="fn">queue</span>(p);</span><span class="l">  }</span><span class="l">  audit.<span class="fn">finish</span>(file.id());</span><span class="l">}</span><span class="l"></span><span class="l c">// Single payments, same stage:</span><span class="l c">//   sanctions.check(p);   settlement.queue(p);</span></pre>
+        <span class="line"></span>
+        <div class="foot"><span class="found"><i></i>Gap found: this path never calls sanctions.check()</span><span class="n">line 6 · read only</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS: generic steps -->
+<section class="sd-section alt" id="flow">
+  <div class="sd-wrap">
+    <div class="sd-head reveal">
+      <div class="eyebrow">How it works</div>
+      <h2>Connect once. Ask anything. Get the exact cause.</h2>
+      <p>The same six steps every time, whatever the system and whatever the question. Click a step to see what happens in it.</p>
+    </div>
+    <div class="trace">
+      <div class="tlog reveal">
+        <div class="bar"><span>from <b>question</b> to <b>cause</b></span><span>your system · read only</span></div>
+        <ol id="tlog">
+          <li data-card="c1" class="in sel"><span class="ts">01</span><span class="dot"></span><div class="what"><b>Connect, read only</b><span>Your security team agrees which code, databases and team spaces Shield can read, and where it runs. Nothing can be written back.</span></div></li>
+          <li data-card="c2"><span class="ts">02</span><span class="dot"></span><div class="what"><b>MSOCK builds the map</b><span>Code, database logic and notes are read together and linked: what calls what, what writes where, and what was written about it.</span></div></li>
+          <li data-card="c3"><span class="ts">03</span><span class="dot"></span><div class="what"><b>Ask in plain words</b><span>A compliance lead, an engineer or an auditor asks the question they would ask a colleague.</span></div></li>
+          <li data-card="c4" class="warn"><span class="ts">04</span><span class="dot"></span><div class="what"><b>The path is traced</b><span>Shield follows the question through the map, compares routes that should behave the same, and stops where they differ.</span></div></li>
+          <li data-card="c5" class="hit"><span class="ts">05</span><span class="dot"></span><div class="what"><b>Root cause, cited</b><span>The answer names the cause, points to every line behind it, and lists everything else that has taken the same route.</span></div></li>
+          <li data-card="c6" class="human"><span class="ts">you</span><span class="dot"></span><div class="what"><b>Your team decides</b><span>A named person accepts the finding or sends it to engineering. After the fix, the same question is asked again to confirm the route is closed.</span></div></li>
+        </ol>
+        <div class="end"><span>Seconds from question to cause · <b>every step cited</b></span><span class="sd-tag teal">read only</span></div>
+      </div>
+
+      <div class="tdetail" id="tdetail">
+        <div class="tcard on" id="c1"><div class="k">Step 1 · Connect</div><h3>Scoped before anything is read</h3><p>You choose the systems. A sandbox copy of one service is the usual place to start, and access widens only when you decide.</p>
+          <pre><span class="c">scope agreed with security</span>
+code        settlement service, payment handlers
+database    settlement schema (procedures, triggers)
+notes       payments wiki space, ticket history
+access      <span class="good">read only</span>
+runs in     your environment</pre></div>
+        <div class="tcard" id="c2"><div class="k">Step 2 · Map</div><h3>One picture instead of three</h3><p>MSOCK links each piece to what it touches. A handler that queues a payment is joined to the procedure that settles it and the page that explains why it works that way.</p>
+          <pre>handler  <span class="c">──calls──›</span>  validator, limits, queue
+queue    <span class="c">──feeds──›</span>  settlement procedure
+procedure <span class="c">─writes─›</span> payments table
+wiki page <span class="c">─explains─›</span> handler, procedure</pre><div class="src"><b>linked map</b><span>code · database · notes</span></div></div>
+        <div class="tcard" id="c3"><div class="k">Step 3 · Ask</div><h3>The question, as your team would ask it</h3><p>Shield works out what the question is about: the payment, the route it took, the control it should have met.</p>
+          <pre>› Why did this payment settle without a sanctions check?
+› What else skips the limits check?
+› Which routes reach settlement without screening?</pre></div>
+        <div class="tcard" id="c4"><div class="k">Step 4 · Trace</div><h3>Routes compared, difference found</h3><p>Two routes that should do the same thing are laid side by side. The trace stops at the first point where they don't.</p>
+          <pre><span class="c">// usual route</span>
+sanctions.<span class="fn">check</span>(p);
+<span class="good">settlement.<span class="fn">queue</span>(p);</span>
+
+<span class="c">// side route</span>
+<span class="bad">settlement.queue(p);        // check missing</span></pre><div class="src"><b>2 routes compared</b><span>1 step missing</span></div></div>
+        <div class="tcard" id="c5"><div class="k">Step 5 · Cause</div><h3>One answer, every source shown</h3><p>The cause is stated in a sentence anyone can read, with the code, the database step and the note that explain it. Shield also finds everything else that took the same route.</p>
+          <div class="note">"Payments on the side route skip the sanctions check and still settle."<small>3 sources · 5 citations · other payments on the same route listed</small></div></div>
+        <div class="tcard" id="c6"><div class="k">Step 6 · Decide</div><h3>Accept, send on, or re-run</h3><p>Shield proposes a fix. A person decides. Once the fix is in, the same question is asked again and has to come back clean.</p>
+          <div class="act"><span class="a">Accept finding</span><span class="b">Send to engineering</span><span class="b">Re-run after fix</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THE NUMBERS -->
+<section class="sd-section" id="numbers">
+  <div class="sd-wrap">
+    <div class="sd-head reveal">
+      <div class="eyebrow">Why it matters now</div>
+      <h2>Fraud is growing faster than the controls around it.</h2>
+      <p>The figures from one major card market tell the same story we hear everywhere: more cases, bigger losses, and criminals moving faster than the systems built to stop them.</p>
+    </div>
+    <div class="nm-grid">
+      <div class="nm reveal" data-delay="1"><p class="big">+86%</p><b>Digital fraud incidents in one year</b><span>And the losses rose 74% alongside them.</span></div>
+      <div class="nm reveal" data-delay="2"><p class="big">~20,000</p><b>Card fraud cases a month</b><span>At a single large card issuer, still worked mostly by hand.</span></div>
+      <div class="nm reveal" data-delay="3"><p class="big">85.6%</p><b>Of card fraud is card-not-present</b><span>Online and in-app, where the routes multiply fastest.</span></div>
+      <div class="nm reveal" data-delay="4"><p class="big">57–67%</p><b>Crosses a border</b><span>Where getting money back is hardest, so stopping it early counts most.</span></div>
+    </div>
+    <div class="nm-clocks reveal">
+      <span class="lbl">Reporting clocks that start the moment something gets through</span>
+      <span><b>24 hrs</b>material cyber incident</span><span><b>72 hrs</b>cyber offence to police</span><span><b>15 days</b>suspicious transaction report</span><span><b>21 days</b>ombud response</span>
+    </div>
+    <div class="nm-out reveal">
+      <div class="nm-out-h"><h3>What changes when the gap is found first</h3></div>
+      <div class="nm-out-g">
+        <div><p class="big">100%</p><span>of routes checked, not a sample</span></div>
+        <div><p class="big">~90%</p><span>faster from question to root cause</span></div>
+        <div><p class="big">Day one</p><span>the gap and its blast radius are known</span></div>
+        <div><p class="big">100%</p><span>of findings cited and human-approved</span></div>
+      </div>
+    </div>
+    <p class="sg-note reveal">Market figures are national card fraud statistics for 2023 to 2024. Outcomes are indicative and are baselined against your own data during scoping.</p>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="sd-section">
+  <div class="sd-wrap">
+    <div class="sd-cta reveal">
+      <h2>Bring a question your team has never been able to answer.</h2>
+      <p>We connect Shield to a sandbox copy of one of your systems and trace it together. If there is a gap, you leave with the cause and the fix.</p>
+      <a class="btn btn-primary btn-lg" href="#demo" data-demo="Shield">Book a Shield demo</a>
+      <a class="btn btn-ghost btn-lg" href="index.html#offer">Back to the platform</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>PF FinCrime · Built on Purple Fabric and MSOCK · Intellect Design Arena Ltd © 2026</span>
+    <span><a href="index.html">Home</a> · <a href="fraud-management.html">Card Fraud Management Suite</a> · <a href="cdd.html">Customer Due Diligence Suite</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+<script src="assets/demo.js"></script>
+<script>
+/* Shield page: typed question + log replay in the hero, and the step list with its detail cards. */
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var typed = document.getElementById('typed'), lines = document.querySelectorAll('#conLog .ln'), ans = document.getElementById('conAns');
+  var Q = 'Why did this payment settle without a sanctions check?';
+  function reset() { typed.textContent = ''; lines.forEach(function (l) { l.classList.remove('on'); }); ans.classList.remove('on'); }
+  function run() {
+    reset();
+    if (reduce) { typed.textContent = Q; lines.forEach(function (l) { l.classList.add('on'); }); ans.classList.add('on'); return; }
+    var i = 0;
+    var t = setInterval(function () {
+      typed.textContent = Q.slice(0, ++i);
+      if (i >= Q.length) {
+        clearInterval(t);
+        lines.forEach(function (l, k) { setTimeout(function () { l.classList.add('on'); }, 500 + k * 650); });
+        setTimeout(function () { ans.classList.add('on'); }, 500 + lines.length * 650 + 300);
+        setTimeout(run, 500 + lines.length * 650 + 9000);
+      }
+    }, 38);
+  }
+  run();
+
+
+  /* MSOCK spatial graph: stacked planes, nodes, a gap and its blast radius */
+  var stack = document.getElementById('sgStack');
+  if (stack) {
+    var cols = ['#a879f2', '#e8798f', '#f2b24a', '#5eb5e6', '#19c6b7', '#7c3aed', '#8f8aa8'];
+    var counts = [5, 6, 3, 4, 6, 9, 8];
+    var blast = { 1: [[62, 38]], 3: [[48, 52], [70, 64], [30, 40]], 4: [[58, 70]], 5: [[52, 50]] };
+    var seed = 7; function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
+    for (var p = 0; p < 7; p++) {
+      var pl = document.createElement('div');
+      pl.className = 'sg-plane' + (p === 5 ? ' gap' : '');
+      pl.setAttribute('data-p', p);
+      pl.style.setProperty('--z', ((6 - p) * 38) + 'px');
+      pl.style.setProperty('--c', cols[p]);
+      for (var n = 0; n < counts[p]; n++) {
+        var d = document.createElement('i');
+        d.style.left = (10 + rnd() * 80) + '%'; d.style.top = (10 + rnd() * 80) + '%';
+        pl.appendChild(d);
+      }
+      (blast[p] || []).forEach(function (xy, k) {
+        var b = document.createElement('i');
+        b.className = (p === 5 && k === 0) ? 'hit' : 'bl';
+        b.style.left = xy[0] + '%'; b.style.top = xy[1] + '%';
+        pl.appendChild(b);
+      });
+      if (p === 5) { var r = document.createElement('span'); r.className = 'ring'; pl.appendChild(r); var r2 = document.createElement('span'); r2.className = 'ring r2'; pl.appendChild(r2); }
+      stack.appendChild(pl);
+    }
+    var beam = document.createElement('span'); beam.className = 'sg-beam'; stack.appendChild(beam);
+    var lis = document.querySelectorAll('#sgLayers li'), planes = stack.querySelectorAll('.sg-plane');
+    lis.forEach(function (li) {
+      li.addEventListener('mouseenter', function () { stack.classList.add('focus'); planes[+li.getAttribute('data-p')].classList.add('on'); });
+      li.addEventListener('mouseleave', function () { stack.classList.remove('focus'); planes.forEach(function (x) { x.classList.remove('on'); }); });
+    });
+  }
+
+  /* step list: lines appear when scrolled into view, then click to select */
+  var items = document.querySelectorAll('#tlog li'), cards = document.querySelectorAll('#tdetail .tcard');
+  function sel(li) {
+    items.forEach(function (x) { x.classList.remove('sel'); }); li.classList.add('sel');
+    cards.forEach(function (c) { c.classList.toggle('on', c.id === li.getAttribute('data-card')); });
+  }
+  items.forEach(function (li) { li.addEventListener('click', function () { sel(li); }); });
+  var log = document.getElementById('tlog');
+  function playLog() { items.forEach(function (li, k) { setTimeout(function () { li.classList.add('in'); }, reduce ? 0 : k * 420); }); }
+  if ('IntersectionObserver' in window && !reduce) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { playLog(); io.disconnect(); } }); }, { threshold: 0.25 });
+    io.observe(log);
+  } else { playLog(); }
+})();
+</script>
+</body>
+</html>

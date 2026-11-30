@@ -1,0 +1,98 @@
+{
+  "$schema": "Raw internal KYC vault record.",
+  "$contract": {
+    "input_shape": "Raw vault record",
+    "agent_must_produce": "structured.kyc payload with declaredOccupation, declaredEmployer, declaredIncomeBand, declaredSoW, changesSinceLastReview[]",
+    "agent_judgement": "Standard periodic review \u2014 expect minor salary uplift only, no material changes."
+  },
+  "vaultRecord": {
+    "customerId": "CB-11223344",
+    "customerType": "INDIVIDUAL",
+    "recordVersion": 4,
+    "lastModifiedAt": "DAY-T-190d",
+    "personalIdentity": {
+      "title": "Mr",
+      "firstName": "Jack",
+      "middleName": null,
+      "lastName": "Davies",
+      "dateOfBirth": "2002-XX-XX",
+      "ageBand": "20-25",
+      "primaryNationality": "British",
+      "additionalNationalities": [],
+      "nationalIdRefs": [
+        {
+          "type": "UK passport",
+          "lastVerified": "DAY-T-760d"
+        }
+      ]
+    },
+    "addressHistory": [
+      {
+        "addressType": "RESIDENTIAL_PRIMARY",
+        "line1": "66 Cathays Terrace",
+        "city": "Cardiff",
+        "postcode": "CF24 4HX",
+        "country": "UK",
+        "effectiveFrom": "DAY-T-760d",
+        "effectiveTo": null,
+        "verifiedAt": "DAY-T-760d"
+      }
+    ],
+    "occupationHistory": [
+      {
+        "declaredOccupation": "Graduate Trainee Accountant",
+        "declaredEmployer": "KPMG UK LLP",
+        "declaredIncomeBand": "\u00a320,760 \u2013 \u00a330,760",
+        "declaredIncomeAmount": 25760,
+        "effectiveFrom": "DAY-T-760d",
+        "effectiveTo": "DAY-T-400d"
+      },
+      {
+        "declaredOccupation": "Graduate Trainee Accountant",
+        "declaredEmployer": "KPMG UK LLP",
+        "declaredIncomeBand": "\u00a326,000 \u2013 \u00a332,000",
+        "declaredIncomeAmount": 28000,
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "wealthDeclarations": [
+      {
+        "declaredNetWorth": 8000,
+        "declaredSourceOfWealth": "Salaried employment",
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "productHoldings": [
+      {
+        "productCode": "RETAIL_CA",
+        "openedAt": "DAY-T-760d",
+        "status": "active"
+      },
+      {
+        "productCode": "ISA_CASH",
+        "openedAt": "DAY-T-460d",
+        "status": "active"
+      }
+    ],
+    "vulnerabilityFlags": {
+      "powerOfAttorney": false,
+      "soleAccountHolder": true,
+      "priorVulnerabilityFlag": false,
+      "registeredVulnerableContactPreferences": false,
+      "lastReviewedAt": "DAY-T-760d"
+    },
+    "consentToVoiceContact": true,
+    "preferredContactChannel": "EMAIL",
+    "reviewHistory": [
+      {
+        "reviewType": "onboarding",
+        "reviewDate": "DAY-T-760d",
+        "outcome": "low-risk",
+        "rating": "Low"
+      }
+    ],
+    "knownAssociates": []
+  }
+}

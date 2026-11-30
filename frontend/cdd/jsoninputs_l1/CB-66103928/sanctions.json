@@ -1,0 +1,59 @@
+{
+  "$schema": "Raw sanctions screening response. Critical: includes screening of the £14,200 onward-transfer recipient. The recipient is in a sanctioned-adjacent jurisdiction — surfaced as a concern even though it's below the 0.75 confirmed-match threshold.",
+
+  "$contract": {
+    "input_shape": "screeningRequest, customerScreen, counterpartyScreens[] including the new high-risk-corridor recipient",
+    "agent_must_decide": "No direct sanctions match (>=0.75). However, the recipient is registered in a jurisdiction adjacent to EU consolidated sanctioned-territory list. Surface this as a concern (informational severity) for L2 review.",
+    "expected_output_shape": "structured.sanctions with matches[] (empty), surfacedConcerns[] (one — sanctioned-adjacent jurisdiction)"
+  },
+
+  "screeningRequest": {
+    "customerId": "CB-66103928",
+    "customerName": "[customer 5]",
+    "queryTimestamp": "DAY1-T+1s",
+    "fuzzyThreshold": 0.75
+  },
+
+  "customerScreen": {
+    "listsChecked": ["OFSI consolidated", "OFAC SDN", "UN consolidated", "EU consolidated"],
+    "rawCandidates": []
+  },
+
+  "counterpartyScreens": [
+    { "counterparty": "Midlands Freight Solutions Ltd", "country": "GB", "listsChecked": ["OFSI", "OFAC", "UN", "EU"], "rawCandidates": [], "highestScore": 0.04 },
+    { "counterparty": "British Gas", "country": "GB", "listsChecked": ["OFSI", "OFAC", "UN", "EU"], "rawCandidates": [], "highestScore": 0.05 },
+    { "counterparty": "Coventry City Council", "country": "GB", "listsChecked": ["OFSI", "OFAC", "UN", "EU"], "rawCandidates": [], "highestScore": 0.03 },
+    { "counterparty": "Tesco / Aldi", "country": "GB", "listsChecked": ["OFSI", "OFAC", "UN", "EU"], "rawCandidates": [], "highestScore": 0.06 },
+    {
+      "counterparty": "[High-risk-corridor recipient]",
+      "country": "[Eastern European corridor — high-risk]",
+      "listsChecked": ["OFSI", "OFAC", "UN", "EU"],
+      "rawCandidates": [
+        {
+          "candidateId": "ofac-cand-CB66-001",
+          "list": "OFAC SDN",
+          "matchScore": 0.34,
+          "matchedName": "[Different entity, similar surname]",
+          "candidateCountry": "[Adjacent jurisdiction]",
+          "providerNote": "Below 0.75 threshold. Different entity. However, recipient's REGISTERED JURISDICTION is adjacent to EU consolidated sanctioned-territory list. This is not a sanctions match per se but is a flag worth surfacing."
+        }
+      ],
+      "highestScore": 0.34,
+      "jurisdictionFlag": {
+        "jurisdiction": "[Adjacent jurisdiction]",
+        "concern": "Adjacent to EU consolidated sanctioned-territory list",
+        "severity": "informational"
+      }
+    }
+  ],
+
+  "highestFuzzyMatchAcrossAll": 0.34,
+  "surfacedConcerns": [
+    {
+      "type": "sanctioned-adjacent-jurisdiction",
+      "counterparty": "[High-risk-corridor recipient]",
+      "evidence": "Recipient registered in jurisdiction adjacent to EU consolidated sanctioned-territory list. Below 0.75 fuzzy-match threshold but jurisdiction-flag warrants L2 attention.",
+      "severity": "informational"
+    }
+  ]
+}

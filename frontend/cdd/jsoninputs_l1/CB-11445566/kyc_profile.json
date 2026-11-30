@@ -1,0 +1,98 @@
+{
+  "$schema": "Raw internal KYC vault record.",
+  "$contract": {
+    "input_shape": "Raw vault record",
+    "agent_must_produce": "structured.kyc payload with declaredOccupation, declaredEmployer, declaredIncomeBand, declaredSoW, changesSinceLastReview[]",
+    "agent_judgement": "Standard periodic review \u2014 expect minor salary uplift only, no material changes."
+  },
+  "vaultRecord": {
+    "customerId": "CB-11445566",
+    "customerType": "INDIVIDUAL",
+    "recordVersion": 4,
+    "lastModifiedAt": "DAY-T-767d",
+    "personalIdentity": {
+      "title": "Mr",
+      "firstName": "Samuel",
+      "middleName": null,
+      "lastName": "Osei",
+      "dateOfBirth": "1987-XX-XX",
+      "ageBand": "35-40",
+      "primaryNationality": "British",
+      "additionalNationalities": [],
+      "nationalIdRefs": [
+        {
+          "type": "UK passport",
+          "lastVerified": "DAY-T-3070d"
+        }
+      ]
+    },
+    "addressHistory": [
+      {
+        "addressType": "RESIDENTIAL_PRIMARY",
+        "line1": "88 Lewisham High Street",
+        "city": "London",
+        "postcode": "SE13 6JA",
+        "country": "UK",
+        "effectiveFrom": "DAY-T-3070d",
+        "effectiveTo": null,
+        "verifiedAt": "DAY-T-3070d"
+      }
+    ],
+    "occupationHistory": [
+      {
+        "declaredOccupation": "Bus Driver",
+        "declaredEmployer": "Transport for London",
+        "declaredIncomeBand": "\u00a326,280 \u2013 \u00a336,280",
+        "declaredIncomeAmount": 31280,
+        "effectiveFrom": "DAY-T-3070d",
+        "effectiveTo": "DAY-T-400d"
+      },
+      {
+        "declaredOccupation": "Bus Driver",
+        "declaredEmployer": "Transport for London",
+        "declaredIncomeBand": "\u00a330,000 \u2013 \u00a338,000",
+        "declaredIncomeAmount": 34000,
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "wealthDeclarations": [
+      {
+        "declaredNetWorth": 22000,
+        "declaredSourceOfWealth": "Salaried employment",
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "productHoldings": [
+      {
+        "productCode": "RETAIL_CA",
+        "openedAt": "DAY-T-3070d",
+        "status": "active"
+      },
+      {
+        "productCode": "ISA_CASH",
+        "openedAt": "DAY-T-2770d",
+        "status": "active"
+      }
+    ],
+    "vulnerabilityFlags": {
+      "powerOfAttorney": false,
+      "soleAccountHolder": true,
+      "priorVulnerabilityFlag": false,
+      "registeredVulnerableContactPreferences": false,
+      "lastReviewedAt": "DAY-T-3070d"
+    },
+    "consentToVoiceContact": true,
+    "preferredContactChannel": "EMAIL",
+    "reviewHistory": [
+      {
+        "reviewType": "onboarding",
+        "reviewDate": "DAY-T-3070d",
+        "outcome": "low-risk",
+        "rating": "Low"
+      }
+    ],
+    "knownAssociates": []
+  }
+}

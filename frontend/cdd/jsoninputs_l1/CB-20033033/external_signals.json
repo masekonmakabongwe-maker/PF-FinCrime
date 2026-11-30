@@ -1,0 +1,31 @@
+{
+  "$schema": "External signals.",
+  "$contract": {
+    "expected_outcome": "Address confirmed. No offshore. No ICIJ."
+  },
+  "searchRequest": {
+    "customerId": "CB-20033033",
+    "customerName": "Tariq Ali"
+  },
+  "electoralRoll": {
+    "status": "CONFIRMED",
+    "registeredAddress": "7 Porton Way, Salisbury, SP4 0JG",
+    "registeredSince": "DAY-T-1095d"
+  },
+  "landRegistry": {
+    "propertiesFound": 0,
+    "properties": [],
+    "note": "Renter \u2014 consistent with profile."
+  },
+  "icijLeaks": {
+    "checked": [
+      "Panama Papers",
+      "Pandora Papers",
+      "Paradise Papers",
+      "FinCEN Files"
+    ],
+    "matches": [],
+    "result": "CLEAR"
+  },
+  "inconsistenciesDetected": []
+}

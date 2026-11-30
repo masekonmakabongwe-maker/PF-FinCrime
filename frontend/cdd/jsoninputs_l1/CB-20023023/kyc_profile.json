@@ -1,0 +1,98 @@
+{
+  "$schema": "Raw internal KYC vault record.",
+  "$contract": {
+    "input_shape": "Raw vault record",
+    "agent_must_produce": "structured.kyc payload",
+    "agent_judgement": "Standard periodic review \u2014 minor salary uplift only."
+  },
+  "vaultRecord": {
+    "customerId": "CB-20023023",
+    "customerType": "INDIVIDUAL",
+    "recordVersion": 4,
+    "lastModifiedAt": "DAY-T-341d",
+    "personalIdentity": {
+      "title": "Mr",
+      "firstName": "Rohan",
+      "middleName": null,
+      "lastName": "Kapoor",
+      "dateOfBirth": "1997-XX-XX",
+      "ageBand": "25-30",
+      "primaryNationality": "British",
+      "additionalNationalities": [],
+      "nationalIdRefs": [
+        {
+          "type": "UK passport",
+          "lastVerified": "DAY-T-1365d"
+        }
+      ]
+    },
+    "addressHistory": [
+      {
+        "addressType": "RESIDENTIAL_PRIMARY",
+        "line1": "33 Camden High Street",
+        "city": "London",
+        "postcode": "NW1 7JE",
+        "country": "UK",
+        "effectiveFrom": "DAY-T-1365d",
+        "effectiveTo": null,
+        "verifiedAt": "DAY-T-1365d"
+      }
+    ],
+    "occupationHistory": [
+      {
+        "declaredOccupation": "Software Developer",
+        "declaredEmployer": "ASOS plc",
+        "declaredIncomeBand": "\u00a353,120\u2013\u00a361,120",
+        "declaredIncomeAmount": 56120,
+        "effectiveFrom": "DAY-T-1365d",
+        "effectiveTo": "DAY-T-400d"
+      },
+      {
+        "declaredOccupation": "Software Developer",
+        "declaredEmployer": "ASOS plc",
+        "declaredIncomeBand": "\u00a356,000\u2013\u00a368,000",
+        "declaredIncomeAmount": 61000,
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "wealthDeclarations": [
+      {
+        "declaredNetWorth": 24000,
+        "declaredSourceOfWealth": "Salaried employment",
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "productHoldings": [
+      {
+        "productCode": "RETAIL_CA",
+        "openedAt": "DAY-T-1365d",
+        "status": "active"
+      },
+      {
+        "productCode": "ISA_CASH",
+        "openedAt": "DAY-T-1065d",
+        "status": "active"
+      }
+    ],
+    "vulnerabilityFlags": {
+      "powerOfAttorney": false,
+      "soleAccountHolder": true,
+      "priorVulnerabilityFlag": false,
+      "registeredVulnerableContactPreferences": false,
+      "lastReviewedAt": "DAY-T-1365d"
+    },
+    "consentToVoiceContact": true,
+    "preferredContactChannel": "EMAIL",
+    "reviewHistory": [
+      {
+        "reviewType": "onboarding",
+        "reviewDate": "DAY-T-1365d",
+        "outcome": "low-risk",
+        "rating": "Low"
+      }
+    ],
+    "knownAssociates": []
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "$schema": "Raw sanctions screening response. Customer + counterparties screened against OFSI / OFAC / UN / EU.",
+
+  "$contract": {
+    "input_shape": "screeningRequest, customerScreen with rawCandidates[], counterpartyScreens[] per counterparty",
+    "agent_must_decide": "Any candidate >=0.75 confidence is HARD escalation. Below threshold may still be surfaced as concerns.",
+    "expected_output_shape": "structured.sanctions with matches[], surfacedConcerns[], counterpartiesChecked"
+  },
+
+  "screeningRequest": {
+    "customerId": "CB-50281937",
+    "customerName": "[customer 1]",
+    "queryTimestamp": "DAY1-T+1s",
+    "fuzzyThreshold": 0.75
+  },
+
+  "customerScreen": {
+    "listsChecked": ["OFSI consolidated", "OFAC SDN", "UN consolidated", "EU consolidated"],
+    "rawCandidates": [
+      {
+        "candidateId": "ofac-cand-CB50-001",
+        "list": "OFAC SDN",
+        "matchScore": 0.18,
+        "matchedName": "Vodafone Sanitation Inc",
+        "candidateCountry": "(unrelated entity — sanitation firm)",
+        "providerNote": "Loose phonetic match only on customer's surname. Below 0.75 threshold. Not a match."
+      }
+    ]
+  },
+
+  "counterpartyScreens": [
+    { "counterparty": "Severn NHS Foundation Trust", "country": "GB", "listsChecked": ["OFSI", "OFAC", "UN", "EU"], "rawCandidates": [], "highestScore": 0.05 },
+    { "counterparty": "EDF Energy", "country": "GB", "listsChecked": ["OFSI", "OFAC", "UN", "EU"], "rawCandidates": [], "highestScore": 0.08 },
+    { "counterparty": "Bristol City Council", "country": "GB", "listsChecked": ["OFSI", "OFAC", "UN", "EU"], "rawCandidates": [], "highestScore": 0.04 },
+    { "counterparty": "Tesco / Sainsburys / Asda", "country": "GB", "listsChecked": ["OFSI", "OFAC", "UN", "EU"], "rawCandidates": [], "highestScore": 0.06 }
+  ],
+
+  "highestFuzzyMatchAcrossAll": 0.18,
+  "surfacedConcerns": []
+}

@@ -1,0 +1,32 @@
+{
+  "$schema": "Raw sanctions screening response. Notably includes screening of the new payee 'Mark Stevens' that triggered the event-driven case.",
+
+  "$contract": {
+    "input_shape": "screeningRequest, customerScreen, counterpartyScreens[] including the new payee",
+    "agent_must_decide": "Any candidate >=0.75 confidence is HARD escalation. New payee Mark Stevens screened — no match.",
+    "expected_output_shape": "structured.sanctions with matches[] (empty), counterpartiesChecked"
+  },
+
+  "screeningRequest": {
+    "customerId": "CB-71203984",
+    "customerName": "[customer 4]",
+    "queryTimestamp": "DAY1-T+1s",
+    "fuzzyThreshold": 0.75
+  },
+
+  "customerScreen": {
+    "listsChecked": ["OFSI consolidated", "OFAC SDN", "UN consolidated", "EU consolidated"],
+    "rawCandidates": []
+  },
+
+  "counterpartyScreens": [
+    { "counterparty": "DWP State Pension", "country": "GB", "listsChecked": ["OFSI", "OFAC", "UN", "EU"], "rawCandidates": [], "highestScore": 0.02 },
+    { "counterparty": "MyCSP Civil Service Pensions", "country": "GB", "listsChecked": ["OFSI", "OFAC", "UN", "EU"], "rawCandidates": [], "highestScore": 0.04 },
+    { "counterparty": "British Gas", "country": "GB", "listsChecked": ["OFSI", "OFAC", "UN", "EU"], "rawCandidates": [], "highestScore": 0.06 },
+    { "counterparty": "Sevenoaks DC Council Tax", "country": "GB", "listsChecked": ["OFSI", "OFAC", "UN", "EU"], "rawCandidates": [], "highestScore": 0.03 },
+    { "counterparty": "Mark Stevens (new payee — trigger of case)", "country": "GB", "listsChecked": ["OFSI", "OFAC", "UN", "EU"], "rawCandidates": [], "highestScore": 0.14, "providerNote": "Common name; multiple Mark Stevens entries exist on commercial databases but none match this individual." }
+  ],
+
+  "highestFuzzyMatchAcrossAll": 0.14,
+  "surfacedConcerns": []
+}

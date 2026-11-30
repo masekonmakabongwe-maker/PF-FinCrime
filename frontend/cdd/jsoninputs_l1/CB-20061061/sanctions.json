@@ -1,0 +1,19 @@
+{
+  "$schema": "Sanctions screening.",
+  "$contract": {
+    "expected_outcome": "CLEAR."
+  },
+  "screeningRequest": {
+    "customerId": "CB-20061061",
+    "customerName": "Oisin McCarthy"
+  },
+  "customerScreen": {
+    "provider": "OFSI",
+    "result": "CLEAR",
+    "highestMatchScore": 0.19,
+    "candidates": []
+  },
+  "counterpartyScreens": [],
+  "highestFuzzyMatchAcrossAll": 0.19,
+  "surfacedConcerns": []
+}

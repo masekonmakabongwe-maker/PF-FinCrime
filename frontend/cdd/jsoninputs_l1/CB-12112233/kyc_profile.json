@@ -1,0 +1,98 @@
+{
+  "$schema": "Raw internal KYC vault record.",
+  "$contract": {
+    "input_shape": "Raw vault record",
+    "agent_must_produce": "structured.kyc payload with declaredOccupation, declaredEmployer, declaredIncomeBand, declaredSoW, changesSinceLastReview[]",
+    "agent_judgement": "Standard periodic review \u2014 expect minor salary uplift only, no material changes."
+  },
+  "vaultRecord": {
+    "customerId": "CB-12112233",
+    "customerType": "INDIVIDUAL",
+    "recordVersion": 4,
+    "lastModifiedAt": "DAY-T-486d",
+    "personalIdentity": {
+      "title": "Ms",
+      "firstName": "Mei",
+      "middleName": null,
+      "lastName": "Chen",
+      "dateOfBirth": "1992-XX-XX",
+      "ageBand": "30-35",
+      "primaryNationality": "British",
+      "additionalNationalities": [],
+      "nationalIdRefs": [
+        {
+          "type": "UK passport",
+          "lastVerified": "DAY-T-1945d"
+        }
+      ]
+    },
+    "addressHistory": [
+      {
+        "addressType": "RESIDENTIAL_PRIMARY",
+        "line1": "21 Chiswick Lane",
+        "city": "London",
+        "postcode": "W4 2JE",
+        "country": "UK",
+        "effectiveFrom": "DAY-T-1945d",
+        "effectiveTo": null,
+        "verifiedAt": "DAY-T-1945d"
+      }
+    ],
+    "occupationHistory": [
+      {
+        "declaredOccupation": "Radiographer",
+        "declaredEmployer": "Imperial College Healthcare NHS",
+        "declaredIncomeBand": "\u00a339,160 \u2013 \u00a349,160",
+        "declaredIncomeAmount": 44160,
+        "effectiveFrom": "DAY-T-1945d",
+        "effectiveTo": "DAY-T-400d"
+      },
+      {
+        "declaredOccupation": "Radiographer",
+        "declaredEmployer": "Imperial College Healthcare NHS",
+        "declaredIncomeBand": "\u00a344,000 \u2013 \u00a352,000",
+        "declaredIncomeAmount": 48000,
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "wealthDeclarations": [
+      {
+        "declaredNetWorth": 38000,
+        "declaredSourceOfWealth": "Salaried NHS employment + ISA",
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "productHoldings": [
+      {
+        "productCode": "RETAIL_CA",
+        "openedAt": "DAY-T-1945d",
+        "status": "active"
+      },
+      {
+        "productCode": "ISA_CASH",
+        "openedAt": "DAY-T-1645d",
+        "status": "active"
+      }
+    ],
+    "vulnerabilityFlags": {
+      "powerOfAttorney": false,
+      "soleAccountHolder": true,
+      "priorVulnerabilityFlag": false,
+      "registeredVulnerableContactPreferences": false,
+      "lastReviewedAt": "DAY-T-1945d"
+    },
+    "consentToVoiceContact": true,
+    "preferredContactChannel": "EMAIL",
+    "reviewHistory": [
+      {
+        "reviewType": "onboarding",
+        "reviewDate": "DAY-T-1945d",
+        "outcome": "low-risk",
+        "rating": "Low"
+      }
+    ],
+    "knownAssociates": []
+  }
+}

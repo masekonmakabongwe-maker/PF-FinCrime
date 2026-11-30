@@ -1,0 +1,64 @@
+{
+  "$schema": "Raw adverse media corpus search. THIS IS THE TRIGGER SOURCE for Persona 2's case. Returns one high-relevance high-severity hit naming customer in HMRC tax-fraud investigation.",
+
+  "$contract": {
+    "input_shape": "searchRequest, providers[] each with rawHits[]",
+    "agent_must_decide": "Filter hits below 0.7 relevance. Classify retained hits by category (financial-crime in this case) and severity (HIGH). Surface the article as the basis for escalation.",
+    "expected_output_shape": "structured.adverseMedia with hits[] (one HIGH hit), filtered[] (empty)"
+  },
+
+  "searchRequest": {
+    "customerId": "CB-19384726",
+    "customerName": "[customer 2]",
+    "windowYears": 5,
+    "queryTimestamp": "DAY1-T+2s",
+    "relevanceThreshold": 0.7
+  },
+
+  "providers": [
+    {
+      "provider": "Dow Jones Factiva",
+      "queryRef": "factiva-CB-19384726-001",
+      "rawHits": [
+        {
+          "hitId": "fact-001",
+          "title": "Construction-industry payroll fraud probe widens — HMRC names new subjects",
+          "publication": "UK national daily press",
+          "publishedDate": "DAY-T-32d",
+          "relevance": 0.94,
+          "severity": "HIGH",
+          "category": "financial-crime",
+          "snippet": "Among those named in the latest tranche of the investigation is a Reading-based building contractor accused of operating a payroll fraud scheme worth over £400,000 over a three-year period. Investigators allege the scheme involved fictitious subcontractor invoices used to extract VAT refunds and reduce taxable income. HMRC has neither charged nor cleared those named.",
+          "url": "https://example.com/mock-article-CB19-001",
+          "subjectMatchSignals": [
+            "Customer's exact trade match (building contractor)",
+            "Customer's location match (Reading)",
+            "Customer's age band match (50s)"
+          ],
+          "providerNote": "High relevance based on multiple matching subject signals. Article is investigative, not yet a charge or conviction."
+        }
+      ]
+    },
+    {
+      "provider": "LexisNexis",
+      "queryRef": "lexisnexis-CB-19384726-001",
+      "rawHits": [
+        {
+          "hitId": "lexn-001",
+          "title": "[Different individual — same name on a planning permission objection]",
+          "publication": "Reading Local News",
+          "publishedDate": "DAY-T-680d",
+          "relevance": 0.38,
+          "snippet": "Local resident [same name] objects to proposed extension on grounds of overlooking...",
+          "category": "civil",
+          "providerNote": "Same name only. Different context. Below threshold."
+        }
+      ]
+    },
+    {
+      "provider": "open-web",
+      "queryRef": "web-search-CB-19384726-001",
+      "rawHits": []
+    }
+  ]
+}

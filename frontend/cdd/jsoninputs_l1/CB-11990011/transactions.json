@@ -1,0 +1,269 @@
+{
+  "$schema": "Raw transaction list \u2014 representative 12-month sample.",
+  "$contract": {
+    "input_shape": "Flat list of dated transactions.",
+    "agent_must_produce": "structured.transactions with computed metrics.",
+    "agent_judgement": "Clean salaried profile. Inflow growth tracks pay-band uplift only. Expected: anomalies[] empty."
+  },
+  "customerId": "CB-11990011",
+  "windowStart": "DAY-T-365d",
+  "windowEnd": "DAY-T-0d",
+  "currentBalance": 770,
+  "openingBalance": 550,
+  "priorPeriodTotals": {
+    "inflows12m": 32760,
+    "outflows12m": 31450
+  },
+  "transactions": [
+    {
+      "txnId": "txn-0011-001",
+      "date": "DAY-T-358d",
+      "type": "credit",
+      "amount": 6000,
+      "channel": "salary",
+      "counterparty": "East Midlands Ambulance Service",
+      "country": "GB",
+      "narrative": "Salary aggregate Mar-Apr"
+    },
+    {
+      "txnId": "txn-0011-002",
+      "date": "DAY-T-340d",
+      "type": "debit",
+      "amount": 2100,
+      "channel": "wire-domestic",
+      "counterparty": "Property Mgmt Co",
+      "country": "GB",
+      "narrative": "Rent Mar-Apr"
+    },
+    {
+      "txnId": "txn-0011-003",
+      "date": "DAY-T-325d",
+      "type": "debit",
+      "amount": 240,
+      "channel": "card",
+      "counterparty": "Tesco + Sainsburys + Asda",
+      "country": "GB",
+      "narrative": "Groceries Mar-Apr"
+    },
+    {
+      "txnId": "txn-0011-004",
+      "date": "DAY-T-315d",
+      "type": "debit",
+      "amount": 150,
+      "channel": "card",
+      "counterparty": "Various subscriptions + transport",
+      "country": "GB",
+      "narrative": "Utilities + subs Mar-Apr"
+    },
+    {
+      "txnId": "txn-0011-005",
+      "date": "DAY-T-285d",
+      "type": "credit",
+      "amount": 6000,
+      "channel": "salary",
+      "counterparty": "East Midlands Ambulance Service",
+      "country": "GB",
+      "narrative": "Salary aggregate May-Jun"
+    },
+    {
+      "txnId": "txn-0011-006",
+      "date": "DAY-T-270d",
+      "type": "debit",
+      "amount": 2100,
+      "channel": "wire-domestic",
+      "counterparty": "Property Mgmt Co",
+      "country": "GB",
+      "narrative": "Rent May-Jun"
+    },
+    {
+      "txnId": "txn-0011-007",
+      "date": "DAY-T-255d",
+      "type": "debit",
+      "amount": 240,
+      "channel": "card",
+      "counterparty": "Tesco + Sainsburys + Asda",
+      "country": "GB",
+      "narrative": "Groceries May-Jun"
+    },
+    {
+      "txnId": "txn-0011-008",
+      "date": "DAY-T-245d",
+      "type": "debit",
+      "amount": 150,
+      "channel": "card",
+      "counterparty": "Various subscriptions + transport",
+      "country": "GB",
+      "narrative": "Utilities + subs May-Jun"
+    },
+    {
+      "txnId": "txn-0011-009",
+      "date": "DAY-T-215d",
+      "type": "credit",
+      "amount": 6000,
+      "channel": "salary",
+      "counterparty": "East Midlands Ambulance Service",
+      "country": "GB",
+      "narrative": "Salary aggregate Jul-Aug"
+    },
+    {
+      "txnId": "txn-0011-010",
+      "date": "DAY-T-200d",
+      "type": "debit",
+      "amount": 2100,
+      "channel": "wire-domestic",
+      "counterparty": "Property Mgmt Co",
+      "country": "GB",
+      "narrative": "Rent Jul-Aug"
+    },
+    {
+      "txnId": "txn-0011-011",
+      "date": "DAY-T-185d",
+      "type": "debit",
+      "amount": 240,
+      "channel": "card",
+      "counterparty": "Tesco + Sainsburys + Asda",
+      "country": "GB",
+      "narrative": "Groceries Jul-Aug"
+    },
+    {
+      "txnId": "txn-0011-012",
+      "date": "DAY-T-175d",
+      "type": "debit",
+      "amount": 150,
+      "channel": "card",
+      "counterparty": "Various subscriptions + transport",
+      "country": "GB",
+      "narrative": "Utilities + subs Jul-Aug"
+    },
+    {
+      "txnId": "txn-0011-013",
+      "date": "DAY-T-150d",
+      "type": "credit",
+      "amount": 6000,
+      "channel": "salary",
+      "counterparty": "East Midlands Ambulance Service",
+      "country": "GB",
+      "narrative": "Salary aggregate Sep-Oct"
+    },
+    {
+      "txnId": "txn-0011-014",
+      "date": "DAY-T-135d",
+      "type": "debit",
+      "amount": 2100,
+      "channel": "wire-domestic",
+      "counterparty": "Property Mgmt Co",
+      "country": "GB",
+      "narrative": "Rent Sep-Oct"
+    },
+    {
+      "txnId": "txn-0011-015",
+      "date": "DAY-T-120d",
+      "type": "debit",
+      "amount": 240,
+      "channel": "card",
+      "counterparty": "Tesco + Sainsburys + Asda",
+      "country": "GB",
+      "narrative": "Groceries Sep-Oct"
+    },
+    {
+      "txnId": "txn-0011-016",
+      "date": "DAY-T-110d",
+      "type": "debit",
+      "amount": 150,
+      "channel": "card",
+      "counterparty": "Various subscriptions + transport",
+      "country": "GB",
+      "narrative": "Utilities + subs Sep-Oct"
+    },
+    {
+      "txnId": "txn-0011-017",
+      "date": "DAY-T-90d",
+      "type": "credit",
+      "amount": 6000,
+      "channel": "salary",
+      "counterparty": "East Midlands Ambulance Service",
+      "country": "GB",
+      "narrative": "Salary aggregate Nov-Dec"
+    },
+    {
+      "txnId": "txn-0011-018",
+      "date": "DAY-T-75d",
+      "type": "debit",
+      "amount": 2100,
+      "channel": "wire-domestic",
+      "counterparty": "Property Mgmt Co",
+      "country": "GB",
+      "narrative": "Rent Nov-Dec"
+    },
+    {
+      "txnId": "txn-0011-019",
+      "date": "DAY-T-60d",
+      "type": "debit",
+      "amount": 240,
+      "channel": "card",
+      "counterparty": "Tesco + Sainsburys + Asda",
+      "country": "GB",
+      "narrative": "Groceries Nov-Dec"
+    },
+    {
+      "txnId": "txn-0011-020",
+      "date": "DAY-T-50d",
+      "type": "debit",
+      "amount": 150,
+      "channel": "card",
+      "counterparty": "Various subscriptions + transport",
+      "country": "GB",
+      "narrative": "Utilities + subs Nov-Dec"
+    },
+    {
+      "txnId": "txn-0011-021",
+      "date": "DAY-T-30d",
+      "type": "credit",
+      "amount": 6000,
+      "channel": "salary",
+      "counterparty": "East Midlands Ambulance Service",
+      "country": "GB",
+      "narrative": "Salary aggregate Jan-Feb"
+    },
+    {
+      "txnId": "txn-0011-022",
+      "date": "DAY-T-25d",
+      "type": "debit",
+      "amount": 2100,
+      "channel": "wire-domestic",
+      "counterparty": "Property Mgmt Co",
+      "country": "GB",
+      "narrative": "Rent Jan-Feb"
+    },
+    {
+      "txnId": "txn-0011-023",
+      "date": "DAY-T-10d",
+      "type": "debit",
+      "amount": 240,
+      "channel": "card",
+      "counterparty": "Tesco + Sainsburys + Asda",
+      "country": "GB",
+      "narrative": "Groceries Jan-Feb"
+    },
+    {
+      "txnId": "txn-0011-024",
+      "date": "DAY-T-0d",
+      "type": "debit",
+      "amount": 150,
+      "channel": "card",
+      "counterparty": "Various subscriptions + transport",
+      "country": "GB",
+      "narrative": "Utilities + subs Jan-Feb"
+    },
+    {
+      "txnId": "txn-0011-099",
+      "date": "DAY-T-60d",
+      "type": "debit",
+      "amount": 1440,
+      "channel": "wire-domestic",
+      "counterparty": "Nationwide ISA / Savings",
+      "country": "GB",
+      "narrative": "Annual ISA contribution"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+# Kept out of the image build: secrets, local installs and build output.
+**/.env
+**/.env.*
+!**/.env.example
+**/.venv
+**/node_modules
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+frontend/dist
+frontend/cdd
+backend/tests
+backend/scripts
+db
+docs
+.git
+*.md
+*.zip
+*.log

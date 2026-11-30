@@ -1,0 +1,98 @@
+{
+  "$schema": "Raw internal KYC vault record.",
+  "$contract": {
+    "input_shape": "Raw vault record",
+    "agent_must_produce": "structured.kyc payload with declaredOccupation, declaredEmployer, declaredIncomeBand, declaredSoW, changesSinceLastReview[]",
+    "agent_judgement": "Standard periodic review \u2014 expect minor salary uplift only, no material changes."
+  },
+  "vaultRecord": {
+    "customerId": "CB-10112233",
+    "customerType": "INDIVIDUAL",
+    "recordVersion": 4,
+    "lastModifiedAt": "DAY-T-380d",
+    "personalIdentity": {
+      "title": "Ms",
+      "firstName": "Emma",
+      "middleName": null,
+      "lastName": "Clarke",
+      "dateOfBirth": "1997-XX-XX",
+      "ageBand": "25-30",
+      "primaryNationality": "British",
+      "additionalNationalities": [],
+      "nationalIdRefs": [
+        {
+          "type": "UK passport",
+          "lastVerified": "DAY-T-1520d"
+        }
+      ]
+    },
+    "addressHistory": [
+      {
+        "addressType": "RESIDENTIAL_PRIMARY",
+        "line1": "42 Coldharbour Lane",
+        "city": "London",
+        "postcode": "SE5 9NR",
+        "country": "UK",
+        "effectiveFrom": "DAY-T-1520d",
+        "effectiveTo": null,
+        "verifiedAt": "DAY-T-1520d"
+      }
+    ],
+    "occupationHistory": [
+      {
+        "declaredOccupation": "Primary School Teacher",
+        "declaredEmployer": "Southwark Council",
+        "declaredIncomeBand": "\u00a323,704 \u2013 \u00a333,704",
+        "declaredIncomeAmount": 28704,
+        "effectiveFrom": "DAY-T-1520d",
+        "effectiveTo": "DAY-T-400d"
+      },
+      {
+        "declaredOccupation": "Primary School Teacher",
+        "declaredEmployer": "Southwark Council",
+        "declaredIncomeBand": "\u00a328,000 \u2013 \u00a335,000",
+        "declaredIncomeAmount": 31200,
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "wealthDeclarations": [
+      {
+        "declaredNetWorth": 18000,
+        "declaredSourceOfWealth": "Salaried employment",
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "productHoldings": [
+      {
+        "productCode": "RETAIL_CA",
+        "openedAt": "DAY-T-1520d",
+        "status": "active"
+      },
+      {
+        "productCode": "ISA_CASH",
+        "openedAt": "DAY-T-1220d",
+        "status": "active"
+      }
+    ],
+    "vulnerabilityFlags": {
+      "powerOfAttorney": false,
+      "soleAccountHolder": true,
+      "priorVulnerabilityFlag": false,
+      "registeredVulnerableContactPreferences": false,
+      "lastReviewedAt": "DAY-T-1520d"
+    },
+    "consentToVoiceContact": true,
+    "preferredContactChannel": "EMAIL",
+    "reviewHistory": [
+      {
+        "reviewType": "onboarding",
+        "reviewDate": "DAY-T-1520d",
+        "outcome": "low-risk",
+        "rating": "Low"
+      }
+    ],
+    "knownAssociates": []
+  }
+}

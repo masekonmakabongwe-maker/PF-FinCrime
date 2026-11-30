@@ -1,0 +1,42 @@
+{
+  "$schema": "Raw screening response from PEP / RCA registries. Mirrors Dow Jones RiskCenter and ComplyAdvantage API shape. Each provider returns candidate matches; agent reasons across them.",
+
+  "$contract": {
+    "input_shape": "screeningRequest, providers[] each with rawResponse.candidates[]",
+    "agent_must_decide": "For each candidate: true match? If yes, what tier? If no, why discounted?",
+    "expected_output_shape": "structured.pep with matches[], discounted[], tier classifications, sources cited"
+  },
+
+  "screeningRequest": {
+    "customerId": "CB-50281937",
+    "customerName": "[customer 1]",
+    "dateOfBirthYear": 1996,
+    "residentialCountry": "UK",
+    "nationality": "British",
+    "queryTimestamp": "DAY1-T+1s",
+    "knownAssociates": []
+  },
+
+  "providers": [
+    {
+      "provider": "Dow Jones RiskCenter",
+      "queryRef": "rc-query-CB-50281937-001",
+      "fuzzyThreshold": 0.85,
+      "rawResponse": {
+        "totalCandidates": 0,
+        "candidates": [],
+        "noteFromProvider": "No candidates above 0.85 threshold. Closest near-miss was 0.62 (different DOB and occupation)."
+      }
+    },
+    {
+      "provider": "ComplyAdvantage",
+      "queryRef": "ca-query-CB-50281937-001",
+      "fuzzyThreshold": 0.85,
+      "rawResponse": {
+        "totalCandidates": 0,
+        "candidates": [],
+        "noteFromProvider": "Clean screen across all PEP and RCA registries."
+      }
+    }
+  ]
+}

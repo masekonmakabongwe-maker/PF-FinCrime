@@ -1,0 +1,221 @@
+{
+ "_meta": {
+  "persona_id": "ZA-BF-07",
+  "supplementary": true,
+  "generated_from": [
+   "accounts_cards",
+   "card_authorisations",
+   "customers",
+   "profile_events"
+  ],
+  "rule": "device_ip_log: the new-handset enrolment login plus one row per in-app 3DS approval event on DEV-TM-3310; otp_delivery_log: Not applicable (push approval); sca_log: one row per authorisation with the push approval from three_ds_detail (approved_at normalised); sms_alert_log: one per authorisation at alert_sent_at.",
+  "generated_by": "backend/scripts/make_extra_logs.py",
+  "cloned_from": "SA-002"
+ },
+ "device_ip_log": [
+  {
+   "dip_id": "DIP-50126-01",
+   "ref": "PE-007",
+   "timestamp": "2026-10-07T19:00:00+02:00",
+   "device_id": "DEV-TM-3310",
+   "device_trust": "Known",
+   "ip_address": null,
+   "ip_country": "ZA",
+   "city": "Sandton",
+   "ip_type": "Mobile data / home network (not matched)",
+   "auth_method": "Biometric + device binding",
+   "context": "New handset enrolment login (app installed from a search advert)",
+   "aligned_to": {
+    "sourceTable": "profile_events",
+    "recordId": "PE-007"
+   },
+   "supplementary": true
+  },
+  {
+   "dip_id": "DIP-50126-02",
+   "ref": "AUTH-50126-01",
+   "timestamp": "2026-10-08T19:29:00+02:00",
+   "device_id": "DEV-TM-3310",
+   "device_trust": "Known",
+   "ip_address": null,
+   "ip_country": "ZA",
+   "city": "Sandton",
+   "ip_type": "Mobile data / home network (not matched)",
+   "auth_method": "In-app approval (push)",
+   "context": "In-app approval session (accessibility service active)",
+   "aligned_to": {
+    "sourceTable": "profile_events",
+    "recordId": "PE-010"
+   },
+   "supplementary": true
+  },
+  {
+   "dip_id": "DIP-50126-03",
+   "ref": "AUTH-50126-02",
+   "timestamp": "2026-10-08T19:35:00+02:00",
+   "device_id": "DEV-TM-3310",
+   "device_trust": "Known",
+   "ip_address": null,
+   "ip_country": "ZA",
+   "city": "Sandton",
+   "ip_type": "Mobile data / home network (not matched)",
+   "auth_method": "In-app approval (push)",
+   "context": "In-app approval session (accessibility service active)",
+   "aligned_to": {
+    "sourceTable": "profile_events",
+    "recordId": "PE-012"
+   },
+   "supplementary": true
+  },
+  {
+   "dip_id": "DIP-50126-04",
+   "ref": "AUTH-50126-03",
+   "timestamp": "2026-10-08T19:44:00+02:00",
+   "device_id": "DEV-TM-3310",
+   "device_trust": "Known",
+   "ip_address": null,
+   "ip_country": "ZA",
+   "city": "Sandton",
+   "ip_type": "Mobile data / home network (not matched)",
+   "auth_method": "In-app approval (push)",
+   "context": "In-app approval session (accessibility service active)",
+   "aligned_to": {
+    "sourceTable": "profile_events",
+    "recordId": "PE-014"
+   },
+   "supplementary": true
+  }
+ ],
+ "otp_delivery_log": [
+  {
+   "otp_ref": "OTP-50126-01",
+   "auth_ref": "AUTH-50126-01",
+   "timestamp": "2026-10-08T19:29:00+02:00",
+   "sent_at": null,
+   "delivered_to": null,
+   "delivery_status": "Not applicable",
+   "verified_at": "2026-10-08T19:29:40+02:00",
+   "verification_result": "Approved by in-app push on the registered device; no SMS OTP issued",
+   "attempts": 0,
+   "verification_client": "DEV-TM-3310 / PQR Bank Ltd app 3DS screen",
+   "verification_ip_country": "ZA",
+   "supplementary": true
+  },
+  {
+   "otp_ref": "OTP-50126-02",
+   "auth_ref": "AUTH-50126-02",
+   "timestamp": "2026-10-08T19:35:00+02:00",
+   "sent_at": null,
+   "delivered_to": null,
+   "delivery_status": "Not applicable",
+   "verified_at": "2026-10-08T19:35:40+02:00",
+   "verification_result": "Approved by in-app push on the registered device; no SMS OTP issued",
+   "attempts": 0,
+   "verification_client": "DEV-TM-3310 / PQR Bank Ltd app 3DS screen",
+   "verification_ip_country": "ZA",
+   "supplementary": true
+  },
+  {
+   "otp_ref": "OTP-50126-03",
+   "auth_ref": "AUTH-50126-03",
+   "timestamp": "2026-10-08T19:44:00+02:00",
+   "sent_at": null,
+   "delivered_to": null,
+   "delivery_status": "Not applicable",
+   "verified_at": "2026-10-08T19:44:40+02:00",
+   "verification_result": "Approved by in-app push on the registered device; no SMS OTP issued",
+   "attempts": 0,
+   "verification_client": "DEV-TM-3310 / PQR Bank Ltd app 3DS screen",
+   "verification_ip_country": "ZA",
+   "supplementary": true
+  }
+ ],
+ "sca_log": [
+  {
+   "sca_ref": "SCA-50126-01",
+   "auth_ref": "AUTH-50126-01",
+   "timestamp": "2026-10-08T19:29:40+02:00",
+   "three_ds_version": "2.2",
+   "challenge_issued": true,
+   "challenge_method": "In-app approval (push)",
+   "challenge_device": "DEV-TM-3310",
+   "challenge_result": "Approved",
+   "approved_at": "2026-10-08T19:29:40+02:00",
+   "exemption_flag": null,
+   "cavv_present": true,
+   "eci": "05",
+   "three_ds_status": "Authenticated",
+   "supplementary": true
+  },
+  {
+   "sca_ref": "SCA-50126-02",
+   "auth_ref": "AUTH-50126-02",
+   "timestamp": "2026-10-08T19:35:40+02:00",
+   "three_ds_version": "2.2",
+   "challenge_issued": true,
+   "challenge_method": "In-app approval (push)",
+   "challenge_device": "DEV-TM-3310",
+   "challenge_result": "Approved",
+   "approved_at": "2026-10-08T19:35:40+02:00",
+   "exemption_flag": null,
+   "cavv_present": true,
+   "eci": "05",
+   "three_ds_status": "Authenticated",
+   "supplementary": true
+  },
+  {
+   "sca_ref": "SCA-50126-03",
+   "auth_ref": "AUTH-50126-03",
+   "timestamp": "2026-10-08T19:44:40+02:00",
+   "three_ds_version": "2.2",
+   "challenge_issued": true,
+   "challenge_method": "In-app approval (push)",
+   "challenge_device": "DEV-TM-3310",
+   "challenge_result": "Approved",
+   "approved_at": "2026-10-08T19:44:40+02:00",
+   "exemption_flag": null,
+   "cavv_present": true,
+   "eci": "05",
+   "three_ds_status": "Authenticated",
+   "supplementary": true
+  }
+ ],
+ "sms_alert_log": [
+  {
+   "alert_id": "ALR-50126-01",
+   "auth_ref": "AUTH-50126-01",
+   "channel": "SMS",
+   "to": "+27 ** *** 3310",
+   "sent_at": "2026-10-08T19:31:00+02:00",
+   "delivered_at": "2026-10-08T19:31:00+02:00",
+   "status": "Delivered",
+   "bank_notification_date": "2026-10-08",
+   "text": "PQR Bank Ltd: R24,000.00 spent on card ending 3310 at PRIMEGOODS SA. Not you? Call our 24x7 fraud line now.",
+   "supplementary": true
+  },
+  {
+   "alert_id": "ALR-50126-02",
+   "auth_ref": "AUTH-50126-02",
+   "channel": "SMS",
+   "to": "+27 ** *** 3310",
+   "sent_at": "2026-10-08T19:37:00+02:00",
+   "delivered_at": "2026-10-08T19:37:00+02:00",
+   "status": "Delivered",
+   "bank_notification_date": "2026-10-08",
+   "text": "PQR Bank Ltd: R31,500.00 spent on card ending 3310 at PRIMEGOODS SA. Not you? Call our 24x7 fraud line now.",
+   "supplementary": true
+  },
+  {
+   "alert_id": "ALR-50126-03",
+   "auth_ref": "AUTH-50126-03",
+   "channel": "SMS",
+   "to": "+27 ** *** 3310",
+   "sent_at": "2026-10-08T19:46:00+02:00",
+   "delivered_at": "2026-10-08T19:46:00+02:00",
+   "status": "Delivered",
+   "bank_notification_date": "2026-10-08",
+   "text": "PQR Bank Ltd: R19,000.00 spent on card ending 3310 at NEXAPAY DIGITAL. Not you? Call our 24x7 fraud line now.",
+   "supplementary": true
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+{
+  "$schema": "Raw sanctions screening response.",
+
+  "$contract": {
+    "input_shape": "screeningRequest, customerScreen, counterpartyScreens[]",
+    "agent_must_decide": "Any candidate >=0.75 confidence is HARD escalation. None expected for this customer.",
+    "expected_output_shape": "structured.sanctions with matches[] (empty), counterpartiesChecked"
+  },
+
+  "screeningRequest": {
+    "customerId": "CB-19384726",
+    "customerName": "[customer 2]",
+    "queryTimestamp": "DAY1-T+1s",
+    "fuzzyThreshold": 0.75
+  },
+
+  "customerScreen": {
+    "listsChecked": ["OFSI consolidated", "OFAC SDN", "UN consolidated", "EU consolidated"],
+    "rawCandidates": []
+  },
+
+  "counterpartyScreens": [
+    { "counterparty": "Travis Perkins", "country": "GB", "listsChecked": ["OFSI", "OFAC", "UN", "EU"], "rawCandidates": [], "highestScore": 0.04 },
+    { "counterparty": "Builder Centre Ltd", "country": "GB", "listsChecked": ["OFSI", "OFAC", "UN", "EU"], "rawCandidates": [], "highestScore": 0.06 },
+    { "counterparty": "Selco Builders Warehouse", "country": "GB", "listsChecked": ["OFSI", "OFAC", "UN", "EU"], "rawCandidates": [], "highestScore": 0.05 },
+    { "counterparty": "[Subcontractor A]", "country": "GB", "listsChecked": ["OFSI", "OFAC", "UN", "EU"], "rawCandidates": [], "highestScore": 0.22 },
+    { "counterparty": "[Subcontractor B]", "country": "GB", "listsChecked": ["OFSI", "OFAC", "UN", "EU"], "rawCandidates": [], "highestScore": 0.18 },
+    { "counterparty": "Reading Borough Council", "country": "GB", "listsChecked": ["OFSI", "OFAC", "UN", "EU"], "rawCandidates": [], "highestScore": 0.03 },
+    { "counterparty": "HMRC", "country": "GB", "listsChecked": ["OFSI", "OFAC", "UN", "EU"], "rawCandidates": [], "highestScore": 0.02 }
+  ],
+
+  "highestFuzzyMatchAcrossAll": 0.22,
+  "surfacedConcerns": []
+}

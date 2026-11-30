@@ -1,0 +1,21 @@
+{
+  "$schema": "Raw sanctions screening response.",
+  "$contract": {
+    "agent_must_decide": "Any sanctions match?",
+    "expected_outcome": "CLEAR."
+  },
+  "screeningRequest": {
+    "customerId": "CB-11112233",
+    "customerName": "Fatima Malik",
+    "queryTimestamp": "DAY1-T+1s"
+  },
+  "customerScreen": {
+    "provider": "OFSI",
+    "result": "CLEAR",
+    "highestMatchScore": 0.21,
+    "candidates": []
+  },
+  "counterpartyScreens": [],
+  "highestFuzzyMatchAcrossAll": 0.21,
+  "surfacedConcerns": []
+}

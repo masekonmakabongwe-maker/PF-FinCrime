@@ -1,0 +1,23 @@
+{
+  "$schema": "Raw Companies House API response.",
+
+  "$contract": {
+    "input_shape": "officerSearch (UK)",
+    "agent_must_decide": "Customer is sole trader (Holloway Building Services), so no Companies House presence expected.",
+    "expected_output_shape": "structured.companiesHouse with directorships[] empty, soleTraderNote"
+  },
+
+  "searchRequest": {
+    "customerId": "CB-19384726",
+    "customerName": "[customer 2]",
+    "queryTimestamp": "DAY1-T+2s",
+    "priorReviewBaselineDate": "DAY-T-1095d"
+  },
+
+  "ukCompaniesHouse": {
+    "officerSearchHits": 0,
+    "directorships": [],
+    "pscDeclarations": [],
+    "providerNote": "No officer matches. Customer trades as sole trader (Holloway Building Services), not registered as a limited company at Companies House."
+  }
+}

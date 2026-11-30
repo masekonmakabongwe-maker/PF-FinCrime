@@ -1,0 +1,61 @@
+{
+  "$schema": "Raw external public-record query results — UK electoral roll (commercial provider), HM Land Registry, ICIJ Offshore Leaks datasets. Each query returns raw matches; agent cross-references with bank-held data and surfaces inconsistencies.",
+
+  "$contract": {
+    "input_shape": "electoralRoll, landRegistry, offshoreLeaks each with rawHits[]",
+    "agent_must_decide": "Does declared address match electoral roll? Are visible UK property holdings consistent with declared net worth? Is customer present in any offshore-leak dataset?",
+    "expected_output_shape": "structured.externalSignals with electoralRoll, landRegistry, offshoreLeaks, declaredAddressMatch, inconsistenciesDetected[]"
+  },
+
+  "queryRequest": {
+    "customerId": "CB-48271905",
+    "customerName": "[customer 3]",
+    "declaredAddress": "Flat 14B, Brindley House, Canary Wharf, London E14 5AB",
+    "declaredNetWorth": 1100000,
+    "queryTimestamp": "DAY1-T+3s"
+  },
+
+  "electoralRoll": {
+    "provider": "Commercial electoral roll provider",
+    "queryRef": "er-CB-48271905-001",
+    "rawHits": [
+      {
+        "matchScore": 0.94,
+        "name": "[customer 3]",
+        "registeredAddress": "Flat 14B, Brindley House, Canary Wharf, London E14 5AB",
+        "rollYear": 2026,
+        "providerNote": "High-confidence match on full name + DOB + address."
+      }
+    ]
+  },
+
+  "landRegistry": {
+    "provider": "HM Land Registry public API",
+    "queryRef": "lr-CB-48271905-001",
+    "rawHits": [
+      {
+        "titleNumber": "[mock-title-NGL-44102]",
+        "propertyType": "residential",
+        "address": "Flat 14B, Brindley House, Canary Wharf, London E14 5AB",
+        "estimatedValue": 720000,
+        "registeredOwner": "[customer 3]",
+        "acquisitionDate": "DAY-T-1825d",
+        "mortgageStatus": "active",
+        "providerNote": "Single UK property registered to customer. Value estimate from comparable sales in postcode."
+      }
+    ]
+  },
+
+  "offshoreLeaks": {
+    "provider": "ICIJ Offshore Leaks aggregator",
+    "queryRef": "icij-CB-48271905-001",
+    "datasetsChecked": ["ICIJ Offshore Leaks", "Panama Papers", "Pandora Papers", "Paradise Papers"],
+    "rawHits": [],
+    "providerNote": "No matches across ICIJ aggregated leak datasets."
+  },
+
+  "additionalContextForAgent": {
+    "note": "Customer's KYC vault declares net worth of £1.1M including 'inherited overseas property' (Lagos, Nigeria). UK Land Registry shows only £720K of property. Difference of £380K is consistent with declared inheritance but NOT directly verifiable from UK public records. The agent should surface this as 'wealth-claim-not-fully-supported-by-UK-records' (informational severity, not adverse), and note that the gap is plausibly explained by the Nigerian property declared on file.",
+    "purpose": "This field is non-runtime — it documents the agent's expected reasoning. Engineers using this file should leave it in for the agent's prompt context."
+  }
+}

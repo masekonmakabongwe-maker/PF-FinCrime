@@ -1,0 +1,98 @@
+{
+  "$schema": "Raw internal KYC vault record.",
+  "$contract": {
+    "input_shape": "Raw vault record",
+    "agent_must_produce": "structured.kyc payload",
+    "agent_judgement": "Standard periodic review \u2014 minor salary uplift only."
+  },
+  "vaultRecord": {
+    "customerId": "CB-20033033",
+    "customerType": "INDIVIDUAL",
+    "recordVersion": 4,
+    "lastModifiedAt": "DAY-T-380d",
+    "personalIdentity": {
+      "title": "Mr",
+      "firstName": "Tariq",
+      "middleName": null,
+      "lastName": "Ali",
+      "dateOfBirth": "1995-XX-XX",
+      "ageBand": "30-35",
+      "primaryNationality": "British",
+      "additionalNationalities": [],
+      "nationalIdRefs": [
+        {
+          "type": "UK passport",
+          "lastVerified": "DAY-T-1520d"
+        }
+      ]
+    },
+    "addressHistory": [
+      {
+        "addressType": "RESIDENTIAL_PRIMARY",
+        "line1": "7 Porton Way",
+        "city": "Salisbury",
+        "postcode": "SP4 0JG",
+        "country": "UK",
+        "effectiveFrom": "DAY-T-1520d",
+        "effectiveTo": null,
+        "verifiedAt": "DAY-T-1520d"
+      }
+    ],
+    "occupationHistory": [
+      {
+        "declaredOccupation": "Biomedical Scientist",
+        "declaredEmployer": "Public Health England",
+        "declaredIncomeBand": "\u00a334,720\u2013\u00a342,720",
+        "declaredIncomeAmount": 37720,
+        "effectiveFrom": "DAY-T-1520d",
+        "effectiveTo": "DAY-T-400d"
+      },
+      {
+        "declaredOccupation": "Biomedical Scientist",
+        "declaredEmployer": "Public Health England",
+        "declaredIncomeBand": "\u00a337,000\u2013\u00a346,000",
+        "declaredIncomeAmount": 41000,
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "wealthDeclarations": [
+      {
+        "declaredNetWorth": 22000,
+        "declaredSourceOfWealth": "Salaried employment",
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "productHoldings": [
+      {
+        "productCode": "RETAIL_CA",
+        "openedAt": "DAY-T-1520d",
+        "status": "active"
+      },
+      {
+        "productCode": "ISA_CASH",
+        "openedAt": "DAY-T-1220d",
+        "status": "active"
+      }
+    ],
+    "vulnerabilityFlags": {
+      "powerOfAttorney": false,
+      "soleAccountHolder": true,
+      "priorVulnerabilityFlag": false,
+      "registeredVulnerableContactPreferences": false,
+      "lastReviewedAt": "DAY-T-1520d"
+    },
+    "consentToVoiceContact": true,
+    "preferredContactChannel": "EMAIL",
+    "reviewHistory": [
+      {
+        "reviewType": "onboarding",
+        "reviewDate": "DAY-T-1520d",
+        "outcome": "low-risk",
+        "rating": "Low"
+      }
+    ],
+    "knownAssociates": []
+  }
+}

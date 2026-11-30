@@ -1,0 +1,98 @@
+{
+  "$schema": "Raw internal KYC vault record.",
+  "$contract": {
+    "input_shape": "Raw vault record",
+    "agent_must_produce": "structured.kyc payload with declaredOccupation, declaredEmployer, declaredIncomeBand, declaredSoW, changesSinceLastReview[]",
+    "agent_judgement": "Standard periodic review \u2014 expect minor salary uplift only, no material changes."
+  },
+  "vaultRecord": {
+    "customerId": "CB-12990011",
+    "customerType": "INDIVIDUAL",
+    "recordVersion": 4,
+    "lastModifiedAt": "DAY-T-288d",
+    "personalIdentity": {
+      "title": "Ms",
+      "firstName": "Jasmine",
+      "middleName": null,
+      "lastName": "Taylor",
+      "dateOfBirth": "1997-XX-XX",
+      "ageBand": "25-30",
+      "primaryNationality": "British",
+      "additionalNationalities": [],
+      "nationalIdRefs": [
+        {
+          "type": "UK passport",
+          "lastVerified": "DAY-T-1155d"
+        }
+      ]
+    },
+    "addressHistory": [
+      {
+        "addressType": "RESIDENTIAL_PRIMARY",
+        "line1": "53 Duke Street",
+        "city": "Liverpool",
+        "postcode": "L1 5AP",
+        "country": "UK",
+        "effectiveFrom": "DAY-T-1155d",
+        "effectiveTo": null,
+        "verifiedAt": "DAY-T-1155d"
+      }
+    ],
+    "occupationHistory": [
+      {
+        "declaredOccupation": "Dental Nurse",
+        "declaredEmployer": "Bupa Dental Care",
+        "declaredIncomeBand": "\u00a321,680 \u2013 \u00a331,680",
+        "declaredIncomeAmount": 26680,
+        "effectiveFrom": "DAY-T-1155d",
+        "effectiveTo": "DAY-T-400d"
+      },
+      {
+        "declaredOccupation": "Dental Nurse",
+        "declaredEmployer": "Bupa Dental Care",
+        "declaredIncomeBand": "\u00a326,000 \u2013 \u00a332,000",
+        "declaredIncomeAmount": 29000,
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "wealthDeclarations": [
+      {
+        "declaredNetWorth": 13000,
+        "declaredSourceOfWealth": "Salaried employment",
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "productHoldings": [
+      {
+        "productCode": "RETAIL_CA",
+        "openedAt": "DAY-T-1155d",
+        "status": "active"
+      },
+      {
+        "productCode": "ISA_CASH",
+        "openedAt": "DAY-T-855d",
+        "status": "active"
+      }
+    ],
+    "vulnerabilityFlags": {
+      "powerOfAttorney": false,
+      "soleAccountHolder": true,
+      "priorVulnerabilityFlag": false,
+      "registeredVulnerableContactPreferences": false,
+      "lastReviewedAt": "DAY-T-1155d"
+    },
+    "consentToVoiceContact": true,
+    "preferredContactChannel": "EMAIL",
+    "reviewHistory": [
+      {
+        "reviewType": "onboarding",
+        "reviewDate": "DAY-T-1155d",
+        "outcome": "low-risk",
+        "rating": "Low"
+      }
+    ],
+    "knownAssociates": []
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "$schema": "Raw adverse media corpus search.",
+
+  "$contract": {
+    "input_shape": "searchRequest, providers[] each with rawHits[]",
+    "agent_must_decide": "Filter hits below 0.7 relevance.",
+    "expected_output_shape": "structured.adverseMedia with hits[] (empty)"
+  },
+
+  "searchRequest": {
+    "customerId": "CB-66103928",
+    "customerName": "[customer 5]",
+    "windowYears": 5,
+    "queryTimestamp": "DAY1-T+2s",
+    "relevanceThreshold": 0.7
+  },
+
+  "providers": [
+    {
+      "provider": "Dow Jones Factiva",
+      "queryRef": "factiva-CB-66103928-001",
+      "rawHits": [
+        {
+          "hitId": "fact-001",
+          "title": "Coventry resident wins community award",
+          "publication": "Coventry Telegraph",
+          "publishedDate": "DAY-T-410d",
+          "relevance": 0.22,
+          "snippet": "[Same name] received a Pride of Coventry award for volunteering...",
+          "category": "community",
+          "providerNote": "Same name — different individual. Positive coverage, not adverse."
+        }
+      ]
+    },
+    {
+      "provider": "LexisNexis",
+      "queryRef": "lexisnexis-CB-66103928-001",
+      "rawHits": []
+    },
+    {
+      "provider": "open-web",
+      "queryRef": "web-search-CB-66103928-001",
+      "rawHits": []
+    }
+  ]
+}

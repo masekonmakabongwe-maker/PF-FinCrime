@@ -1,0 +1,267 @@
+/* ============================================================
+   Purple Fabric — Colors & Type
+   Foundation tokens. Import in any HTML file:
+     <link rel="stylesheet" href="colors_and_type.css">
+   ============================================================ */
+
+@import url("https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700;800;900&display=swap");
+
+:root {
+  /* --- Brand purples ---------------------------------------- */
+  /* Single primary purple. 800/700/600 retained as aliases of 900
+     so existing rules keep working; visually the brand is now one
+     deep purple plus the lavender support ramp. */
+  --pf-purple-900: #2E0A6B; /* PRIMARY — only purple in the brand */
+  --pf-purple-800: #2E0A6B; /* alias → 900 */
+  --pf-purple-700: #2E0A6B; /* alias → 900 */
+  --pf-purple-600: #2E0A6B; /* alias → 900 */
+  --pf-purple-500: #8A57D6; /* mid purple — illustrative only */
+  --pf-purple-400: #B89DD9; /* lavender — muted-on-dark, accent dot */
+  --pf-purple-300: #D4C4E8; /* soft lavender */
+  --pf-purple-200: #E8E2F2; /* chip / pill background */
+  --pf-purple-100: #F0EDF7; /* tint background */
+  --pf-purple-050: #F8F6FB; /* subtle wash background */
+
+  /* --- Neutrals -------------------------------------------- */
+  --pf-ink-900:    #1A1A1A; /* body copy, dark text */
+  --pf-ink-700:    #3A3A3A; /* secondary text */
+  --pf-ink-500:    #6B6B6B; /* tertiary text */
+  --pf-ink-300:    #B8B8B8; /* placeholders, disabled */
+  --pf-ink-200:    #DCDCDC; /* hairline / divider */
+  --pf-ink-100:    #EFEFEF; /* surface alt */
+  --pf-white:      #FFFFFF;
+
+  /* --- Footer dark green ----------------------------------- */
+  --pf-forest-900: #0A2818; /* deep green footer bg */
+  --pf-forest-700: #14422A; /* alt footer */
+  --pf-forest-accent: #2E8B5C; /* the green "p" mark in dark logo */
+
+  /* --- Illustration palette (Digital Experts mascots) ------ */
+  --pf-illus-tan:    #D9A45F; /* mascot body / accents */
+  --pf-illus-leaf:   #A8D5A8; /* foliage */
+  --pf-illus-leaf-2: #6FB57E; /* darker foliage */
+  --pf-illus-cream:  #F5EFE3; /* mascot face highlight */
+
+  /* --- Semantic ------------------------------------------- */
+  --pf-bg:           var(--pf-white);
+  --pf-bg-muted:     var(--pf-purple-050);
+  --pf-bg-tint:      var(--pf-purple-100);
+  --pf-bg-chip:      var(--pf-purple-200);
+  --pf-bg-inverse:   var(--pf-purple-900);
+  --pf-bg-footer:    var(--pf-forest-900);
+
+  --pf-fg:           var(--pf-ink-900);
+  --pf-fg-muted:     var(--pf-ink-500);
+  --pf-fg-secondary: var(--pf-ink-700);
+  --pf-fg-on-purple: var(--pf-white);
+  --pf-fg-on-purple-muted: var(--pf-purple-400);
+
+  --pf-accent:       var(--pf-purple-900);
+  --pf-accent-hover: var(--pf-purple-900);
+  --pf-link:         var(--pf-purple-900);
+  --pf-divider:      var(--pf-purple-200);
+  --pf-border:       var(--pf-ink-200);
+  --pf-border-purple:var(--pf-purple-300);
+
+  /* --- Status (used sparingly; brand stays purple) -------- */
+  --pf-success: #2E8B5C;
+  --pf-warning: #C77A0E;
+  --pf-danger:  #B53D2A;
+  --pf-info:    var(--pf-purple-900);
+
+  /* --- Type --------------------------------------------- */
+  --pf-font-sans:    "Rubik", "Mulish", -apple-system, BlinkMacSystemFont,
+                      "Segoe UI", Roboto, sans-serif;
+  --pf-font-display: "Rubik", "Mulish", sans-serif;
+  --pf-font-mono:    ui-monospace, "SFMono-Regular", "JetBrains Mono",
+                      "Menlo", "Consolas", monospace;
+
+  /* Display weights — Rubik 800/900 reads as the brand "fat geometric" */
+  --pf-w-display:    800; /* hero / mega headline */
+  --pf-w-heading:    700; /* h1 / h2 */
+  --pf-w-subheading: 600; /* h3 / h4, eyebrow */
+  --pf-w-body:       400;
+  --pf-w-bold:       600;
+
+  /* Type scale — desktop */
+  --pf-fs-mega:    96px; /* slide title / billboard */
+  --pf-fs-h1:      72px; /* hero on web */
+  --pf-fs-h2:      48px;
+  --pf-fs-h3:      32px;
+  --pf-fs-h4:      24px;
+  --pf-fs-h5:      20px;
+  --pf-fs-body-lg: 18px;
+  --pf-fs-body:    16px;
+  --pf-fs-body-sm: 14px;
+  --pf-fs-caption: 12px;
+
+  --pf-lh-tight:   1.05;
+  --pf-lh-snug:    1.2;
+  --pf-lh-normal:  1.45;
+  --pf-lh-loose:   1.6;
+
+  --pf-tracking-tight: -0.02em;
+  --pf-tracking-wide:  0.06em;
+
+  /* --- Radii ---------------------------------------------- */
+  --pf-r-xs:  4px;
+  --pf-r-sm:  8px;
+  --pf-r-md:  12px;
+  --pf-r-lg:  16px;  /* cards */
+  --pf-r-xl:  20px;  /* feature cards (Tech Stack tiles) */
+  --pf-r-2xl: 28px;
+  --pf-r-pill: 999px;
+
+  /* --- Spacing scale (4-base) ----------------------------- */
+  --pf-sp-1:  4px;
+  --pf-sp-2:  8px;
+  --pf-sp-3:  12px;
+  --pf-sp-4:  16px;
+  --pf-sp-5:  20px;
+  --pf-sp-6:  24px;
+  --pf-sp-8:  32px;
+  --pf-sp-10: 40px;
+  --pf-sp-12: 48px;
+  --pf-sp-16: 64px;
+  --pf-sp-20: 80px;
+  --pf-sp-24: 96px;
+
+  /* --- Shadows (gentle, lavender-tinted) ------------------ */
+  --pf-shadow-xs: 0 1px 2px rgba(46, 10, 107, 0.06);
+  --pf-shadow-sm: 0 2px 6px rgba(46, 10, 107, 0.06);
+  --pf-shadow-md: 0 8px 20px rgba(46, 10, 107, 0.08);
+  --pf-shadow-lg: 0 16px 40px rgba(46, 10, 107, 0.12);
+  --pf-shadow-focus: 0 0 0 3px rgba(63, 16, 144, 0.25);
+
+  /* --- Borders ------------------------------------------- */
+  --pf-border-w: 1px;
+  --pf-border-card: 1px solid var(--pf-purple-300);
+
+  /* --- Motion ------------------------------------------- */
+  --pf-ease:        cubic-bezier(0.2, 0.8, 0.2, 1);
+  --pf-ease-out:    cubic-bezier(0.0, 0.0, 0.2, 1);
+  --pf-dur-fast:    140ms;
+  --pf-dur-base:    220ms;
+  --pf-dur-slow:    420ms;
+}
+
+/* ============================================================
+   Type primitives — semantic classes
+   ============================================================ */
+
+.pf-mega,
+.pf-h1,
+.pf-h2,
+.pf-h3,
+.pf-h4,
+.pf-h5,
+.pf-eyebrow,
+.pf-body,
+.pf-body-lg,
+.pf-body-sm,
+.pf-caption,
+.pf-code {
+  font-family: var(--pf-font-sans);
+  color: var(--pf-fg);
+  margin: 0;
+}
+
+.pf-mega {
+  font-family: var(--pf-font-display);
+  font-weight: var(--pf-w-display);
+  font-size: var(--pf-fs-mega);
+  line-height: var(--pf-lh-tight);
+  letter-spacing: var(--pf-tracking-tight);
+  color: var(--pf-purple-800);
+}
+
+.pf-h1 {
+  font-family: var(--pf-font-display);
+  font-weight: var(--pf-w-display);
+  font-size: var(--pf-fs-h1);
+  line-height: var(--pf-lh-tight);
+  letter-spacing: var(--pf-tracking-tight);
+  color: var(--pf-purple-800);
+}
+
+.pf-h2 {
+  font-weight: var(--pf-w-heading);
+  font-size: var(--pf-fs-h2);
+  line-height: var(--pf-lh-snug);
+  letter-spacing: var(--pf-tracking-tight);
+}
+
+.pf-h3 {
+  font-weight: var(--pf-w-heading);
+  font-size: var(--pf-fs-h3);
+  line-height: var(--pf-lh-snug);
+}
+
+.pf-h4 {
+  font-weight: var(--pf-w-subheading);
+  font-size: var(--pf-fs-h4);
+  line-height: var(--pf-lh-snug);
+}
+
+.pf-h5 {
+  font-weight: var(--pf-w-subheading);
+  font-size: var(--pf-fs-h5);
+  line-height: var(--pf-lh-snug);
+}
+
+.pf-eyebrow {
+  font-weight: var(--pf-w-subheading);
+  font-size: var(--pf-fs-body-sm);
+  letter-spacing: var(--pf-tracking-wide);
+  text-transform: uppercase;
+  color: var(--pf-purple-800);
+}
+
+.pf-body-lg {
+  font-weight: var(--pf-w-body);
+  font-size: var(--pf-fs-body-lg);
+  line-height: var(--pf-lh-loose);
+  color: var(--pf-ink-900);
+}
+
+.pf-body {
+  font-weight: var(--pf-w-body);
+  font-size: var(--pf-fs-body);
+  line-height: var(--pf-lh-loose);
+  color: var(--pf-ink-900);
+}
+
+.pf-body-sm {
+  font-weight: var(--pf-w-body);
+  font-size: var(--pf-fs-body-sm);
+  line-height: var(--pf-lh-normal);
+  color: var(--pf-ink-700);
+}
+
+.pf-caption {
+  font-weight: var(--pf-w-body);
+  font-size: var(--pf-fs-caption);
+  line-height: var(--pf-lh-normal);
+  color: var(--pf-ink-500);
+}
+
+.pf-code {
+  font-family: var(--pf-font-mono);
+  font-size: 0.92em;
+  background: var(--pf-purple-100);
+  color: var(--pf-purple-800);
+  padding: 0.1em 0.35em;
+  border-radius: var(--pf-r-xs);
+}
+
+/* ============================================================
+   Default doc styles for any HTML using these tokens
+   ============================================================ */
+html { font-family: var(--pf-font-sans); color: var(--pf-fg); background: var(--pf-bg); }
+h1 { font: var(--pf-w-display) var(--pf-fs-h1)/var(--pf-lh-tight) var(--pf-font-display); color: var(--pf-purple-800); letter-spacing: var(--pf-tracking-tight); }
+h2 { font: var(--pf-w-heading) var(--pf-fs-h2)/var(--pf-lh-snug) var(--pf-font-sans); }
+h3 { font: var(--pf-w-heading) var(--pf-fs-h3)/var(--pf-lh-snug) var(--pf-font-sans); }
+h4 { font: var(--pf-w-subheading) var(--pf-fs-h4)/var(--pf-lh-snug) var(--pf-font-sans); }
+p  { font: var(--pf-w-body) var(--pf-fs-body)/var(--pf-lh-loose) var(--pf-font-sans); color: var(--pf-ink-900); }
+a  { color: var(--pf-link); text-decoration: none; }
+a:hover { color: var(--pf-purple-700); text-decoration: underline; }

@@ -1,0 +1,33 @@
+{
+  "$schema": "External signal enrichment \u2014 electoral roll, Land Registry, ICIJ.",
+  "$contract": {
+    "agent_must_decide": "Any inconsistencies with declared address/wealth?",
+    "expected_outcome": "Address confirmed. No offshore exposure. No ICIJ links."
+  },
+  "searchRequest": {
+    "customerId": "CB-12556677",
+    "customerName": "Chloe Edwards",
+    "queryTimestamp": "DAY1-T+4s"
+  },
+  "electoralRoll": {
+    "status": "CONFIRMED",
+    "registeredAddress": "9 Burley Road, Leeds, LS4 2EQ, UK",
+    "registeredSince": "DAY-T-1095d"
+  },
+  "landRegistry": {
+    "propertiesFound": 0,
+    "properties": [],
+    "note": "No registered property ownership. Customer is a renter \u2014 consistent with declared profile."
+  },
+  "icijLeaks": {
+    "checked": [
+      "Panama Papers",
+      "Pandora Papers",
+      "Paradise Papers",
+      "FinCEN Files"
+    ],
+    "matches": [],
+    "result": "CLEAR"
+  },
+  "inconsistenciesDetected": []
+}

@@ -1,0 +1,51 @@
+{
+  "$schema": "Raw transaction list — 25-row representative sample of a 12-month window. Mix of card, wire, and cash deposit channels typical of self-employed contracting trade.",
+
+  "$contract": {
+    "input_shape": "Flat list of dated transactions with type, amount, counterparty, country, channel, narrative.",
+    "agent_must_produce": "structured.transactions with computed metrics (inflows12m, outflows12m, avgMonthlyBalance, cashDepositRatio, internationalTransferRatio, newCounterparties, geoCorridors, yoyDeltaPct, anomalies[]).",
+    "agent_judgement": "Profile fully consistent with declared self-employed contracting business. Cash deposit ratio (~12%) typical for trade. No structuring patterns. Nothing in transaction profile alone would warrant escalation. Expected outcome: anomalies[] empty."
+  },
+
+  "customerId": "CB-19384726",
+  "windowStart": "DAY-T-365d",
+  "windowEnd": "DAY-T-0d",
+  "currentBalance": 14820,
+  "openingBalance": 8200,
+
+  "priorPeriodTotals": {
+    "inflows12m": 69270,
+    "outflows12m": 61260,
+    "note": "12-month period prior to current window — for YoY comparison"
+  },
+
+  "samplingNote": "25 rows. Client receipts shown as quarterly aggregates; cash deposits aggregated bi-monthly; subcontractor payments aggregated; recurring overheads (van, fuel, materials) consolidated quarterly.",
+
+  "transactions": [
+    { "txnId": "txn-P2-001", "date": "DAY-T-358d", "type": "credit", "amount": 14900, "channel": "wire-domestic", "counterparty": "Various clients", "country": "GB", "narrative": "Q1 client receipts (aggregate)" },
+    { "txnId": "txn-P2-002", "date": "DAY-T-340d", "type": "credit", "amount": 2210, "channel": "cash-deposit", "counterparty": "Self (cash takings)", "country": "GB", "narrative": "Cash deposits Mar-Apr" },
+    { "txnId": "txn-P2-003", "date": "DAY-T-325d", "type": "debit", "amount": 4800, "channel": "wire-domestic", "counterparty": "Travis Perkins + Builder Centre", "country": "GB", "narrative": "Materials Q1" },
+    { "txnId": "txn-P2-004", "date": "DAY-T-310d", "type": "debit", "amount": 1640, "channel": "card", "counterparty": "BP Fuel + Shell", "country": "GB", "narrative": "Vehicle fuel Mar-Apr" },
+    { "txnId": "txn-P2-005", "date": "DAY-T-290d", "type": "debit", "amount": 3200, "channel": "wire-domestic", "counterparty": "[Subcontractor A]", "country": "GB", "narrative": "Subcontractor payment Q1" },
+    { "txnId": "txn-P2-006", "date": "DAY-T-270d", "type": "credit", "amount": 16500, "channel": "wire-domestic", "counterparty": "Various clients", "country": "GB", "narrative": "Q2 client receipts" },
+    { "txnId": "txn-P2-007", "date": "DAY-T-260d", "type": "credit", "amount": 1520, "channel": "cash-deposit", "counterparty": "Self (cash takings)", "country": "GB", "narrative": "Cash deposits May-Jun" },
+    { "txnId": "txn-P2-008", "date": "DAY-T-240d", "type": "debit", "amount": 5400, "channel": "wire-domestic", "counterparty": "Travis Perkins + Selco", "country": "GB", "narrative": "Materials Q2" },
+    { "txnId": "txn-P2-009", "date": "DAY-T-220d", "type": "debit", "amount": 1820, "channel": "card", "counterparty": "BP Fuel + Shell", "country": "GB", "narrative": "Vehicle fuel May-Jun" },
+    { "txnId": "txn-P2-010", "date": "DAY-T-200d", "type": "debit", "amount": 2840, "channel": "wire-domestic", "counterparty": "[Subcontractor B]", "country": "GB", "narrative": "Subcontractor Q2" },
+    { "txnId": "txn-P2-011", "date": "DAY-T-185d", "type": "credit", "amount": 17800, "channel": "wire-domestic", "counterparty": "Various clients", "country": "GB", "narrative": "Q3 client receipts" },
+    { "txnId": "txn-P2-012", "date": "DAY-T-170d", "type": "credit", "amount": 2840, "channel": "cash-deposit", "counterparty": "Self (cash takings)", "country": "GB", "narrative": "Cash deposits Jul-Aug" },
+    { "txnId": "txn-P2-013", "date": "DAY-T-155d", "type": "debit", "amount": 4400, "channel": "wire-domestic", "counterparty": "Travis Perkins + Toolstation", "country": "GB", "narrative": "Materials Q3" },
+    { "txnId": "txn-P2-014", "date": "DAY-T-140d", "type": "debit", "amount": 4200, "channel": "wire-domestic", "counterparty": "[Subcontractor A] + [Subcontractor C]", "country": "GB", "narrative": "Subcontractor Q3" },
+    { "txnId": "txn-P2-015", "date": "DAY-T-125d", "type": "debit", "amount": 1820, "channel": "card", "counterparty": "BP Fuel + Shell", "country": "GB", "narrative": "Vehicle fuel Jul-Aug" },
+    { "txnId": "txn-P2-016", "date": "DAY-T-110d", "type": "debit", "amount": 2400, "channel": "wire-domestic", "counterparty": "Reading Borough Council", "country": "GB", "narrative": "Council tax 12mo + business rates" },
+    { "txnId": "txn-P2-017", "date": "DAY-T-95d",  "type": "credit", "amount": 13350, "channel": "wire-domestic", "counterparty": "Various clients", "country": "GB", "narrative": "Q4 client receipts" },
+    { "txnId": "txn-P2-018", "date": "DAY-T-80d",  "type": "credit", "amount": 2286, "channel": "cash-deposit", "counterparty": "Self (cash takings)", "country": "GB", "narrative": "Cash deposits Sep-Oct" },
+    { "txnId": "txn-P2-019", "date": "DAY-T-65d",  "type": "debit", "amount": 5200, "channel": "wire-domestic", "counterparty": "Travis Perkins + Builder Centre", "country": "GB", "narrative": "Materials Q4" },
+    { "txnId": "txn-P2-020", "date": "DAY-T-50d",  "type": "debit", "amount": 3600, "channel": "wire-domestic", "counterparty": "[Subcontractor B] + [Subcontractor D]", "country": "GB", "narrative": "Subcontractor Q4" },
+    { "txnId": "txn-P2-021", "date": "DAY-T-40d",  "type": "debit", "amount": 1820, "channel": "card", "counterparty": "BP Fuel + Shell", "country": "GB", "narrative": "Vehicle fuel Sep-Oct" },
+    { "txnId": "txn-P2-022", "date": "DAY-T-30d",  "type": "debit", "amount": 2400, "channel": "wire-domestic", "counterparty": "Lloyds Business Insurance + Vodafone Business", "country": "GB", "narrative": "Insurance + telecoms 12mo" },
+    { "txnId": "txn-P2-023", "date": "DAY-T-20d",  "type": "debit", "amount": 9600, "channel": "wire-domestic", "counterparty": "HMRC", "country": "GB", "narrative": "Self-assessment + payment on account" },
+    { "txnId": "txn-P2-024", "date": "DAY-T-10d",  "type": "debit", "amount": 4400, "channel": "wire-domestic", "counterparty": "Business loan + van finance", "country": "GB", "narrative": "Business loan repayments 12mo" },
+    { "txnId": "txn-P2-025", "date": "DAY-T-3d",   "type": "debit", "amount": 5530, "channel": "card", "counterparty": "Various household + fuel + retail", "country": "GB", "narrative": "Personal household spend 12mo aggregate" }
+  ]
+}

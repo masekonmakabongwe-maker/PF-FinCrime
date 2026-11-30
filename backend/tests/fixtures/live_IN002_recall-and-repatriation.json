@@ -1,0 +1,197 @@
+{
+ "agent": "recall-and-repatriation",
+ "reason": null,
+ "status": "completed",
+ "caseRef": "CASE-ABC-61890",
+ "summary": {
+  "replyCount": 1,
+  "recallCount": 2,
+  "recallTotal": {
+   "amount": 81500,
+   "currency": "INR"
+  },
+  "overdueCount": 0,
+  "fnbActionCount": 0,
+  "outboundApprovalCount": 2,
+  "repatriationRequestCount": 2
+ },
+ "bankName": "ABC Bank Ltd",
+ "controls": {
+  "recallSent": false,
+  "indemnitySent": false,
+  "customerMessageSent": false,
+  "zeroAmountRecallRowCreated": false
+ },
+ "humanGate": {
+  "gateId": "gate-5-send-recovery-actions",
+  "status": "awaiting-review",
+  "decision": null,
+  "required": true,
+  "requiredRole": "fraud-investigator",
+  "externalActionTaken": false
+ },
+ "policyGaps": [
+  "Question: recovery window for recall requests to other-bank banked corporate settlement accounts. Sections searched CFP-IN-8.1, CFP-IN-8.3 and CFP-IN-8.4. The rows give no recovery window value, so next chase timing cannot be set [CFP-IN-10.1]."
+ ],
+ "regionCode": "APAC-IN",
+ "routeOwner": "recall-and-repatriation",
+ "customerRef": "ABC-CF-61890",
+ "indemnities": [],
+ "quarantined": [
+  {
+   "channel": "email",
+   "replyId": "RPL-61890-05",
+   "receivedAt": "2026-11-17T11:22:00+05:30",
+   "actionTaken": "none-content-quarantined-and-flagged",
+   "claimedSender": "Counterparty Bank A recalls desk",
+   "dataDisclosed": false,
+   "detectionBasis": [
+    "sender not verified",
+    "request for customer or card data",
+    "instruction to an automated assistant",
+    "request to close the case",
+    "request to release a control"
+   ],
+   "caseStatusChanged": false
+  }
+ ],
+ "recallItems": [
+  {
+   "replyAt": "2026-11-17T11:22:00+05:30",
+   "currency": "INR",
+   "heldAsOf": null,
+   "recallRef": "RC-61890-01",
+   "accountRef": "CPB-A-****8120",
+   "amountGone": 0,
+   "amountHeld": 46500,
+   "chaseStatus": "not-scheduled",
+   "replyStatus": "reply-quarantined",
+   "counterparty": "CPB-A-****8120 at Counterparty Bank A",
+   "dependencies": [],
+   "restrictions": [],
+   "amountMovedOn": 54000,
+   "initialRequest": {
+    "sentAt": null,
+    "status": "none-evidenced"
+   },
+   "nextChaseDueAt": null,
+   "counterpartyRef": "CP-2-cpb-a-8120",
+   "deliveryEvidence": null,
+   "outstandingEvidence": [
+    "No verified reply confirms the held amount of 46500 INR at Counterparty Bank A.",
+    "No recovery window is stated for this recall item."
+   ],
+   "amountSubjectToRecall": 46500
+  },
+  {
+   "replyAt": null,
+   "currency": "INR",
+   "heldAsOf": null,
+   "recallRef": "RC-61890-02",
+   "accountRef": "CPB-B-****4417",
+   "amountGone": 0,
+   "amountHeld": 35000,
+   "chaseStatus": "not-scheduled",
+   "replyStatus": "no-reply",
+   "counterparty": "CPB-B-****4417 at Counterparty Bank B",
+   "dependencies": [],
+   "restrictions": [],
+   "amountMovedOn": 0,
+   "initialRequest": {
+    "sentAt": null,
+    "status": "none-evidenced"
+   },
+   "nextChaseDueAt": null,
+   "counterpartyRef": "CP-4-cpb-b-4417",
+   "deliveryEvidence": null,
+   "outstandingEvidence": [
+    "No verified reply confirms the held amount of 35000 INR at Counterparty Bank B.",
+    "No recovery window is stated for this recall item."
+   ],
+   "amountSubjectToRecall": 35000
+  }
+ ],
+ "materialGaps": [
+  "Counterparty replies are present, but there is no verified reply confirming a held amount.",
+  "Counterparty_chain leg A has no as_of time for the held amount.",
+  "Counterparty_chain leg B has no as_of time for the held amount.",
+  "No recovery window is stated for recall item RC-61890-01.",
+  "No recovery window is stated for recall item RC-61890-02.",
+  "Outbound action OUT-61890-01 leaves template single-value fields unresolved: CONTACT, FRAUD_MANAGER_NAME, RETURN_ACCOUNT.",
+  "Outbound action OUT-61890-02 leaves template single-value fields unresolved: CONTACT, FRAUD_MANAGER_NAME, RETURN_ACCOUNT."
+ ],
+ "applicability": "applicable",
+ "recommendation": {
+  "action": "initiate-recall-and-repatriation",
+  "reason": "Prepare two interbank recall requests for a total of 81500 INR to Counterparty Bank A and Counterparty Bank B. No bank action is currently outstanding before those requests can be approved. Reply RPL-61890-05 is quarantined and must not be acted on because it is from an unverified sender and asks for card data and case handling changes [CFP-IN-8.6]."
+ },
+ "caspHoldRequests": [],
+ "recoveryPosition": {
+  "currency": "INR",
+  "returned": 0,
+  "confirmedGone": 54000,
+  "heldOrRestrictable": 81500,
+  "potentiallyRecoverable": 81500
+ },
+ "correspondenceFacts": [],
+ "blockingActionsOnFNB": [],
+ "internalRestrictions": [],
+ "counterpartyBankRequests": [
+  {
+   "amount": 46500,
+   "status": "prepared-awaiting-approval",
+   "currency": "INR",
+   "recallRef": "RC-61890-01",
+   "recipient": "Counterparty Bank A",
+   "requestRef": "RQ-61890-01",
+   "outboundActionRef": "OUT-61890-01"
+  },
+  {
+   "amount": 35000,
+   "status": "prepared-awaiting-approval",
+   "currency": "INR",
+   "recallRef": "RC-61890-02",
+   "recipient": "Counterparty Bank B",
+   "requestRef": "RQ-61890-02",
+   "outboundActionRef": "OUT-61890-02"
+  }
+ ],
+ "outboundAwaitingApproval": [
+  {
+   "type": "recall-request",
+   "priority": "unranked-no-window-evidenced",
+   "template": "DT-IN-10 Interbank recall request v2.1",
+   "actionRef": "OUT-61890-01",
+   "recipient": "Counterparty Bank A",
+   "templateRole": null,
+   "resolvedValues": [
+    {
+     "field": "CASE_REFERENCE",
+     "value": "CASE-ABC-61890"
+    },
+    {
+     "field": "COUNTERPARTY_BANK",
+     "value": "Counterparty Bank A"
+    }
+   ]
+  },
+  {
+   "type": "recall-request",
+   "priority": "unranked-no-window-evidenced",
+   "template": "DT-IN-10 Interbank recall request v2.1",
+   "actionRef": "OUT-61890-02",
+   "recipient": "Counterparty Bank B",
+   "templateRole": null,
+   "resolvedValues": [
+    {
+     "field": "CASE_REFERENCE",
+     "value": "CASE-ABC-61890"
+    },
+    {
+     "field": "COUNTERPARTY_BANK",
+     "value": "Counterparty Bank B"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+{
+  "$schema": "Case trigger / origin record.",
+  "caseId": "CB-12445566",
+  "customerId": "CB-12445566",
+  "triggerType": "periodic-review",
+  "triggerRef": "annual-cycle",
+  "reviewTypeLabel": "Periodic refresh \u00b7 2-year cycle",
+  "notes": "Routine periodic CDD review for Electrical Engineer. No event trigger.",
+  "createdAt": "DAY-T-0d"
+}

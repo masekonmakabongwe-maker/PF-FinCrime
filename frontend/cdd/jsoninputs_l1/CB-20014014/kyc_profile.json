@@ -1,0 +1,98 @@
+{
+  "$schema": "Raw internal KYC vault record.",
+  "$contract": {
+    "input_shape": "Raw vault record",
+    "agent_must_produce": "structured.kyc payload",
+    "agent_judgement": "Standard periodic review \u2014 minor salary uplift only."
+  },
+  "vaultRecord": {
+    "customerId": "CB-20014014",
+    "customerType": "INDIVIDUAL",
+    "recordVersion": 4,
+    "lastModifiedAt": "DAY-T-227d",
+    "personalIdentity": {
+      "title": "Ms",
+      "firstName": "Grace",
+      "middleName": null,
+      "lastName": "O'Connor",
+      "dateOfBirth": "1999-XX-XX",
+      "ageBand": "25-30",
+      "primaryNationality": "British",
+      "additionalNationalities": [],
+      "nationalIdRefs": [
+        {
+          "type": "UK passport",
+          "lastVerified": "DAY-T-910d"
+        }
+      ]
+    },
+    "addressHistory": [
+      {
+        "addressType": "RESIDENTIAL_PRIMARY",
+        "line1": "88 Byres Road",
+        "city": "Glasgow",
+        "postcode": "G12 8TB",
+        "country": "UK",
+        "effectiveFrom": "DAY-T-910d",
+        "effectiveTo": null,
+        "verifiedAt": "DAY-T-910d"
+      }
+    ],
+    "occupationHistory": [
+      {
+        "declaredOccupation": "Midwifery Student/Band 5 Midwife",
+        "declaredEmployer": "NHS Greater Glasgow",
+        "declaredIncomeBand": "\u00a328,280\u2013\u00a336,280",
+        "declaredIncomeAmount": 31280,
+        "effectiveFrom": "DAY-T-910d",
+        "effectiveTo": "DAY-T-400d"
+      },
+      {
+        "declaredOccupation": "Midwifery Student/Band 5 Midwife",
+        "declaredEmployer": "NHS Greater Glasgow",
+        "declaredIncomeBand": "\u00a330,000\u2013\u00a338,000",
+        "declaredIncomeAmount": 34000,
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "wealthDeclarations": [
+      {
+        "declaredNetWorth": 9000,
+        "declaredSourceOfWealth": "Salaried NHS employment",
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "productHoldings": [
+      {
+        "productCode": "RETAIL_CA",
+        "openedAt": "DAY-T-910d",
+        "status": "active"
+      },
+      {
+        "productCode": "ISA_CASH",
+        "openedAt": "DAY-T-610d",
+        "status": "active"
+      }
+    ],
+    "vulnerabilityFlags": {
+      "powerOfAttorney": false,
+      "soleAccountHolder": true,
+      "priorVulnerabilityFlag": false,
+      "registeredVulnerableContactPreferences": false,
+      "lastReviewedAt": "DAY-T-910d"
+    },
+    "consentToVoiceContact": true,
+    "preferredContactChannel": "EMAIL",
+    "reviewHistory": [
+      {
+        "reviewType": "onboarding",
+        "reviewDate": "DAY-T-910d",
+        "outcome": "low-risk",
+        "rating": "Low"
+      }
+    ],
+    "knownAssociates": []
+  }
+}

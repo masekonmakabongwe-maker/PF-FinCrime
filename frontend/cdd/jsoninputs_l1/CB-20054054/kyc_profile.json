@@ -1,0 +1,98 @@
+{
+  "$schema": "Raw internal KYC vault record.",
+  "$contract": {
+    "input_shape": "Raw vault record",
+    "agent_must_produce": "structured.kyc payload",
+    "agent_judgement": "Standard periodic review \u2014 minor salary uplift only."
+  },
+  "vaultRecord": {
+    "customerId": "CB-20054054",
+    "customerType": "INDIVIDUAL",
+    "recordVersion": 4,
+    "lastModifiedAt": "DAY-T-387d",
+    "personalIdentity": {
+      "title": "Ms",
+      "firstName": "Valentina",
+      "middleName": null,
+      "lastName": "Costa",
+      "dateOfBirth": "1994-XX-XX",
+      "ageBand": "30-35",
+      "primaryNationality": "British",
+      "additionalNationalities": [],
+      "nationalIdRefs": [
+        {
+          "type": "UK passport",
+          "lastVerified": "DAY-T-1550d"
+        }
+      ]
+    },
+    "addressHistory": [
+      {
+        "addressType": "RESIDENTIAL_PRIMARY",
+        "line1": "24 Gray's Inn Road",
+        "city": "London",
+        "postcode": "WC1X 8HR",
+        "country": "UK",
+        "effectiveFrom": "DAY-T-1550d",
+        "effectiveTo": null,
+        "verifiedAt": "DAY-T-1550d"
+      }
+    ],
+    "occupationHistory": [
+      {
+        "declaredOccupation": "Marketing Analyst",
+        "declaredEmployer": "ITV plc",
+        "declaredIncomeBand": "\u00a336,560\u2013\u00a344,560",
+        "declaredIncomeAmount": 39560,
+        "effectiveFrom": "DAY-T-1550d",
+        "effectiveTo": "DAY-T-400d"
+      },
+      {
+        "declaredOccupation": "Marketing Analyst",
+        "declaredEmployer": "ITV plc",
+        "declaredIncomeBand": "\u00a339,000\u2013\u00a348,000",
+        "declaredIncomeAmount": 43000,
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "wealthDeclarations": [
+      {
+        "declaredNetWorth": 22000,
+        "declaredSourceOfWealth": "Salaried employment",
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "productHoldings": [
+      {
+        "productCode": "RETAIL_CA",
+        "openedAt": "DAY-T-1550d",
+        "status": "active"
+      },
+      {
+        "productCode": "ISA_CASH",
+        "openedAt": "DAY-T-1250d",
+        "status": "active"
+      }
+    ],
+    "vulnerabilityFlags": {
+      "powerOfAttorney": false,
+      "soleAccountHolder": true,
+      "priorVulnerabilityFlag": false,
+      "registeredVulnerableContactPreferences": false,
+      "lastReviewedAt": "DAY-T-1550d"
+    },
+    "consentToVoiceContact": true,
+    "preferredContactChannel": "EMAIL",
+    "reviewHistory": [
+      {
+        "reviewType": "onboarding",
+        "reviewDate": "DAY-T-1550d",
+        "outcome": "low-risk",
+        "rating": "Low"
+      }
+    ],
+    "knownAssociates": []
+  }
+}

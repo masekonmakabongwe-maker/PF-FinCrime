@@ -1,0 +1,31 @@
+{
+  "$schema": "External signals.",
+  "$contract": {
+    "expected_outcome": "Address confirmed. No offshore. No ICIJ."
+  },
+  "searchRequest": {
+    "customerId": "CB-20025025",
+    "customerName": "Aaron Walsh"
+  },
+  "electoralRoll": {
+    "status": "CONFIRMED",
+    "registeredAddress": "9 St Aldates, Oxford, OX1 1BP",
+    "registeredSince": "DAY-T-1095d"
+  },
+  "landRegistry": {
+    "propertiesFound": 0,
+    "properties": [],
+    "note": "Renter \u2014 consistent with profile."
+  },
+  "icijLeaks": {
+    "checked": [
+      "Panama Papers",
+      "Pandora Papers",
+      "Paradise Papers",
+      "FinCEN Files"
+    ],
+    "matches": [],
+    "result": "CLEAR"
+  },
+  "inconsistenciesDetected": []
+}

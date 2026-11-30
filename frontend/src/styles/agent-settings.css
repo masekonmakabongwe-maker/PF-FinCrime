@@ -1,0 +1,13 @@
+/* Agent settings: one full-width card per bank, a row per case with its agent_runs details. */
+.pf .as-banks { display: flex; flex-direction: column; gap: 14px; }
+.pf .as-banks .hd { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.pf .as-sum { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--muted); margin-left: 6px; }
+.pf .as-sum b { color: var(--text); font-weight: 700; }
+.pf .as-tbl { min-width: 760px; }
+.pf .as-tbl .num { text-align: right; font-variant-numeric: tabular-nums; }
+.pf .as-out { display: flex; gap: 4px; flex-wrap: wrap; }
+.pf .as-hist { margin-top: 12px; border: 1px solid var(--border); border-radius: 10px; padding: 0 12px; background: var(--surface-2); }
+.pf .as-hist summary { cursor: pointer; padding: 10px 0; font-size: 12.5px; font-weight: 600; color: var(--text-2); }
+.pf .as-hist summary:hover { color: var(--brand); }
+.pf .as-hist[open] { padding-bottom: 12px; }
+.pf .as-hist .tbl { background: var(--surface); }

@@ -1,0 +1,98 @@
+{
+  "$schema": "Raw internal KYC vault record.",
+  "$contract": {
+    "input_shape": "Raw vault record",
+    "agent_must_produce": "structured.kyc payload",
+    "agent_judgement": "Standard periodic review \u2014 minor salary uplift only."
+  },
+  "vaultRecord": {
+    "customerId": "CB-20057057",
+    "customerType": "INDIVIDUAL",
+    "recordVersion": 4,
+    "lastModifiedAt": "DAY-T-698d",
+    "personalIdentity": {
+      "title": "Mr",
+      "firstName": "Aleksander",
+      "middleName": null,
+      "lastName": "Nowak",
+      "dateOfBirth": "1989-XX-XX",
+      "ageBand": "35-40",
+      "primaryNationality": "British",
+      "additionalNationalities": [],
+      "nationalIdRefs": [
+        {
+          "type": "UK passport",
+          "lastVerified": "DAY-T-2795d"
+        }
+      ]
+    },
+    "addressHistory": [
+      {
+        "addressType": "RESIDENTIAL_PRIMARY",
+        "line1": "17 Navigation Street",
+        "city": "Birmingham",
+        "postcode": "B2 4BT",
+        "country": "UK",
+        "effectiveFrom": "DAY-T-2795d",
+        "effectiveTo": null,
+        "verifiedAt": "DAY-T-2795d"
+      }
+    ],
+    "occupationHistory": [
+      {
+        "declaredOccupation": "Construction Project Manager",
+        "declaredEmployer": "Kier Group",
+        "declaredIncomeBand": "\u00a352,200\u2013\u00a360,200",
+        "declaredIncomeAmount": 55200,
+        "effectiveFrom": "DAY-T-2795d",
+        "effectiveTo": "DAY-T-400d"
+      },
+      {
+        "declaredOccupation": "Construction Project Manager",
+        "declaredEmployer": "Kier Group",
+        "declaredIncomeBand": "\u00a355,000\u2013\u00a368,000",
+        "declaredIncomeAmount": 60000,
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "wealthDeclarations": [
+      {
+        "declaredNetWorth": 51000,
+        "declaredSourceOfWealth": "Salaried employment + pension",
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "productHoldings": [
+      {
+        "productCode": "RETAIL_CA",
+        "openedAt": "DAY-T-2795d",
+        "status": "active"
+      },
+      {
+        "productCode": "ISA_CASH",
+        "openedAt": "DAY-T-2495d",
+        "status": "active"
+      }
+    ],
+    "vulnerabilityFlags": {
+      "powerOfAttorney": false,
+      "soleAccountHolder": true,
+      "priorVulnerabilityFlag": false,
+      "registeredVulnerableContactPreferences": false,
+      "lastReviewedAt": "DAY-T-2795d"
+    },
+    "consentToVoiceContact": true,
+    "preferredContactChannel": "EMAIL",
+    "reviewHistory": [
+      {
+        "reviewType": "onboarding",
+        "reviewDate": "DAY-T-2795d",
+        "outcome": "low-risk",
+        "rating": "Low"
+      }
+    ],
+    "knownAssociates": []
+  }
+}

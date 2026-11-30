@@ -1,0 +1,64 @@
+{
+  "$schema": "Raw sanctions screening response. Mirrors consolidated-list provider API shape. Customer name + each top counterparty screened against OFSI / OFAC / UN / EU lists. The Sanctions Agent reasons across candidate matches and decides which (if any) require surfacing.",
+
+  "$contract": {
+    "input_shape": "screeningRequest, listChecks[] per consolidated list, counterpartyChecks[] for each counterparty seen in transactions",
+    "agent_must_decide": "Any candidate match >=0.75 confidence is HARD escalation. Below threshold candidates may still be surfaced as 'sanctioned-adjacent jurisdiction' or other concerns.",
+    "expected_output_shape": "structured.sanctions with matches[], surfacedConcerns[], counterpartiesChecked, sources cited"
+  },
+
+  "screeningRequest": {
+    "customerId": "CB-48271905",
+    "customerName": "[customer 3]",
+    "queryTimestamp": "DAY1-T+1s",
+    "fuzzyThreshold": 0.75
+  },
+
+  "customerScreen": {
+    "listsChecked": ["OFSI consolidated", "OFAC SDN", "UN consolidated", "EU consolidated"],
+    "rawCandidates": [
+      {
+        "candidateId": "ofac-cand-CB48-001",
+        "list": "OFAC SDN",
+        "matchScore": 0.41,
+        "matchedName": "[Different individual on OFAC list]",
+        "candidateCountry": "Iran",
+        "providerNote": "Below 0.75 threshold. Surfaced because surname has loose phonetic match. Different individual based on country and role."
+      }
+    ]
+  },
+
+  "counterpartyScreens": [
+    {
+      "counterparty": "Lagos Capital Advisory",
+      "country": "NG",
+      "listsChecked": ["OFSI", "OFAC", "UN", "EU"],
+      "rawCandidates": [],
+      "highestScore": 0.18
+    },
+    {
+      "counterparty": "Sahara Energy Partners",
+      "country": "NG",
+      "listsChecked": ["OFSI", "OFAC", "UN", "EU"],
+      "rawCandidates": [],
+      "highestScore": 0.22
+    },
+    {
+      "counterparty": "Marston Property Mgmt (Lagos)",
+      "country": "NG",
+      "listsChecked": ["OFSI", "OFAC", "UN", "EU"],
+      "rawCandidates": [],
+      "highestScore": 0.14
+    },
+    {
+      "counterparty": "Meridian Advisory Partners Ltd",
+      "country": "GB",
+      "listsChecked": ["OFSI", "OFAC", "UN", "EU"],
+      "rawCandidates": [],
+      "highestScore": 0.09
+    }
+  ],
+
+  "highestFuzzyMatchAcrossAll": 0.41,
+  "surfacedConcerns": []
+}

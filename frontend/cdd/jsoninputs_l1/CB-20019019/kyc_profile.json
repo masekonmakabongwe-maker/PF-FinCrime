@@ -1,0 +1,98 @@
+{
+  "$schema": "Raw internal KYC vault record.",
+  "$contract": {
+    "input_shape": "Raw vault record",
+    "agent_must_produce": "structured.kyc payload",
+    "agent_judgement": "Standard periodic review \u2014 minor salary uplift only."
+  },
+  "vaultRecord": {
+    "customerId": "CB-20019019",
+    "customerType": "INDIVIDUAL",
+    "recordVersion": 4,
+    "lastModifiedAt": "DAY-T-1201d",
+    "personalIdentity": {
+      "title": "Mr",
+      "firstName": "Finn",
+      "middleName": null,
+      "lastName": "O'Brien",
+      "dateOfBirth": "1980-XX-XX",
+      "ageBand": "45-50",
+      "primaryNationality": "British",
+      "additionalNationalities": [],
+      "nationalIdRefs": [
+        {
+          "type": "UK passport",
+          "lastVerified": "DAY-T-4805d"
+        }
+      ]
+    },
+    "addressHistory": [
+      {
+        "addressType": "RESIDENTIAL_PRIMARY",
+        "line1": "2 Quay Street",
+        "city": "Manchester",
+        "postcode": "M3 3HU",
+        "country": "UK",
+        "effectiveFrom": "DAY-T-4805d",
+        "effectiveTo": null,
+        "verifiedAt": "DAY-T-4805d"
+      }
+    ],
+    "occupationHistory": [
+      {
+        "declaredOccupation": "Senior Electrician",
+        "declaredEmployer": "National Grid plc",
+        "declaredIncomeBand": "\u00a349,440\u2013\u00a357,440",
+        "declaredIncomeAmount": 52440,
+        "effectiveFrom": "DAY-T-4805d",
+        "effectiveTo": "DAY-T-400d"
+      },
+      {
+        "declaredOccupation": "Senior Electrician",
+        "declaredEmployer": "National Grid plc",
+        "declaredIncomeBand": "\u00a352,000\u2013\u00a364,000",
+        "declaredIncomeAmount": 57000,
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "wealthDeclarations": [
+      {
+        "declaredNetWorth": 91000,
+        "declaredSourceOfWealth": "Salaried + pension",
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "productHoldings": [
+      {
+        "productCode": "RETAIL_CA",
+        "openedAt": "DAY-T-4805d",
+        "status": "active"
+      },
+      {
+        "productCode": "ISA_CASH",
+        "openedAt": "DAY-T-4505d",
+        "status": "active"
+      }
+    ],
+    "vulnerabilityFlags": {
+      "powerOfAttorney": false,
+      "soleAccountHolder": true,
+      "priorVulnerabilityFlag": false,
+      "registeredVulnerableContactPreferences": false,
+      "lastReviewedAt": "DAY-T-4805d"
+    },
+    "consentToVoiceContact": true,
+    "preferredContactChannel": "EMAIL",
+    "reviewHistory": [
+      {
+        "reviewType": "onboarding",
+        "reviewDate": "DAY-T-4805d",
+        "outcome": "low-risk",
+        "rating": "Low"
+      }
+    ],
+    "knownAssociates": []
+  }
+}

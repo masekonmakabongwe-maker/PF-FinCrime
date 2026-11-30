@@ -1,0 +1,9 @@
+{
+  "$schema": "Case trigger.",
+  "caseId": "CB-20055055",
+  "customerId": "CB-20055055",
+  "triggerType": "periodic-review",
+  "reviewTypeLabel": "Periodic refresh \u00b7 1-year cycle",
+  "notes": "Routine periodic CDD review for Paramedic Practitioner.",
+  "createdAt": "DAY-T-0d"
+}

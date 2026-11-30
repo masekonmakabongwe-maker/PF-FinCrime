@@ -1,0 +1,8 @@
+[
+ {
+  "stage": 1,
+  "action": "approve",
+  "rationale": "Three purchases approved by biometric on the customer's registered device from his home broadband, 3-D Secure authenticated, delivered to his registered address and signed; no bank outbound call on 14 Nov; an earlier claim closed as unsupported on the same evidence. Findings to be put to the customer; claim declined unless new evidence arrives.",
+  "decided_role": "case_handler"
+ }
+]

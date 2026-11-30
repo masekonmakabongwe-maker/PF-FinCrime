@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PF FinCrime · Purple Fabric</title>
+<meta name="description" content="PF FinCrime: Shield finds the control gaps in payment systems before fraud gets through, and two suites of AI agents investigate card fraud and run customer due diligence, with connected evidence, configurable country rules and a person in control.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#6d28d9">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/landing.css">
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="mark">PF</span><span>FinCrime <small>by Purple Fabric &amp; MSOCK</small></span></a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="navlinks">Menu</button>
+    <nav class="nav-links" id="navlinks" aria-label="Main">
+      <a href="#what">What is FinCrime</a>
+      <a href="#offer">Platform</a>
+      <a href="#why">Why it matters</a>
+      <a href="#faq">FAQs</a>
+      <a class="btn btn-ghost btn-sm" href="#demo" data-demo="">Book a demo</a>
+      <a class="btn btn-primary btn-sm" href="https://fincrime-pf.vercel.app/">Sign in</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero-x" id="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">AI-native financial crime operations</div>
+      <h1>Every signal connected.<br>Every decision <span class="grad">explained.</span></h1>
+      <p class="lede">PF FinCrime covers financial crime end to end. Shield finds the gaps in your payment systems before fraud gets through. When a case does arrive, agents connect the customer, the money and the watchlists in seconds, and hand your people a decision they can defend.</p>
+      <div class="actions">
+        <a class="btn btn-primary btn-lg" href="#offer">Explore the platform</a>
+      </div>
+      <span class="powered">Powered by <b>Purple Fabric</b> and <b>MSOCK</b> · Intellect Design Arena</span>
+      <div class="trust"><span>Gaps found before fraud</span><span>Evidence cited</span><span>Human in control</span><span>Country rules as settings</span></div>
+    </div>
+
+    <div class="kg reveal in" aria-hidden="true">
+      <div class="kg-head"><span class="live"><i></i>Knowledge graph · live</span><span>Case FR-2041 · Card fraud</span><span class="case" id="kgClock">T+00:00</span></div>
+      <svg viewBox="0 0 600 440" id="kgSvg">
+        <defs>
+          <linearGradient id="coreGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#19c6b7"/></linearGradient>
+        </defs>
+        <g id="kgEdges"></g>
+        <g id="kgNodes"></g>
+      </svg>
+      <div class="kg-time">
+        <span id="kgT0">T+00:00</span>
+        <div class="bar" id="kgBar"><div class="fill" id="kgFill"></div><div class="head" id="kgHead"></div></div>
+        <span class="t-end">T+00:40</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT IS FINANCIAL CRIME -->
+<section class="section" id="what">
+  <div class="orbs"><i></i><i></i></div>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">What is financial crime</div>
+      <h2>Money moved, taken or hidden against the rules.</h2>
+      <p>Every financial institution has to detect it, investigate it and report it. Detection is well covered. The investigating and reporting is where the hours go, and that is where we come in.</p>
+    </div>
+    <div class="types">
+      <div class="type t-card reveal" data-delay="1"><div class="ico"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></div><h3>Card fraud</h3><p>Stolen or cloned cards, unknown transactions, disputes and chargebacks.</p><span class="deco"></span></div>
+      <div class="type t-laundering reveal" data-delay="2"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 12c3-6 15-6 18 0M3 12c3 6 15 6 18 0"/><circle cx="12" cy="12" r="2.5"/></svg></div><h3>Money laundering</h3><p>Dirty money cycled through accounts until it looks clean.</p><span class="deco"></span></div>
+      <div class="type t-sanctions reveal" data-delay="3"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.5 5.5l13 13"/></svg></div><h3>Sanctions &amp; PEPs</h3><p>Dealing with people or countries you are not allowed to deal with.</p><span class="deco"></span></div>
+      <div class="type t-identity reveal" data-delay="1"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/><path d="M17 3l3 3-3 3"/></svg></div><h3>Identity theft &amp; takeover</h3><p>Someone else gets into the account and acts as the customer.</p><span class="deco"></span></div>
+      <div class="type t-scam reveal" data-delay="2"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><path d="M4 6l8 7 8-7"/></svg></div><h3>Scams &amp; social engineering</h3><p>The customer is tricked into paying a criminal themselves.</p><span class="deco"></span></div>
+      <div class="type t-kyc reveal" data-delay="3"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Know your customer</h3><p>Checking who a customer really is, today and at every review after.</p><span class="deco"></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PLATFORM: SHIELD + SUITES -->
+<section class="section pfs" id="offer">
+  <div class="orbs"><i></i><i></i></div>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">What we offer</div>
+      <h2>Prevent, resolve, review.<br>One platform.</h2>
+      <p>Shield finds the gaps before fraud gets through. Resolve and Review handle each case that arrives. Start with whichever matters most; each one works on its own.</p>
+    </div>
+
+    <div class="flow-strip reveal" aria-hidden="true"><span class="fs sh">Prevent<b>Shield</b></span><i></i><span class="fs">Resolve<b>Card fraud</b></span><i></i><span class="fs">Review<b>Due diligence</b></span></div>
+    <article class="shw reveal" data-delay="1">
+      <div class="shw-text">
+        <div class="shw-eyebrow">Prevent</div>
+        <h3>Shield</h3>
+        <p>Finds the control gaps in your payment systems that let fraud through, and shows exactly why they exist.</p>
+        <ul>
+          <li>Asks why a payment went through, and gets the root cause in seconds</li>
+          <li>Points to the exact code, database steps and team notes</li>
+          <li>Surfaces paths the dashboards never show</li>
+        </ul>
+        <div class="pfs-actions"><a class="btn btn-primary pfs-btn" href="shield.html">See how Shield works</a><a class="btn btn-ghost pfs-btn shw-ghost" href="#demo" data-demo="Shield">Book a demo</a></div>
+      </div>
+      <div class="shw-visual" aria-hidden="true">
+        <div class="shw-q">Why did PAY-77310 to a sanctioned company settle?</div>
+        <div class="shw-a"><span class="shw-found"><i></i>Root cause found</span><p>Partner batches <b>skip the sanctions check</b> and settle anyway.</p>
+          <div class="shw-ev"><span>PartnerBatchProcessor.java</span><span>SETTLE_PARTNER_BATCH</span><span>Team note, 2019</span></div></div>
+      </div>
+    </article>
+
+    <div class="pfs-grid">
+      <article class="pfs-card reveal" data-delay="1">
+        <div class="pfs-visual pfs-fraud" aria-hidden="true">
+          <div class="pfs-panel">
+            <div class="pfs-panel-top"><b>Case FR-2041</b><span>Card fraud</span></div>
+            <svg class="pfs-trail" viewBox="0 0 480 116" role="presentation">
+              <circle cx="30" cy="58" r="16" fill="#EDE7FB"/>
+              <rect x="21" y="52" width="18" height="12" rx="2" fill="none" stroke="#6D28D9" stroke-width="2"/>
+              <line x1="21" y1="56" x2="39" y2="56" stroke="#6D28D9" stroke-width="2"/>
+              <text x="30" y="92" text-anchor="middle" class="lbl">Card 4417</text>
+              <path class="pfs-line l1" pathLength="1" d="M48 58 C 150 58, 170 18, 268 18"/>
+              <path class="pfs-line l2" pathLength="1" d="M48 58 C 150 58, 170 58, 268 58"/>
+              <path class="pfs-line l3 blocked" pathLength="1" d="M48 58 C 150 58, 170 98, 268 98"/>
+              <g class="pfs-node n1"><rect x="272" y="5" width="200" height="26" rx="13" fill="#F4F0FD"/><text x="286" y="22">Online store</text><text x="458" y="22" text-anchor="end" class="amt">£1,240</text></g>
+              <g class="pfs-node n2"><rect x="272" y="45" width="200" height="26" rx="13" fill="#F4F0FD"/><text x="286" y="62">Wallet top-up</text><text x="458" y="62" text-anchor="end" class="amt">£860</text></g>
+              <g class="pfs-node n3"><rect x="272" y="85" width="200" height="26" rx="13" fill="#FDECEF"/><text x="286" y="102">Crypto wallet</text><text x="458" y="102" text-anchor="end" class="amt" fill="#E11D48">£300 lost</text></g>
+            </svg>
+            <div class="pfs-steps">
+              <span class="pfs-step s1"><i></i>Evidence gathered</span>
+              <span class="pfs-step s2"><i></i>Money traced</span>
+              <span class="pfs-step s3"><i></i>Refund recommended</span>
+              <span class="pfs-decide"><i></i>Awaiting your decision</span>
+            </div>
+          </div>
+        </div>
+        <div class="pfs-body">
+          <h3>Card Fraud Management Suite <span class="suite-tag">Resolve</span></h3>
+          <p>From the customer's first call to the refund decision and the regulator's report, with the full story on one screen.</p>
+          <ul>
+            <li>Knows fraud from scam before anyone spends time</li>
+            <li>Follows the money and shows you the trail</li>
+            <li>Recommends the refund. You confirm it.</li>
+          </ul>
+          <div class="pfs-actions"><a class="btn btn-primary pfs-btn" href="fraud-management.html">Explore suite</a><a class="btn btn-ghost pfs-btn" href="#demo" data-demo="Card fraud">Book a demo</a></div>
+        </div>
+      </article>
+
+      <article class="pfs-card reveal" data-delay="2">
+        <div class="pfs-visual pfs-cdd" aria-hidden="true">
+          <div class="pfs-panel">
+            <div class="pfs-panel-top"><b>Customer review</b><span>Due diligence</span></div>
+            <div class="pfs-sources">
+              <span class="pfs-src"><i>✓</i>KYC</span>
+              <span class="pfs-src"><i>✓</i>Transactions</span>
+              <span class="pfs-src"><i>✓</i>PEP</span>
+              <span class="pfs-src"><i>✓</i>Sanctions</span>
+              <span class="pfs-src"><i>✓</i>Adverse media</span>
+              <span class="pfs-src"><i>✓</i>Company registry</span>
+              <span class="pfs-src"><i>✓</i>Public records</span>
+            </div>
+            <div class="pfs-risk">
+              <span>Risk</span>
+              <div class="pfs-meter"><span class="pfs-marker"></span></div>
+              <span class="pfs-verdict">Medium, hold</span>
+            </div>
+            <div class="pfs-steps">
+              <span class="pfs-step s1"><i></i>Screened</span>
+              <span class="pfs-step s2"><i></i>Risk scored</span>
+              <span class="pfs-decide"><i></i>Call needs your approval</span>
+            </div>
+          </div>
+        </div>
+        <div class="pfs-body">
+          <h3>Customer Due Diligence Suite <span class="suite-tag">Review</span></h3>
+          <p>Each periodic customer review arrives as a finished, evidence-backed case file instead of a blank screen.</p>
+          <ul>
+            <li>Screens sanctions, PEPs and adverse media in minutes</li>
+            <li>Calls the customer only when a gap remains, and only when you approve</li>
+            <li>Drafts the case file and the suspicious activity report</li>
+          </ul>
+          <div class="pfs-actions"><a class="btn btn-primary pfs-btn" href="cdd.html">Explore suite</a><a class="btn btn-ghost pfs-btn" href="#demo" data-demo="Due diligence">Book a demo</a></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- BUSINESS IMPACT -->
+<section class="section pfi" id="why">
+  <div class="wrap">
+    <div class="pfi-head reveal">
+      <div class="eyebrow">Business impact</div>
+      <h2>What changes for your institution</h2>
+      <p>Your analysts spend their time on decisions, not on gathering data. The rest follows: faster cases, lower cost, fewer missed deadlines.</p>
+    </div>
+
+
+    <div class="pfi-grid">
+      <div class="pfi-hero reveal" data-delay="1">
+        <h3>Where an analyst's time goes on one case</h3>
+        <p class="sub">The judgement stays with your people. The gathering doesn't.</p>
+
+        <div class="pfi-row" role="img" aria-label="Today: about two thirds of the time is gathering and writing up, one third is judgement. Case takes days.">
+          <div class="who">Today<small>Manual case work</small></div>
+          <div class="pfi-bar"><div class="pfi-seg gather">Gathering and writing up</div><div class="pfi-seg judge">Judgement</div></div>
+          <div class="pfi-time"><span class="before">Days</span></div>
+        </div>
+        <div class="pfi-row after-row" role="img" aria-label="With PF FinCrime: agents do the gathering before the file is opened; the analyst spends their time on judgement. Case takes hours.">
+          <div class="who">With PF FinCrime<small>Agents work first</small></div>
+          <div class="pfi-bar"><div class="pfi-seg agents"><span class="lbl">Gathering and writing up</span></div><div class="pfi-seg judge">Judgement</div><span class="pfi-done">Time saved</span></div>
+          <div class="pfi-time"><span class="before">Days</span><span class="after">Hours</span></div>
+        </div>
+        <div class="pfi-caption"><span><i class="k1"></i>Manual data work</span><span><i class="k2"></i>Done by agents</span><span><i class="k3"></i>Your analyst's decision</span></div>
+
+        <div class="pfi-stats">
+          <div class="pfi-stat"><p class="big">~90%</p><p><b>Faster resolution,</b> from hours of manual work to minutes per case.</p></div>
+          <div class="pfi-stat"><p class="big">~70%</p><p><b>Closed at intake,</b> as misreported transactions are settled before a case ever opens.</p></div>
+          <div class="pfi-stat"><p class="big">3×</p><p><b>More funds recovered,</b> because the chase starts earlier, while the money can still come back.</p></div>
+          <div class="pfi-stat"><p class="big">⅔ automated</p><p><b>Lower cost per case,</b> as the manual data work, around two thirds of analyst time, is done by agents.</p></div>
+        </div>
+      </div>
+
+      <div class="pfi-list reveal" data-delay="2">
+        <article class="pfi-item pfi-shield">
+          <div class="pfi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8.5-8 9.5C7.5 20.5 4 17 4 12V6z"/><circle cx="11" cy="11" r="3"/><path d="M13.2 13.2L16 16"/></svg></div>
+          <div><span class="pfi-num">Day one</span><h3>Gaps found before fraud</h3><p>Control gaps found in seconds, not months, before they turn into losses or fines.</p></div>
+        </article>
+        <article class="pfi-item">
+          <div class="pfi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18M9 15l2 2 4-4"/></svg></div>
+          <div><span class="pfi-num">4 clocks</span><h3>Fewer missed deadlines</h3><p>From 24-hour incident reports to 21-day ombud replies, every deadline is tracked per country.</p></div>
+        </article>
+        <article class="pfi-item">
+          <div class="pfi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="8" cy="7" r="1.5" fill="currentColor"/><circle cx="8" cy="12" r="1.5" fill="currentColor"/><circle cx="8" cy="17" r="1.5" fill="currentColor"/></svg></div>
+          <div><span class="pfi-num">100%</span><h3>Consistent outcomes</h3><p>Every case checked against every rule, no sampling, so customers are treated the same way everywhere.</p></div>
+        </article>
+        <article class="pfi-item">
+          <div class="pfi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg></div>
+          <div><span class="pfi-num">3 markets</span><h3>One platform for every market</h3><p>South Africa, India and the UK today. Entering a new country is a configuration task, not a programme.</p></div>
+        </article>
+      </div>
+    </div>
+    <p class="pfi-note">Market figures are national card fraud statistics for 2023 to 2024. Outcome figures are indicative and are baselined against your own case volumes and handling times during onboarding.</p>
+  </div>
+</section>
+
+<!-- GOVERNANCE -->
+<section class="section pfg" id="governance">
+  <div class="wrap">
+    <div class="pfg-head pgt-head reveal">
+      <div class="eyebrow">Governance</div>
+      <h2>Governed by design</h2>
+      <p>Every case leaves a record a regulator can follow.</p>
+    </div>
+
+    <div class="pgt reveal" data-delay="1" role="table" aria-label="What we guarantee and how it shows in the decision record">
+      <div class="pgt-top" role="row">
+        <span role="columnheader">What we guarantee</span>
+        <span role="columnheader" class="pgt-rec-h">How it shows in the record</span>
+      </div>
+
+      <div class="pgt-row" role="row">
+        <div class="pgt-art" aria-hidden="true">
+          <svg viewBox="0 0 96 64" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="14" y="14" width="58" height="34" rx="6" fill="#fff" stroke="#c4b5fd"/>
+            <circle cx="28" cy="27" r="6" fill="#7c3aed" fill-opacity=".2" stroke="#7c3aed" stroke-width="1.6"/>
+            <path d="M20 41c1.5-4 4.5-6 8-6s6.5 2 8 6" stroke="#7c3aed" stroke-width="1.6"/>
+            <path d="M42 24h22M42 31h16M42 38h19" stroke="#c4b5fd" stroke-width="2.4"/>
+            <circle cx="72" cy="44" r="10" fill="#0e9a8e"/><path d="M67 44l3.5 3.5L77 41" stroke="#fff" stroke-width="2.2"/>
+          </svg>
+        </div>
+        <div class="pgt-what" role="cell"><h3>Accountable decisions</h3><p>Agents recommend. A named person confirms every outcome.</p></div>
+        <div class="pgt-rec" role="cell"><p class="t">Escalated to senior review, <span class="ok">confirmed</span></p><p class="m">By A. Patel at 14:02</p></div>
+      </div>
+
+      <div class="pgt-row" role="row">
+        <div class="pgt-art" aria-hidden="true">
+          <svg viewBox="0 0 96 64" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M24 22l24 10M24 42l24-10M48 32h14" stroke="#a879f2" stroke-width="1.6" stroke-dasharray="3 3"/>
+            <rect x="12" y="16" width="14" height="10" rx="3" fill="#fff" stroke="#7c3aed" stroke-width="1.6"/>
+            <rect x="12" y="38" width="14" height="10" rx="3" fill="#fff" stroke="#0e9a8e" stroke-width="1.6"/>
+            <circle cx="48" cy="32" r="5" fill="#7c3aed"/>
+            <ellipse cx="74" cy="22" rx="11" ry="4" fill="#ddd6fe" stroke="#7c3aed" stroke-width="1.6"/>
+            <path d="M63 22v20c0 2.2 4.9 4 11 4s11-1.8 11-4V22" fill="#ddd6fe" stroke="#7c3aed" stroke-width="1.6"/>
+            <path d="M63 32c0 2.2 4.9 4 11 4s11-1.8 11-4" stroke="#7c3aed" stroke-width="1.6"/>
+          </svg>
+        </div>
+        <div class="pgt-what" role="cell"><h3>Audit trail by default</h3><p>Every finding carries its source, down to the line of code in Shield. Every step is on the record.</p></div>
+        <div class="pgt-rec" role="cell"><p class="t">Income up 68% year on year</p><p class="m">Sources: KYC record, 12 months of transactions</p></div>
+      </div>
+
+      <div class="pgt-row" role="row">
+        <div class="pgt-art" aria-hidden="true">
+          <svg viewBox="0 0 96 64" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="12" y="14" width="24" height="38" rx="5" fill="#fff" stroke="#c4b5fd" stroke-width="1.6"/>
+            <path d="M19 29l10 10M29 29L19 39" stroke="#e11d48" stroke-width="2.4"/>
+            <path d="M60 12l18 6v12c0 11-8 18-18 21-10-3-18-10-18-21V18z" fill="#7c3aed" fill-opacity=".85"/>
+            <path d="M52 31l6 6 11-12" stroke="#fff" stroke-width="2.6"/>
+            <rect x="66" y="44" width="20" height="10" rx="3" fill="#fff" stroke="#c4b5fd"/>
+            <path d="M70 49h12" stroke="#7d7894" stroke-width="1.6" stroke-dasharray="2 2"/>
+          </svg>
+        </div>
+        <div class="pgt-what" role="cell"><h3>Tipping-off and privacy safe</h3><p>Risky outreach is blocked. Card numbers are tokenised. Data stays in region.</p></div>
+        <div class="pgt-rec" role="cell"><p class="t">Customer call <span class="bad">blocked</span></p><p class="m">Reason: possible tipping-off risk</p></div>
+      </div>
+
+      <div class="pgt-row" role="row">
+        <div class="pgt-art" aria-hidden="true">
+          <svg viewBox="0 0 96 64" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="32" cy="32" r="18" fill="#5b21b6"/>
+            <ellipse cx="32" cy="32" rx="7" ry="18" stroke="#c4b5fd" stroke-width="1.4"/>
+            <path d="M14 32h36M17 23h30M17 41h30" stroke="#c4b5fd" stroke-width="1.4"/>
+            <rect x="58" y="17" width="26" height="8" rx="4" fill="#ddd6fe"/><circle cx="80" cy="21" r="3.2" fill="#0e9a8e"/>
+            <rect x="58" y="29" width="26" height="8" rx="4" fill="#ddd6fe"/><circle cx="62" cy="33" r="3.2" fill="#7c3aed"/>
+            <rect x="58" y="41" width="26" height="8" rx="4" fill="#ddd6fe"/><circle cx="80" cy="45" r="3.2" fill="#ffb547"/>
+          </svg>
+        </div>
+        <div class="pgt-what" role="cell"><h3>Country rules, not country builds</h3><p>Deadlines, refund rules and report formats are settings for each client.</p></div>
+        <div class="pgt-rec" role="cell"><p class="t">UK rules applied</p><p class="m">Review cycle, report format, data kept in region</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section faq" id="faq">
+  <div class="wrap">
+    <div class="faq-top reveal">
+      <div>
+        <div class="eyebrow">FAQs</div>
+        <h2>Questions we hear in the first meeting</h2>
+      </div>
+      <div class="faq-ask">
+        <span class="faq-ask-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9.6 9.5a2.5 2.5 0 0 1 4.8 1c0 1.6-2.4 2-2.4 3.2"/><path d="M12 16.6h.01"/></svg></span>
+        <div class="faq-ask-t"><b>Yours not here?</b><span>Look around a sample case, or ask us in person.</span></div>
+        <div class="faq-ask-b">
+          <a class="btn btn-primary btn-sm" href="#offer">Open a sample case <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+          <a class="btn btn-ghost btn-sm" href="#demo" data-demo="">Book a demo</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-qa reveal" data-delay="1">
+      <div class="faq-item is-active">
+        <button class="faq-q" type="button" id="fq1" aria-expanded="true" aria-controls="fa1"><span class="faq-num">01</span><span class="faq-qt">What is PF FinCrime, in short?</span><i aria-hidden="true"></i></button>
+        <div class="faq-ans" id="fa1" role="region" aria-labelledby="fq1">
+          <span class="faq-tag">Question 01 of 07</span>
+          <p class="faq-ans-q">What is PF FinCrime, in short?</p>
+          <div class="faq-ans-a"><p>It's the part of financial crime work that starts after an alert or a complaint lands: pulling the records together, working out what actually happened, deciding, and writing it all up. PF FinCrime hands that work to a team of AI agents and leaves the decisions with your people.</p><p>It comes as two suites and Shield. Card Fraud Management takes a customer who says “I didn't make this payment” from their first call through to the refund, the recovery and the regulator's report. Customer Due Diligence runs periodic and event-driven reviews: it screens the customer, scores the risk and produces a case file. Shield works before any case exists, finding the control gaps in your payment systems. The suites run on Purple Fabric, Intellect's AI platform.</p></div>
+          <div class="faq-eg"><b>For example</b><p>A customer rings about three card payments they don't recognise. By the time your handler opens the case, the transactions, the device history and a draft recommendation are already waiting.</p></div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" id="fq2" aria-expanded="false" aria-controls="fa2"><span class="faq-num">02</span><span class="faq-qt">How is Shield different from the suites?</span><i aria-hidden="true"></i></button>
+        <div class="faq-ans" id="fa2" role="region" aria-labelledby="fq2">
+          <span class="faq-tag">Question 02 of 07</span>
+          <p class="faq-ans-q">How is Shield different from the suites?</p>
+          <div class="faq-ans-a"><p>The suites work on cases: a fraud claim or a customer review. Shield works on your systems. It reads the payments code, the database logic and the team notes behind them, and answers questions like “why did this payment settle?” with the exact lines that let it through.</p><p>It is read only, it talks to engineering as much as to compliance, and it runs before there is anything to investigate. A gap Shield closes is a case that never arrives.</p></div>
+          <div class="faq-eg"><b>For example</b><p>Shield is asked why a payment to a sanctioned company settled. In four seconds it shows that partner batch files skip the sanctions check, points to the line of code, the settlement procedure and a 2019 wiki note that explains how it started.</p></div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" id="fq3" aria-expanded="false" aria-controls="fa3"><span class="faq-num">03</span><span class="faq-qt">We already run fraud detection. Where does this fit?</span><i aria-hidden="true"></i></button>
+        <div class="faq-ans" id="fa3" role="region" aria-labelledby="fq3">
+          <span class="faq-tag">Question 03 of 07</span>
+          <p class="faq-ans-q">We already run fraud detection. Where does this fit?</p>
+          <div class="faq-ans-a"><p>Downstream of it. Your detection decides what looks suspicious. It doesn't take the case to a refund, a chargeback or a filed report, and that stretch is where most of the manual hours sit. It's the stretch we cover.</p><p>We take two kinds of input: alerts your monitoring raises, and claims customers make themselves. Either one opens a case with the evidence attached. Your rules, models and scores stay exactly where they are. If your detection has already scored the activity, the agents treat that score as one more piece of evidence.</p></div>
+          <div class="faq-eg"><b>For example</b><p>Your monitoring flags an unusual transfer at 2am. Instead of sitting in a queue as a bare alert, it arrives as a case with the payee, the device and the customer's history already pulled.</p></div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" id="fq4" aria-expanded="false" aria-controls="fa4"><span class="faq-num">04</span><span class="faq-qt">Who makes the final call on a case?</span><i aria-hidden="true"></i></button>
+        <div class="faq-ans" id="fa4" role="region" aria-labelledby="fq4">
+          <span class="faq-tag">Question 04 of 07</span>
+          <p class="faq-ans-q">Who makes the final call on a case?</p>
+          <div class="faq-ans-a"><p>A named person on your team, every time. Agents gather, compare and recommend. They never refund, decline, file a report or close a review on their own authority.</p><p>You decide where the decision points sit and who signs at each one. A small refund might need one handler; a large one can go to a senior reviewer. Whoever signs, their name, the time and their reasons go on the record. If they disagree with the recommendation, that's recorded too, along with why.</p></div>
+          <div class="faq-eg"><b>For example</b><p>Agents recommend refunding £2,400. Your handler refunds £1,540 because one payment turns out to be genuine. The record shows both figures and the reason for the change.</p></div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" id="fq5" aria-expanded="false" aria-controls="fa5"><span class="faq-num">05</span><span class="faq-qt">Do we have to take everything?</span><i aria-hidden="true"></i></button>
+        <div class="faq-ans" id="fa5" role="region" aria-labelledby="fq5">
+          <span class="faq-tag">Question 05 of 07</span>
+          <p class="faq-ans-q">Do we have to take everything?</p>
+          <div class="faq-ans-a"><p>No. Most teams start with whatever is costing them most right now, whether that's a growing pile of disputed card payments, a backlog of overdue customer reviews, or a control gap nobody can find.</p><p>Because the suites share a platform, the second one isn't a second project. Sign-in, roles, country settings and the audit record are already in place, and a customer who shows up in both journeys is the same customer in both. Shield stands on its own and can be connected to one system at a time.</p></div>
+          <div class="faq-eg"><b>For example</b><p>A team starts with card fraud in South Africa, then adds customer reviews for its UK book later without setting up users or country rules a second time.</p></div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" id="fq6" aria-expanded="false" aria-controls="fa6"><span class="faq-num">06</span><span class="faq-qt">We operate in several countries. Is each one a separate build?</span><i aria-hidden="true"></i></button>
+        <div class="faq-ans" id="fa6" role="region" aria-labelledby="fq6">
+          <span class="faq-tag">Question 06 of 07</span>
+          <p class="faq-ans-q">We operate in several countries. Is each one a separate build?</p>
+          <div class="faq-ans-a"><p>No. The things that change from country to country are settings: refund deadlines, who carries the liability, how much can be reimbursed, which reports go to which regulator and in what format, and where the data has to stay.</p><p>One product runs across all your markets. Each case is handled under the rules of the country it belongs to, and its record says which rules were applied. When a regulator changes a rule, the setting changes. Nothing about the agents has to be rebuilt.</p></div>
+          <div class="faq-eg"><b>For example</b><p>The same kind of disputed payment is handled under PSR reimbursement rules in the UK and RBI liability rules in India, with different deadlines and different reports, from one product.</p></div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" id="fq7" aria-expanded="false" aria-controls="fa7"><span class="faq-num">07</span><span class="faq-qt">Will it ever call our customers?</span><i aria-hidden="true"></i></button>
+        <div class="faq-ans" id="fa7" role="region" aria-labelledby="fq7">
+          <span class="faq-tag">Question 07 of 07</span>
+          <p class="faq-ans-q">Will it ever call our customers?</p>
+          <div class="faq-ans-a"><p>Only in Customer Due Diligence, and only to fill a specific gap in a review, such as an unexplained jump in income or a directorship the customer never declared. Before a call is even proposed, the agents check two things: could it tip off a customer who's under suspicion, and are there signs the customer is vulnerable?</p><p>If either check fails, there's no call and the review goes to a person. If both pass, the questions are drafted and someone on your team approves them before anything is dialled. The call and its transcript go into the case file.</p></div>
+          <div class="faq-eg"><b>For example</b><p>A review produces three questions for the customer. A recent bereavement is noted on the account, so the call is cancelled and the review goes straight to an analyst.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section">
+  <div class="wrap">
+    <div class="cta reveal">
+      <h2>See it run on a real case.</h2>
+      <p>Follow a card fraud claim from the customer's first call to the refund, sit in on a customer review as it comes together, or bring us a question about your payment systems and watch Shield trace the answer.</p>
+      <a class="btn btn-primary btn-lg" href="https://fincrime-pf.vercel.app/">Sign in</a>
+      <a class="btn btn-ghost btn-lg" href="#demo" data-demo="">Book a demo</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>PF FinCrime · Built on Purple Fabric and MSOCK · Intellect Design Arena Ltd © 2026</span>
+    <span><a href="fraud-management.html">Card Fraud Management Suite</a> · <a href="cdd.html">Customer Due Diligence Suite</a> · <a href="shield.html">Shield</a> · <a href="https://fincrime-pf.vercel.app/">Sign in</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+<script src="assets/demo.js"></script>
+<script src="assets/landing.js"></script>
+</body>
+</html>

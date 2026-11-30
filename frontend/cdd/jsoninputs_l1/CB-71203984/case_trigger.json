@@ -1,0 +1,12 @@
+{
+  "$schema": "Inbound case trigger. Originated from behavioural event (first-time large payment to new payee). Trigger Agent classifies as 'event-driven'. Vulnerability gate will fire downstream because of customer age + sole-account-holder status.",
+
+  "caseId": "case-P4-001",
+  "customerId": "CB-71203984",
+  "originType": "event",
+  "originRef": "event-PAY-2026-DAY1-0917",
+  "originDetail": "First-time payment of £14,200 to new payee labelled 'Mark Stevens, son'. Single transaction is 7.7x customer's average monthly outflow. No prior 'son' beneficiary in 31-year tenure.",
+  "sarReference": null,
+  "urgencyHint": "high",
+  "createdAt": "DAY1-T+0s"
+}

@@ -1,0 +1,98 @@
+{
+  "$schema": "Raw internal KYC vault record.",
+  "$contract": {
+    "input_shape": "Raw vault record",
+    "agent_must_produce": "structured.kyc payload",
+    "agent_judgement": "Standard periodic review \u2014 minor salary uplift only."
+  },
+  "vaultRecord": {
+    "customerId": "CB-20011011",
+    "customerType": "INDIVIDUAL",
+    "recordVersion": 4,
+    "lastModifiedAt": "DAY-T-752d",
+    "personalIdentity": {
+      "title": "Mr",
+      "firstName": "Nathan",
+      "middleName": null,
+      "lastName": "Clarke",
+      "dateOfBirth": "1987-XX-XX",
+      "ageBand": "35-40",
+      "primaryNationality": "British",
+      "additionalNationalities": [],
+      "nationalIdRefs": [
+        {
+          "type": "UK passport",
+          "lastVerified": "DAY-T-3010d"
+        }
+      ]
+    },
+    "addressHistory": [
+      {
+        "addressType": "RESIDENTIAL_PRIMARY",
+        "line1": "30 Temple Way",
+        "city": "Bristol",
+        "postcode": "BS1 6HG",
+        "country": "UK",
+        "effectiveFrom": "DAY-T-3010d",
+        "effectiveTo": null,
+        "verifiedAt": "DAY-T-3010d"
+      }
+    ],
+    "occupationHistory": [
+      {
+        "declaredOccupation": "IT Project Manager",
+        "declaredEmployer": "BT Group plc",
+        "declaredIncomeBand": "\u00a362,320\u2013\u00a370,320",
+        "declaredIncomeAmount": 65320,
+        "effectiveFrom": "DAY-T-3010d",
+        "effectiveTo": "DAY-T-400d"
+      },
+      {
+        "declaredOccupation": "IT Project Manager",
+        "declaredEmployer": "BT Group plc",
+        "declaredIncomeBand": "\u00a365,000\u2013\u00a378,000",
+        "declaredIncomeAmount": 71000,
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "wealthDeclarations": [
+      {
+        "declaredNetWorth": 67000,
+        "declaredSourceOfWealth": "Salaried employment + SAYE",
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "productHoldings": [
+      {
+        "productCode": "RETAIL_CA",
+        "openedAt": "DAY-T-3010d",
+        "status": "active"
+      },
+      {
+        "productCode": "ISA_CASH",
+        "openedAt": "DAY-T-2710d",
+        "status": "active"
+      }
+    ],
+    "vulnerabilityFlags": {
+      "powerOfAttorney": false,
+      "soleAccountHolder": true,
+      "priorVulnerabilityFlag": false,
+      "registeredVulnerableContactPreferences": false,
+      "lastReviewedAt": "DAY-T-3010d"
+    },
+    "consentToVoiceContact": true,
+    "preferredContactChannel": "EMAIL",
+    "reviewHistory": [
+      {
+        "reviewType": "onboarding",
+        "reviewDate": "DAY-T-3010d",
+        "outcome": "low-risk",
+        "rating": "Low"
+      }
+    ],
+    "knownAssociates": []
+  }
+}

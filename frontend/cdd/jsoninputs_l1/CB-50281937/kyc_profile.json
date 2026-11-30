@@ -1,0 +1,116 @@
+{
+  "$schema": "Raw internal KYC vault record. Mirrors a typical bank KYC system record — flat fields, change-history array, free-text notes. The KYC Profile Agent reads this and produces a structured summary highlighting changes since prior review.",
+
+  "$contract": {
+    "input_shape": "Raw vault record with all customer-static fields + nested change-history",
+    "agent_must_produce": "Cleaned-up structured.kyc payload with declaredOccupation, declaredEmployer, declaredIncomeBand, declaredSoW, changesSinceLastReview[]",
+    "agent_judgement": "Decide which changes are 'material' (employer + income changes are material; standard NHS career progression typically is not surprising)"
+  },
+
+  "vaultRecord": {
+    "customerId": "CB-50281937",
+    "customerType": "INDIVIDUAL",
+    "recordVersion": 7,
+    "lastModifiedAt": "DAY-T-425d",
+
+    "personalIdentity": {
+      "title": "Dr",
+      "firstName": "[customer 1 first name]",
+      "middleName": null,
+      "lastName": "[customer 1 last name]",
+      "dateOfBirth": "1996-XX-XX",
+      "ageBand": "25-30",
+      "primaryNationality": "British",
+      "additionalNationalities": [],
+      "nationalIdRefs": [
+        { "type": "UK passport", "lastVerified": "DAY-T-1934d" }
+      ]
+    },
+
+    "addressHistory": [
+      {
+        "addressType": "RESIDENTIAL_PRIMARY",
+        "line1": "27 Beaufort Road",
+        "city": "Bristol",
+        "postcode": "BS6 7HJ",
+        "country": "UK",
+        "effectiveFrom": "DAY-T-1825d",
+        "effectiveTo": null,
+        "verifiedAt": "DAY-T-1825d"
+      }
+    ],
+
+    "occupationHistory": [
+      {
+        "declaredOccupation": "Medical Student (Year 5)",
+        "declaredEmployer": "University of Bristol Medical School",
+        "declaredIncomeBand": "£0 – £15,000",
+        "declaredIncomeAmount": 0,
+        "effectiveFrom": "DAY-T-1934d",
+        "effectiveTo": "DAY-T-1640d"
+      },
+      {
+        "declaredOccupation": "FY1 Doctor",
+        "declaredEmployer": "Severn NHS Foundation Trust",
+        "declaredIncomeBand": "£28,000 – £35,000",
+        "declaredIncomeAmount": 32398,
+        "effectiveFrom": "DAY-T-1640d",
+        "effectiveTo": "DAY-T-1275d"
+      },
+      {
+        "declaredOccupation": "FY2 Doctor",
+        "declaredEmployer": "Severn NHS Foundation Trust",
+        "declaredIncomeBand": "£35,000 – £45,000",
+        "declaredIncomeAmount": 40257,
+        "effectiveFrom": "DAY-T-1275d",
+        "effectiveTo": "DAY-T-425d"
+      },
+      {
+        "declaredOccupation": "NHS Junior Doctor — Senior House Officer",
+        "declaredEmployer": "Severn NHS Foundation Trust",
+        "declaredIncomeBand": "£50,000 – £55,000",
+        "declaredIncomeAmount": 52000,
+        "effectiveFrom": "DAY-T-425d",
+        "effectiveTo": null
+      }
+    ],
+
+    "wealthDeclarations": [
+      {
+        "declaredNetWorth": 28000,
+        "declaredSourceOfWealth": "Salaried NHS employment",
+        "effectiveFrom": "DAY-T-425d",
+        "effectiveTo": null,
+        "supportingNotes": "Mostly NHS pension contributions and Help-to-Buy ISA savings"
+      }
+    ],
+
+    "productHoldings": [
+      { "productCode": "RETAIL_CA", "openedAt": "DAY-T-1934d", "status": "active" },
+      { "productCode": "ISA_HTB",  "openedAt": "DAY-T-1640d", "status": "active" },
+      { "productCode": "PERSONAL_LOAN", "openedAt": "DAY-T-1275d", "status": "closed", "closedAt": "DAY-T-180d", "note": "Paid off early" }
+    ],
+
+    "vulnerabilityFlags": {
+      "powerOfAttorney": false,
+      "soleAccountHolder": true,
+      "priorVulnerabilityFlag": false,
+      "registeredVulnerableContactPreferences": false,
+      "lastReviewedAt": "DAY-T-1825d"
+    },
+
+    "consentToVoiceContact": true,
+    "preferredContactChannel": "EMAIL",
+
+    "reviewHistory": [
+      {
+        "reviewType": "onboarding",
+        "reviewDate": "DAY-T-1825d",
+        "outcome": "low-risk",
+        "rating": "Low"
+      }
+    ],
+
+    "knownAssociates": []
+  }
+}

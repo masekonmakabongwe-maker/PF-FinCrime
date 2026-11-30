@@ -1,0 +1,98 @@
+{
+  "$schema": "Raw internal KYC vault record.",
+  "$contract": {
+    "input_shape": "Raw vault record",
+    "agent_must_produce": "structured.kyc payload",
+    "agent_judgement": "Standard periodic review \u2014 minor salary uplift only."
+  },
+  "vaultRecord": {
+    "customerId": "CB-20037037",
+    "customerType": "INDIVIDUAL",
+    "recordVersion": 4,
+    "lastModifiedAt": "DAY-T-1071d",
+    "personalIdentity": {
+      "title": "Ms",
+      "firstName": "Padraig",
+      "middleName": null,
+      "lastName": "Brennan",
+      "dateOfBirth": "1981-XX-XX",
+      "ageBand": "45-50",
+      "primaryNationality": "British",
+      "additionalNationalities": [],
+      "nationalIdRefs": [
+        {
+          "type": "UK passport",
+          "lastVerified": "DAY-T-4285d"
+        }
+      ]
+    },
+    "addressHistory": [
+      {
+        "addressType": "RESIDENTIAL_PRIMARY",
+        "line1": "5 Croft Road",
+        "city": "Coventry",
+        "postcode": "CV1 3AZ",
+        "country": "UK",
+        "effectiveFrom": "DAY-T-4285d",
+        "effectiveTo": null,
+        "verifiedAt": "DAY-T-4285d"
+      }
+    ],
+    "occupationHistory": [
+      {
+        "declaredOccupation": "Warehouse Operations Manager",
+        "declaredEmployer": "Amazon UK",
+        "declaredIncomeBand": "\u00a344,840\u2013\u00a352,840",
+        "declaredIncomeAmount": 47840,
+        "effectiveFrom": "DAY-T-4285d",
+        "effectiveTo": "DAY-T-400d"
+      },
+      {
+        "declaredOccupation": "Warehouse Operations Manager",
+        "declaredEmployer": "Amazon UK",
+        "declaredIncomeBand": "\u00a347,000\u2013\u00a358,000",
+        "declaredIncomeAmount": 52000,
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "wealthDeclarations": [
+      {
+        "declaredNetWorth": 84000,
+        "declaredSourceOfWealth": "Salaried employment + pension",
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "productHoldings": [
+      {
+        "productCode": "RETAIL_CA",
+        "openedAt": "DAY-T-4285d",
+        "status": "active"
+      },
+      {
+        "productCode": "ISA_CASH",
+        "openedAt": "DAY-T-3985d",
+        "status": "active"
+      }
+    ],
+    "vulnerabilityFlags": {
+      "powerOfAttorney": false,
+      "soleAccountHolder": true,
+      "priorVulnerabilityFlag": false,
+      "registeredVulnerableContactPreferences": false,
+      "lastReviewedAt": "DAY-T-4285d"
+    },
+    "consentToVoiceContact": true,
+    "preferredContactChannel": "EMAIL",
+    "reviewHistory": [
+      {
+        "reviewType": "onboarding",
+        "reviewDate": "DAY-T-4285d",
+        "outcome": "low-risk",
+        "rating": "Low"
+      }
+    ],
+    "knownAssociates": []
+  }
+}

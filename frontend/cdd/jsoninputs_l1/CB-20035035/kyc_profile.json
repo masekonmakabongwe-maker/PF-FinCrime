@@ -1,0 +1,98 @@
+{
+  "$schema": "Raw internal KYC vault record.",
+  "$contract": {
+    "input_shape": "Raw vault record",
+    "agent_must_produce": "structured.kyc payload",
+    "agent_judgement": "Standard periodic review \u2014 minor salary uplift only."
+  },
+  "vaultRecord": {
+    "customerId": "CB-20035035",
+    "customerType": "INDIVIDUAL",
+    "recordVersion": 4,
+    "lastModifiedAt": "DAY-T-1855d",
+    "personalIdentity": {
+      "title": "Mr",
+      "firstName": "James",
+      "middleName": null,
+      "lastName": "Cooper",
+      "dateOfBirth": "1969-XX-XX",
+      "ageBand": "55-60",
+      "primaryNationality": "British",
+      "additionalNationalities": [],
+      "nationalIdRefs": [
+        {
+          "type": "UK passport",
+          "lastVerified": "DAY-T-7420d"
+        }
+      ]
+    },
+    "addressHistory": [
+      {
+        "addressType": "RESIDENTIAL_PRIMARY",
+        "line1": "28 Chelmsford Road",
+        "city": "Chelmsford",
+        "postcode": "CM1 2PJ",
+        "country": "UK",
+        "effectiveFrom": "DAY-T-7420d",
+        "effectiveTo": null,
+        "verifiedAt": "DAY-T-7420d"
+      }
+    ],
+    "occupationHistory": [
+      {
+        "declaredOccupation": "Senior Prison Officer",
+        "declaredEmployer": "HM Prison Service",
+        "declaredIncomeBand": "\u00a339,320\u2013\u00a347,320",
+        "declaredIncomeAmount": 42320,
+        "effectiveFrom": "DAY-T-7420d",
+        "effectiveTo": "DAY-T-400d"
+      },
+      {
+        "declaredOccupation": "Senior Prison Officer",
+        "declaredEmployer": "HM Prison Service",
+        "declaredIncomeBand": "\u00a342,000\u2013\u00a352,000",
+        "declaredIncomeAmount": 46000,
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "wealthDeclarations": [
+      {
+        "declaredNetWorth": 162000,
+        "declaredSourceOfWealth": "Salaried + civil service pension",
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "productHoldings": [
+      {
+        "productCode": "RETAIL_CA",
+        "openedAt": "DAY-T-7420d",
+        "status": "active"
+      },
+      {
+        "productCode": "ISA_CASH",
+        "openedAt": "DAY-T-7120d",
+        "status": "active"
+      }
+    ],
+    "vulnerabilityFlags": {
+      "powerOfAttorney": false,
+      "soleAccountHolder": true,
+      "priorVulnerabilityFlag": false,
+      "registeredVulnerableContactPreferences": false,
+      "lastReviewedAt": "DAY-T-7420d"
+    },
+    "consentToVoiceContact": true,
+    "preferredContactChannel": "EMAIL",
+    "reviewHistory": [
+      {
+        "reviewType": "onboarding",
+        "reviewDate": "DAY-T-7420d",
+        "outcome": "low-risk",
+        "rating": "Low"
+      }
+    ],
+    "knownAssociates": []
+  }
+}

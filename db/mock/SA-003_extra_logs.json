@@ -1,0 +1,42 @@
+{
+ "_meta": {
+  "persona_id": "SA-003",
+  "supplementary": true,
+  "generated_from": [
+   "accounts_cards",
+   "card_authorisations",
+   "customers",
+   "mandate_register"
+  ],
+  "rule": "pre_debit_sms_log: one notice three days before the mandate debit at 09:00 local naming the merchant, the new amount and the mandate id; sms_alert_log: the debit alert at alert_sent_at.",
+  "generated_by": "backend/scripts/make_extra_logs.py"
+ },
+ "pre_debit_sms_log": [
+  {
+   "sms_id": "PDS-52377-01",
+   "mandate_id": "MND-DLB-00441",
+   "auth_ref": "AUTH-52377-01",
+   "sent_at": "2026-10-29T09:00:00+02:00",
+   "delivered_at": "2026-10-29T09:00:00+02:00",
+   "status": "Delivered",
+   "to": "+27 ** *** 2260",
+   "text": "PQR Bank Ltd: R429.00 will be debited on 01-Nov-2026 from card ending 2260 for FitHub Wellness Sea Point via DirectLedger Billing (DLB) (mandate MND-DLB-00441). To cancel, open the app or call us.",
+   "note": "Pre-debit notice three days before the billing day; the time is the notice schedule, not a bundle event",
+   "supplementary": true
+  }
+ ],
+ "sms_alert_log": [
+  {
+   "alert_id": "ALR-52377-01",
+   "auth_ref": "AUTH-52377-01",
+   "channel": "SMS",
+   "to": "+27 ** *** 2260",
+   "sent_at": "2026-11-01T02:15:00+02:00",
+   "delivered_at": "2026-11-01T02:15:00+02:00",
+   "status": "Delivered",
+   "bank_notification_date": "2026-11-01",
+   "text": "PQR Bank Ltd: R429.00 spent on card ending 2260 at DirectLedger Billing (FitHub Wellness Sea Point). Not you? Call our 24x7 fraud line now.",
+   "supplementary": true
+  }
+ ]
+}

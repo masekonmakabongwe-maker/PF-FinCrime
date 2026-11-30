@@ -1,0 +1,98 @@
+{
+  "$schema": "Raw internal KYC vault record.",
+  "$contract": {
+    "input_shape": "Raw vault record",
+    "agent_must_produce": "structured.kyc payload",
+    "agent_judgement": "Standard periodic review \u2014 minor salary uplift only."
+  },
+  "vaultRecord": {
+    "customerId": "CB-20047047",
+    "customerType": "INDIVIDUAL",
+    "recordVersion": 4,
+    "lastModifiedAt": "DAY-T-547d",
+    "personalIdentity": {
+      "title": "Mr",
+      "firstName": "Daisuke",
+      "middleName": null,
+      "lastName": "Yamamoto",
+      "dateOfBirth": "1991-XX-XX",
+      "ageBand": "35-40",
+      "primaryNationality": "British",
+      "additionalNationalities": [],
+      "nationalIdRefs": [
+        {
+          "type": "UK passport",
+          "lastVerified": "DAY-T-2190d"
+        }
+      ]
+    },
+    "addressHistory": [
+      {
+        "addressType": "RESIDENTIAL_PRIMARY",
+        "line1": "2 Benhall Business Park",
+        "city": "Cheltenham",
+        "postcode": "GL51 3UZ",
+        "country": "UK",
+        "effectiveFrom": "DAY-T-2190d",
+        "effectiveTo": null,
+        "verifiedAt": "DAY-T-2190d"
+      }
+    ],
+    "occupationHistory": [
+      {
+        "declaredOccupation": "Systems Administrator",
+        "declaredEmployer": "GCHQ",
+        "declaredIncomeBand": "\u00a343,920\u2013\u00a351,920",
+        "declaredIncomeAmount": 46920,
+        "effectiveFrom": "DAY-T-2190d",
+        "effectiveTo": "DAY-T-400d"
+      },
+      {
+        "declaredOccupation": "Systems Administrator",
+        "declaredEmployer": "GCHQ",
+        "declaredIncomeBand": "\u00a347,000\u2013\u00a357,000",
+        "declaredIncomeAmount": 51000,
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "wealthDeclarations": [
+      {
+        "declaredNetWorth": 42000,
+        "declaredSourceOfWealth": "Salaried civil service",
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "productHoldings": [
+      {
+        "productCode": "RETAIL_CA",
+        "openedAt": "DAY-T-2190d",
+        "status": "active"
+      },
+      {
+        "productCode": "ISA_CASH",
+        "openedAt": "DAY-T-1890d",
+        "status": "active"
+      }
+    ],
+    "vulnerabilityFlags": {
+      "powerOfAttorney": false,
+      "soleAccountHolder": true,
+      "priorVulnerabilityFlag": false,
+      "registeredVulnerableContactPreferences": false,
+      "lastReviewedAt": "DAY-T-2190d"
+    },
+    "consentToVoiceContact": true,
+    "preferredContactChannel": "EMAIL",
+    "reviewHistory": [
+      {
+        "reviewType": "onboarding",
+        "reviewDate": "DAY-T-2190d",
+        "outcome": "low-risk",
+        "rating": "Low"
+      }
+    ],
+    "knownAssociates": []
+  }
+}

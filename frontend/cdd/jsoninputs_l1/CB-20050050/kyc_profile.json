@@ -1,0 +1,98 @@
+{
+  "$schema": "Raw internal KYC vault record.",
+  "$contract": {
+    "input_shape": "Raw vault record",
+    "agent_must_produce": "structured.kyc payload",
+    "agent_judgement": "Standard periodic review \u2014 minor salary uplift only."
+  },
+  "vaultRecord": {
+    "customerId": "CB-20050050",
+    "customerType": "INDIVIDUAL",
+    "recordVersion": 4,
+    "lastModifiedAt": "DAY-T-235d",
+    "personalIdentity": {
+      "title": "Ms",
+      "firstName": "Aoife",
+      "middleName": null,
+      "lastName": "Gallagher",
+      "dateOfBirth": "1999-XX-XX",
+      "ageBand": "25-30",
+      "primaryNationality": "British",
+      "additionalNationalities": [],
+      "nationalIdRefs": [
+        {
+          "type": "UK passport",
+          "lastVerified": "DAY-T-940d"
+        }
+      ]
+    },
+    "addressHistory": [
+      {
+        "addressType": "RESIDENTIAL_PRIMARY",
+        "line1": "31 Oxford Road",
+        "city": "Manchester",
+        "postcode": "M1 5EH",
+        "country": "UK",
+        "effectiveFrom": "DAY-T-940d",
+        "effectiveTo": null,
+        "verifiedAt": "DAY-T-940d"
+      }
+    ],
+    "occupationHistory": [
+      {
+        "declaredOccupation": "Speech Therapist",
+        "declaredEmployer": "NHS Greater Manchester",
+        "declaredIncomeBand": "\u00a333,800\u2013\u00a341,800",
+        "declaredIncomeAmount": 36800,
+        "effectiveFrom": "DAY-T-940d",
+        "effectiveTo": "DAY-T-400d"
+      },
+      {
+        "declaredOccupation": "Speech Therapist",
+        "declaredEmployer": "NHS Greater Manchester",
+        "declaredIncomeBand": "\u00a336,000\u2013\u00a345,000",
+        "declaredIncomeAmount": 40000,
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "wealthDeclarations": [
+      {
+        "declaredNetWorth": 13000,
+        "declaredSourceOfWealth": "Salaried NHS employment",
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "productHoldings": [
+      {
+        "productCode": "RETAIL_CA",
+        "openedAt": "DAY-T-940d",
+        "status": "active"
+      },
+      {
+        "productCode": "ISA_CASH",
+        "openedAt": "DAY-T-640d",
+        "status": "active"
+      }
+    ],
+    "vulnerabilityFlags": {
+      "powerOfAttorney": false,
+      "soleAccountHolder": true,
+      "priorVulnerabilityFlag": false,
+      "registeredVulnerableContactPreferences": false,
+      "lastReviewedAt": "DAY-T-940d"
+    },
+    "consentToVoiceContact": true,
+    "preferredContactChannel": "EMAIL",
+    "reviewHistory": [
+      {
+        "reviewType": "onboarding",
+        "reviewDate": "DAY-T-940d",
+        "outcome": "low-risk",
+        "rating": "Low"
+      }
+    ],
+    "knownAssociates": []
+  }
+}

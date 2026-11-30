@@ -1,0 +1,98 @@
+{
+  "$schema": "Raw internal KYC vault record.",
+  "$contract": {
+    "input_shape": "Raw vault record",
+    "agent_must_produce": "structured.kyc payload",
+    "agent_judgement": "Standard periodic review \u2014 minor salary uplift only."
+  },
+  "vaultRecord": {
+    "customerId": "CB-20063063",
+    "customerType": "INDIVIDUAL",
+    "recordVersion": 4,
+    "lastModifiedAt": "DAY-T-1832d",
+    "personalIdentity": {
+      "title": "Mr",
+      "firstName": "Tom",
+      "middleName": null,
+      "lastName": "Griffiths",
+      "dateOfBirth": "1973-XX-XX",
+      "ageBand": "50-55",
+      "primaryNationality": "British",
+      "additionalNationalities": [],
+      "nationalIdRefs": [
+        {
+          "type": "UK passport",
+          "lastVerified": "DAY-T-7330d"
+        }
+      ]
+    },
+    "addressHistory": [
+      {
+        "addressType": "RESIDENTIAL_PRIMARY",
+        "line1": "6 Castle Square",
+        "city": "Swansea",
+        "postcode": "SA1 1TU",
+        "country": "UK",
+        "effectiveFrom": "DAY-T-7330d",
+        "effectiveTo": null,
+        "verifiedAt": "DAY-T-7330d"
+      }
+    ],
+    "occupationHistory": [
+      {
+        "declaredOccupation": "Retired Police Inspector",
+        "declaredEmployer": "Retired",
+        "declaredIncomeBand": "\u00a325,520\u2013\u00a333,520",
+        "declaredIncomeAmount": 28520,
+        "effectiveFrom": "DAY-T-7330d",
+        "effectiveTo": "DAY-T-400d"
+      },
+      {
+        "declaredOccupation": "Retired Police Inspector",
+        "declaredEmployer": "Retired",
+        "declaredIncomeBand": "\u00a328,000\u2013\u00a335,000",
+        "declaredIncomeAmount": 31000,
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "wealthDeclarations": [
+      {
+        "declaredNetWorth": 178000,
+        "declaredSourceOfWealth": "Police pension + savings",
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "productHoldings": [
+      {
+        "productCode": "RETAIL_CA",
+        "openedAt": "DAY-T-7330d",
+        "status": "active"
+      },
+      {
+        "productCode": "ISA_CASH",
+        "openedAt": "DAY-T-7030d",
+        "status": "active"
+      }
+    ],
+    "vulnerabilityFlags": {
+      "powerOfAttorney": false,
+      "soleAccountHolder": true,
+      "priorVulnerabilityFlag": false,
+      "registeredVulnerableContactPreferences": false,
+      "lastReviewedAt": "DAY-T-7330d"
+    },
+    "consentToVoiceContact": true,
+    "preferredContactChannel": "EMAIL",
+    "reviewHistory": [
+      {
+        "reviewType": "onboarding",
+        "reviewDate": "DAY-T-7330d",
+        "outcome": "low-risk",
+        "rating": "Low"
+      }
+    ],
+    "knownAssociates": []
+  }
+}

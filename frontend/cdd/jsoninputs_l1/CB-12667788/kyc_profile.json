@@ -1,0 +1,98 @@
+{
+  "$schema": "Raw internal KYC vault record.",
+  "$contract": {
+    "input_shape": "Raw vault record",
+    "agent_must_produce": "structured.kyc payload with declaredOccupation, declaredEmployer, declaredIncomeBand, declaredSoW, changesSinceLastReview[]",
+    "agent_judgement": "Standard periodic review \u2014 expect minor salary uplift only, no material changes."
+  },
+  "vaultRecord": {
+    "customerId": "CB-12667788",
+    "customerType": "INDIVIDUAL",
+    "recordVersion": 4,
+    "lastModifiedAt": "DAY-T-1588d",
+    "personalIdentity": {
+      "title": "Mr",
+      "firstName": "Brian",
+      "middleName": null,
+      "lastName": "Kowalski",
+      "dateOfBirth": "1967-XX-XX",
+      "ageBand": "55-60",
+      "primaryNationality": "British",
+      "additionalNationalities": [],
+      "nationalIdRefs": [
+        {
+          "type": "UK passport",
+          "lastVerified": "DAY-T-6355d"
+        }
+      ]
+    },
+    "addressHistory": [
+      {
+        "addressType": "RESIDENTIAL_PRIMARY",
+        "line1": "3 Coventry Road",
+        "city": "Birmingham",
+        "postcode": "B10 0RH",
+        "country": "UK",
+        "effectiveFrom": "DAY-T-6355d",
+        "effectiveTo": null,
+        "verifiedAt": "DAY-T-6355d"
+      }
+    ],
+    "occupationHistory": [
+      {
+        "declaredOccupation": "Senior Train Driver",
+        "declaredEmployer": "Avanti West Coast",
+        "declaredIncomeBand": "\u00a344,680 \u2013 \u00a354,680",
+        "declaredIncomeAmount": 49680,
+        "effectiveFrom": "DAY-T-6355d",
+        "effectiveTo": "DAY-T-400d"
+      },
+      {
+        "declaredOccupation": "Senior Train Driver",
+        "declaredEmployer": "Avanti West Coast",
+        "declaredIncomeBand": "\u00a350,000 \u2013 \u00a360,000",
+        "declaredIncomeAmount": 54000,
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "wealthDeclarations": [
+      {
+        "declaredNetWorth": 176000,
+        "declaredSourceOfWealth": "Salaried employment + railway pension",
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "productHoldings": [
+      {
+        "productCode": "RETAIL_CA",
+        "openedAt": "DAY-T-6355d",
+        "status": "active"
+      },
+      {
+        "productCode": "ISA_CASH",
+        "openedAt": "DAY-T-6055d",
+        "status": "active"
+      }
+    ],
+    "vulnerabilityFlags": {
+      "powerOfAttorney": false,
+      "soleAccountHolder": true,
+      "priorVulnerabilityFlag": false,
+      "registeredVulnerableContactPreferences": false,
+      "lastReviewedAt": "DAY-T-6355d"
+    },
+    "consentToVoiceContact": true,
+    "preferredContactChannel": "EMAIL",
+    "reviewHistory": [
+      {
+        "reviewType": "onboarding",
+        "reviewDate": "DAY-T-6355d",
+        "outcome": "low-risk",
+        "rating": "Low"
+      }
+    ],
+    "knownAssociates": []
+  }
+}

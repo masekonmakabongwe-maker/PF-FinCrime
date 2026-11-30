@@ -1,0 +1,98 @@
+{
+  "$schema": "Raw internal KYC vault record.",
+  "$contract": {
+    "input_shape": "Raw vault record",
+    "agent_must_produce": "structured.kyc payload with declaredOccupation, declaredEmployer, declaredIncomeBand, declaredSoW, changesSinceLastReview[]",
+    "agent_judgement": "Standard periodic review \u2014 expect minor salary uplift only, no material changes."
+  },
+  "vaultRecord": {
+    "customerId": "CB-11990011",
+    "customerType": "INDIVIDUAL",
+    "recordVersion": 4,
+    "lastModifiedAt": "DAY-T-257d",
+    "personalIdentity": {
+      "title": "Ms",
+      "firstName": "Hannah",
+      "middleName": null,
+      "lastName": "Scott",
+      "dateOfBirth": "2000-XX-XX",
+      "ageBand": "25-30",
+      "primaryNationality": "British",
+      "additionalNationalities": [],
+      "nationalIdRefs": [
+        {
+          "type": "UK passport",
+          "lastVerified": "DAY-T-1030d"
+        }
+      ]
+    },
+    "addressHistory": [
+      {
+        "addressType": "RESIDENTIAL_PRIMARY",
+        "line1": "7 Sherwood Rise",
+        "city": "Nottingham",
+        "postcode": "NG7 6JP",
+        "country": "UK",
+        "effectiveFrom": "DAY-T-1030d",
+        "effectiveTo": null,
+        "verifiedAt": "DAY-T-1030d"
+      }
+    ],
+    "occupationHistory": [
+      {
+        "declaredOccupation": "Paramedic",
+        "declaredEmployer": "East Midlands Ambulance Service",
+        "declaredIncomeBand": "\u00a328,120 \u2013 \u00a338,120",
+        "declaredIncomeAmount": 33120,
+        "effectiveFrom": "DAY-T-1030d",
+        "effectiveTo": "DAY-T-400d"
+      },
+      {
+        "declaredOccupation": "Paramedic",
+        "declaredEmployer": "East Midlands Ambulance Service",
+        "declaredIncomeBand": "\u00a334,000 \u2013 \u00a340,000",
+        "declaredIncomeAmount": 36000,
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "wealthDeclarations": [
+      {
+        "declaredNetWorth": 11000,
+        "declaredSourceOfWealth": "Salaried employment",
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "productHoldings": [
+      {
+        "productCode": "RETAIL_CA",
+        "openedAt": "DAY-T-1030d",
+        "status": "active"
+      },
+      {
+        "productCode": "ISA_CASH",
+        "openedAt": "DAY-T-730d",
+        "status": "active"
+      }
+    ],
+    "vulnerabilityFlags": {
+      "powerOfAttorney": false,
+      "soleAccountHolder": true,
+      "priorVulnerabilityFlag": false,
+      "registeredVulnerableContactPreferences": false,
+      "lastReviewedAt": "DAY-T-1030d"
+    },
+    "consentToVoiceContact": true,
+    "preferredContactChannel": "EMAIL",
+    "reviewHistory": [
+      {
+        "reviewType": "onboarding",
+        "reviewDate": "DAY-T-1030d",
+        "outcome": "low-risk",
+        "rating": "Low"
+      }
+    ],
+    "knownAssociates": []
+  }
+}

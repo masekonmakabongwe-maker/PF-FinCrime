@@ -1,0 +1,98 @@
+{
+  "$schema": "Raw internal KYC vault record.",
+  "$contract": {
+    "input_shape": "Raw vault record",
+    "agent_must_produce": "structured.kyc payload",
+    "agent_judgement": "Standard periodic review \u2014 minor salary uplift only."
+  },
+  "vaultRecord": {
+    "customerId": "CB-20073073",
+    "customerType": "INDIVIDUAL",
+    "recordVersion": 4,
+    "lastModifiedAt": "DAY-T-661d",
+    "personalIdentity": {
+      "title": "Mr",
+      "firstName": "Elliott",
+      "middleName": null,
+      "lastName": "Murray",
+      "dateOfBirth": "1990-XX-XX",
+      "ageBand": "35-40",
+      "primaryNationality": "British",
+      "additionalNationalities": [],
+      "nationalIdRefs": [
+        {
+          "type": "UK passport",
+          "lastVerified": "DAY-T-2645d"
+        }
+      ]
+    },
+    "addressHistory": [
+      {
+        "addressType": "RESIDENTIAL_PRIMARY",
+        "line1": "8 Albert Embankment",
+        "city": "London",
+        "postcode": "SE1 7SP",
+        "country": "UK",
+        "effectiveFrom": "DAY-T-2645d",
+        "effectiveTo": null,
+        "verifiedAt": "DAY-T-2645d"
+      }
+    ],
+    "occupationHistory": [
+      {
+        "declaredOccupation": "Fire Investigation Officer",
+        "declaredEmployer": "London Fire Brigade",
+        "declaredIncomeBand": "\u00a344,840\u2013\u00a352,840",
+        "declaredIncomeAmount": 47840,
+        "effectiveFrom": "DAY-T-2645d",
+        "effectiveTo": "DAY-T-400d"
+      },
+      {
+        "declaredOccupation": "Fire Investigation Officer",
+        "declaredEmployer": "London Fire Brigade",
+        "declaredIncomeBand": "\u00a348,000\u2013\u00a358,000",
+        "declaredIncomeAmount": 52000,
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "wealthDeclarations": [
+      {
+        "declaredNetWorth": 61000,
+        "declaredSourceOfWealth": "Salaried + fire pension",
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "productHoldings": [
+      {
+        "productCode": "RETAIL_CA",
+        "openedAt": "DAY-T-2645d",
+        "status": "active"
+      },
+      {
+        "productCode": "ISA_CASH",
+        "openedAt": "DAY-T-2345d",
+        "status": "active"
+      }
+    ],
+    "vulnerabilityFlags": {
+      "powerOfAttorney": false,
+      "soleAccountHolder": true,
+      "priorVulnerabilityFlag": false,
+      "registeredVulnerableContactPreferences": false,
+      "lastReviewedAt": "DAY-T-2645d"
+    },
+    "consentToVoiceContact": true,
+    "preferredContactChannel": "EMAIL",
+    "reviewHistory": [
+      {
+        "reviewType": "onboarding",
+        "reviewDate": "DAY-T-2645d",
+        "outcome": "low-risk",
+        "rating": "Low"
+      }
+    ],
+    "knownAssociates": []
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "$schema": "Raw internal KYC vault record.",
+  "$contract": {
+    "input_shape": "Raw vault record",
+    "agent_must_produce": "structured.kyc payload",
+    "agent_judgement": "Standard periodic review \u2014 minor salary uplift only."
+  },
+  "vaultRecord": {
+    "customerId": "CB-20045045",
+    "customerType": "INDIVIDUAL",
+    "recordVersion": 4,
+    "lastModifiedAt": "DAY-T-646d",
+    "personalIdentity": {
+      "title": "Mr",
+      "firstName": "George",
+      "middleName": null,
+      "lastName": "Payne",
+      "dateOfBirth": "1988-XX-XX",
+      "ageBand": "35-40",
+      "primaryNationality": "British",
+      "additionalNationalities": [],
+      "nationalIdRefs": [
+        {
+          "type": "UK passport",
+          "lastVerified": "DAY-T-2585d"
+        }
+      ]
+    },
+    "addressHistory": [
+      {
+        "addressType": "RESIDENTIAL_PRIMARY",
+        "line1": "15 Whitehall",
+        "city": "London",
+        "postcode": "SW1A 2HB",
+        "country": "UK",
+        "effectiveFrom": "DAY-T-2585d",
+        "effectiveTo": null,
+        "verifiedAt": "DAY-T-2585d"
+      }
+    ],
+    "occupationHistory": [
+      {
+        "declaredOccupation": "Operations Research Analyst",
+        "declaredEmployer": "Ministry of Defence",
+        "declaredIncomeBand": "\u00a347,600\u2013\u00a355,600",
+        "declaredIncomeAmount": 50600,
+        "effectiveFrom": "DAY-T-2585d",
+        "effectiveTo": "DAY-T-400d"
+      },
+      {
+        "declaredOccupation": "Operations Research Analyst",
+        "declaredEmployer": "Ministry of Defence",
+        "declaredIncomeBand": "\u00a350,000\u2013\u00a362,000",
+        "declaredIncomeAmount": 55000,
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "wealthDeclarations": [
+      {
+        "declaredNetWorth": 58000,
+        "declaredSourceOfWealth": "Salaried civil service",
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "productHoldings": [
+      {
+        "productCode": "RETAIL_CA",
+        "openedAt": "DAY-T-2585d",
+        "status": "active"
+      },
+      {
+        "productCode": "ISA_CASH",
+        "openedAt": "DAY-T-2285d",
+        "status": "active"
+      }
+    ],
+    "vulnerabilityFlags": {
+      "powerOfAttorney": false,
+      "soleAccountHolder": true,
+      "priorVulnerabilityFlag": false,
+      "registeredVulnerableContactPreferences": false,
+      "lastReviewedAt": "DAY-T-2585d"
+    },
+    "consentToVoiceContact": true,
+    "preferredContactChannel": "EMAIL",
+    "reviewHistory": [
+      {
+        "reviewType": "onboarding",
+        "reviewDate": "DAY-T-2585d",
+        "outcome": "low-risk",
+        "rating": "Low"
+      }
+    ],
+    "knownAssociates": []
+  }
+}

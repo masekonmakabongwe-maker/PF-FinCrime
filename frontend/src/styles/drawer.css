@@ -1,0 +1,48 @@
+/* Shared right-hand drawer (forensic timeline, money trail). */
+.sd-scrim { position: fixed; inset: 0; background: rgba(21, 15, 38, .35); z-index: 120; animation: sd-fade .15s ease-out; }
+@keyframes sd-fade { from { opacity: 0; } to { opacity: 1; } }
+.sd { position: fixed; top: 0; right: 0; bottom: 0; width: min(540px, 100vw); background: var(--white, #fff); color: var(--text); z-index: 121; box-shadow: -12px 0 40px rgba(21, 15, 38, .25); display: flex; flex-direction: column; animation: sd-slide .18s ease-out; font-family: var(--font, inherit); }
+.sd.wide { width: min(640px, 100vw); }
+@keyframes sd-slide { from { transform: translateX(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+.sd-head { display: flex; align-items: flex-start; gap: 10px; padding: 16px 18px 12px; border-bottom: 1px solid var(--border); }
+.sd-head-main { flex: 1; min-width: 0; }
+.sd-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
+.sd-title { font-size: 15px; font-weight: 700; line-height: 1.3; }
+.sd-sub { font-size: 12px; color: var(--text-2); margin-top: 3px; }
+.sd-close { border: 1px solid var(--border); background: transparent; color: var(--text-2); border-radius: 8px; width: 30px; height: 30px; cursor: pointer; font-family: inherit; flex-shrink: 0; }
+.sd-close:hover { color: var(--text); border-color: var(--purple-700); }
+.sd-body { flex: 1; overflow: auto; padding: 14px 18px 24px; }
+.sd-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 18px; border-top: 1px solid var(--border); background: var(--border-soft); font-size: 12px; color: var(--text-3); flex-wrap: wrap; }
+.sd-foot .sd-btn { margin-left: auto; }
+.sd-btn { display: inline-flex; align-items: center; gap: 5px; border: 1px solid var(--border); background: var(--white, #fff); color: var(--text); border-radius: 8px; padding: 5px 10px; font-size: 12px; cursor: pointer; font-family: inherit; }
+.sd-btn:hover { border-color: var(--purple-700); }
+.sd-btn:disabled { opacity: .5; cursor: not-allowed; }
+
+.sd-why { border-left: 3px solid var(--red-700, #B91C1C); background: var(--red-100); border-radius: 0 8px 8px 0; padding: 8px 12px; font-size: 12.5px; margin-bottom: 14px; color: var(--text); }
+.sd-why b { display: block; color: var(--red-700, #B91C1C); margin-bottom: 2px; }
+
+.sd-section { font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--text-3); margin: 16px 0 6px; font-weight: 700; }
+.sd-section:first-child { margin-top: 0; }
+
+.sd-facts { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.sd-facts th, .sd-facts td { text-align: left; vertical-align: top; padding: 6px 8px; border-bottom: 1px solid var(--border-soft); }
+.sd-facts th { width: 34%; font-weight: 600; color: var(--text-2); font-size: 11.5px; }
+.sd-facts td { word-break: break-word; }
+.sd-facts td.mono { font-family: var(--mono); font-size: 11.5px; }
+.sd-null { color: var(--text-3); }
+
+.sd-raw { background: var(--border-soft); border-radius: 8px; padding: 10px 12px; font-family: var(--mono); font-size: 11px; line-height: 1.5; white-space: pre-wrap; word-break: break-word; margin: 0; color: var(--text); max-height: 60vh; overflow: auto; }
+.sd-err { color: var(--red-700, #B91C1C); font-size: 12.5px; }
+.sd-muted { color: var(--text-3); font-size: 12.5px; }
+
+.sd-tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--border); margin: 14px 0 12px; }
+.sd-tab { border: 0; border-bottom: 2px solid transparent; background: none; color: var(--text-2); font-family: inherit; font-size: 12.5px; font-weight: 600; padding: 7px 10px; cursor: pointer; margin-bottom: -1px; display: inline-flex; align-items: center; gap: 6px; }
+.sd-tab:hover { color: var(--text); }
+.sd-tab.on { color: var(--purple-700); border-bottom-color: var(--purple-700); }
+.sd-tab-n { font-size: 10.5px; font-family: var(--mono); background: var(--border-soft); color: var(--text-2); border-radius: 999px; padding: 0 6px; }
+.sd-tab.on .sd-tab-n { background: var(--purple-100, #EEE7FC); color: var(--purple-700); }
+
+@media (max-width: 760px) {
+    .sd, .sd.wide { width: 100vw; }
+    .sd-facts th { width: 40%; }
+}

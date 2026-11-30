@@ -1,0 +1,5 @@
+/* site.css was written for elements sitting directly under <body>. Making the
+   React mount point layout-transparent keeps every existing rule working. */
+#root {
+    display: contents;
+}

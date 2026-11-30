@@ -1,0 +1,28 @@
+/* Calmer colours across the app (not the left sidebar, which keeps its own palette).
+   Strong warnings become soft tints with coloured text; the near-black purple gradient
+   on buttons becomes one lighter violet. Loaded last, so it wins over the older sheets. */
+:root {
+  --grad-brand: linear-gradient(135deg, #6D28D9 0%, #5B1FB0 100%);   /* same plum family as the left bar (#47137e), one step lighter */
+  --grad-brand-soft: linear-gradient(135deg, #7C3AED 0%, #6D28D9 100%);
+  --calm-red: #B42318;      --calm-red-bg: #FEECEB;   --calm-red-line: #F9CFCB;
+  --calm-orange: #B54708;   --calm-orange-bg: #FEF3E7; --calm-orange-line: #FAD7B5;
+  --calm-amber: #A15C07;    --calm-amber-bg: #FEF7E6;
+}
+
+/* buttons: one violet, no heavy glow */
+.btn.primary { box-shadow: none !important; }
+.btn.primary:hover { filter: brightness(1.05); }
+.btn.danger { background: var(--calm-red-bg) !important; color: var(--calm-red) !important; border: 1px solid var(--calm-red-line) !important; box-shadow: none !important; }
+
+/* SLA and urgency: tints, not solid blocks */
+.sla-badge.sla-overdue, .tag-sla-overdue { background: var(--calm-red-bg) !important; color: var(--calm-red) !important; box-shadow: inset 0 0 0 1px var(--calm-red-line); }
+.tag-urgency-critical, .badge.b-crit { background: var(--calm-red-bg) !important; color: var(--calm-red) !important; box-shadow: inset 0 0 0 1px var(--calm-red-line); font-weight: 700; }
+.tag-urgency-high { background: var(--calm-orange-bg) !important; color: var(--calm-orange) !important; box-shadow: inset 0 0 0 1px var(--calm-orange-line); }
+
+/* alerts: soft fill, hairline border */
+.mt-alert.danger { background: var(--calm-red-bg); border-color: var(--calm-red-line); color: var(--calm-red); }
+.mt-alert.warn { background: var(--calm-amber-bg); border-color: #F5DDB0; color: var(--calm-amber); }
+
+/* the customer-thread count: a soft amber pill instead of a dark block */
+.thread-btn .tb-badge, #threadBadge { background: var(--calm-amber-bg) !important; color: var(--calm-amber) !important; box-shadow: inset 0 0 0 1px #F5DDB0; }
+#threadBadge:not(.has-drafts) { background: var(--mz-surface-3, #f0edf9) !important; color: var(--text-3, #7d7894) !important; box-shadow: none; }

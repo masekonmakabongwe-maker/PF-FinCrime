@@ -1,0 +1,98 @@
+{
+  "$schema": "Raw internal KYC vault record.",
+  "$contract": {
+    "input_shape": "Raw vault record",
+    "agent_must_produce": "structured.kyc payload with declaredOccupation, declaredEmployer, declaredIncomeBand, declaredSoW, changesSinceLastReview[]",
+    "agent_judgement": "Standard periodic review \u2014 expect minor salary uplift only, no material changes."
+  },
+  "vaultRecord": {
+    "customerId": "CB-11556677",
+    "customerType": "INDIVIDUAL",
+    "recordVersion": 4,
+    "lastModifiedAt": "DAY-T-432d",
+    "personalIdentity": {
+      "title": "Ms",
+      "firstName": "Charlotte",
+      "middleName": null,
+      "lastName": "Lewis",
+      "dateOfBirth": "1996-XX-XX",
+      "ageBand": "30-35",
+      "primaryNationality": "British",
+      "additionalNationalities": [],
+      "nationalIdRefs": [
+        {
+          "type": "UK passport",
+          "lastVerified": "DAY-T-1730d"
+        }
+      ]
+    },
+    "addressHistory": [
+      {
+        "addressType": "RESIDENTIAL_PRIMARY",
+        "line1": "12 Hoxton Square",
+        "city": "London",
+        "postcode": "N1 6NT",
+        "country": "UK",
+        "effectiveFrom": "DAY-T-1730d",
+        "effectiveTo": null,
+        "verifiedAt": "DAY-T-1730d"
+      }
+    ],
+    "occupationHistory": [
+      {
+        "declaredOccupation": "Marketing Manager",
+        "declaredEmployer": "Unilever UK",
+        "declaredIncomeBand": "\u00a338,240 \u2013 \u00a348,240",
+        "declaredIncomeAmount": 43240,
+        "effectiveFrom": "DAY-T-1730d",
+        "effectiveTo": "DAY-T-400d"
+      },
+      {
+        "declaredOccupation": "Marketing Manager",
+        "declaredEmployer": "Unilever UK",
+        "declaredIncomeBand": "\u00a345,000 \u2013 \u00a352,000",
+        "declaredIncomeAmount": 47000,
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "wealthDeclarations": [
+      {
+        "declaredNetWorth": 29000,
+        "declaredSourceOfWealth": "Salaried employment + Stocks and Shares ISA",
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "productHoldings": [
+      {
+        "productCode": "RETAIL_CA",
+        "openedAt": "DAY-T-1730d",
+        "status": "active"
+      },
+      {
+        "productCode": "ISA_CASH",
+        "openedAt": "DAY-T-1430d",
+        "status": "active"
+      }
+    ],
+    "vulnerabilityFlags": {
+      "powerOfAttorney": false,
+      "soleAccountHolder": true,
+      "priorVulnerabilityFlag": false,
+      "registeredVulnerableContactPreferences": false,
+      "lastReviewedAt": "DAY-T-1730d"
+    },
+    "consentToVoiceContact": true,
+    "preferredContactChannel": "EMAIL",
+    "reviewHistory": [
+      {
+        "reviewType": "onboarding",
+        "reviewDate": "DAY-T-1730d",
+        "outcome": "low-risk",
+        "rating": "Low"
+      }
+    ],
+    "knownAssociates": []
+  }
+}

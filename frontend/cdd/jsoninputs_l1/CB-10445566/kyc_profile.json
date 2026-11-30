@@ -1,0 +1,98 @@
+{
+  "$schema": "Raw internal KYC vault record.",
+  "$contract": {
+    "input_shape": "Raw vault record",
+    "agent_must_produce": "structured.kyc payload with declaredOccupation, declaredEmployer, declaredIncomeBand, declaredSoW, changesSinceLastReview[]",
+    "agent_judgement": "Standard periodic review \u2014 expect minor salary uplift only, no material changes."
+  },
+  "vaultRecord": {
+    "customerId": "CB-10445566",
+    "customerType": "INDIVIDUAL",
+    "recordVersion": 4,
+    "lastModifiedAt": "DAY-T-737d",
+    "personalIdentity": {
+      "title": "Mr",
+      "firstName": "Oliver",
+      "middleName": null,
+      "lastName": "Hughes",
+      "dateOfBirth": "1985-XX-XX",
+      "ageBand": "40-45",
+      "primaryNationality": "British",
+      "additionalNationalities": [],
+      "nationalIdRefs": [
+        {
+          "type": "UK passport",
+          "lastVerified": "DAY-T-2950d"
+        }
+      ]
+    },
+    "addressHistory": [
+      {
+        "addressType": "RESIDENTIAL_PRIMARY",
+        "line1": "23 Broad Lane",
+        "city": "Leeds",
+        "postcode": "LS6 2BY",
+        "country": "UK",
+        "effectiveFrom": "DAY-T-2950d",
+        "effectiveTo": null,
+        "verifiedAt": "DAY-T-2950d"
+      }
+    ],
+    "occupationHistory": [
+      {
+        "declaredOccupation": "Civil Engineer",
+        "declaredEmployer": "Atkins Global",
+        "declaredIncomeBand": "\u00a348,360 \u2013 \u00a358,360",
+        "declaredIncomeAmount": 53360,
+        "effectiveFrom": "DAY-T-2950d",
+        "effectiveTo": "DAY-T-400d"
+      },
+      {
+        "declaredOccupation": "Civil Engineer",
+        "declaredEmployer": "Atkins Global",
+        "declaredIncomeBand": "\u00a355,000 \u2013 \u00a365,000",
+        "declaredIncomeAmount": 58000,
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "wealthDeclarations": [
+      {
+        "declaredNetWorth": 74000,
+        "declaredSourceOfWealth": "Salaried income + Help-to-Buy ISA",
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "productHoldings": [
+      {
+        "productCode": "RETAIL_CA",
+        "openedAt": "DAY-T-2950d",
+        "status": "active"
+      },
+      {
+        "productCode": "ISA_CASH",
+        "openedAt": "DAY-T-2650d",
+        "status": "active"
+      }
+    ],
+    "vulnerabilityFlags": {
+      "powerOfAttorney": false,
+      "soleAccountHolder": true,
+      "priorVulnerabilityFlag": false,
+      "registeredVulnerableContactPreferences": false,
+      "lastReviewedAt": "DAY-T-2950d"
+    },
+    "consentToVoiceContact": true,
+    "preferredContactChannel": "EMAIL",
+    "reviewHistory": [
+      {
+        "reviewType": "onboarding",
+        "reviewDate": "DAY-T-2950d",
+        "outcome": "low-risk",
+        "rating": "Low"
+      }
+    ],
+    "knownAssociates": []
+  }
+}

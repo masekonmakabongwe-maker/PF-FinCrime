@@ -1,0 +1,98 @@
+{
+  "$schema": "Raw internal KYC vault record.",
+  "$contract": {
+    "input_shape": "Raw vault record",
+    "agent_must_produce": "structured.kyc payload",
+    "agent_judgement": "Standard periodic review \u2014 minor salary uplift only."
+  },
+  "vaultRecord": {
+    "customerId": "CB-20048048",
+    "customerType": "INDIVIDUAL",
+    "recordVersion": 4,
+    "lastModifiedAt": "DAY-T-402d",
+    "personalIdentity": {
+      "title": "Ms",
+      "firstName": "Tasha",
+      "middleName": null,
+      "lastName": "Okafor",
+      "dateOfBirth": "1995-XX-XX",
+      "ageBand": "30-35",
+      "primaryNationality": "British",
+      "additionalNationalities": [],
+      "nationalIdRefs": [
+        {
+          "type": "UK passport",
+          "lastVerified": "DAY-T-1610d"
+        }
+      ]
+    },
+    "addressHistory": [
+      {
+        "addressType": "RESIDENTIAL_PRIMARY",
+        "line1": "7 King Street",
+        "city": "Nottingham",
+        "postcode": "NG1 2AS",
+        "country": "UK",
+        "effectiveFrom": "DAY-T-1610d",
+        "effectiveTo": null,
+        "verifiedAt": "DAY-T-1610d"
+      }
+    ],
+    "occupationHistory": [
+      {
+        "declaredOccupation": "Community Pharmacist",
+        "declaredEmployer": "LloydsPharmacy",
+        "declaredIncomeBand": "\u00a343,000\u2013\u00a351,000",
+        "declaredIncomeAmount": 46000,
+        "effectiveFrom": "DAY-T-1610d",
+        "effectiveTo": "DAY-T-400d"
+      },
+      {
+        "declaredOccupation": "Community Pharmacist",
+        "declaredEmployer": "LloydsPharmacy",
+        "declaredIncomeBand": "\u00a346,000\u2013\u00a355,000",
+        "declaredIncomeAmount": 50000,
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "wealthDeclarations": [
+      {
+        "declaredNetWorth": 26000,
+        "declaredSourceOfWealth": "Salaried employment",
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "productHoldings": [
+      {
+        "productCode": "RETAIL_CA",
+        "openedAt": "DAY-T-1610d",
+        "status": "active"
+      },
+      {
+        "productCode": "ISA_CASH",
+        "openedAt": "DAY-T-1310d",
+        "status": "active"
+      }
+    ],
+    "vulnerabilityFlags": {
+      "powerOfAttorney": false,
+      "soleAccountHolder": true,
+      "priorVulnerabilityFlag": false,
+      "registeredVulnerableContactPreferences": false,
+      "lastReviewedAt": "DAY-T-1610d"
+    },
+    "consentToVoiceContact": true,
+    "preferredContactChannel": "EMAIL",
+    "reviewHistory": [
+      {
+        "reviewType": "onboarding",
+        "reviewDate": "DAY-T-1610d",
+        "outcome": "low-risk",
+        "rating": "Low"
+      }
+    ],
+    "knownAssociates": []
+  }
+}

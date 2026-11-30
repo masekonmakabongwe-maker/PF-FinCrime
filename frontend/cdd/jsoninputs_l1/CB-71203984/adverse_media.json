@@ -1,0 +1,35 @@
+{
+  "$schema": "Raw adverse media corpus search.",
+
+  "$contract": {
+    "input_shape": "searchRequest, providers[] each with rawHits[]",
+    "agent_must_decide": "Filter hits below 0.7 relevance.",
+    "expected_output_shape": "structured.adverseMedia with hits[] (empty)"
+  },
+
+  "searchRequest": {
+    "customerId": "CB-71203984",
+    "customerName": "[customer 4]",
+    "windowYears": 5,
+    "queryTimestamp": "DAY1-T+2s",
+    "relevanceThreshold": 0.7
+  },
+
+  "providers": [
+    {
+      "provider": "Dow Jones Factiva",
+      "queryRef": "factiva-CB-71203984-001",
+      "rawHits": []
+    },
+    {
+      "provider": "LexisNexis",
+      "queryRef": "lexisnexis-CB-71203984-001",
+      "rawHits": []
+    },
+    {
+      "provider": "open-web",
+      "queryRef": "web-search-CB-71203984-001",
+      "rawHits": []
+    }
+  ]
+}

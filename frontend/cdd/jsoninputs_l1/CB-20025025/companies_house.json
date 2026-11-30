@@ -1,0 +1,25 @@
+{
+  "$schema": "Companies House.",
+  "$contract": {
+    "expected_outcome": "No directorships \u2014 CLEAR."
+  },
+  "searchRequest": {
+    "customerId": "CB-20025025",
+    "customerName": "Aaron Walsh"
+  },
+  "ukCompaniesHouse": {
+    "totalDirectorships": 0,
+    "directorships": [],
+    "disqualifications": [],
+    "note": "No records found."
+  },
+  "crossJurisdictional": {
+    "checked": [
+      "UK",
+      "IOM",
+      "Jersey",
+      "Gibraltar"
+    ],
+    "findings": []
+  }
+}

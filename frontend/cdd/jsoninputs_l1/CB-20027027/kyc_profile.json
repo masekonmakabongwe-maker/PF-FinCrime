@@ -1,0 +1,98 @@
+{
+  "$schema": "Raw internal KYC vault record.",
+  "$contract": {
+    "input_shape": "Raw vault record",
+    "agent_must_produce": "structured.kyc payload",
+    "agent_judgement": "Standard periodic review \u2014 minor salary uplift only."
+  },
+  "vaultRecord": {
+    "customerId": "CB-20027027",
+    "customerType": "INDIVIDUAL",
+    "recordVersion": 4,
+    "lastModifiedAt": "DAY-T-1208d",
+    "personalIdentity": {
+      "title": "Mr",
+      "firstName": "Luke",
+      "middleName": null,
+      "lastName": "Johnson",
+      "dateOfBirth": "1978-XX-XX",
+      "ageBand": "45-50",
+      "primaryNationality": "British",
+      "additionalNationalities": [],
+      "nationalIdRefs": [
+        {
+          "type": "UK passport",
+          "lastVerified": "DAY-T-4835d"
+        }
+      ]
+    },
+    "addressHistory": [
+      {
+        "addressType": "RESIDENTIAL_PRIMARY",
+        "line1": "15 Union Road",
+        "city": "Coventry",
+        "postcode": "CV1 2JN",
+        "country": "UK",
+        "effectiveFrom": "DAY-T-4835d",
+        "effectiveTo": null,
+        "verifiedAt": "DAY-T-4835d"
+      }
+    ],
+    "occupationHistory": [
+      {
+        "declaredOccupation": "Depot Supervisor",
+        "declaredEmployer": "DHL Supply Chain",
+        "declaredIncomeBand": "\u00a336,560\u2013\u00a344,560",
+        "declaredIncomeAmount": 39560,
+        "effectiveFrom": "DAY-T-4835d",
+        "effectiveTo": "DAY-T-400d"
+      },
+      {
+        "declaredOccupation": "Depot Supervisor",
+        "declaredEmployer": "DHL Supply Chain",
+        "declaredIncomeBand": "\u00a339,000\u2013\u00a348,000",
+        "declaredIncomeAmount": 43000,
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "wealthDeclarations": [
+      {
+        "declaredNetWorth": 76000,
+        "declaredSourceOfWealth": "Salaried employment + pension",
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "productHoldings": [
+      {
+        "productCode": "RETAIL_CA",
+        "openedAt": "DAY-T-4835d",
+        "status": "active"
+      },
+      {
+        "productCode": "ISA_CASH",
+        "openedAt": "DAY-T-4535d",
+        "status": "active"
+      }
+    ],
+    "vulnerabilityFlags": {
+      "powerOfAttorney": false,
+      "soleAccountHolder": true,
+      "priorVulnerabilityFlag": false,
+      "registeredVulnerableContactPreferences": false,
+      "lastReviewedAt": "DAY-T-4835d"
+    },
+    "consentToVoiceContact": true,
+    "preferredContactChannel": "EMAIL",
+    "reviewHistory": [
+      {
+        "reviewType": "onboarding",
+        "reviewDate": "DAY-T-4835d",
+        "outcome": "low-risk",
+        "rating": "Low"
+      }
+    ],
+    "knownAssociates": []
+  }
+}

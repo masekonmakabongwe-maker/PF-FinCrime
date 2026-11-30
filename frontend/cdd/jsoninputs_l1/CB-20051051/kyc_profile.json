@@ -1,0 +1,98 @@
+{
+  "$schema": "Raw internal KYC vault record.",
+  "$contract": {
+    "input_shape": "Raw vault record",
+    "agent_must_produce": "structured.kyc payload",
+    "agent_judgement": "Standard periodic review \u2014 minor salary uplift only."
+  },
+  "vaultRecord": {
+    "customerId": "CB-20051051",
+    "customerType": "INDIVIDUAL",
+    "recordVersion": 4,
+    "lastModifiedAt": "DAY-T-942d",
+    "personalIdentity": {
+      "title": "Mr",
+      "firstName": "Ibrahim",
+      "middleName": null,
+      "lastName": "Hassan",
+      "dateOfBirth": "1983-XX-XX",
+      "ageBand": "40-45",
+      "primaryNationality": "British",
+      "additionalNationalities": [],
+      "nationalIdRefs": [
+        {
+          "type": "UK passport",
+          "lastVerified": "DAY-T-3770d"
+        }
+      ]
+    },
+    "addressHistory": [
+      {
+        "addressType": "RESIDENTIAL_PRIMARY",
+        "line1": "8 Canary Wharf",
+        "city": "London",
+        "postcode": "E14 4QJ",
+        "country": "UK",
+        "effectiveFrom": "DAY-T-3770d",
+        "effectiveTo": null,
+        "verifiedAt": "DAY-T-3770d"
+      }
+    ],
+    "occupationHistory": [
+      {
+        "declaredOccupation": "Quantity Surveyor",
+        "declaredEmployer": "Balfour Beatty",
+        "declaredIncomeBand": "\u00a355,880\u2013\u00a363,880",
+        "declaredIncomeAmount": 58880,
+        "effectiveFrom": "DAY-T-3770d",
+        "effectiveTo": "DAY-T-400d"
+      },
+      {
+        "declaredOccupation": "Quantity Surveyor",
+        "declaredEmployer": "Balfour Beatty",
+        "declaredIncomeBand": "\u00a358,000\u2013\u00a372,000",
+        "declaredIncomeAmount": 64000,
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "wealthDeclarations": [
+      {
+        "declaredNetWorth": 87000,
+        "declaredSourceOfWealth": "Salaried employment + pension",
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "productHoldings": [
+      {
+        "productCode": "RETAIL_CA",
+        "openedAt": "DAY-T-3770d",
+        "status": "active"
+      },
+      {
+        "productCode": "ISA_CASH",
+        "openedAt": "DAY-T-3470d",
+        "status": "active"
+      }
+    ],
+    "vulnerabilityFlags": {
+      "powerOfAttorney": false,
+      "soleAccountHolder": true,
+      "priorVulnerabilityFlag": false,
+      "registeredVulnerableContactPreferences": false,
+      "lastReviewedAt": "DAY-T-3770d"
+    },
+    "consentToVoiceContact": true,
+    "preferredContactChannel": "EMAIL",
+    "reviewHistory": [
+      {
+        "reviewType": "onboarding",
+        "reviewDate": "DAY-T-3770d",
+        "outcome": "low-risk",
+        "rating": "Low"
+      }
+    ],
+    "knownAssociates": []
+  }
+}

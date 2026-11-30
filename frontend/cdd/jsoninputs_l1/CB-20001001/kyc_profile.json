@@ -1,0 +1,98 @@
+{
+  "$schema": "Raw internal KYC vault record.",
+  "$contract": {
+    "input_shape": "Raw vault record",
+    "agent_must_produce": "structured.kyc payload",
+    "agent_judgement": "Standard periodic review \u2014 minor salary uplift only."
+  },
+  "vaultRecord": {
+    "customerId": "CB-20001001",
+    "customerType": "INDIVIDUAL",
+    "recordVersion": 4,
+    "lastModifiedAt": "DAY-T-288d",
+    "personalIdentity": {
+      "title": "Mr",
+      "firstName": "Liam",
+      "middleName": null,
+      "lastName": "Harrison",
+      "dateOfBirth": "1998-XX-XX",
+      "ageBand": "25-30",
+      "primaryNationality": "British",
+      "additionalNationalities": [],
+      "nationalIdRefs": [
+        {
+          "type": "UK passport",
+          "lastVerified": "DAY-T-1155d"
+        }
+      ]
+    },
+    "addressHistory": [
+      {
+        "addressType": "RESIDENTIAL_PRIMARY",
+        "line1": "8 Bloomsbury Way",
+        "city": "London",
+        "postcode": "WC1A 2PH",
+        "country": "UK",
+        "effectiveFrom": "DAY-T-1155d",
+        "effectiveTo": null,
+        "verifiedAt": "DAY-T-1155d"
+      }
+    ],
+    "occupationHistory": [
+      {
+        "declaredOccupation": "Graphic Designer",
+        "declaredEmployer": "Penguin Random House",
+        "declaredIncomeBand": "\u00a329,200\u2013\u00a337,200",
+        "declaredIncomeAmount": 32200,
+        "effectiveFrom": "DAY-T-1155d",
+        "effectiveTo": "DAY-T-400d"
+      },
+      {
+        "declaredOccupation": "Graphic Designer",
+        "declaredEmployer": "Penguin Random House",
+        "declaredIncomeBand": "\u00a332,000\u2013\u00a338,000",
+        "declaredIncomeAmount": 35000,
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "wealthDeclarations": [
+      {
+        "declaredNetWorth": 14000,
+        "declaredSourceOfWealth": "Salaried employment",
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "productHoldings": [
+      {
+        "productCode": "RETAIL_CA",
+        "openedAt": "DAY-T-1155d",
+        "status": "active"
+      },
+      {
+        "productCode": "ISA_CASH",
+        "openedAt": "DAY-T-855d",
+        "status": "active"
+      }
+    ],
+    "vulnerabilityFlags": {
+      "powerOfAttorney": false,
+      "soleAccountHolder": true,
+      "priorVulnerabilityFlag": false,
+      "registeredVulnerableContactPreferences": false,
+      "lastReviewedAt": "DAY-T-1155d"
+    },
+    "consentToVoiceContact": true,
+    "preferredContactChannel": "EMAIL",
+    "reviewHistory": [
+      {
+        "reviewType": "onboarding",
+        "reviewDate": "DAY-T-1155d",
+        "outcome": "low-risk",
+        "rating": "Low"
+      }
+    ],
+    "knownAssociates": []
+  }
+}

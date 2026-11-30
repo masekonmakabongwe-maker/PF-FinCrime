@@ -1,0 +1,269 @@
+{
+  "$schema": "Raw transaction list \u2014 representative 12-month sample.",
+  "$contract": {
+    "input_shape": "Flat list of dated transactions.",
+    "agent_must_produce": "structured.transactions with computed metrics.",
+    "agent_judgement": "Clean salaried profile. Inflow growth tracks pay-band uplift only. Expected: anomalies[] empty."
+  },
+  "customerId": "CB-10667788",
+  "windowStart": "DAY-T-365d",
+  "windowEnd": "DAY-T-0d",
+  "currentBalance": 6230,
+  "openingBalance": 4450,
+  "priorPeriodTotals": {
+    "inflows12m": 56420,
+    "outflows12m": 54163
+  },
+  "transactions": [
+    {
+      "txnId": "txn-7788-001",
+      "date": "DAY-T-358d",
+      "type": "credit",
+      "amount": 10333,
+      "channel": "salary",
+      "counterparty": "Laing O'Rourke",
+      "country": "GB",
+      "narrative": "Salary aggregate Mar-Apr"
+    },
+    {
+      "txnId": "txn-7788-002",
+      "date": "DAY-T-340d",
+      "type": "debit",
+      "amount": 3617,
+      "channel": "wire-domestic",
+      "counterparty": "Property Mgmt Co",
+      "country": "GB",
+      "narrative": "Rent Mar-Apr"
+    },
+    {
+      "txnId": "txn-7788-003",
+      "date": "DAY-T-325d",
+      "type": "debit",
+      "amount": 413,
+      "channel": "card",
+      "counterparty": "Tesco + Sainsburys + Asda",
+      "country": "GB",
+      "narrative": "Groceries Mar-Apr"
+    },
+    {
+      "txnId": "txn-7788-004",
+      "date": "DAY-T-315d",
+      "type": "debit",
+      "amount": 258,
+      "channel": "card",
+      "counterparty": "Various subscriptions + transport",
+      "country": "GB",
+      "narrative": "Utilities + subs Mar-Apr"
+    },
+    {
+      "txnId": "txn-7788-005",
+      "date": "DAY-T-285d",
+      "type": "credit",
+      "amount": 10333,
+      "channel": "salary",
+      "counterparty": "Laing O'Rourke",
+      "country": "GB",
+      "narrative": "Salary aggregate May-Jun"
+    },
+    {
+      "txnId": "txn-7788-006",
+      "date": "DAY-T-270d",
+      "type": "debit",
+      "amount": 3617,
+      "channel": "wire-domestic",
+      "counterparty": "Property Mgmt Co",
+      "country": "GB",
+      "narrative": "Rent May-Jun"
+    },
+    {
+      "txnId": "txn-7788-007",
+      "date": "DAY-T-255d",
+      "type": "debit",
+      "amount": 413,
+      "channel": "card",
+      "counterparty": "Tesco + Sainsburys + Asda",
+      "country": "GB",
+      "narrative": "Groceries May-Jun"
+    },
+    {
+      "txnId": "txn-7788-008",
+      "date": "DAY-T-245d",
+      "type": "debit",
+      "amount": 258,
+      "channel": "card",
+      "counterparty": "Various subscriptions + transport",
+      "country": "GB",
+      "narrative": "Utilities + subs May-Jun"
+    },
+    {
+      "txnId": "txn-7788-009",
+      "date": "DAY-T-215d",
+      "type": "credit",
+      "amount": 10333,
+      "channel": "salary",
+      "counterparty": "Laing O'Rourke",
+      "country": "GB",
+      "narrative": "Salary aggregate Jul-Aug"
+    },
+    {
+      "txnId": "txn-7788-010",
+      "date": "DAY-T-200d",
+      "type": "debit",
+      "amount": 3617,
+      "channel": "wire-domestic",
+      "counterparty": "Property Mgmt Co",
+      "country": "GB",
+      "narrative": "Rent Jul-Aug"
+    },
+    {
+      "txnId": "txn-7788-011",
+      "date": "DAY-T-185d",
+      "type": "debit",
+      "amount": 413,
+      "channel": "card",
+      "counterparty": "Tesco + Sainsburys + Asda",
+      "country": "GB",
+      "narrative": "Groceries Jul-Aug"
+    },
+    {
+      "txnId": "txn-7788-012",
+      "date": "DAY-T-175d",
+      "type": "debit",
+      "amount": 258,
+      "channel": "card",
+      "counterparty": "Various subscriptions + transport",
+      "country": "GB",
+      "narrative": "Utilities + subs Jul-Aug"
+    },
+    {
+      "txnId": "txn-7788-013",
+      "date": "DAY-T-150d",
+      "type": "credit",
+      "amount": 10333,
+      "channel": "salary",
+      "counterparty": "Laing O'Rourke",
+      "country": "GB",
+      "narrative": "Salary aggregate Sep-Oct"
+    },
+    {
+      "txnId": "txn-7788-014",
+      "date": "DAY-T-135d",
+      "type": "debit",
+      "amount": 3617,
+      "channel": "wire-domestic",
+      "counterparty": "Property Mgmt Co",
+      "country": "GB",
+      "narrative": "Rent Sep-Oct"
+    },
+    {
+      "txnId": "txn-7788-015",
+      "date": "DAY-T-120d",
+      "type": "debit",
+      "amount": 413,
+      "channel": "card",
+      "counterparty": "Tesco + Sainsburys + Asda",
+      "country": "GB",
+      "narrative": "Groceries Sep-Oct"
+    },
+    {
+      "txnId": "txn-7788-016",
+      "date": "DAY-T-110d",
+      "type": "debit",
+      "amount": 258,
+      "channel": "card",
+      "counterparty": "Various subscriptions + transport",
+      "country": "GB",
+      "narrative": "Utilities + subs Sep-Oct"
+    },
+    {
+      "txnId": "txn-7788-017",
+      "date": "DAY-T-90d",
+      "type": "credit",
+      "amount": 10333,
+      "channel": "salary",
+      "counterparty": "Laing O'Rourke",
+      "country": "GB",
+      "narrative": "Salary aggregate Nov-Dec"
+    },
+    {
+      "txnId": "txn-7788-018",
+      "date": "DAY-T-75d",
+      "type": "debit",
+      "amount": 3617,
+      "channel": "wire-domestic",
+      "counterparty": "Property Mgmt Co",
+      "country": "GB",
+      "narrative": "Rent Nov-Dec"
+    },
+    {
+      "txnId": "txn-7788-019",
+      "date": "DAY-T-60d",
+      "type": "debit",
+      "amount": 413,
+      "channel": "card",
+      "counterparty": "Tesco + Sainsburys + Asda",
+      "country": "GB",
+      "narrative": "Groceries Nov-Dec"
+    },
+    {
+      "txnId": "txn-7788-020",
+      "date": "DAY-T-50d",
+      "type": "debit",
+      "amount": 258,
+      "channel": "card",
+      "counterparty": "Various subscriptions + transport",
+      "country": "GB",
+      "narrative": "Utilities + subs Nov-Dec"
+    },
+    {
+      "txnId": "txn-7788-021",
+      "date": "DAY-T-30d",
+      "type": "credit",
+      "amount": 10333,
+      "channel": "salary",
+      "counterparty": "Laing O'Rourke",
+      "country": "GB",
+      "narrative": "Salary aggregate Jan-Feb"
+    },
+    {
+      "txnId": "txn-7788-022",
+      "date": "DAY-T-25d",
+      "type": "debit",
+      "amount": 3617,
+      "channel": "wire-domestic",
+      "counterparty": "Property Mgmt Co",
+      "country": "GB",
+      "narrative": "Rent Jan-Feb"
+    },
+    {
+      "txnId": "txn-7788-023",
+      "date": "DAY-T-10d",
+      "type": "debit",
+      "amount": 413,
+      "channel": "card",
+      "counterparty": "Tesco + Sainsburys + Asda",
+      "country": "GB",
+      "narrative": "Groceries Jan-Feb"
+    },
+    {
+      "txnId": "txn-7788-024",
+      "date": "DAY-T-0d",
+      "type": "debit",
+      "amount": 258,
+      "channel": "card",
+      "counterparty": "Various subscriptions + transport",
+      "country": "GB",
+      "narrative": "Utilities + subs Jan-Feb"
+    },
+    {
+      "txnId": "txn-7788-099",
+      "date": "DAY-T-60d",
+      "type": "debit",
+      "amount": 2480,
+      "channel": "wire-domestic",
+      "counterparty": "Nationwide ISA / Savings",
+      "country": "GB",
+      "narrative": "Annual ISA contribution"
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "$schema": "Raw internal KYC vault record.",
+  "$contract": {
+    "input_shape": "Raw vault record",
+    "agent_must_produce": "structured.kyc payload with declaredOccupation, declaredEmployer, declaredIncomeBand, declaredSoW, changesSinceLastReview[]",
+    "agent_judgement": "Standard periodic review \u2014 expect minor salary uplift only, no material changes."
+  },
+  "vaultRecord": {
+    "customerId": "CB-10223344",
+    "customerType": "INDIVIDUAL",
+    "recordVersion": 4,
+    "lastModifiedAt": "DAY-T-585d",
+    "personalIdentity": {
+      "title": "Mr",
+      "firstName": "Daniel",
+      "middleName": null,
+      "lastName": "Foster",
+      "dateOfBirth": "1990-XX-XX",
+      "ageBand": "35-40",
+      "primaryNationality": "British",
+      "additionalNationalities": [],
+      "nationalIdRefs": [
+        {
+          "type": "UK passport",
+          "lastVerified": "DAY-T-2340d"
+        }
+      ]
+    },
+    "addressHistory": [
+      {
+        "addressType": "RESIDENTIAL_PRIMARY",
+        "line1": "17 Lime Street",
+        "city": "Manchester",
+        "postcode": "M4 1AT",
+        "country": "UK",
+        "effectiveFrom": "DAY-T-2340d",
+        "effectiveTo": null,
+        "verifiedAt": "DAY-T-2340d"
+      }
+    ],
+    "occupationHistory": [
+      {
+        "declaredOccupation": "IT Support Analyst",
+        "declaredEmployer": "BT plc",
+        "declaredIncomeBand": "\u00a333,640 \u2013 \u00a343,640",
+        "declaredIncomeAmount": 38640,
+        "effectiveFrom": "DAY-T-2340d",
+        "effectiveTo": "DAY-T-400d"
+      },
+      {
+        "declaredOccupation": "IT Support Analyst",
+        "declaredEmployer": "BT plc",
+        "declaredIncomeBand": "\u00a340,000 \u2013 \u00a345,000",
+        "declaredIncomeAmount": 42000,
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "wealthDeclarations": [
+      {
+        "declaredNetWorth": 32000,
+        "declaredSourceOfWealth": "Salaried employment + savings",
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "productHoldings": [
+      {
+        "productCode": "RETAIL_CA",
+        "openedAt": "DAY-T-2340d",
+        "status": "active"
+      },
+      {
+        "productCode": "ISA_CASH",
+        "openedAt": "DAY-T-2040d",
+        "status": "active"
+      }
+    ],
+    "vulnerabilityFlags": {
+      "powerOfAttorney": false,
+      "soleAccountHolder": true,
+      "priorVulnerabilityFlag": false,
+      "registeredVulnerableContactPreferences": false,
+      "lastReviewedAt": "DAY-T-2340d"
+    },
+    "consentToVoiceContact": true,
+    "preferredContactChannel": "EMAIL",
+    "reviewHistory": [
+      {
+        "reviewType": "onboarding",
+        "reviewDate": "DAY-T-2340d",
+        "outcome": "low-risk",
+        "rating": "Low"
+      }
+    ],
+    "knownAssociates": []
+  }
+}

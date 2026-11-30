@@ -1,0 +1,98 @@
+{
+  "$schema": "Raw internal KYC vault record.",
+  "$contract": {
+    "input_shape": "Raw vault record",
+    "agent_must_produce": "structured.kyc payload with declaredOccupation, declaredEmployer, declaredIncomeBand, declaredSoW, changesSinceLastReview[]",
+    "agent_judgement": "Standard periodic review \u2014 expect minor salary uplift only, no material changes."
+  },
+  "vaultRecord": {
+    "customerId": "CB-10889900",
+    "customerType": "INDIVIDUAL",
+    "recordVersion": 4,
+    "lastModifiedAt": "DAY-T-721d",
+    "personalIdentity": {
+      "title": "Mr",
+      "firstName": "Tom",
+      "middleName": null,
+      "lastName": "Barker",
+      "dateOfBirth": "1988-XX-XX",
+      "ageBand": "35-40",
+      "primaryNationality": "British",
+      "additionalNationalities": [],
+      "nationalIdRefs": [
+        {
+          "type": "UK passport",
+          "lastVerified": "DAY-T-2885d"
+        }
+      ]
+    },
+    "addressHistory": [
+      {
+        "addressType": "RESIDENTIAL_PRIMARY",
+        "line1": "9 Canal Side",
+        "city": "Leeds",
+        "postcode": "LS1 4AG",
+        "country": "UK",
+        "effectiveFrom": "DAY-T-2885d",
+        "effectiveTo": null,
+        "verifiedAt": "DAY-T-2885d"
+      }
+    ],
+    "occupationHistory": [
+      {
+        "declaredOccupation": "Software Developer",
+        "declaredEmployer": "HSBC Technology",
+        "declaredIncomeBand": "\u00a361,240 \u2013 \u00a371,240",
+        "declaredIncomeAmount": 66240,
+        "effectiveFrom": "DAY-T-2885d",
+        "effectiveTo": "DAY-T-400d"
+      },
+      {
+        "declaredOccupation": "Software Developer",
+        "declaredEmployer": "HSBC Technology",
+        "declaredIncomeBand": "\u00a370,000 \u2013 \u00a380,000",
+        "declaredIncomeAmount": 72000,
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "wealthDeclarations": [
+      {
+        "declaredNetWorth": 58000,
+        "declaredSourceOfWealth": "Salaried employment + share save scheme",
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "productHoldings": [
+      {
+        "productCode": "RETAIL_CA",
+        "openedAt": "DAY-T-2885d",
+        "status": "active"
+      },
+      {
+        "productCode": "ISA_CASH",
+        "openedAt": "DAY-T-2585d",
+        "status": "active"
+      }
+    ],
+    "vulnerabilityFlags": {
+      "powerOfAttorney": false,
+      "soleAccountHolder": true,
+      "priorVulnerabilityFlag": false,
+      "registeredVulnerableContactPreferences": false,
+      "lastReviewedAt": "DAY-T-2885d"
+    },
+    "consentToVoiceContact": true,
+    "preferredContactChannel": "EMAIL",
+    "reviewHistory": [
+      {
+        "reviewType": "onboarding",
+        "reviewDate": "DAY-T-2885d",
+        "outcome": "low-risk",
+        "rating": "Low"
+      }
+    ],
+    "knownAssociates": []
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "$schema": "Raw internal KYC vault record.",
+  "$contract": {
+    "input_shape": "Raw vault record",
+    "agent_must_produce": "structured.kyc payload with declaredOccupation, declaredEmployer, declaredIncomeBand, declaredSoW, changesSinceLastReview[]",
+    "agent_judgement": "Standard periodic review \u2014 expect minor salary uplift only, no material changes."
+  },
+  "vaultRecord": {
+    "customerId": "CB-11667788",
+    "customerType": "INDIVIDUAL",
+    "recordVersion": 4,
+    "lastModifiedAt": "DAY-T-1642d",
+    "personalIdentity": {
+      "title": "Mr",
+      "firstName": "Ryan",
+      "middleName": null,
+      "lastName": "O'Brien",
+      "dateOfBirth": "1971-XX-XX",
+      "ageBand": "55-60",
+      "primaryNationality": "British",
+      "additionalNationalities": [],
+      "nationalIdRefs": [
+        {
+          "type": "UK passport",
+          "lastVerified": "DAY-T-6570d"
+        }
+      ]
+    },
+    "addressHistory": [
+      {
+        "addressType": "RESIDENTIAL_PRIMARY",
+        "line1": "44 Stratford Road",
+        "city": "Birmingham",
+        "postcode": "B28 9ET",
+        "country": "UK",
+        "effectiveFrom": "DAY-T-6570d",
+        "effectiveTo": null,
+        "verifiedAt": "DAY-T-6570d"
+      }
+    ],
+    "occupationHistory": [
+      {
+        "declaredOccupation": "Fire Station Watch Commander",
+        "declaredEmployer": "West Midlands Fire Service",
+        "declaredIncomeBand": "\u00a342,840 \u2013 \u00a352,840",
+        "declaredIncomeAmount": 47840,
+        "effectiveFrom": "DAY-T-6570d",
+        "effectiveTo": "DAY-T-400d"
+      },
+      {
+        "declaredOccupation": "Fire Station Watch Commander",
+        "declaredEmployer": "West Midlands Fire Service",
+        "declaredIncomeBand": "\u00a348,000 \u2013 \u00a356,000",
+        "declaredIncomeAmount": 52000,
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "wealthDeclarations": [
+      {
+        "declaredNetWorth": 148000,
+        "declaredSourceOfWealth": "Salaried employment + fire service pension",
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "productHoldings": [
+      {
+        "productCode": "RETAIL_CA",
+        "openedAt": "DAY-T-6570d",
+        "status": "active"
+      },
+      {
+        "productCode": "ISA_CASH",
+        "openedAt": "DAY-T-6270d",
+        "status": "active"
+      }
+    ],
+    "vulnerabilityFlags": {
+      "powerOfAttorney": false,
+      "soleAccountHolder": true,
+      "priorVulnerabilityFlag": false,
+      "registeredVulnerableContactPreferences": false,
+      "lastReviewedAt": "DAY-T-6570d"
+    },
+    "consentToVoiceContact": true,
+    "preferredContactChannel": "EMAIL",
+    "reviewHistory": [
+      {
+        "reviewType": "onboarding",
+        "reviewDate": "DAY-T-6570d",
+        "outcome": "low-risk",
+        "rating": "Low"
+      }
+    ],
+    "knownAssociates": []
+  }
+}

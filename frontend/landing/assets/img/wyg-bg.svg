@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" fill="none">
+<defs>
+  <radialGradient id="n" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#19c6b7"/><stop offset="1" stop-color="#19c6b7" stop-opacity="0"/></radialGradient>
+  <linearGradient id="l" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a879f2" stop-opacity=".0"/><stop offset=".5" stop-color="#a879f2" stop-opacity=".55"/><stop offset="1" stop-color="#19c6b7" stop-opacity=".0"/></linearGradient>
+  <pattern id="d" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#7c3aed" fill-opacity=".22"/></pattern>
+</defs>
+<rect width="1200" height="520" fill="url(#d)"/>
+<g stroke="#a879f2" stroke-opacity=".28" stroke-width="1">
+  <path d="M60 420 L210 330 L360 380 L500 250 L640 300 L790 170 L930 230 L1080 110 L1180 160"/>
+  <path d="M40 120 L180 190 L330 110 L470 160 L620 80 L760 120"/>
+  <path d="M700 470 L840 390 L980 430 L1140 340"/>
+  <path d="M210 330 L180 190 M500 250 L470 160 M640 300 L620 80 M790 170 L760 120 M930 230 L980 430 M840 390 L790 170 M360 380 L330 110"/>
+</g>
+<path d="M60 420 L210 330 L360 380 L500 250 L640 300 L790 170 L930 230 L1080 110 L1180 160" stroke="url(#l)" stroke-width="2.5"/>
+<g fill="#7c3aed" fill-opacity=".55">
+  <circle cx="210" cy="330" r="4"/><circle cx="360" cy="380" r="3"/><circle cx="640" cy="300" r="3"/><circle cx="930" cy="230" r="4"/>
+  <circle cx="180" cy="190" r="3"/><circle cx="470" cy="160" r="3"/><circle cx="760" cy="120" r="3"/><circle cx="840" cy="390" r="3"/><circle cx="980" cy="430" r="3"/>
+  <circle cx="330" cy="110" r="3"/><circle cx="620" cy="80" r="4"/><circle cx="1140" cy="340" r="3"/>
+</g>
+<circle cx="500" cy="250" r="22" fill="url(#n)" fill-opacity=".5"/><circle cx="500" cy="250" r="4.5" fill="#19c6b7"/>
+<circle cx="790" cy="170" r="22" fill="url(#n)" fill-opacity=".5"/><circle cx="790" cy="170" r="4.5" fill="#19c6b7"/>
+<circle cx="1080" cy="110" r="22" fill="url(#n)" fill-opacity=".5"/><circle cx="1080" cy="110" r="4.5" fill="#19c6b7"/>
+<circle cx="1000" cy="300" r="150" stroke="#a879f2" stroke-opacity=".12" stroke-dasharray="3 9"/>
+<circle cx="1000" cy="300" r="220" stroke="#19c6b7" stroke-opacity=".08"/>
+<circle cx="140" cy="80" r="120" stroke="#a879f2" stroke-opacity=".1" stroke-dasharray="2 8"/>
+</svg>

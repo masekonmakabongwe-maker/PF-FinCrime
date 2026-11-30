@@ -1,0 +1,98 @@
+{
+  "$schema": "Raw internal KYC vault record.",
+  "$contract": {
+    "input_shape": "Raw vault record",
+    "agent_must_produce": "structured.kyc payload",
+    "agent_judgement": "Standard periodic review \u2014 minor salary uplift only."
+  },
+  "vaultRecord": {
+    "customerId": "CB-20067067",
+    "customerType": "INDIVIDUAL",
+    "recordVersion": 4,
+    "lastModifiedAt": "DAY-T-478d",
+    "personalIdentity": {
+      "title": "Mr",
+      "firstName": "Troy",
+      "middleName": null,
+      "lastName": "Mensah",
+      "dateOfBirth": "1992-XX-XX",
+      "ageBand": "30-35",
+      "primaryNationality": "British",
+      "additionalNationalities": [],
+      "nationalIdRefs": [
+        {
+          "type": "UK passport",
+          "lastVerified": "DAY-T-1915d"
+        }
+      ]
+    },
+    "addressHistory": [
+      {
+        "addressType": "RESIDENTIAL_PRIMARY",
+        "line1": "100 Victoria Embankment",
+        "city": "London",
+        "postcode": "EC4Y 0DY",
+        "country": "UK",
+        "effectiveFrom": "DAY-T-1915d",
+        "effectiveTo": null,
+        "verifiedAt": "DAY-T-1915d"
+      }
+    ],
+    "occupationHistory": [
+      {
+        "declaredOccupation": "Supply Chain Analyst",
+        "declaredEmployer": "Unilever UK",
+        "declaredIncomeBand": "\u00a339,320\u2013\u00a347,320",
+        "declaredIncomeAmount": 42320,
+        "effectiveFrom": "DAY-T-1915d",
+        "effectiveTo": "DAY-T-400d"
+      },
+      {
+        "declaredOccupation": "Supply Chain Analyst",
+        "declaredEmployer": "Unilever UK",
+        "declaredIncomeBand": "\u00a342,000\u2013\u00a351,000",
+        "declaredIncomeAmount": 46000,
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "wealthDeclarations": [
+      {
+        "declaredNetWorth": 29000,
+        "declaredSourceOfWealth": "Salaried employment",
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "productHoldings": [
+      {
+        "productCode": "RETAIL_CA",
+        "openedAt": "DAY-T-1915d",
+        "status": "active"
+      },
+      {
+        "productCode": "ISA_CASH",
+        "openedAt": "DAY-T-1615d",
+        "status": "active"
+      }
+    ],
+    "vulnerabilityFlags": {
+      "powerOfAttorney": false,
+      "soleAccountHolder": true,
+      "priorVulnerabilityFlag": false,
+      "registeredVulnerableContactPreferences": false,
+      "lastReviewedAt": "DAY-T-1915d"
+    },
+    "consentToVoiceContact": true,
+    "preferredContactChannel": "EMAIL",
+    "reviewHistory": [
+      {
+        "reviewType": "onboarding",
+        "reviewDate": "DAY-T-1915d",
+        "outcome": "low-risk",
+        "rating": "Low"
+      }
+    ],
+    "knownAssociates": []
+  }
+}

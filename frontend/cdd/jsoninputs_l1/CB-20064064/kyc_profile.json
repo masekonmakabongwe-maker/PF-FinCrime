@@ -1,0 +1,98 @@
+{
+  "$schema": "Raw internal KYC vault record.",
+  "$contract": {
+    "input_shape": "Raw vault record",
+    "agent_must_produce": "structured.kyc payload",
+    "agent_judgement": "Standard periodic review \u2014 minor salary uplift only."
+  },
+  "vaultRecord": {
+    "customerId": "CB-20064064",
+    "customerType": "INDIVIDUAL",
+    "recordVersion": 4,
+    "lastModifiedAt": "DAY-T-220d",
+    "personalIdentity": {
+      "title": "Ms",
+      "firstName": "Amelia",
+      "middleName": null,
+      "lastName": "Turner",
+      "dateOfBirth": "2000-XX-XX",
+      "ageBand": "25-30",
+      "primaryNationality": "British",
+      "additionalNationalities": [],
+      "nationalIdRefs": [
+        {
+          "type": "UK passport",
+          "lastVerified": "DAY-T-880d"
+        }
+      ]
+    },
+    "addressHistory": [
+      {
+        "addressType": "RESIDENTIAL_PRIMARY",
+        "line1": "10 Bowling Green Lane",
+        "city": "London",
+        "postcode": "EC1R 0BQ",
+        "country": "UK",
+        "effectiveFrom": "DAY-T-880d",
+        "effectiveTo": null,
+        "verifiedAt": "DAY-T-880d"
+      }
+    ],
+    "occupationHistory": [
+      {
+        "declaredOccupation": "Junior Architect",
+        "declaredEmployer": "Zaha Hadid Architects",
+        "declaredIncomeBand": "\u00a331,960\u2013\u00a339,960",
+        "declaredIncomeAmount": 34960,
+        "effectiveFrom": "DAY-T-880d",
+        "effectiveTo": "DAY-T-400d"
+      },
+      {
+        "declaredOccupation": "Junior Architect",
+        "declaredEmployer": "Zaha Hadid Architects",
+        "declaredIncomeBand": "\u00a334,000\u2013\u00a342,000",
+        "declaredIncomeAmount": 38000,
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "wealthDeclarations": [
+      {
+        "declaredNetWorth": 11000,
+        "declaredSourceOfWealth": "Salaried employment",
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "productHoldings": [
+      {
+        "productCode": "RETAIL_CA",
+        "openedAt": "DAY-T-880d",
+        "status": "active"
+      },
+      {
+        "productCode": "ISA_CASH",
+        "openedAt": "DAY-T-580d",
+        "status": "active"
+      }
+    ],
+    "vulnerabilityFlags": {
+      "powerOfAttorney": false,
+      "soleAccountHolder": true,
+      "priorVulnerabilityFlag": false,
+      "registeredVulnerableContactPreferences": false,
+      "lastReviewedAt": "DAY-T-880d"
+    },
+    "consentToVoiceContact": true,
+    "preferredContactChannel": "EMAIL",
+    "reviewHistory": [
+      {
+        "reviewType": "onboarding",
+        "reviewDate": "DAY-T-880d",
+        "outcome": "low-risk",
+        "rating": "Low"
+      }
+    ],
+    "knownAssociates": []
+  }
+}

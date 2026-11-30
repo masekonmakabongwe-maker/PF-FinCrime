@@ -1,0 +1,20 @@
+[
+ {
+  "hopId": "H-2",
+  "delaySeconds": 10,
+  "sender": "recalls@cpb-a.example",
+  "senderName": "Counterparty Bank A recalls desk",
+  "subject": "RE: Recall request CASE-PQR-50502 · EFT-50502-02",
+  "body": "Good day. We refer to your recall request CASE-PQR-50502 for the EFT of ZAR 52,000 received 2026-11-06 10:26 into account CPB-A-****6203 in the name M KHOZA SAVINGS. The full ZAR 52,000.00 is held and the account has been restricted. The account was opened on 2026-10-30 and the holder carries an SAFPS listing match. Please send the signed indemnity for return of funds. Regards, Recalls desk, Counterparty Bank A.",
+  "attachment": null
+ },
+ {
+  "hopId": "H-2",
+  "delaySeconds": 25,
+  "sender": "recalls@cpb-a.example",
+  "senderName": "Counterparty Bank A recalls desk",
+  "subject": "RE: Recall request CASE-PQR-50502 · EFT-50502-02 · funds returned",
+  "body": "Good day. Indemnity received with thanks. ZAR 52,000.00 has been returned to your settlement account today under reference CASE-PQR-50502; please allocate to your customer. The beneficiary account CPB-A-****6203 remains restricted and has been referred to our financial crime unit. Regards, Recalls desk, Counterparty Bank A.",
+  "attachment": null
+ }
+]

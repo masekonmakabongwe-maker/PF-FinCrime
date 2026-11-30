@@ -1,0 +1,98 @@
+{
+  "$schema": "Raw internal KYC vault record.",
+  "$contract": {
+    "input_shape": "Raw vault record",
+    "agent_must_produce": "structured.kyc payload",
+    "agent_judgement": "Standard periodic review \u2014 minor salary uplift only."
+  },
+  "vaultRecord": {
+    "customerId": "CB-20010010",
+    "customerType": "INDIVIDUAL",
+    "recordVersion": 4,
+    "lastModifiedAt": "DAY-T-166d",
+    "personalIdentity": {
+      "title": "Ms",
+      "firstName": "Caitlin",
+      "middleName": null,
+      "lastName": "Brooks",
+      "dateOfBirth": "2002-XX-XX",
+      "ageBand": "20-25",
+      "primaryNationality": "British",
+      "additionalNationalities": [],
+      "nationalIdRefs": [
+        {
+          "type": "UK passport",
+          "lastVerified": "DAY-T-665d"
+        }
+      ]
+    },
+    "addressHistory": [
+      {
+        "addressType": "RESIDENTIAL_PRIMARY",
+        "line1": "55 Mare Street",
+        "city": "London",
+        "postcode": "E8 4RG",
+        "country": "UK",
+        "effectiveFrom": "DAY-T-665d",
+        "effectiveTo": null,
+        "verifiedAt": "DAY-T-665d"
+      }
+    ],
+    "occupationHistory": [
+      {
+        "declaredOccupation": "Newly Qualified Teacher",
+        "declaredEmployer": "Hackney Council",
+        "declaredIncomeBand": "\u00a324,600\u2013\u00a332,600",
+        "declaredIncomeAmount": 27600,
+        "effectiveFrom": "DAY-T-665d",
+        "effectiveTo": "DAY-T-400d"
+      },
+      {
+        "declaredOccupation": "Newly Qualified Teacher",
+        "declaredEmployer": "Hackney Council",
+        "declaredIncomeBand": "\u00a328,000\u2013\u00a334,000",
+        "declaredIncomeAmount": 30000,
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "wealthDeclarations": [
+      {
+        "declaredNetWorth": 7000,
+        "declaredSourceOfWealth": "Salaried employment",
+        "effectiveFrom": "DAY-T-400d",
+        "effectiveTo": null
+      }
+    ],
+    "productHoldings": [
+      {
+        "productCode": "RETAIL_CA",
+        "openedAt": "DAY-T-665d",
+        "status": "active"
+      },
+      {
+        "productCode": "ISA_CASH",
+        "openedAt": "DAY-T-365d",
+        "status": "active"
+      }
+    ],
+    "vulnerabilityFlags": {
+      "powerOfAttorney": false,
+      "soleAccountHolder": true,
+      "priorVulnerabilityFlag": false,
+      "registeredVulnerableContactPreferences": false,
+      "lastReviewedAt": "DAY-T-665d"
+    },
+    "consentToVoiceContact": true,
+    "preferredContactChannel": "EMAIL",
+    "reviewHistory": [
+      {
+        "reviewType": "onboarding",
+        "reviewDate": "DAY-T-665d",
+        "outcome": "low-risk",
+        "rating": "Low"
+      }
+    ],
+    "knownAssociates": []
+  }
+}

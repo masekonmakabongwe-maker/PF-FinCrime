@@ -1,0 +1,31 @@
+{
+  "$schema": "External signals.",
+  "$contract": {
+    "expected_outcome": "Address confirmed. No offshore. No ICIJ."
+  },
+  "searchRequest": {
+    "customerId": "CB-20048048",
+    "customerName": "Tasha Okafor"
+  },
+  "electoralRoll": {
+    "status": "CONFIRMED",
+    "registeredAddress": "7 King Street, Nottingham, NG1 2AS",
+    "registeredSince": "DAY-T-1095d"
+  },
+  "landRegistry": {
+    "propertiesFound": 0,
+    "properties": [],
+    "note": "Renter \u2014 consistent with profile."
+  },
+  "icijLeaks": {
+    "checked": [
+      "Panama Papers",
+      "Pandora Papers",
+      "Paradise Papers",
+      "FinCEN Files"
+    ],
+    "matches": [],
+    "result": "CLEAR"
+  },
+  "inconsistenciesDetected": []
+}

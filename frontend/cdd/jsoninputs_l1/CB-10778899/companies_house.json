@@ -1,0 +1,27 @@
+{
+  "$schema": "Companies House + cross-jurisdictional corporate registry data.",
+  "$contract": {
+    "agent_must_decide": "Any undisclosed directorships?",
+    "expected_outcome": "No directorships found \u2014 CLEAR."
+  },
+  "searchRequest": {
+    "customerId": "CB-10778899",
+    "customerName": "Rachel Thompson",
+    "queryTimestamp": "DAY1-T+3s"
+  },
+  "ukCompaniesHouse": {
+    "totalDirectorships": 0,
+    "directorships": [],
+    "disqualifications": [],
+    "note": "No Companies House records found for this individual."
+  },
+  "crossJurisdictional": {
+    "checked": [
+      "UK",
+      "IOM",
+      "Jersey",
+      "Gibraltar"
+    ],
+    "findings": []
+  }
+}

@@ -1,0 +1,163 @@
+{
+ "rail": "Visa card scheme",
+ "agent": "transaction-classification",
+ "items": [
+  {
+   "arn": "74829661890000221133441",
+   "basis": "Decision order applied: the included item is a Visa card authorisation, so Visa rails are in scope [SR-IN-2] [SR-IN-6.3]. The authorisation channel is e-commerce CNP, so this is card absent before authentication is read [SR-IN-2]. ECI 05 is a successful 3-D Secure authentication claim requiring CAVV present and valid; the authorisation record carries ECI 05 and a CAVV, and the ECI and CAVV are read from the authorisation record rather than logs [SR-IN-3.1] [SR-IN-3.3]. A correctly issued and answered 3-D Secure challenge is authenticated for scheme purposes whoever answered it, and this is a scheme liability position only [SR-IN-3.5]. For card absent ECI 05 with CAVV present and valid, scheme liability sits with the issuer and the dispute route is none [SR-IN-4.2]. Because liability sits with the issuer, no fraud dispute route exists against the merchant; condition, prerequisites and filing window are not reached for this item [SR-IN-4.3] [SR-IN-10.1].",
+   "amount": 48000,
+   "channel": "e-commerce-card-not-present",
+   "currency": "INR",
+   "merchant": "SHOPKART ONLINE",
+   "descriptor": "SHOPKART*ONLINE IN",
+   "cavvPresent": true,
+   "processedAt": "2026-11-17T02:07:00+05:30",
+   "eciPresented": "05",
+   "plainEnglish": "This item is treated as authenticated for scheme liability because ECI 05 and a CAVV are present on the authorisation record. There is no Visa fraud claim against the merchant for this item, but the money is not treated as unrecoverable because other recovery methods remain separate.",
+   "threeDSStatus": "Authenticated",
+   "recoverability": {
+    "basis": "liability-shifted-to-issuer",
+    "route": null,
+    "verdict": "not-recoverable",
+    "condition": null,
+    "conditionTitle": null,
+    "filingDeadline": null,
+    "filingWindowDays": null,
+    "deadlineConfidence": null,
+    "windowMeasuredFrom": null
+   },
+   "transactionRef": "AUTH-61890-01",
+   "liabilityPosition": {
+    "issuerLiable": true,
+    "ordinaryLiability": "acquirer-and-merchant",
+    "liabilityShiftToIssuer": true
+   },
+   "authenticationFinding": null,
+   "authenticationPosition": "authenticated",
+   "requiredSchemeEvidence": [],
+   "internalSupportingEvidence": [
+    "Authorisation AUTH-61890-01 shows ECI 05, CAVV present, 3DS status Authenticated, ARN 74829661890000221133441 and amount 48000 INR (card_authorisations)",
+    "OTP OTP-61890-01 was delivered to the registered mobile and verified at 2026-11-17T02:07:20+05:30 (otp_delivery_log)"
+   ]
+  },
+  {
+   "arn": "74829661890000221133442",
+   "basis": "Decision order applied: the included item is a Visa card authorisation, so Visa rails are in scope [SR-IN-2] [SR-IN-6.3]. The authorisation channel is e-commerce CNP, so this is card absent before authentication is read [SR-IN-2]. ECI 05 is a successful 3-D Secure authentication claim requiring CAVV present and valid; the authorisation record carries ECI 05 and a CAVV, and the ECI and CAVV are read from the authorisation record rather than logs [SR-IN-3.1] [SR-IN-3.3]. A correctly issued and answered 3-D Secure challenge is authenticated for scheme purposes whoever answered it, and this is a scheme liability position only [SR-IN-3.5]. For card absent ECI 05 with CAVV present and valid, scheme liability sits with the issuer and the dispute route is none [SR-IN-4.2]. Because liability sits with the issuer, no fraud dispute route exists against the merchant; condition, prerequisites and filing window are not reached for this item [SR-IN-4.3] [SR-IN-10.1].",
+   "amount": 52500,
+   "channel": "e-commerce-card-not-present",
+   "currency": "INR",
+   "merchant": "SHOPKART ONLINE",
+   "descriptor": "SHOPKART*ONLINE IN",
+   "cavvPresent": true,
+   "processedAt": "2026-11-17T02:19:00+05:30",
+   "eciPresented": "05",
+   "plainEnglish": "This item is treated as authenticated for scheme liability because ECI 05 and a CAVV are present on the authorisation record. There is no Visa fraud claim against the merchant for this item, but the money is not treated as unrecoverable because other recovery methods remain separate.",
+   "threeDSStatus": "Authenticated",
+   "recoverability": {
+    "basis": "liability-shifted-to-issuer",
+    "route": null,
+    "verdict": "not-recoverable",
+    "condition": null,
+    "conditionTitle": null,
+    "filingDeadline": null,
+    "filingWindowDays": null,
+    "deadlineConfidence": null,
+    "windowMeasuredFrom": null
+   },
+   "transactionRef": "AUTH-61890-02",
+   "liabilityPosition": {
+    "issuerLiable": true,
+    "ordinaryLiability": "acquirer-and-merchant",
+    "liabilityShiftToIssuer": true
+   },
+   "authenticationFinding": null,
+   "authenticationPosition": "authenticated",
+   "requiredSchemeEvidence": [],
+   "internalSupportingEvidence": [
+    "Authorisation AUTH-61890-02 shows ECI 05, CAVV present, 3DS status Authenticated, ARN 74829661890000221133442 and amount 52500 INR (card_authorisations)",
+    "OTP OTP-61890-02 was delivered to the registered mobile and verified at 2026-11-17T02:19:20+05:30 (otp_delivery_log)"
+   ]
+  },
+  {
+   "arn": "74829661890000221133443",
+   "basis": "Decision order applied: the included item is a Visa card authorisation, so Visa rails are in scope [SR-IN-2] [SR-IN-6.3]. The authorisation channel is e-commerce CNP, so this is card absent before authentication is read [SR-IN-2]. ECI 05 is a successful 3-D Secure authentication claim requiring CAVV present and valid; the authorisation record carries ECI 05 and a CAVV, and the ECI and CAVV are read from the authorisation record rather than logs [SR-IN-3.1] [SR-IN-3.3]. A correctly issued and answered 3-D Secure challenge is authenticated for scheme purposes whoever answered it, and this is a scheme liability position only [SR-IN-3.5]. For card absent ECI 05 with CAVV present and valid, scheme liability sits with the issuer and the dispute route is none [SR-IN-4.2]. Because liability sits with the issuer, no fraud dispute route exists against the merchant; condition, prerequisites and filing window are not reached for this item [SR-IN-4.3] [SR-IN-10.1].",
+   "amount": 35000,
+   "channel": "e-commerce-card-not-present",
+   "currency": "INR",
+   "merchant": "QUICKPAY MALL",
+   "descriptor": "QUICKPAY*MALL IN",
+   "cavvPresent": true,
+   "processedAt": "2026-11-17T02:31:00+05:30",
+   "eciPresented": "05",
+   "plainEnglish": "This item is treated as authenticated for scheme liability because ECI 05 and a CAVV are present on the authorisation record. There is no Visa fraud claim against the merchant for this item, but the money is not treated as unrecoverable because other recovery methods remain separate.",
+   "threeDSStatus": "Authenticated",
+   "recoverability": {
+    "basis": "liability-shifted-to-issuer",
+    "route": null,
+    "verdict": "not-recoverable",
+    "condition": null,
+    "conditionTitle": null,
+    "filingDeadline": null,
+    "filingWindowDays": null,
+    "deadlineConfidence": null,
+    "windowMeasuredFrom": null
+   },
+   "transactionRef": "AUTH-61890-03",
+   "liabilityPosition": {
+    "issuerLiable": true,
+    "ordinaryLiability": "acquirer-and-merchant",
+    "liabilityShiftToIssuer": true
+   },
+   "authenticationFinding": null,
+   "authenticationPosition": "authenticated",
+   "requiredSchemeEvidence": [],
+   "internalSupportingEvidence": [
+    "Authorisation AUTH-61890-03 shows ECI 05, CAVV present, 3DS status Authenticated, ARN 74829661890000221133443 and amount 35000 INR (card_authorisations)",
+    "OTP OTP-61890-03 was delivered to the registered mobile and verified at 2026-11-17T02:31:20+05:30 (otp_delivery_log)"
+   ]
+  }
+ ],
+ "reason": null,
+ "status": "completed",
+ "caseRef": "CASE-ABC-61890",
+ "summary": {
+  "schemeCondition": null,
+  "recoverableTotal": {
+   "amount": 0,
+   "currency": "INR"
+  },
+  "disputedItemCount": 3,
+  "recoverableItemCount": 0,
+  "verifyFirstItemCount": 0,
+  "notRecoverableItemCount": 3
+ },
+ "bankName": "ABC Bank Ltd",
+ "controls": {
+  "customerMessageSent": false,
+  "eci05ChangedToEci07": false,
+  "schemeClaimSubmitted": false,
+  "finalLiabilityDecisionMadeAutonomously": false
+ },
+ "humanGate": {
+  "gateId": "gate-3-confirm-recovery-routes",
+  "status": "awaiting-review",
+  "decision": null,
+  "required": true,
+  "sharedWith": [
+   "funds-trace"
+  ],
+  "requiredRole": "fraud-investigator",
+  "externalActionTaken": false
+ },
+ "policyGaps": [],
+ "regionCode": "APAC-IN",
+ "customerRef": "ABC-CF-61890",
+ "materialGaps": [],
+ "applicability": "applicable",
+ "excludedItems": [],
+ "recommendation": {
+  "action": "no-scheme-route-use-other-recovery",
+  "reason": "Three included items were classified and none is recoverable through a Visa dispute because each is card absent ECI 05 with CAVV present, placing scheme liability with the issuer and leaving no Visa fraud dispute route [SR-IN-4.2] [SR-IN-4.3]. Recovery by other means continues for items with no scheme route."
+ },
+ "questionsToVerify": []
+}
