@@ -17,6 +17,7 @@ import { showToast } from '../../store/toastStore.js';
 import { getSourceRecord, invalidateCase, setSourceRecord } from '../../lib/caseCache.js';
 import { annotateHtml, changedWords, diffHtml, renderMarkdown, wordDiff } from '../../lib/markdown.js';
 import RichHtml from '../RichHtml.jsx';
+import { safeHtml } from '../../lib/safeHtml.js';
 import { renderRecord } from '../../lib/agentPlain.js';
 import '../../styles/obligations.css';
 
@@ -159,7 +160,7 @@ function LetterView({ body, facts, bindings, missing, phrases, onFact, onCount }
         if (el && el.dataset && el.dataset.fact !== undefined) { ev.preventDefault(); onFact(el.dataset.fact); }
     }, [onFact]);
     if (!body) return <div className="ob-empty-small">This document has no body yet.</div>;
-    return <div className="ob-md" onClick={onClick} dangerouslySetInnerHTML={{ __html: html }} />;
+    return <div className="ob-md" onClick={onClick} dangerouslySetInnerHTML={{ __html: safeHtml(html) }} />;
 }
 
 /* ---------- a source record, shown in a small modal over the drawer ---------- */
@@ -427,7 +428,7 @@ export default function DocumentDrawer({ caseRef, documentId, summary, caseAllow
                                 </div>
                             </div>
                         ) : showDiff && diff ? (
-                            <div className="ob-md ob-diff" dangerouslySetInnerHTML={{ __html: diffHtml(diff) }} />
+                            <div className="ob-md ob-diff" dangerouslySetInnerHTML={{ __html: safeHtml(diffHtml(diff)) }} />
                         ) : (
                             <LetterView body={d.body} facts={facts} bindings={bindings} missing={missing} phrases={phrases} onFact={openFact} onCount={setFactHits} />
                         )}

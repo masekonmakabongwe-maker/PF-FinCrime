@@ -6,7 +6,7 @@ from __future__ import annotations
 
 from fastapi import APIRouter, Depends
 
-from ..deps.auth import Actor, current_actor
+from ..deps.auth import Actor, current_actor, own_cases_sql
 from ..services import db
 from ..services.stages import RUNS
 
@@ -16,6 +16,7 @@ router = APIRouter(prefix="/api/overview", tags=["overview"])
 @router.get("/dashboard")
 def dashboard(actor: Actor = Depends(current_actor)):
     cid = actor.client_id
+    mine_sql, mine_args = own_cases_sql(actor)          # F14: a case handler's recent list shows only their cases
     per_suite = db.query(
         """
         select suite,
@@ -52,10 +53,10 @@ def dashboard(actor: Actor = Depends(current_actor)):
         select k.id, k.reference, k.suite, k.status, k.stage, k.stage_status, k.disputed_total, k.currency, k.urgency,
                k.vulnerability_flag, k.summary, k.opened_at, a.display_name as assigned_to_name
           from cases k left join profiles a on a.user_id = k.assigned_to
-         where k.client_id = %s and k.status not in ('closed', 'decided')
+         where k.client_id = %s and k.status not in ('closed', 'decided')""" + mine_sql + """
          order by k.urgency desc nulls last, k.opened_at desc nulls last limit 10
         """,
-        (cid,),
+        (cid, *mine_args),
     )
     for r in recent:
         r["currency"] = (r["currency"] or "").strip()
@@ -72,9 +73,9 @@ def decisions(actor: Actor = Depends(current_actor)):
         select d.id, d.decided_at, k.reference, k.suite, d.screen_key, d.decision_type, d.decided_role, d.rationale,
                p.display_name as decided_by_name, d.recommended, d.decided
           from decisions d join cases k on k.id = d.case_id left join profiles p on p.user_id = d.decided_by
-         where d.client_id = %s order by d.decided_at desc limit 100
+         where d.client_id = %s""" + own_cases_sql(actor)[0] + """ order by d.decided_at desc limit 100
         """,
-        (actor.client_id,),
+        (actor.client_id, *own_cases_sql(actor)[1]),
     )
     return {"client_id": actor.client_id, "decisions": rows}
 
@@ -93,7 +94,9 @@ def admin_overview(actor: Actor = Depends(current_actor)):
         """,
         (cid,),
     )
-    pending = db.one("select count(*) as n from profiles p where not p.platform_admin and not exists (select 1 from memberships m where m.user_id = p.user_id)")
+    # F15: only this bank's people (invited, not signed in yet); it used to count every bank's pending profiles
+    pending = db.one("""select count(*) as n from memberships m where m.client_id = %s and m.status = 'active'
+                          and not exists (select 1 from accounts a where a.user_id = m.user_id)""", (cid,))   # invited, no password or Google yet
     client = db.one("select name, suites, settings->'policy' as policy, country_code, currency from clients where id = %s", (cid,))
     by_role = db.query("select role, count(*) as n from memberships where client_id = %s and status = 'active' group by role", (cid,))
     return {"users": users, "pending": pending["n"], "client": client, "by_role": {r["role"]: r["n"] for r in by_role}}

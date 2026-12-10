@@ -23,8 +23,8 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from pydantic import BaseModel
 
 from ..config import BACKEND_DIR
-from ..deps.auth import Actor, current_membership, require
-from ..services import db, inbox, money_trail, outbox
+from ..deps.auth import Actor, current_membership, require, guard_case
+from ..services import db, inbox, mailbox, money_trail, outbox
 from .cases import _case_where
 
 router = APIRouter(prefix="/api/cases/{case_id}/money-trail", tags=["money-trail"])
@@ -54,6 +54,7 @@ def _load_case(case_id: str, actor: Actor) -> dict:
     if not row:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Case not found in your client")
     require(actor, "open_suite", suite=row["suite"])
+    guard_case(actor, row["id"])
     row["currency"] = (row.get("currency") or "").strip()
     return row
 
@@ -90,7 +91,11 @@ def _sandbox_mailbox(client_id: str) -> str | None:
 # ----------------------------------------------------------------------------- routes
 @router.get("")
 def get_money_trail(case_id: str, actor: Actor = Depends(current_membership())):
-    return money_trail.build(_load_case(case_id, actor), actor)
+    case = _load_case(case_id, actor)
+    # the screen polls this while a request waits for its reply: the mailbox is read here too
+    # (at most once per INBOX_POLL_SECONDS), as nothing runs between requests on Vercel
+    mailbox.poll_if_due()
+    return money_trail.build(case, actor)
 
 
 class RequestBody(BaseModel):

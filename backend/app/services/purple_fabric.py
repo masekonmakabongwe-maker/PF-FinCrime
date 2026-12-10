@@ -23,7 +23,7 @@ ASSET_IDS: dict[str, str] = {
     "recognitionCheck": "7eaf6949-56d6-459c-8cef-9fd6f923946b",
     "fraudAssessment": "dfdc6929-6d80-4e35-8fd7-192ec8c0c96b",
     "transactionClassification": "611da703-2f5a-47c5-b22a-45e99675ecc6",     # confirmed 26 Nov 2026 (the first id supplied was the workspace id)
-    "fundsTrace": "7633c7fb-5538-4d15-b8d6-0e28dd4d34b8",
+    "fundsTrace": "69a5c952-9e53-4e00-a4ec-29c21c247cf8",
     "shadowCredit": "93943662-b5eb-4b63-9f7c-5be00dd7250f",
     "chargebackPreparation": "6d0346a2-ff3d-4856-9fcb-49d440d11aa6",
     "recallRepatriation": "ecbacfb1-70ce-4515-9679-c96f31ed3a39",
@@ -68,21 +68,23 @@ def asset_id_for(agent_key: str) -> str | None:
     return (os.environ.get(env) or "").strip() or ASSET_IDS.get(agent_key)
 
 
-def case_inputs(case_id: str | None, region_code: str | None) -> dict[str, str]:
+def case_inputs(case_id: str | None, region_code: str | None, bank_name: str | None = None) -> dict[str, str]:
     """The three inputs every live agent takes, in order: case_id, region_code, bank_name.
 
     `case_id` is the case reference the UI shows for the selected case (CASE-PQR-51204).
     `region_code` is the region of the signed-in user's bank (`region_for_login`), and
-    bank_name follows from it.
+    bank_name is the signed-in user's own bank when known (two banks can share a region: Knowledge Test
+    Bank and ABC Bank are both APAC-IN), else the region's bank as before. For the three demo banks
+    both are the same text.
     Raises ValueError when the case has no reference or its region has no bank.
     """
     reference = (case_id or "").strip()
     region = (region_code or "").strip().upper()
     if not reference:
         raise ValueError("The case has no reference to send as case_id")
-    bank = BANKS.get(region)
-    if not bank:
+    if not BANKS.get(region):
         raise ValueError(f"Your login has no digital expert region: '{region or 'none'}' is not one of {', '.join(BANKS)}")
+    bank = (bank_name or "").strip() or BANKS[region]
     return {"case_id": reference, "region_code": region, "bank_name": bank}
 
 
@@ -402,3 +404,111 @@ def run_with_inputs(agent_key: str, inputs: dict[str, str]) -> dict[str, Any]:
 
     return asyncio.run(_run())
 
+
+
+# ----------------------------------------------------------------------------- step calls (serverless)
+# The live chain is driven in short steps (services/live_runner.py) so no request has to
+# wait minutes for an agent: one call starts an agent and returns its trace id, another
+# looks at that trace once. Both are synchronous and bounded by STEP_TIMEOUT_SECONDS.
+STEP_TIMEOUT_SECONDS = 25.0
+TOKEN_REUSE_SECONDS = 240         # a bearer token is reused for a few minutes instead of one sign-in per call
+
+_token_cache: dict[str, Any] = {"value": None, "at": 0.0}
+
+
+def _credentials() -> tuple[str, str, str] | None:
+    from ..config import get_settings
+    s = get_settings()
+    creds = (s.purplefabric_api_key.strip(), s.purplefabric_username.strip(), s.purplefabric_password.strip())
+    return creds if all(creds) else None
+
+
+def _base_url() -> str:
+    from ..config import get_settings
+    url = get_settings().purplefabric_base_url
+    return url if url.endswith("/") else url + "/"
+
+
+def _token(http: httpx.Client, api_key: str, username: str, password: str, *, fresh: bool = False) -> str:
+    import time as _time
+    from ..config import get_settings
+    if not fresh and _token_cache["value"] and _time.monotonic() - _token_cache["at"] < TOKEN_REUSE_SECONDS:
+        return _token_cache["value"]
+    response = http.get(f"{_base_url()}accesstoken/{get_settings().purplefabric_tenant}",
+                        headers={"apikey": api_key, "username": username, "password": password})
+    if not response.is_success:
+        raise RuntimeError(f"Authentication failed: {response.text}")
+    token = response.json()["access_token"] or ""
+    _token_cache.update(value=token, at=_time.monotonic())
+    return token
+
+
+def _authed(http: httpx.Client, method: str, url: str, **kwargs: Any) -> httpx.Response:
+    """One Purple Fabric call with a bearer token; a 401 signs in again once."""
+    creds = _credentials()
+    if not creds:
+        raise RuntimeError("Purple Fabric credentials are not configured (PURPLEFABRIC_API_KEY, PURPLEFABRIC_USERNAME, PURPLEFABRIC_PASSWORD)")
+    api_key, username, password = creds
+    for fresh in (False, True):
+        headers = {"apikey": api_key, "Authorization": f"Bearer {_token(http, api_key, username, password, fresh=fresh)}"}
+        response = http.request(method, url, headers=headers, **kwargs)
+        if response.status_code != 401:
+            return response
+    return response
+
+
+def start_agent(agent_key: str, inputs: dict[str, str]) -> dict[str, Any]:
+    """Start one live agent on its three inputs; returns at once with the trace id. Never raises.
+
+    ``{"success": True, "traceId", "assetId"}`` or ``{"success": False, "message", ...}``.
+    """
+    asset_id = asset_id_for(agent_key) if agent_key in LIVE_AGENTS else None
+    result: dict[str, Any] = {"success": False, "assetId": asset_id, "traceId": None}
+    if asset_id is None:
+        return {**result, "message": f"No live Purple Fabric agent is configured for: {agent_key}"}
+    missing = [f for f in INPUT_FIELDS if not (inputs.get(f) or "").strip()]
+    if missing:
+        return {**result, "message": f"Missing agent input: {', '.join(missing)}"}
+    try:
+        with httpx.Client(timeout=STEP_TIMEOUT_SECONDS) as http:
+            parts = [(f, (None, inputs[f].strip().encode("utf-8"), "text/plain; charset=utf-8")) for f in INPUT_FIELDS]
+            logger.info("Starting live agent '%s' (Asset: %s) for case '%s' (%s, %s)",
+                        agent_key, asset_id, inputs["case_id"], inputs["region_code"], inputs["bank_name"])
+            response = _authed(http, "POST", f"{_base_url()}magicplatform/v1/invokeasset/{asset_id}/genai", files=parts)
+            if not response.is_success:
+                return {**result, "message": f"API HTTP {response.status_code}: {response.text}"}
+            return {**result, "success": True, "traceId": response.json()["trace_id"]}
+    except Exception as exc:  # noqa: BLE001 - reported to the caller, by design
+        logger.exception("Could not start live agent '%s'", agent_key)
+        return {**result, "message": str(exc)}
+
+
+def check_trace(asset_id: str, trace_id: str) -> dict[str, Any]:
+    """Look at a started agent once. Never raises.
+
+    ``{"state": "running"}``, ``{"state": "done", "outputText"}`` or ``{"state": "failed", "message"}``.
+    A call that fails on the way (network, 5xx) counts as still running, as in the old polling loop.
+    """
+    try:
+        with httpx.Client(timeout=STEP_TIMEOUT_SECONDS) as http:
+            response = _authed(http, "GET", f"{_base_url()}magicplatform/v1/invokeasset/{asset_id}/{trace_id}")
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("Checking trace %s failed: %s", trace_id, exc)
+        return {"state": "running"}
+    if not response.is_success:
+        return {"state": "running"}
+    body = response.text
+    try:
+        root = json.loads(body)
+    except ValueError:
+        return {"state": "running"}
+    status = root.get("status") if isinstance(root, dict) else None
+    if isinstance(status, str):
+        status_upper = status.upper()
+        if status_upper in ("FAILED", "ERROR"):
+            return {"state": "failed", "message": f"Server reported agent failure: {body}"}
+        if status_upper in ("COMPLETED", "SUCCESS"):
+            return {"state": "done", "outputText": extract_output(root) or body}
+    if fallback := extract_output(root):
+        return {"state": "done", "outputText": fallback}
+    return {"state": "running"}

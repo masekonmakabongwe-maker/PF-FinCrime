@@ -3,7 +3,8 @@
 Two transports, one path:
 
   IMAP     a background task (INBOX_MODE contains imap) polls INBOX_IMAP_* every
-           INBOX_POLL_SECONDS for unread mail.
+           INBOX_POLL_SECONDS for recent mail (by Message-ID, read or not);
+           on Vercel the money trail screen triggers it (poll_if_due).
   webhook  the provider (Resend, Postmark, Mailgun, SendGrid, SES via SNS, or anything
            that can POST) sends each received email to POST /api/inbound/email with the
            header X-Inbound-Token. `normalize_webhook` accepts their JSON shapes and
@@ -31,7 +32,7 @@ import email.utils
 import logging
 import re
 import threading
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from typing import Any
 
 from ..config import get_settings
@@ -293,8 +294,39 @@ def attach(row: dict, req: dict, why: str, by_user: str | None = None) -> dict:
 
 
 # ----------------------------------------------------------------------------- IMAP
+LOOKBACK_DAYS = 14          # replies this recent are read, whether or not someone already opened them in the mailbox
+MAX_NEW_PER_POLL = 50
+_HDR_FIELDS = "MESSAGE-ID TO CC DELIVERED-TO X-ORIGINAL-TO"
+_UID_RE = re.compile(rb"UID (\d+)")
+
+
+def _headers_by_uid(imap, uids: list[bytes]) -> dict[bytes, tuple[str | None, str, bool]]:
+    """uid -> (Message-ID, recipients, already read), from one header fetch for the whole set."""
+    out: dict[bytes, tuple[str | None, str, bool]] = {}
+    for i in range(0, len(uids), 100):
+        ok, parts = imap.uid("FETCH", b",".join(uids[i:i + 100]), f"(UID FLAGS BODY.PEEK[HEADER.FIELDS ({_HDR_FIELDS})])")
+        if ok != "OK":
+            continue
+        for part in parts or []:
+            if not isinstance(part, tuple):
+                continue
+            m = _UID_RE.search(part[0])
+            if not m:
+                continue
+            hdr = email.message_from_bytes(part[1], policy=email.policy.default)
+            rcpts = " ".join(str(hdr.get(h) or "") for h in ("To", "Cc", "Delivered-To", "X-Original-To")).lower()
+            out[m.group(1)] = (str(hdr.get("Message-ID") or "").strip() or None, rcpts, b"\Seen" in part[0])
+    return out
+
+
 def imap_poll() -> dict:
-    """Read unread mail from the configured folder; every message is stored, matched or not, then marked read."""
+    """Read the last LOOKBACK_DAYS of mail to the reply address; every message not stored yet is stored,
+    matched or not, then marked read.
+
+    Messages are recognised by their Message-ID (inbound_messages keeps each once), not by the mailbox's
+    unread flag: a reply someone has already opened in Gmail is still read. A message without a
+    Message-ID cannot be recognised later, so it is only read while it is still unread.
+    """
     s = get_settings()
     if "imap" not in modes():
         return {"mode": "off", "received": 0}
@@ -306,29 +338,39 @@ def imap_poll() -> dict:
     import imaplib
     got = {"mode": "imap", "received": 0, "ingested": 0, "unmatched": 0, "duplicates": 0}
     try:
-        with imaplib.IMAP4_SSL(s.inbox_imap_host, int(s.inbox_imap_port)) as imap:
+        with imaplib.IMAP4_SSL(s.inbox_imap_host, int(s.inbox_imap_port), timeout=20) as imap:
             imap.login(s.inbox_imap_user, s.inbox_imap_password)
             imap.select(s.inbox_imap_folder)
             # Only mail addressed to the reply address (MAIL_REPLY_TO) is ours: in a shared mailbox
-            # everything else is someone's own mail and is left unread and untouched.
+            # everything else is someone's own mail and is left untouched.
             only_to = (s.mail_reply_to or "").strip()
             only_to = email.utils.parseaddr(only_to)[1].lower() if only_to else ""
-            ok, data = imap.search(None, "UNSEEN", "TO", f'"{only_to}"') if only_to else imap.search(None, "UNSEEN")
-            for num in (data[0].split() if ok == "OK" and data and data[0] else [])[:50]:
-                ok, parts = imap.fetch(num, "(BODY.PEEK[])")
+            since = (datetime.now(timezone.utc) - timedelta(days=LOOKBACK_DAYS)).strftime("%d-%b-%Y")
+            crit = ["SINCE", since] + (["TO", f'"{only_to}"'] if only_to else [])
+            ok, data = imap.uid("SEARCH", None, *crit)
+            uids = data[0].split() if ok == "OK" and data and data[0] else []
+            heads = _headers_by_uid(imap, uids)
+            ids = [h[0] for h in heads.values() if h[0]]
+            known = {r["message_id"] for r in db.query("select message_id from inbound_messages where message_id = any(%s)", (ids,))} if ids else set()
+            new = 0
+            for uid in uids:
+                msg_id, rcpts, seen = heads.get(uid, (None, "", True))
+                if only_to and only_to not in rcpts:
+                    got["skipped_not_ours"] = got.get("skipped_not_ours", 0) + 1
+                    continue                                      # not ours: never stored, never marked read
+                if (msg_id and msg_id in known) or (not msg_id and seen):
+                    continue
+                if new >= MAX_NEW_PER_POLL:
+                    break
+                ok, parts = imap.uid("FETCH", uid, "(BODY.PEEK[])")
                 if ok != "OK" or not parts or not isinstance(parts[0], tuple):
                     continue
-                raw = parts[0][1]
-                if only_to:
-                    hdr = email.message_from_bytes(raw, policy=email.policy.default)
-                    rcpts = " ".join(str(hdr.get(h) or "") for h in ("To", "Cc", "Delivered-To", "X-Original-To")).lower()
-                    if only_to not in rcpts:
-                        got["skipped_not_ours"] = got.get("skipped_not_ours", 0) + 1
-                        continue                                  # not ours: never stored, never marked read
-                row = receive(from_mime(raw), "imap")
+                new += 1
+                row = receive(from_mime(parts[0][1]), "imap")
                 got["received"] += 1
-                got["duplicates" if row.get("duplicate") else row.get("status", "unmatched")] = got.get("duplicates" if row.get("duplicate") else row.get("status", "unmatched"), 0) + 1
-                imap.store(num, "+FLAGS", "\\Seen")
+                key = "duplicates" if row.get("duplicate") else row.get("status", "unmatched")
+                got[key] = got.get(key, 0) + 1
+                imap.uid("STORE", uid, "+FLAGS", "(\Seen)")
         STATE["last_error"] = None
     except Exception as exc:  # noqa: BLE001
         STATE["last_error"] = f"{type(exc).__name__}: {str(exc)[:200]}"
@@ -341,12 +383,41 @@ def imap_poll() -> dict:
     return got
 
 
+_poll_table_ready = False
+
+
+def poll_if_due() -> dict | None:
+    """Read the mailbox when no server process has read it in the last INBOX_POLL_SECONDS.
+
+    On Vercel nothing runs between requests, so the screens that wait for a reply (the money trail)
+    call this; one row in mailbox_polls makes it at most one read per interval across every process.
+    Never raises; None when it was not due (or inbound mail is not read over IMAP).
+    """
+    if "imap" not in modes():
+        return None
+    global _poll_table_ready
+    try:
+        if not _poll_table_ready:
+            db.execute("create table if not exists mailbox_polls (id int primary key, until timestamptz not null)")
+            _poll_table_ready = True
+        every = max(15, int(get_settings().inbox_poll_seconds or 60))
+        claimed = db.one(
+            f"""insert into mailbox_polls (id, until) values (1, now() + interval '{every} seconds')
+                on conflict (id) do update set until = excluded.until where mailbox_polls.until < now() returning id""")
+        if not claimed:
+            return None
+        return imap_poll()
+    except Exception:  # noqa: BLE001
+        log.exception("mailbox poll")
+        return None
+
+
 async def poll_forever() -> None:
     """Background loop started by the app when INBOX_MODE includes imap."""
     STATE["running"] = True
     while True:
         try:
-            await asyncio.to_thread(imap_poll)
+            await asyncio.to_thread(poll_if_due)       # shares the interval with Vercel (mailbox_polls)
         except Exception:  # noqa: BLE001
             log.exception("IMAP poll loop")
         await asyncio.sleep(max(15, int(get_settings().inbox_poll_seconds or 60)))

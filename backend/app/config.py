@@ -60,8 +60,10 @@ class Settings(BaseSettings):
     storage_bucket: str = "PF_Fincrime_Bucket"
     # Where the CDD workbench runs. It is its own app (frontend/cdd, started by
     # backend/scripts/run_cdd.py); /cdd-app/ in the product sends the browser there.
-    cdd_app_url: str = "http://localhost:3002/"
+    db_pool_max: int = 20          # connections this process keeps to the session pooler (see services/db.py)
+    cdd_app_url: str = "http://localhost:3002/"   # only used when frontend/cdd has no build (dist/)
     cdd_app_port: int = 3002
+    cdd_api_port: int = 3003       # on this PC: the CDD workbench's server routes (scripts/cdd-local-api.mjs)
     # Optional: the asset id of a Purple Fabric *conversational* agent for the assistant (Vigil).
     # Empty = the assistant answers with its built-in engine, straight from the database.
     assistant_asset_id: str = ""
@@ -91,11 +93,19 @@ class Settings(BaseSettings):
     session_idle_minutes: int = 30
     session_absolute_hours: int = 10
     session_remember_days: int = 7
+    # Security fix F17: with "remember me" a session still ends after this many hours without use
+    # (it used to stay alive for the full 7 days unused).
+    session_remember_idle_hours: int = 24
     # Sign-in protection: consecutive failures before a lock, and how long it lasts.
     login_max_failures: int = 5
     login_lock_minutes: int = 15
+    # Security fix F8: failed sign-ins (and wrong invitation links) from one network address before
+    # that address must wait, and the window they are counted in. Stops one script trying many emails.
+    login_ip_max_failures: int = 20
+    login_ip_window_minutes: int = 15
     password_min_length: int = 10
     temp_password_days: int = 7
+    invite_days: int = 7                 # how long an invitation link works
     # Demo convenience: the login page shows persona cards that fill a seeded email
     # and the shared demo password. The password is still checked. Off in production.
     demo_personas: bool = False
@@ -130,6 +140,19 @@ class Settings(BaseSettings):
     inbox_imap_folder: str = "INBOX"
     inbox_poll_seconds: int = 60
     inbound_webhook_secret: str = ""
+
+    # ---- Hosting ----------------------------------------------------------------
+    # Most connections one app instance keeps to Postgres. 20 suits one long-running
+    # process; on Vercel (many small instances) use 2-3 with the transaction pooler (port 6543).
+    # Vercel cron sends `Authorization: Bearer <CRON_SECRET>` to /api/internal/tick.
+    cron_secret: str = ""
+    # Set by Vercel itself on every deployment ("1"). Startup sweeps then run from the cron tick
+    # instead of at boot, and no background loops are started.
+    vercel: str = ""
+
+    @property
+    def on_vercel(self) -> bool:
+        return bool(self.vercel.strip())
 
     def effective_auth_secret(self) -> str:
         return self.auth_secret

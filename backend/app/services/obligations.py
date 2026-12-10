@@ -391,17 +391,19 @@ def centre_view(actor: Any, now: datetime | None = None) -> dict:
     """Every document and open obligation of the bank, grouped by urgency and review state, with the audit trail."""
     now = now or _now()
     client_id = actor.client_id
+    from ..deps.auth import own_cases_sql
+    mine_sql, mine_args = own_cases_sql(actor)          # a case handler sees only their own cases' documents (F14)
     docs = db.query(
         """select d.id, d.case_id, d.document_ref, d.instrument_code, d.template_id, d.title, d.audience, d.status, d.deadline_at, d.signer_role, d.tipping_off_risk,
                   d.missing_fields, d.block_reasons, d.checks, d.version, d.assigned_role, d.approved_at, d.sent_at, d.sent_via, d.updated_at,
                   k.reference as case_reference, k.region_code, k.details->'customers'->>'name' as customer_name, k.stage, k.stage_status
-             from documents d join cases k on k.id = d.case_id where d.client_id = %s order by d.deadline_at nulls last, k.reference, d.document_ref""",
-        (client_id,),
+             from documents d join cases k on k.id = d.case_id where d.client_id = %s""" + mine_sql + """ order by d.deadline_at nulls last, k.reference, d.document_ref""",
+        (client_id, *mine_args),
     )
     obligations = db.query(
         """select o.*, k.reference as case_reference, k.region_code, k.details->'customers'->>'name' as customer_name
-             from case_obligations o join cases k on k.id = o.case_id where o.client_id = %s and o.status in ('open','verify') order by o.deadline_at nulls last, k.reference""",
-        (client_id,),
+             from case_obligations o join cases k on k.id = o.case_id where o.client_id = %s and o.status in ('open','verify')""" + mine_sql + """ order by o.deadline_at nulls last, k.reference""",
+        (client_id, *mine_args),
     )
     groups: dict[str, list] = {k: [] for k in ("overdue", "due_today", "due_week", "awaiting_review", "awaiting_signature", "approved_not_sent", "sent", "not_owed", "blocked")}
     week = now + timedelta(days=7)
@@ -446,15 +448,15 @@ def centre_view(actor: Any, now: datetime | None = None) -> dict:
                 groups["due_week"].append(row)
     not_owed = db.query(
         """select o.id, o.case_id, o.code, o.name, o.status, o.reason, k.reference as case_reference, k.details->'customers'->>'name' as customer_name
-             from case_obligations o join cases k on k.id = o.case_id where o.client_id = %s and o.status in ('not_owed','not_in_force') order by k.reference, o.code""",
-        (client_id,),
+             from case_obligations o join cases k on k.id = o.case_id where o.client_id = %s and o.status in ('not_owed','not_in_force')""" + mine_sql + """ order by k.reference, o.code""",
+        (client_id, *mine_args),
     )
     groups["not_owed"] = [{**r, "kind": "obligation"} for r in not_owed]
     events = db.query(
         """select e.id, e.document_id, e.case_id, e.action, e.by_name, e.role, e.note, e.detail, e.at, d.document_ref, d.title, k.reference as case_reference
              from document_events e join documents d on d.id = e.document_id join cases k on k.id = e.case_id
-            where e.client_id = %s order by e.at desc limit 100""",
-        (client_id,),
+            where e.client_id = %s""" + mine_sql + """ order by e.at desc limit 100""",
+        (client_id, *mine_args),
     )
     kpi = {k: len(v) for k, v in groups.items()}
     kpi.update(documents=len(docs), open_obligations=len([o for o in obligations if o["status"] == "open"]), verify_obligations=len([o for o in obligations if o["status"] == "verify"]))

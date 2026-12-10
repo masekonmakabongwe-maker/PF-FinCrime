@@ -18,10 +18,10 @@ export default function AdminHome() {
             <div className="ph"><div><div className="eyebrow">{bank?.name || 'Admin console'}</div><h1>Admin console</h1><div className="sub">Who can sign in, which suites they get, and where they land. Sign-in is once, at platform level; access decides the rest.</div></div>
                 <div className="acts"><Link className="pbtn pri" to="/admin/users">Manage users <Ic name="arrow" size={12} /></Link></div></div>
             {err && <div className="callout red" style={{ marginBottom: 14 }}>{err}</div>}
-            <div className="callout gold" style={{ marginBottom: 14, display: 'flex', gap: 10, alignItems: 'center' }}><Ic name="lock" size={16} /><span><b>Nobody picks their own role.</b> People sign in, appear as pending, and a client administrator grants a role and suites. Platform administrators never approve gates.</span></div>
+            <div className="callout gold" style={{ marginBottom: 14, display: 'flex', gap: 10, alignItems: 'center' }}><Ic name="lock" size={16} /><span><b>Nobody picks their own role.</b> A client administrator invites people by email with a role and suites; they sign in with Google or a password they choose. Platform administrators never approve gates.</span></div>
             <div className="grid g5" style={{ marginBottom: 14 }}>
                 <Kpi l="Members" v={d ? d.users.members : '…'} d={`${d?.users.active ?? 0} active · ${d?.users.disabled ?? 0} disabled`} />
-                <Kpi l="Waiting for access" v={d ? d.pending : '…'} d={d?.pending ? 'Grant on the Users page' : 'None open'} cls={d?.pending ? 'down' : ''} />
+                <Kpi l="Invited, not signed in" v={d ? d.pending : '…'} d={d?.pending ? 'Resend from the Users page' : 'None open'} cls={d?.pending ? 'down' : ''} />
                 <Kpi l="Fraud seats" v={d ? d.users.fraud_seats : '…'} d="members with the fraud suite" />
                 <Kpi l="CDD seats" v={d ? d.users.cdd_seats : '…'} d="members with the cdd suite" />
                 <Kpi l="Suites subscribed" v={bank ? bank.suites.length : '…'} d={bank ? bank.suites.join(', ') : ''} />
@@ -36,6 +36,35 @@ export default function AdminHome() {
                     {bank && <div>{bank.suites.map(x => chip(x, x === 'fraud' ? 'brand' : 'blue'))}</div>}
                 </div></div>
             </div>
+            <AdminActivity />
         </div>
+    );
+}
+
+// Security fix F12: who changed what in the admin console (newest first, from admin_audit).
+const ACTIONS = [
+    [/\/users\/invite$/, 'Invited a user'], [/\/resend-invite$/, 'Resent an invite'], [/\/grant$/, 'Changed role or suites'],
+    [/\/limit$/, 'Changed case-run limit'], [/\/reset-password$/, 'Reset a password'], [/\/(disable|enable)$/, 'Changed access'],
+    [/policy-documents\/banks$/, 'Added a bank (policies)'], [/policy-documents$/, 'Uploaded a policy document'], [/policy-documents\/[^/]+\/status$/, 'Changed policy status'],
+    [/policy-documents\/[^/]+\/delete$/, 'Deleted a policy document'], [/policy-documents\/.+\/(rules|templates)/, 'Edited policy rules'], [/^\/api\/platform\//, 'Platform change'],
+];
+function actionName(path) { const hit = ACTIONS.find(([re]) => re.test(path)); return hit ? hit[1] : path.replace(/^\/api\//, ''); }
+
+function AdminActivity() {
+    const s = useSession();
+    const [rows, setRows] = useState(null);
+    const [err, setErr] = useState('');
+    useEffect(() => { api('/api/admin/audit?limit=50').then(r => setRows(r.rows)).catch(e => setErr(e.message)); }, [s.clientId]);
+    return (
+        <div className="card" style={{ marginTop: 14 }}><div className="hd"><h3>Admin activity</h3><div className="r xs muted">Every change made in the admin console is recorded and cannot be edited or deleted.</div></div>
+            <div className="bd">
+                {err && <div className="callout red">{err}</div>}
+                {rows && !rows.length && <div className="muted sm">No admin changes recorded yet.</div>}
+                {rows && rows.length > 0 && <div className="tscroll"><table className="tbl"><thead><tr><th>When</th><th>Who</th><th>What</th>{rows.some(r => r.bank) && <th>Bank</th>}<th>Details</th></tr></thead><tbody>
+                    {rows.map(r => <tr key={r.id}><td className="sm" style={{ whiteSpace: 'nowrap' }}>{new Date(r.at).toLocaleString()}</td><td className="sm">{r.email || '—'}</td><td className="sm"><b>{actionName(r.path)}</b></td>
+                        {rows.some(x => x.bank) && <td className="sm">{r.bank || '—'}</td>}
+                        <td className="xs muted" style={{ maxWidth: 360, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={JSON.stringify(r.detail || r.query || '')}>{r.detail ? JSON.stringify(r.detail) : (r.query || '')}</td></tr>)}
+                </tbody></table></div>}
+            </div></div>
     );
 }

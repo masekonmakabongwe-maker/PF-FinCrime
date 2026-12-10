@@ -23,8 +23,10 @@ const day = v => (v ? new Date(v).toLocaleDateString('en-GB', { day: 'numeric', 
 let cached = null;
 
 export default function IntelligencePage({ active, onOpenCase }) {
-    const { membership } = useSession();
+    const { membership, user } = useSession();
     const senior = !!membership && ['senior_case_handler', 'client_admin'].includes(membership.role);
+    // F14: a case handler opens only their own cases; for others, Intelligence says who handles them
+    const mayOpen = c => !(membership && membership.role === 'case_handler' && c.handler_id && c.handler_id !== user?.id);
     const loc = useLocation();
     const nav = useNavigate();
     const [data, setData] = useState(cached);
@@ -34,13 +36,21 @@ export default function IntelligencePage({ active, onOpenCase }) {
     const [record, setRecord] = useState(null);
     const [how, setHow] = useState(false);
 
-    const load = useCallback(async () => {
-        setLoading(true);
+    const load = useCallback(async (quiet = false) => {
+        if (!quiet) setLoading(true);
         try { const d = await api('/api/intel/syndicates'); cached = d; setData(d); setErr(null); }
-        catch (e) { setErr(e.message); }
-        finally { setLoading(false); }
+        catch (e) { if (!quiet) setErr(e.message); }
+        finally { if (!quiet) setLoading(false); }
     }, []);
     useEffect(() => { if (active) load(); }, [active, load]);
+    // Intelligence follows the cases: a new finding joins and a rerun leaves without a click (every 20 s while the page is open and visible)
+    useEffect(() => {
+        if (!active) return undefined;
+        const tick = () => { if (document.visibilityState === 'visible') load(true); };
+        const id = setInterval(tick, 20000);
+        document.addEventListener('visibilitychange', tick);
+        return () => { clearInterval(id); document.removeEventListener('visibilitychange', tick); };
+    }, [active, load]);
 
     const syns = useMemo(() => data?.syndicates || [], [data]);
     // ?party=type:key -> the syndicate holding that party; otherwise the first one
@@ -78,14 +88,21 @@ export default function IntelligencePage({ active, onOpenCase }) {
                                 <li>Every case&apos;s records are scanned for parties: the receiving account, the merchant, an unknown device, an IP, the caller&apos;s number, a crypto wallet. Card numbers are never used.</li>
                                 <li>Two cases of this bank are linked when they share a party. Parties that appear in the same cases are grouped into one syndicate.</li>
                                 <li>A syndicate is ranked by cases, customers hit, money and speed. Every link shows the record it came from; a senior can remove a wrong one.</li>
+                                <li>A case joins once its digital experts have a finding (fraud assessment, classification or funds trace). While a case is being run or rerun it is left out, and it comes back with the new finding.</li>
                             </ol>
                         </div>}
                     </span>
-                    <button className="pbtn" disabled={loading} onClick={load}><Icon name="refresh" size={13} /> {loading ? 'Refreshing…' : 'Refresh'}</button>
+                    <button className="pbtn" disabled={loading} onClick={() => load()}><Icon name="refresh" size={13} /> {loading ? 'Refreshing…' : 'Refresh'}</button>
                 </div>
             </div>
             <div className="it">
                 {err && <div className="ob-inline-err" style={{ marginBottom: 10 }}>{err}</div>}
+                {sig?.waiting?.total > 0 && (
+                    <div className="it-waiting" role="status">
+                        <Icon name="timer" size={13} />
+                        <span><b>{sig.waiting.total}</b> fraud case{sig.waiting.total === 1 ? ' is' : 's are'} not in Intelligence yet{sig.waiting.running > 0 ? <> · <b>{sig.waiting.running}</b> being run now</> : null}. They join when their digital experts finish with a finding; this page updates on its own.</span>
+                    </div>
+                )}
                 <div className="it-signals">
                     <Signal bad icon="alert" v={sig ? sig.syndicates : '…'} l={sig ? <><b>{sig.alerts}</b> over the bank&apos;s threshold</> : 'active syndicates'} title="Active syndicates" />
                     <Signal icon="trace" v={sig ? `${sig.linked_cases}` : '…'} l={sig ? <>of <b>{sig.total_cases}</b> fraud cases are linked to another</> : 'linked cases'} title="Linked cases" />
@@ -99,7 +116,7 @@ export default function IntelligencePage({ active, onOpenCase }) {
                             <SynPicker syns={syns} sel={sel} onPick={t => select(t, false)} />
                             <span className="hint">{sel.anchor.label} {sel.anchor.party_key} in the middle · click a case to open it</span>
                         </div>
-                        <Graph s={sel} onOpenCase={onOpenCase} />
+                        <Graph s={sel} onOpenCase={onOpenCase} mayOpen={mayOpen} />
                         <div className="it-legend"><span><i style={{ background: 'var(--tone)' }} />shared party</span><span><i style={{ background: '#fff', border: '2px solid var(--tone)' }} />open case</span><span><i style={{ background: '#fff', border: '1px solid #D4D4D8' }} />closed case</span><span><i style={{ background: 'var(--surface-3)', border: '1px solid #D4D4D8' }} />also shared</span></div>
                     </div>
                 )}
@@ -107,7 +124,7 @@ export default function IntelligencePage({ active, onOpenCase }) {
                 {!data ? <div className="it-cards"><div className="it-skel" /><div className="it-skel" /><div className="it-skel" /></div>
                     : syns.length === 0 ? <div className="it-empty">No two cases of this bank share a party yet. Syndicates appear here as soon as they do.</div>
                         : <div className="it-cards">{syns.map(s => <SyndicateCard key={s.id} s={s} on={s.id === selId} onClick={() => select(s)} />)}</div>}
-                {sel && <Detail s={sel} senior={senior} onOpenCase={onOpenCase} onOpenRecord={openRecord} onPatched={patch} patterns={data.patterns || []} />}
+                {sel && <Detail s={sel} senior={senior} mayOpen={mayOpen} onOpenCase={onOpenCase} onOpenRecord={openRecord} onPatched={patch} patterns={data.patterns || []} />}
             </div>
             <SideDrawer open={!!record} onClose={() => setRecord(null)} label="Source record" chips={record && <><span className="it-chip">{record.source_table}</span><span className="it-chip">{record.case_reference}</span></>} title={record?.record_id} subtitle="The bank record this link comes from">
                 {record && (record.data === null ? <div className="it-toast">Loading…</div> : record.data.error ? <div className="ob-inline-err">{record.data.error}</div> : (
@@ -160,7 +177,7 @@ function SyndicateCard({ s, on, onClick }) {
 }
 
 /* ---------------------------------------------------------------- detail */
-function Detail({ s, senior, onOpenCase, onOpenRecord, onPatched, patterns }) {
+function Detail({ s, senior, mayOpen = () => true, onOpenCase, onOpenRecord, onPatched, patterns }) {
     const a = s.anchor;
     const [assignees, setAssignees] = useState(null);
     const [removing, setRemoving] = useState(null);
@@ -233,11 +250,12 @@ function Detail({ s, senior, onOpenCase, onOpenRecord, onPatched, patterns }) {
                     return (
                         <div key={c.reference} className="row">
                             <span className={`st${c.open ? ' open' : ''}`} title={c.open ? 'open' : 'closed'} />
-                            <div className="who"><b>{c.reference}</b> · {c.customer_name || '—'}<small>{fmtMoney(c.disputed_total, c.currency)} · {day(c.opened_at)} · {c.open ? `open · stage ${c.stage || 0}` : 'closed'}{c.archetype ? ` · ${c.archetype}` : ''}</small></div>
+                            <div className="who"><b>{c.reference}</b> · {c.customer_name || '—'}<small>{fmtMoney(c.disputed_total, c.currency)} · {day(c.opened_at)} · {c.open ? `open · stage ${c.stage || 0}` : 'closed'}{c.archetype ? ` · ${c.archetype}` : ''} · handled by {c.handled_by || 'nobody yet'}</small></div>
                             <div className="how">{p ? <><span className={`it-type ${p.party_type}`}>{p.label}</span><code>{p.display}</code> in <code>{p.source_table} {p.record_id}</code>{c.parties.length > 1 && <span style={{ color: 'var(--text-3)' }}>+{c.parties.length - 1} more</span>}</> : 'linked'}</div>
                             <div className="acts">
-                                {p && <button className="it-link" onClick={() => onOpenRecord(c.reference, p.source_table, p.record_id)}>Open record</button>}
-                                <button className="it-link" onClick={() => onOpenCase && onOpenCase(c.reference)}>Open case</button>
+                                {p && mayOpen(c) && <button className="it-link" onClick={() => onOpenRecord(c.reference, p.source_table, p.record_id)}>Open record</button>}
+                                {mayOpen(c) ? <button className="it-link" onClick={() => onOpenCase && onOpenCase(c.reference)}>Open case</button>
+                                    : <span className="it-link" style={{ cursor: 'default', opacity: .8 }} title={`Only ${c.handled_by} and senior case handlers can open this case`}>Ask {c.handled_by}</span>}
                                 {senior && removing !== c.reference && <button className="it-link danger" onClick={() => setRemoving(c.reference)}>Remove link</button>}
                             </div>
                             {removing === c.reference && <div className="it-reason"><input autoFocus value={reason} placeholder="Why is this link wrong?" onChange={e => setReason(e.target.value)} /><button className="pbtn sm pri" onClick={() => removeLink(c)}>Remove</button><button className="pbtn sm" onClick={() => { setRemoving(null); setReason(''); }}>Cancel</button></div>}
@@ -296,7 +314,7 @@ function SynPicker({ syns, sel, onPick }) {
     );
 }
 
-function Graph({ s, onOpenCase }) {
+function Graph({ s, onOpenCase, mayOpen = () => true }) {
     const W = 720, H = 380, cx = W / 2, cy = H / 2, r = 125;
     const cases = s.cases;
     const pos = cases.map((k, i) => { const ang = -Math.PI / 2 + i * 2 * Math.PI / Math.max(cases.length, 1); return { ...k, x: cx + r * 1.55 * Math.cos(ang), y: cy + r * Math.sin(ang) }; });
@@ -312,7 +330,7 @@ function Graph({ s, onOpenCase }) {
                     <text textAnchor="middle" y="4" fontSize="10.5" fill="var(--text-2, #52525B)">{(sp.label.split(' ')[0] + ' ' + sp.display.split(' ').slice(-1)[0]).slice(0, 24)} · {sp.cases}</text>
                 </g>))}
             {pos.map(p => (
-                <g key={p.reference} className="case" transform={`translate(${p.x},${p.y})`} onClick={() => onOpenCase && onOpenCase(p.reference)}>
+                <g key={p.reference} className="case" transform={`translate(${p.x},${p.y})`} style={mayOpen(p) ? undefined : { cursor: 'default' }} onClick={() => mayOpen(p) && onOpenCase && onOpenCase(p.reference)}><title>{`Handled by ${p.handled_by || 'nobody yet'}`}</title>
                     <rect x="-64" y="-21" width="128" height="42" rx="9" fill="#fff" stroke={p.open ? 'var(--tone)' : '#D4D4D8'} strokeWidth={p.open ? 2 : 1.2} />
                     <text textAnchor="middle" y="-4" fontSize="11" fontWeight="650" fill="var(--text, #18181B)">{(p.customer_name || p.reference).slice(0, 19)}</text>
                     <text textAnchor="middle" y="11" fontSize="10" fill="var(--text-3, #71717A)">{fmtMoney(p.disputed_total, p.currency)} · {day(p.opened_at)}</text>

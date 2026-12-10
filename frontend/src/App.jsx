@@ -10,6 +10,7 @@ import Shell from './shell/Shell.jsx';
 import LoginPage from './pages/LoginPage.jsx';
 import PendingPage from './pages/PendingPage.jsx';
 import PasswordPage from './pages/PasswordPage.jsx';
+import WelcomePage from './pages/WelcomePage.jsx';
 import FraudSuite from './suites/fraud/FraudSuite.jsx';
 
 // Sign-in and the Card Fraud suite load with the app. The admin console and the reference pages are
@@ -41,6 +42,7 @@ export default function App() {
                 <Routes>
                     <Route path="/" element={<Landing />} />
                     <Route path="/login" element={<LoginPage />} />
+            <Route path="/welcome" element={<WelcomePage />} />
                     <Route path="/pending" element={<RequireAuth><PendingPage /></RequireAuth>} />
                     <Route path="/password" element={<RequireAuth><PasswordPage /></RequireAuth>} />
                     <Route path="/home" element={admin(<CommandCentre />)} />

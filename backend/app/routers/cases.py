@@ -14,8 +14,8 @@ from typing import Optional
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Query, status
 from pydantic import BaseModel
 
-from ..deps.auth import Actor, can, current_membership, require
-from ..services import intel, db, pipeline, stages, timeline
+from ..deps.auth import Actor, can, case_access, current_membership, require, guard_case
+from ..services import live_runner, intel, db, pipeline, stages, timeline
 from ..services.stages import RUNS
 
 UUID_RE = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$", re.I)
@@ -61,6 +61,18 @@ def _clean(row: dict) -> dict:
 
 
 def _allowed(actor: Actor, row: dict) -> dict:
+    """What this person may do on the case. A case handler reading a case they worked on but someone
+    else handles now (F14) may do nothing; the screen says who handles it."""
+    out = _allowed_by_role(actor, row)
+    access = case_access(actor, row.get("id"))
+    out["view_only"], out["handled_by"] = access["view_only"], access["handled_by"]
+    if access["view_only"]:
+        out = {**out, "start": False, "start_blocked_by": "view_only", "escalate": False, "take": False, "reassign": False,
+               "gates": {g: False for g in (out.get("gates") or {})}}
+    return out
+
+
+def _allowed_by_role(actor: Actor, row: dict) -> dict:
     amount = row.get("recommended_refund") or row.get("disputed_total")
     m = actor.membership
     left = None if (m is None or m.case_run_limit is None) else max(0, m.case_run_limit - m.case_runs_used)
@@ -83,6 +95,7 @@ def _load_case(case_id: str, actor: Actor, *, details: bool = False) -> dict:
     if not row:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Case not found in your client")
     require(actor, "open_suite", suite=row["suite"])
+    guard_case(actor, row["id"])
     return _clean(row)
 
 
@@ -113,6 +126,15 @@ def _decision_list(case_ids: list[str]) -> dict[str, list[dict]]:
     return out
 
 
+def _run_rows(background: BackgroundTasks, case_id: str, rows: list[dict], **kw) -> None:
+    """Live rows: the first agent starts now and later steps come from polling and the cron (no
+    background work after the response, which serverless hosts do not keep). Mock rows: as before."""
+    if rows and rows[0].get("live"):
+        live_runner.advance(case_id)
+    elif rows:
+        background.add_task(pipeline.finish_stage, case_id, rows, **kw)
+
+
 @router.get("")
 def list_cases(
     suite: str = Query(..., pattern="^(fraud|cdd)$"),
@@ -139,7 +161,7 @@ def list_cases(
         if not can(actor, "take_escalated"):
             raise HTTPException(status.HTTP_403_FORBIDDEN, "Escalated queue is for senior case handlers and above")
         where.append("k.stage_status = 'escalated'")
-    elif queue == "mine" or (queue is None and m and m.role == "case_handler"):
+    elif queue == "mine" or (m and m.role == "case_handler"):          # a case handler only ever lists their own (F14)
         where.append("(k.assigned_to = %s or k.assigned_to is null)"); params.append(actor.user.id)
     rows = [_clean(r) for r in db.query(f"select {CASE_COLS} {CASE_FROM} where {' and '.join(where)} order by k.opened_at desc nulls last, k.created_at desc", tuple(params))]
     if include == "state":
@@ -160,6 +182,8 @@ def list_cases(
                 if healed and background is not None:
                     background.add_task(pipeline.finish_stage, r["id"], healed)
         ids = [r["id"] for r in rows]
+        if pipeline.mode() == "live":                  # the UI polls this list: live agents take their next step here
+            live_runner.advance_many(ids)
         runs, decisions = _run_list(ids), _decision_list(ids)
         for r in rows:
             r["runs"] = runs.get(r["id"], [])
@@ -179,6 +203,8 @@ def get_case(case_id: str, background: BackgroundTasks, actor: Actor = Depends(c
     row = _load_case(case_id, actor, details=True)
     case_id = row["id"]
     intel.ensure_extracted(row)
+    if pipeline.mode() == "live" and live_runner.advance(case_id):
+        row = _load_case(case_id, actor, details=True)
     healed = pipeline.heal(row)
     if healed:
         background.add_task(pipeline.finish_stage, case_id, healed)
@@ -216,6 +242,7 @@ def case_timeline(case_id: str, actor: Actor = Depends(current_membership())):
     if not row:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Case not found in your client")
     require(actor, "open_suite", suite=row["suite"])
+    guard_case(actor, row["id"])
     data = timeline.build(row["id"])
     data["case"] = {"id": row["id"], "reference": row["reference"], "stage": row["stage"], "stage_status": row["stage_status"],
                     "tz": stages.zone_for(row.get("region_code"))}
@@ -229,10 +256,11 @@ def case_timeline(case_id: str, actor: Actor = Depends(current_membership())):
 def case_source(case_id: str, table: str, record_id: str, actor: Actor = Depends(current_membership())):
     """One raw record behind a timeline event (click-through to the source)."""
     where, param = _case_where(case_id)
-    row = db.one(f"""select s.source_table, s.record_id, s.occurred_at, s.record from case_sources s join cases k on k.id = s.case_id
+    row = db.one(f"""select s.case_id, s.source_table, s.record_id, s.occurred_at, s.record from case_sources s join cases k on k.id = s.case_id
                       where {where} and k.client_id = %s and s.source_table = %s and s.record_id = %s""", (param, actor.client_id, table, record_id))
     if not row:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Record not found")
+    guard_case(actor, row.pop("case_id"))
     return row
 
 
@@ -259,7 +287,7 @@ def start_case(case_id: str, background: BackgroundTasks, actor: Actor = Depends
         raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, str(exc))
     except pipeline.PipelineError as exc:
         raise _pipeline_error(exc)
-    background.add_task(pipeline.finish_stage, row["id"], rows)
+    _run_rows(background, row["id"], rows)
     return {"case_id": row["id"], "reference": row["reference"], "stage": 1, "mode": pipeline.mode(), "runs": [r["agent_key"] for r in rows], "case_runs_left": left}
 
 
@@ -294,8 +322,7 @@ def gate(case_id: str, body: GateBody, background: BackgroundTasks, actor: Actor
     except pipeline.PipelineError as exc:
         raise _pipeline_error(exc)
     rows = result.pop("_rows", [])
-    if rows:
-        background.add_task(pipeline.finish_stage, row["id"], rows)
+    _run_rows(background, row["id"], rows)
     return result
 
 
@@ -321,7 +348,7 @@ def rerun(case_id: str, agent_key: str, background: BackgroundTasks, actor: Acto
         raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, str(exc))
     except pipeline.PipelineError as exc:
         raise _pipeline_error(exc)
-    background.add_task(pipeline.finish_stage, row["id"], [result["row"]], whole_stage=False)
+    _run_rows(background, row["id"], [result["row"]], whole_stage=False)
     return {"run_id": result["run_id"], "agent_key": key}
 
 

@@ -16,7 +16,7 @@ cd frontend
 npm install
 npm run dev
 ```
-Open http://localhost:5173 → sign in with a seeded email and the demo password `Demo-2026!` (the login page lists them while DEMO_PERSONAS is on). `GET /api/health` reports `database: true` when the pooler connection works.
+Open http://localhost:5173 → pick a demo persona on the login page (shown while DEMO_PERSONAS is on); the platform administrator signs in with its own password, which is kept out of the repo. `GET /api/health` reports `database: true` when the pooler connection works.
 
 ### Sign-in (owned by this backend, PF Uni pattern)
 
@@ -26,7 +26,7 @@ No vendor identity service. Credentials, sessions and sign-in attempts are ordin
 - Google: `GET /api/auth/google/start` → Google → `/api/auth/google/callback`; the verified email must already be a profile (created by an administrator). Needs `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` (Google Cloud console, OAuth client, redirect URI `{APP_URL}/api/auth/google/callback`). The button appears only when both are set.
 - Administrators create people on the Users page (**Invite user**: temporary password, valid 7 days, must be changed at first sign-in) and can **Reset password**. Disabling a person's last membership ends their sessions.
 - `AUTH_SECRET` (32+ chars) signs the Google state; without it a random one is used per start.
-- Demo: `DEMO_PERSONAS=true` shows persona cards on the login page that fill a seeded email and the shared demo password `Demo-2026!` (still checked). Turn it off before a client sees the product.
+- Demo: `DEMO_PERSONAS=true` shows a persona picker on the login page that signs in the seeded demo-bank people through `POST /api/auth/demo` (no password in the browser; never the platform administrator). Turn it off before a client sees the product.
 
 Supabase Auth is no longer used; its `auth.users` rows and trigger stay unused until Abhinandan removes them.
 

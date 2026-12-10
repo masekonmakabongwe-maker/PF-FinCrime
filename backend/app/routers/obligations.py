@@ -21,7 +21,7 @@ from typing import Optional
 from fastapi import APIRouter, Depends, HTTPException, status
 from pydantic import BaseModel
 
-from ..deps.auth import Actor, current_membership, require
+from ..deps.auth import Actor, current_membership, require, guard_case
 from ..services import db, obligations
 from .cases import _case_where
 
@@ -46,6 +46,7 @@ def _load_case(case_id: str, actor: Actor) -> dict:
     if not row:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Case not found in your client")
     require(actor, "open_suite", suite=row["suite"])
+    guard_case(actor, row["id"])
     return row
 
 
@@ -60,6 +61,7 @@ def _load_document(doc_id: str, actor: Actor) -> dict:
     )
     if not row:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Document not found in your client")
+    guard_case(actor, row["case_id"])
     require(actor, "open_suite", suite=row["suite"])
     return row
 

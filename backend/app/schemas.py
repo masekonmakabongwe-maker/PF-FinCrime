@@ -6,6 +6,8 @@ class AgentRunRequest(BaseModel):
 
     model_config = ConfigDict(populate_by_name=True)
 
-    case_id: str = Field(default="", alias="caseId")
-    agent_key: str = Field(default="", alias="agentKey")
-    upstream_outputs: dict[str, str] | None = Field(default=None, alias="upstreamOutputs")
+    # Security fix F9: still accepted so old callers do not break, but ignored; the server rebuilds
+    # these from the runs table (routers/fraud.py server_upstream). Size-capped all the same.
+    upstream_outputs: dict[str, str] | None = Field(default=None, alias="upstreamOutputs", max_length=30)
+    case_id: str = Field(default="", alias="caseId", max_length=100)
+    agent_key: str = Field(default="", alias="agentKey", max_length=100)

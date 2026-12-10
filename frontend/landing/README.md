@@ -14,7 +14,7 @@ The product itself (sign-in, command centre, both suites, admin console) is the 
 
 "Book a demo" is a popup, not a page: `assets/demo.js` adds it to every page. Any link with `data-demo` opens it (`data-demo="Card fraud"`, `"Due diligence"` or `"Both suites"` pre-selects the interest), and `#demo` in the URL opens it on load. The form validates and shows a thank-you state but does not send anywhere yet.
 
-Every "Sign in" button links to https://fincrime-pf.vercel.app/ (the deployed product mock, `PRODUCT_URL` in `assets/app.js`). When the site is opened locally the links are rewritten to `../product-site/index.html`.
+Every "Sign in" button links to https://fincrime-app.vercel.app/login (`PRODUCT_URL` in `assets/app.js`). When these pages are served by the product app itself (localhost:8000, fincrime-app) the links become `/login` on the same site; only the standalone marketing site (pf-fincrime.vercel.app) keeps the full URL.
 
 ## Deploy to Vercel
 

@@ -70,12 +70,13 @@ def _allowed(s, to: str) -> bool:
     return parseaddr(to or "")[1].lower() in allow
 
 
-def send(client_id: str, to: str, subject: str, body: str, thread_key: str, *, cc: list[str] | None = None) -> dict:
-    """Send one email. Returns {delivered, mode, to, message_id, subject, error?}."""
+def send(client_id: str, to: str, subject: str, body: str, thread_key: str, *, cc: list[str] | None = None, tag: bool = True) -> dict:
+    """Send one email. Returns {delivered, mode, to, message_id, subject, error?}.
+    tag=False leaves the [thread key] out of the subject (account emails nobody replies to)."""
     s = get_settings()
     sender = s.smtp_from or s.smtp_user or "fraud-desk@localhost"
     message_id = make_msgid(idstring=thread_key.replace("/", ".") + "." + uuid.uuid4().hex[:8], domain=_domain(sender))
-    subject = tagged(subject, thread_key)
+    subject = tagged(subject, thread_key) if tag else subject
     if not s.smtp_host:
         log.info("email not configured: request %s for %s recorded, not sent", thread_key, to)
         return {"delivered": False, "mode": "recorded", "to": to, "message_id": message_id, "subject": subject}

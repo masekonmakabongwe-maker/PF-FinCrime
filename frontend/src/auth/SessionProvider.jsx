@@ -66,6 +66,15 @@ export function SessionProvider({ children }) {
         return data;
     }, []);
 
+    // demo persona picker (only while DEMO_PERSONAS is on); no password in the browser
+    const signInDemo = useCallback(async (email, remember = false) => {
+        const data = await api('/api/auth/demo', { method: 'POST', body: { email, remember } });
+        setMe(data); setError(null);
+        const ids = data.memberships.map(m => m.client.id);
+        if (ids.length) { activeClient.set(ids[0]); setClientId(ids[0]); }
+        return data;
+    }, []);
+
     const signInGoogle = useCallback(async (next = '/') => {
         if (!config.google) throw new Error('Google sign-in is not configured on this deployment yet.');
         window.location.assign('/api/auth/google/start?next=' + encodeURIComponent(next));
@@ -91,9 +100,9 @@ export function SessionProvider({ children }) {
             clientId: membership?.client.id || clientId || '',
             permissions: active?.permissions || null,
             landing: me?.landing || '/login',
-            chooseClient, refresh: loadMe, signOut, signInEmail, signInGoogle, changePassword,
+            chooseClient, refresh: loadMe, signOut, signInEmail, signInDemo, signInGoogle, changePassword,
         };
-    }, [booted, me, error, config, clientId, chooseClient, loadMe, signOut, signInEmail, signInGoogle, changePassword]);
+    }, [booted, me, error, config, clientId, chooseClient, loadMe, signOut, signInEmail, signInDemo, signInGoogle, changePassword]);
 
     return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

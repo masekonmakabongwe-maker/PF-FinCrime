@@ -107,7 +107,7 @@ def test_finish_live_writes_results_and_reaches_the_gate(monkeypatch):
     })
     rows = [{"id": "run1", "agent_key": "case-intake", "stage": 1, "live": True, "inputs": INPUTS},
             {"id": "run2", "agent_key": "recognition-check", "stage": 1, "live": True, "inputs": INPUTS}]
-    pipeline.finish_stage("c1", rows)
+    pipeline._finish_live("c1", rows)   # the old blocking path; production uses live_runner (step runner)
     assert [c for c in calls if c[0] != "facts"] == [("caseIntake", INPUTS), ("recognitionCheck", INPUTS)]
     done = fake.sql("set status = 'succeeded'")
     assert done[0][1][0] == {"customer": "Sipho", "citations": [{"id": 1}]} and done[0][1][2] == [{"id": 1}]
@@ -122,7 +122,7 @@ def test_finish_live_runs_one_agent_at_a_time_and_starts_each_clock_when_it_star
     use(monkeypatch, fake, {"caseIntake": {"success": True, "outputText": "{}", "traceId": None}, "recognitionCheck": {"success": True, "outputText": "{}", "traceId": None}})
     rows = [{"id": "run1", "agent_key": "case-intake", "stage": 1, "live": True, "inputs": INPUTS},
             {"id": "run2", "agent_key": "recognition-check", "stage": 1, "live": True, "inputs": INPUTS}]
-    pipeline.finish_stage("c1", rows)
+    pipeline._finish_live("c1", rows)   # the old blocking path; production uses live_runner (step runner)
     order = [("start" if "set status = 'running'" in sql else "done", params[-1]) for sql, params in fake.statements
              if "set status = 'running'" in sql or "set status = 'succeeded'" in sql]
     # Recognition Check is marked running only after Case Intake has succeeded, and started_at is reset at that moment
@@ -139,7 +139,7 @@ def test_finish_live_failure_stops_the_case_and_does_not_run_the_agent_that_depe
     })
     rows = [{"id": "run1", "agent_key": "case-intake", "stage": 1, "live": True, "inputs": INPUTS},
             {"id": "run2", "agent_key": "recognition-check", "stage": 1, "live": True, "inputs": INPUTS}]
-    pipeline.finish_stage("c1", rows)
+    pipeline._finish_live("c1", rows)   # the old blocking path; production uses live_runner (step runner)
     assert [c[0] for c in calls if c[0] != "facts"] == ["caseIntake"]          # Recognition Check never starts
     failed = fake.sql("set status = 'failed'")
     assert failed and failed[0][1] == ("API HTTP 502: upstream down", "run1")
@@ -160,7 +160,7 @@ def test_finish_live_fails_the_agent_that_did_not_save_its_result_and_stops_the_
     monkeypatch.setattr(pipeline, "_agent_saved_result", lambda case_id, key, run_id: False)
     rows = [{"id": "run1", "agent_key": "case-intake", "stage": 1, "live": True, "inputs": INPUTS},
             {"id": "run2", "agent_key": "recognition-check", "stage": 1, "live": True, "inputs": INPUTS}]
-    pipeline.finish_stage("c1", rows)
+    pipeline._finish_live("c1", rows)   # the old blocking path; production uses live_runner (step runner)
     assert [c[0] for c in calls if c[0] != "facts"] == ["caseIntake"]          # Recognition Check never starts
     failed = fake.sql("set status = 'failed'")
     assert failed and failed[0][1][-1] == "run1" and "did not save its result" in failed[0][1][0]

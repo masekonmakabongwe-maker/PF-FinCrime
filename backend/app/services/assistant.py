@@ -527,7 +527,9 @@ def session_line(actor: Any, case_ref: str | None) -> str | None:
     region = purple_fabric.region_for_login(getattr(getattr(actor, "membership", None), "country_code", None))
     if not region:
         return None
-    return f"SESSION bank_name={purple_fabric.BANKS[region]}; region_code={region}; case_on_screen={case_ref or 'none'}; user_role={getattr(actor, 'role', '') or 'unknown'}"
+    # the person's own bank, not the region's: two banks share APAC-IN, and Vigil filters by this name
+    bank = (getattr(getattr(actor, "membership", None), "client_name", None) or "").strip() or purple_fabric.BANKS[region]
+    return f"SESSION bank_name={bank}; region_code={region}; case_on_screen={case_ref or 'none'}; user_role={getattr(actor, 'role', '') or 'unknown'}"
 
 
 def agent_query(actor: Any, message: str, case_ref: str | None) -> str | None:

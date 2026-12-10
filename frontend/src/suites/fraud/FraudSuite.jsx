@@ -36,12 +36,16 @@ export default function FraudSuite({ user }) {
     const [agentModal, setAgentModal] = useState(null);
     const [pendingGate, setPendingGate] = useState(null);
     const [pendingRerun, setPendingRerun] = useState(null);   // { caseId, agentKey? }: waits for the person to confirm
+    const [blocked, setBlocked] = useState(null);             // F14: why this person may not open the case (it is someone else's)
+    const [viewOnly, setViewOnly] = useState(null);           // F14: they worked on it, someone else handles it now: read only
+    const [checkedFor, setCheckedFor] = useState(null);       // the case whose access check has answered
 
     useEffect(() => { setVisit(v => v + 1); }, [page]);
 
     // The case list comes from the platform, scoped to the signed-in user's bank,
     // suite and role. Nothing is shown until it has loaded.
-    const { clientId } = useSession();
+    const { clientId, membership } = useSession();
+    const handlerOnly = membership?.role === 'case_handler';    // F14: only case handlers can be refused a case
     useEffect(() => {
         let alive = true;
         clearVisibleCases();
@@ -65,6 +69,18 @@ export default function FraudSuite({ user }) {
     const linkedId = qs.get('id'), linkedTab = qs.get('tab');
     useEffect(() => { if (routePage === 'case' && linkedId && (linkedId !== caseId || linkedTab)) { setCaseId(linkedId); setWorkspaceTab(linkedTab || 'agents'); } }, [routePage, linkedId, linkedTab]); // eslint-disable-line react-hooks/exhaustive-deps
 
+    // A case handler may open only their own cases; the server says who handles any other one.
+    useEffect(() => {
+        setBlocked(null); setViewOnly(null);
+        if (!caseId || !handlerOnly) return undefined;
+        let alive = true;
+        api(`/api/cases/${encodeURIComponent(caseId)}`)
+            .then(r => { if (alive && r?.allowed?.view_only) setViewOnly(r.allowed.handled_by || 'someone else'); })
+            .catch(e => { if (alive && /handled by/i.test(e.message || '')) setBlocked(e.message); })
+            .finally(() => { if (alive) setCheckedFor(caseId); });
+        return () => { alive = false; };
+    }, [caseId, handlerOnly]);
+
     const closeModals = useCallback(() => { setAgentModal(null); setPendingGate(null); setPendingRerun(null); }, []);
     const confirmRerun = () => {
         const { caseId: id, agentKey } = pendingRerun;
@@ -85,12 +101,17 @@ export default function FraudSuite({ user }) {
                 <DashboardPage active={page === 'dashboard'} user={user} visit={visit} onNavigate={navigate} onOpenCase={openCase} />
                 <CasesPage active={page === 'cases'} onOpenCase={openCase} />
                 <section className={`page${page === 'detail' ? ' active' : ''}`} id="page-detail">
-                    {caseId ? (
+                    {caseId && handlerOnly && checkedFor !== caseId ? (
+                        <div className="pf-page"><div className="muted sm" style={{ padding: 24 }}>Checking access to this case…</div></div>
+                    ) : caseId && blocked ? (
+                        <div className="pf-page"><div className="card noacc"><div className="bd"><h1>Not your case</h1><p className="muted">{blocked}</p><div className="row" style={{ justifyContent: 'center', marginTop: 14 }}><button className="pbtn pri" onClick={() => navigate('cases')}>Go to my case queue</button></div></div></div></div>
+                    ) : caseId ? (<>
+                        {viewOnly && <div className="callout gold" style={{ margin: '10px 16px 0' }}><b>Read only.</b> You worked on this case; {viewOnly} handles it now. You can read everything, but only {viewOnly} or a senior case handler can change it.</div>}
                         <CaseWorkspace caseId={caseId} user={user} tab={workspaceTab} onTabChange={setWorkspaceTab} onBack={() => navigate('cases')}
                             onOpenThread={() => setThreadOpen(true)} onOpenAgent={agentKey => setAgentModal({ caseId, agentKey })}
                             onOpenGate={(screenIdx, action) => setPendingGate({ caseId, screenIdx, action })}
                             onRerun={agentKey => setPendingRerun({ caseId, agentKey: agentKey || null })} />
-                    ) : (
+                    </>) : (
                         <div className="pf-page"><div className="card noacc"><div className="bd"><h1>No active case</h1><p className="muted">Open a case from the case queue. It stays here while you work on it.</p><div className="row" style={{ justifyContent: 'center', marginTop: 14 }}><button className="pbtn pri" onClick={() => navigate('cases')}>Go to the case queue</button></div></div></div></div>
                     )}
                 </section>

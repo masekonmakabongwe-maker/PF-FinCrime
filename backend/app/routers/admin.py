@@ -14,8 +14,8 @@ from pydantic import BaseModel, Field
 
 from ..config import get_settings
 from ..deps.auth import ROLES, SUITES, Actor, User, current_actor, current_membership, current_user, platform_admin, require, resolve_actor
-from ..services import db, demo_reset, pipeline, policy_admin, policy_docs, purple_fabric
-from ..services.security import hash_password
+from ..services import audit, db, demo_reset, invites, pipeline, policy_admin, policy_docs, purple_fabric
+from ..services.security import hash_password, password_problem
 
 router = APIRouter(prefix="/api/admin", tags=["admin"])
 
@@ -41,7 +41,8 @@ def _admin_any_bank(actor: Actor = Depends(actor_any_bank)) -> Actor:
 # ----------------------------------------------------------------------------- users
 @router.get("/users")
 def list_users(actor: Actor = Depends(_admin_or_platform)):
-    """Members of my bank plus every profile that is still pending (no membership anywhere)."""
+    """Members of my bank, plus (platform administrators only) every profile still pending (no membership anywhere).
+    Security fix F15: a bank admin used to see the pending emails of people at every bank."""
     members = db.query(
         """
         select p.user_id, p.email, p.display_name, p.status as profile_status, p.platform_admin,
@@ -55,7 +56,7 @@ def list_users(actor: Actor = Depends(_admin_or_platform)):
         """,
         (actor.client_id,),
     )
-    pending = db.query(
+    pending = [] if not actor.user.platform_admin else db.query(
         """
         select p.user_id, p.email, p.display_name, p.status as profile_status, p.created_at
           from profiles p
@@ -91,14 +92,15 @@ def grant(user_id: str, body: GrantBody, actor: Actor = Depends(current_membersh
     row = db.one(
         """
         insert into memberships (user_id, client_id, role, suites, status, approved_by, approved_at, case_run_limit)
-        values (%s, %s, %s, %s, 'active', %s, now(), %s)
+        values (%s, %s, %s, %s, 'active', %s, now(),
+                coalesce(%s, (select (settings->>'case_run_limit')::int from clients where id = %s)))   -- new member: the bank's default
         on conflict (user_id, client_id) do update
            set role = excluded.role, suites = excluded.suites, status = 'active',
                approved_by = excluded.approved_by, approved_at = now(),
-               case_run_limit = coalesce(excluded.case_run_limit, memberships.case_run_limit)
+               case_run_limit = coalesce(%s, memberships.case_run_limit)                                  -- existing member: unchanged unless set
         returning id, role, suites, status, case_run_limit, case_runs_used
         """,
-        (user_id, actor.client_id, body.role, body.suites, actor.user.id, body.case_run_limit),
+        (user_id, actor.client_id, body.role, body.suites, actor.user.id, body.case_run_limit, actor.client_id, body.case_run_limit),
     )
     # the memberships_activate trigger sets profiles.status = active; do it here too so the
     # response is right even if the trigger is ever dropped
@@ -177,49 +179,60 @@ def put_policy(body: PolicyBody, actor: Actor = Depends(current_membership(min_r
 class InviteBody(BaseModel):
     email: str
     display_name: str = ""
-    password: str = Field(min_length=8)
     role: str
     suites: list[str] = Field(min_length=1)
     case_run_limit: Optional[int] = None
 
 
+def _bank_name(client_id: str) -> str:
+    row = db.one("select name from clients where id = %s", (client_id,))
+    return row["name"] if row else "your bank"
+
+
 @router.post("/users/invite", status_code=201)
 def invite(body: InviteBody, actor: Actor = Depends(current_membership(min_role="client_admin"))):
-    """Create the person (profile + temporary password) and grant access in one step.
+    """Add a person to my bank and email them.
 
-    The temporary password expires after TEMP_PASSWORD_DAYS and must be changed at the
-    first sign-in. The person can also sign in with Google on the same email.
+    A new person gets a profile and an invitation link (sign in with Google on that email,
+    or choose a password). Someone who already has an account, at this bank or another,
+    only gains the membership and a notice: their password and name are never changed here.
     """
     require(actor, "admin_users")
-    s = get_settings()
     email = body.email.strip().lower()
-    if "@" not in email:
+    if "@" not in email or len(email) > 254:
         raise HTTPException(status.HTTP_400_BAD_REQUEST, "Enter a valid work email")
     if body.role not in ROLES:
         raise HTTPException(status.HTTP_400_BAD_REQUEST, f"role must be one of {ROLES}")
-    prof = db.one("select user_id from profiles where lower(email) = %s", (email,))
+    prof = db.one("select user_id, display_name, platform_admin from profiles where lower(email) = %s", (email,))
+    if prof and prof["platform_admin"]:
+        raise HTTPException(status.HTTP_409_CONFLICT, "This email belongs to a platform administrator")
     if prof:
-        user_id = prof["user_id"]
-        if body.display_name:
-            db.execute("update profiles set display_name = %s where user_id = %s", (body.display_name, user_id))
+        user_id, name = prof["user_id"], prof["display_name"]
     else:
-        user_id = db.one(
-            "insert into profiles (email, display_name, status) values (%s, %s, 'pending') returning user_id",
-            (email, body.display_name or email.split("@")[0]),
-        )["user_id"]
-    db.execute(
-        """insert into accounts (user_id, provider, provider_id, password_hash, must_change_password, password_expires_at)
-           values (%s, 'password', %s, %s, true, now() + make_interval(days => %s))
-           on conflict (provider, provider_id) do update
-             set password_hash = excluded.password_hash, must_change_password = true,
-                 password_expires_at = excluded.password_expires_at, updated_at = now()""",
-        (user_id, email, hash_password(body.password), s.temp_password_days),
-    )
-    return grant(user_id, GrantBody(role=body.role, suites=body.suites, case_run_limit=body.case_run_limit), actor)
+        name = body.display_name.strip() or email.split("@")[0]
+        user_id = db.one("insert into profiles (email, display_name, status) values (%s, %s, 'pending') returning user_id", (email, name))["user_id"]
+    out = grant(user_id, GrantBody(role=body.role, suites=body.suites, case_run_limit=body.case_run_limit), actor)
+    out["email"] = invites.send(client_id=actor.client_id, user_id=user_id, email=email, name=name, bank=_bank_name(actor.client_id),
+                                role=body.role, inviter=actor.user.display_name or actor.user.email, created_by=actor.user.id)
+    out["existing"] = bool(prof)
+    return out
+
+
+@router.post("/users/{user_id}/resend-invite")
+def resend_invite(user_id: str, actor: Actor = Depends(current_membership(min_role="client_admin"))):
+    """Send the invitation again (a new link; the old one stops working). Only for members of my bank."""
+    require(actor, "admin_users")
+    row = db.one("""select p.email, p.display_name, m.role from profiles p join memberships m on m.user_id = p.user_id
+                     where p.user_id = %s and m.client_id = %s""", (user_id, actor.client_id))
+    if not row:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "No membership of this client for that user")
+    return {"ok": True, "email": invites.send(client_id=actor.client_id, user_id=user_id, email=row["email"], name=row["display_name"],
+                                              bank=_bank_name(actor.client_id), role=row["role"],
+                                              inviter=actor.user.display_name or actor.user.email, created_by=actor.user.id)}
 
 
 class ResetBody(BaseModel):
-    password: str = Field(min_length=8)
+    password: str = Field(min_length=8, max_length=1024)
 
 
 @router.post("/users/{user_id}/reset-password")
@@ -227,9 +240,19 @@ def reset_password(user_id: str, body: ResetBody, actor: Actor = Depends(current
     """Give a member of my bank a new temporary password (must be changed at next sign-in)."""
     require(actor, "admin_users")
     s = get_settings()
-    row = db.one("select p.email from profiles p join memberships m on m.user_id = p.user_id where p.user_id = %s and m.client_id = %s", (user_id, actor.client_id))
+    row = db.one("""select p.email, p.platform_admin,
+                           (select count(*) from memberships o where o.user_id = p.user_id and o.client_id <> m.client_id) as other_banks
+                      from profiles p join memberships m on m.user_id = p.user_id where p.user_id = %s and m.client_id = %s""",
+                 (user_id, actor.client_id))
     if not row:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "No membership of this client for that user")
+    # Security fix F17: one sign-in serves every bank a person belongs to, so a bank admin may only reset
+    # someone who belongs to this bank alone (never a platform admin), and only to a strong password.
+    if row["platform_admin"] or row["other_banks"]:
+        raise HTTPException(status.HTTP_403_FORBIDDEN, "This person also has access outside your bank, so only they can change their own password.")
+    problem = password_problem(body.password)
+    if problem:
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, problem)
     db.execute(
         """insert into accounts (user_id, provider, provider_id, password_hash, must_change_password, password_expires_at)
            values (%s, 'password', %s, %s, true, now() + make_interval(days => %s))
@@ -464,3 +487,12 @@ def update_policy_template(doc_id: str, template_id: str, body: PartBody, user: 
 @router.post("/policy-documents/{doc_id}/templates/{template_id}/delete")
 def delete_policy_template(doc_id: str, template_id: str, user: User = Depends(platform_admin)):
     return {"deleted": _docs(policy_docs.delete_template, doc_id, template_id)}
+
+
+# ----------------------------------------------------------------------------- admin activity (security fix F12)
+@router.get("/audit")
+def admin_activity(limit: int = 200, actor: Actor = Depends(_admin_any_bank)):
+    """Who changed what. A client admin sees their own bank; a platform admin sees the bank chosen, or every bank."""
+    if actor.user.platform_admin and not actor.client_id:
+        return {"rows": audit.recent(None, limit)}
+    return {"rows": audit.recent(actor.client_id, limit)}

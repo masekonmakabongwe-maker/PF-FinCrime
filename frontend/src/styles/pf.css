@@ -134,6 +134,15 @@
 .pf .lfoot a:hover{background:rgba(255,255,255,.1)}
 .pf .lright{overflow:auto;display:grid;min-height:0}
 .pf .lform{align-self:center;justify-self:center;width:min(420px,calc(100% - 48px));padding:28px 0}
+/* the brand panel fits the window height (no scrolling, nothing cut off): spacing and type shrink with vh */
+.pf .lbrand{padding:clamp(16px,4.5vh,48px) clamp(28px,4vw,56px);gap:clamp(6px,1.7vh,18px)}
+.pf .llogo{height:clamp(32px,4.4vh,40px)}
+.pf .leyebrow{margin-top:clamp(4px,3vh,34px)}
+.pf .ltitle{font-size:clamp(22px,min(3.3vw,4.8vh),44px)}
+.pf .lsub{font-size:clamp(12.5px,1.75vh,16px);line-height:1.5}
+.pf .lpillars{margin-top:clamp(2px,1.2vh,14px)}
+.pf .lpillars li{padding:clamp(4px,1.35vh,14px) 0}
+.pf .lpillars small{font-size:clamp(11.5px,1.45vh,13px);line-height:1.4}
 .pf .lerr{margin-top:12px;padding:8px 10px;border-radius:8px;background:var(--red-soft);color:var(--red);font-size:12.5px}
 .pf .pdemo{margin-top:22px;padding-top:16px;border-top:1px dashed var(--border-strong)}
 .pf .pdemo .eyebrow{margin-bottom:8px}

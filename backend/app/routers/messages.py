@@ -15,7 +15,7 @@ from typing import Optional
 from fastapi import APIRouter, Depends, HTTPException, status
 from pydantic import BaseModel
 
-from ..deps.auth import Actor, current_membership
+from ..deps.auth import Actor, current_membership, guard_case
 from ..services import customer_messages as cm
 from ..services import db
 from .cases import _case_where
@@ -29,6 +29,7 @@ def _case(case_id: str, actor: Actor) -> dict:
                  (param, actor.client_id))
     if not row:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Case not found")
+    guard_case(actor, row["id"])
     return row
 
 

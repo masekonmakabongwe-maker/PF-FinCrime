@@ -196,9 +196,32 @@ def body_blocks(body):
     return blocks
 
 
-def read_docx(data):
+# Security fix F18 (zip bomb): a 4 MB upload can unpack to gigabytes. The sizes the zip declares are
+# checked before anything is unpacked, and every read is capped again, so a file that lies is stopped too.
+MAX_UNPACKED = 64 * 1024 * 1024          # all parts of a .docx together
+MAX_PART = 32 * 1024 * 1024              # one part (word/document.xml) or one PDF stream
+MAX_PDF_INFLATED = 128 * 1024 * 1024     # all PDF streams of one file together
+
+
+def safe_zip(data):
     z = zipfile.ZipFile(io.BytesIO(data))
-    root = ET.fromstring(z.read("word/document.xml"))
+    infos = z.infolist()
+    if len(infos) > 2000 or sum(i.file_size for i in infos) > MAX_UNPACKED:
+        raise ValueError("the document unpacks to far more than a policy document can be; it was refused")
+    return z
+
+
+def zip_part(z, name):
+    with z.open(name) as f:
+        out = f.read(MAX_PART + 1)
+    if len(out) > MAX_PART:
+        raise ValueError("a part of the document is too large to read; it was refused")
+    return out
+
+
+def read_docx(data):
+    z = safe_zip(data)
+    root = ET.fromstring(zip_part(z, "word/document.xml"))
     body = root.find(W + "body")
     return body_blocks(body if body is not None else root)
 
@@ -385,10 +408,11 @@ class Pdf:
         for name in filters:
             name = self.get(name)
             if name in ("FlateDecode", "Fl"):
-                try:
-                    raw = zlib.decompress(raw)
-                except Exception:
-                    raw = zlib.decompressobj().decompress(raw)
+                out = zlib.decompressobj().decompress(raw, MAX_PART + 1)    # also reads a cut-off stream, as before
+                self.inflated = getattr(self, "inflated", 0) + len(out)
+                if len(out) > MAX_PART or self.inflated > MAX_PDF_INFLATED:
+                    raise ValueError("the PDF unpacks to far more than a policy document can be; it was refused")   # F18
+                raw = out
             elif name in ("ASCIIHexDecode", "AHx"):
                 h = re.sub(rb"[^0-9A-Fa-f]", b"", raw.split(b">")[0])
                 raw = hex_bytes(h)
@@ -1958,7 +1982,7 @@ def describe_inputs(inputs):
 def read_document(data):
     """Detect the file type from its first bytes and read it into blocks. Returns (blocks, format)."""
     if data[:4] == b"PK\x03\x04":
-        names = zipfile.ZipFile(io.BytesIO(data)).namelist()
+        names = safe_zip(data).namelist()
         if "word/document.xml" in names:
             return read_docx(data), "docx"
         raise ValueError("the zip file is not a Word .docx document")

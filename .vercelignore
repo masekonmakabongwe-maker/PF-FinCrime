@@ -1,0 +1,20 @@
+# Never upload local secrets or local build/runtime folders.
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.local
+**/.venv
+**/node_modules
+**/__pycache__
+**/.pytest_cache
+frontend/dist
+frontend/vercel-out
+# The CDD workbench (frontend/cdd) is built in the same deployment; only its local build output is skipped.
+frontend/cdd/dist
+frontend/cdd/.vercel
+frontend/cdd/*.docx
+docs
+db
+backend/tests
+backend/scripts

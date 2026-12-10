@@ -6,3 +6,7 @@ node_modules/
 dist/
 .vercel/
 *.log
+.env.*
+!.env.example
+frontend/vercel-out/
+.pytest_cache/

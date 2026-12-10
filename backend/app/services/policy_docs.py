@@ -7,8 +7,8 @@ DRAFT (policy_ingest.core, moved here from the separate policy-ingest service).
 
 Life of a document:   draft -> approved -> retired      (draft -> rejected; approved/retired -> draft to edit again)
   - only a draft can be edited (its rules and templates added, changed or deleted) or deleted;
-  - approving a version retires the version of the same document code and region that was approved before,
-    so each region has at most one approved version of each document.
+  - approving a version retires the version of the same document code and bank that was approved before,
+    so each bank has at most one approved version of each document.
 What the agents read is decided on the agent side; this screen only keeps the tables right.
 """
 from __future__ import annotations
@@ -165,8 +165,9 @@ def set_status(doc_id: str, to: str, user_id: str | None) -> dict[str, Any]:
     if to == "approved":
         if d["ingestion_status"] != "succeeded":
             raise PolicyDocError(409, "The upload of this document did not finish, so it cannot be approved")
-        retired = db.query("""update policy_documents set status = 'retired' where region_code = %s and document_code = %s
-                                 and status = 'approved' and id <> %s returning document_code, version""", (d["region_code"], d["document_code"], doc_id))
+        # only this bank's earlier version: two banks in one region each keep their own approved document
+        retired = db.query("""update policy_documents set status = 'retired' where client_id = %s and document_code = %s
+                                 and status = 'approved' and id <> %s returning document_code, version""", (d["client_id"], d["document_code"], doc_id))
         db.execute("update policy_documents set status = 'approved', approved_by = %s, approved_at = now() where id = %s", (user_id, doc_id))
     else:
         db.execute("update policy_documents set status = %s where id = %s", (to, doc_id))

@@ -70,6 +70,8 @@ def describe(table: str) -> dict[str, Any] | None:
             continue                                            # a column name this screen cannot address safely is left out
         kind = _kind(c["data_type"], c["udt_name"])
         auto = c["is_identity"] == "YES" or c["is_generated"] == "ALWAYS"
+        if t in ("policy_rules", "policy_templates") and name == "client_id":
+            auto = True                                         # the bank: set by a trigger from the policy document (db/017)
         columns.append({
             "name": name, "kind": kind, "type": c["data_type"], "nullable": c["is_nullable"] == "YES", "has_default": c["column_default"] is not None,
             "auto": auto, "key": name in pk, "max_length": c["character_maximum_length"],

@@ -49,8 +49,9 @@ function windowLabel(h) {
 }
 function pct(c) { return c === null || c === undefined || Number.isNaN(Number(c)) ? null : `${Math.round(Number(c) * (Number(c) <= 1 ? 100 : 1))}%`; }
 function num(v) { const n = Number(v); return v === null || v === undefined || v === '' || Number.isNaN(n) ? null : n; }
-/* likelihood_now is 0..1 per the API; a value above 1 is taken as an already-scaled percentage */
-function likelihoodPct(h) { const n = num(h && h.likelihood_now); return n === null ? null : Math.max(0, Math.min(100, Math.round(n * (n <= 1 ? 100 : 1)))); }
+/* Recovery likelihood percentages are not shown: no agent or bank record supplies them (the backend value is a demo rule).
+   Kept as a function so the graph, the table column, the legend and the hop drawer all hide them in one place. */
+function likelihoodPct() { return null; }
 const BEARER = { bank: { label: 'Bank', cls: 'bank' }, customer: { label: 'Customer', cls: 'customer' }, undecided: { label: 'Undecided', cls: 'undecided' } };
 function bearerOf(h) {
     const e = h && h.exposure && typeof h.exposure === 'object' ? h.exposure : null;

@@ -1,13 +1,14 @@
 /* Platform sign-in, as in the UI mock: brand panel left, form right.
    Email + password are checked by the product backend; Google appears when the
    deployment has a Google client. With DEMO_PERSONAS on, the region and persona
-   dropdowns fill a seeded email and the shared demo password (still checked by the server). */
+   dropdowns pick a seeded demo-bank person and sign in through /api/auth/demo (server-side,
+   only while DEMO_PERSONAS is on); no password ships in the browser (security fix F4).
+   The platform administrator persona only fills the email: it always needs its password. */
 import { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useSession } from '../auth/SessionProvider.jsx';
 import { LOGO } from '../shell/Shell.jsx';
 
-const DEMO_PASSWORD = 'Demo-2026!';
 // The three demo banks, one per region. Picking a region shows that bank's own people
 // (seeded in db/003_demo_seed.sql), so the case handler you sign in as matches the region.
 const REGION_KEY = 'pf-fincrime-demo-region';
@@ -34,6 +35,23 @@ function personasFor(region) {
         { k: 'platform', t: 'Platform administrator', sub: 'Intellect operator · every region', d: 'Creates banks and names their first admin. Browses any bank read-only. Never approves gates.', users: { any: ['platform@intellect.test', 'PF Platform Admin · Intellect'] } },
     ];
 }
+/** "Continue with Google" with Google's four-colour G (their sign-in branding). */
+export function GoogleButton({ onClick, label = 'Continue with Google' }) {
+    return (
+        <button className="pbtn pri lbtn" type="button" onClick={onClick} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10 }}>
+            <span style={{ display: 'inline-flex', background: '#fff', borderRadius: 4, padding: 3 }}>
+                <svg width="16" height="16" viewBox="0 0 48 48" aria-hidden="true">
+                    <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z" />
+                    <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z" />
+                    <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z" />
+                    <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z" />
+                </svg>
+            </span>
+            {label}
+        </button>
+    );
+}
+
 const savedRegion = () => { try { return localStorage.getItem(REGION_KEY); } catch { return null; } };
 
 export default function LoginPage() {
@@ -62,12 +80,18 @@ export default function LoginPage() {
     useEffect(() => {
         if (!pick) return;
         const p = personas.find(x => x.k === pick); const u = p.users.any || p.users[activeSuite];
-        setEmail(u[0]); setPassword(DEMO_PASSWORD);
+        setEmail(u[0]); setPassword('');
     }, [pick, activeSuite, regionKey]);   // eslint-disable-line react-hooks/exhaustive-deps
 
     const submit = async e => {
         e.preventDefault(); setBusy(true); setErr('');
         try { const me = await s.signInEmail(email, password, remember); nav(me?.landing || '/home', { replace: true }); }
+        catch (ex) { setErr(ex.message); }
+        finally { setBusy(false); }
+    };
+    const demo = async () => {
+        setBusy(true); setErr('');
+        try { const me = await s.signInDemo(chosenUser[0], remember); nav(me?.landing || '/home', { replace: true }); }
         catch (ex) { setErr(ex.message); }
         finally { setBusy(false); }
     };
@@ -93,18 +117,18 @@ export default function LoginPage() {
                     <form className="lform" onSubmit={submit}>
                         <h1>Sign in</h1>
                         <p className="muted">to PF FinCrime</p>
+                        {s.config.google && (
+                            <>
+                                <GoogleButton onClick={google} />
+                                <div className="lor"><span>or sign in with email</span></div>
+                            </>
+                        )}
                         <label className="field"><span>Work email</span><input type="email" value={email} onChange={e => setEmail(e.target.value)} required autoComplete="username" /></label>
                         <label className="field"><span>Password</span><input type="password" value={password} onChange={e => setPassword(e.target.value)} required autoComplete="current-password" /></label>
                         <label className="row sm" style={{ marginTop: 10, gap: 8, cursor: 'pointer' }}><input type="checkbox" checked={remember} onChange={e => setRemember(e.target.checked)} />Keep me signed in on this device for 7 days</label>
                         {err && <div className="lerr">{err}</div>}
-                        <button className="pbtn pri lbtn" type="submit" disabled={busy || !email || !password}>{busy ? 'Signing in…' : 'Sign in'}</button>
-                        {s.config.google && (
-                            <>
-                                <div className="lor"><span>or</span></div>
-                                <button className="pbtn lbtn" type="button" onClick={google}>Continue with Google</button>
-                            </>
-                        )}
-                        <div className="xs muted" style={{ marginTop: 12 }}>No account yet? Your institution&apos;s administrator creates it and gives you a temporary password.</div>
+                        <button className={`pbtn lbtn${s.config.google ? '' : ' pri'}`} type="submit" disabled={busy || !email || !password}>{busy ? 'Signing in…' : 'Sign in'}</button>
+                        <div className="xs muted" style={{ marginTop: 12 }}>No account yet? Your institution&apos;s administrator invites you by email.</div>
                         {s.config.demo_personas && (
                             <div className="pdemo">
                                 <div className="eyebrow">Demo personas · pick a region and a persona, then sign in</div>
@@ -132,7 +156,9 @@ export default function LoginPage() {
                                         </span>
                                     </div>
                                 )}
-                                <div className="xs muted" style={{ marginTop: 10 }}>Demo accounts share the password <code>{DEMO_PASSWORD}</code>. Set DEMO_PERSONAS=false on the server to hide this section.</div>
+                                {chosen && chosen.k !== 'platform' && <button className="pbtn pri lbtn" type="button" disabled={busy} onClick={demo}>{busy ? 'Signing in…' : `Sign in as ${chosenUser[1].split(' · ')[0]}`}</button>}
+                                {chosen && chosen.k === 'platform' && <div className="xs muted" style={{ marginTop: 8 }}>The platform administrator always signs in with its own password above.</div>}
+                                <div className="xs muted" style={{ marginTop: 10 }}>Demo banks only. Set DEMO_PERSONAS=false on the server to hide this section.</div>
                             </div>
                         )}
                     </form>

@@ -14,7 +14,13 @@ Parties are pulled out of case_sources and the Funds Trace output by `extract_ca
   wallet    counterparty_chain.onward_transfers[].wallet_ref
 
 A link is two cases of the same bank sharing a party of the same type and key, unless a
-person removed it (intel_links_removed). Score and alert thresholds are per bank
+person removed it (intel_links_removed).
+
+Which cases count (ready_sql): Intelligence follows the cases as they move. A case joins once its
+agents have a finding (Fraud Assessment, Transaction Classification or Funds Trace succeeded, fraud
+confirmed at gate 2, or the case is decided or closed; history cases always count). While any of its agents is queued or running
+(a new case being worked, or a rerun) it is left out, and it comes back with the new finding when the
+run succeeds. Cases classified genuine never count. Score and alert thresholds are per bank
 (clients.settings.policy.intel) with defaults in THRESHOLDS.
 """
 from __future__ import annotations
@@ -32,6 +38,28 @@ THRESHOLDS = {"min_cases": 3, "fast_cases": 2, "fast_days": 14, "value": 100000}
 EXCLUDED_DEVICES = {"CONTACT-CENTRE", "CASE-SYSTEM", "N/A", "NA", "", "NONE", "NULL"}
 TRUSTED = ("KNOWN", "STAFF", "SYSTEM", "CUSTOMER")
 TYPE_LABEL = {"account": "Receiving account", "merchant": "Merchant", "device": "Device", "ip": "IP address", "phone": "Phone number", "wallet": "Crypto wallet"}
+FINDING_AGENTS = ("fraud-assessment", "transaction-classification", "funds-trace")   # a succeeded run of one of these is a finding
+
+
+def ready_sql(k: str = "k") -> str:
+    """SQL condition on the cases alias `k`: the case counts in Intelligence now (see the module docstring)."""
+    runs = stages.runs_table()
+    agents = ", ".join(f"'{a}'" for a in FINDING_AGENTS)
+    return f"""(coalesce({k}.classification, '') <> 'genuine'
+        and not exists (select 1 from {runs} r where r.case_id = {k}.id and r.status in ('queued', 'running'))
+        and (coalesce({k}.details->'source'->>'backfill', 'false') = 'true' or coalesce({k}.created_via, '') = 'import'
+             or {k}.status in ('closed', 'decided') or coalesce({k}.classification, '') = 'fraud'   -- fraud confirmed at gate 2 is a finding
+             or (coalesce({k}.stage, 0) > 0                       -- a case back at stage 0 has not been worked, whatever old runs remain
+                 and exists (select 1 from {runs} r where r.case_id = {k}.id and r.status = 'succeeded' and r.agent_key in ({agents})))))"""
+
+
+def waiting(client_id: str) -> dict:
+    """Fraud cases not in Intelligence yet: being worked (an agent queued or running) or no finding so far."""
+    runs = stages.runs_table()
+    row = db.one(f"""select count(*) filter (where exists (select 1 from {runs} r where r.case_id = k.id and r.status in ('queued', 'running'))) as running,
+                            count(*) as total
+                       from cases k where k.client_id = %s and k.suite = 'fraud' and coalesce(k.classification, '') <> 'genuine' and not {ready_sql('k')}""", (client_id,))
+    return {"running": int((row or {}).get("running") or 0), "total": int((row or {}).get("total") or 0)}
 
 
 def norm(v: Any) -> str:
@@ -140,6 +168,8 @@ def extract_case(case: dict) -> int:
     # Funds Trace output: accounts and wallets the agent traced
     try:
         run = db.one(f"select output from {stages.runs_table()} where case_id = %s and agent_key = 'funds-trace' and status = 'succeeded' order by started_at desc limit 1", (case_id,))
+        if run is None and stages.runs_table() != "demo_case_runs":   # history cases keep their runs in demo_case_runs whatever AGENT_MODE says
+            run = db.one("select output from demo_case_runs where case_id = %s and agent_key = 'funds-trace' and status = 'succeeded' order by started_at desc limit 1", (case_id,))
     except Exception:  # noqa: BLE001 - the runs table may not exist on a fresh database
         run = None
     from . import trace_shape                                   # the live agent's answer is converted to hops first
@@ -189,16 +219,17 @@ def thresholds(client_id: str) -> dict:
 
 def _sightings(client_id: str) -> list[dict]:
     """One row per (party, case): display, amount, first seen, plus the case's customer and dates."""
-    return db.query("""
+    return db.query(f"""
         select p.party_type, p.party_key, min(p.display) as display, p.case_id, max(p.amount) as amount,
                min(p.seen_at) as seen_at, k.reference, k.status, k.stage, k.classification, k.disputed_total, k.currency,
                coalesce(k.reported_at, k.opened_at, k.created_at) as case_at, k.closed_at,
                k.details->'customers'->>'name' as customer_name, k.details->'customers'->>'customer_id' as customer_id,
-               k.details->'_meta'->>'archetype' as archetype, k.summary
-          from case_parties p join cases k on k.id = p.case_id
-         where p.client_id = %s and coalesce(k.classification, '') <> 'genuine'
+               k.details->'_meta'->>'archetype' as archetype, k.summary,
+               k.assigned_to as handler_id, h.display_name as handled_by
+          from case_parties p join cases k on k.id = p.case_id left join profiles h on h.user_id = k.assigned_to
+         where p.client_id = %s and {ready_sql('k')}
            and not exists (select 1 from intel_links_removed x where x.client_id = p.client_id and x.party_type = p.party_type and x.party_key = p.party_key and x.case_id = p.case_id)
-         group by p.party_type, p.party_key, p.case_id, k.id
+         group by p.party_type, p.party_key, p.case_id, k.id, h.user_id
          order by case_at
     """, (client_id,))
 
@@ -287,6 +318,7 @@ def cluster(client_id: str, ptype: str, key: str) -> dict | None:
         cases.append({"case_id": str(s["case_id"]), "reference": s["reference"], "customer_name": s["customer_name"], "status": s["status"], "stage": s["stage"], "classification": s["classification"],
                       "disputed_total": float(s["disputed_total"] or 0), "currency": (s["currency"] or "").strip() or None, "opened_at": s["case_at"].isoformat() if s["case_at"] else None,
                       "closed_at": s["closed_at"].isoformat() if s["closed_at"] else None, "archetype": s["archetype"], "summary": s["summary"], "amount": float(s["amount"] or 0),
+                      "handled_by": s.get("handled_by"), "handler_id": str(s["handler_id"]) if s.get("handler_id") else None,
                       "evidence": ev_by_case.get(str(s["case_id"]), [])})
     # second ring: other parties shared by two or more of these cases
     ring: dict[tuple, dict] = {}
@@ -310,14 +342,14 @@ def cluster(client_id: str, ptype: str, key: str) -> dict | None:
 
 def case_links(case: dict) -> dict:
     """The 'linked to N cases' flag: every party of this case that also appears in another case of the bank."""
-    if (case.get("classification") or "") == "genuine":
+    if (case.get("classification") or "") == "genuine" or not db.one(f"select 1 from cases k where k.id = %s and {ready_sql('k')}", (case["id"],)):
         return {"count": 0, "parties": []}
-    rows = db.query("""
+    rows = db.query(f"""
         with mine as (select distinct party_type, party_key, min(display) as display from case_parties where case_id = %s group by party_type, party_key)
         select m.party_type, m.party_key, m.display, k.reference, k.details->'customers'->>'name' as customer_name, k.disputed_total, k.currency, coalesce(k.reported_at, k.opened_at) as at
           from mine m join case_parties p on p.client_id = %s and p.party_type = m.party_type and p.party_key = m.party_key and p.case_id <> %s
           join cases k on k.id = p.case_id
-         where coalesce(k.classification, '') <> 'genuine'
+         where {ready_sql('k')}
            and not exists (select 1 from intel_links_removed x where x.client_id = p.client_id and x.party_type = p.party_type and x.party_key = p.party_key and x.case_id in (p.case_id, %s))
          group by m.party_type, m.party_key, m.display, k.id order by m.party_type, at desc""", (case["id"], case["client_id"], case["id"], case["id"]))
     parties: dict[tuple, dict] = {}
@@ -538,6 +570,7 @@ def syndicates(client_id: str, light: bool = False) -> dict:
                           "disputed_total": float(x["disputed_total"] or 0), "currency": (x["currency"] or "").strip() or None, "opened_at": x["case_at"].isoformat() if x["case_at"] else None,
                           "closed_at": x["closed_at"].isoformat() if x["closed_at"] else None, "archetype": x["archetype"], "summary": x["summary"], "amount": float(x["amount"] or 0),
                           "open": x["status"] not in ("closed", "decided"), "parties": seen,
+                          "handled_by": x.get("handled_by"), "handler_id": str(x["handler_id"]) if x.get("handler_id") else None,
                           "evidence": [{"source_table": e["source_table"], "record_id": e["record_id"], "seen_at": e["seen_at"].isoformat() if e["seen_at"] else None} for e in evs[:1]]})
         parties = sorted([{"party_type": k[0], "party_key": k[1], "display": linked[k][0]["display"], "label": TYPE_LABEL.get(k[0]), "cases": len(cases_of[k]),
                            "case_refs": sorted({x["reference"] for x in linked[k]}), "anchor": k == anchor} for k in members], key=lambda q: (-q["cases"], ANCHOR_ORDER.get(q["party_type"], 9)))
@@ -576,6 +609,7 @@ def syndicates(client_id: str, light: bool = False) -> dict:
     fastest = max(out, key=lambda x: (x["recent_30d"], x["velocity"]), default=None)
     return {"thresholds": t, "syndicates": out,
             "signals": {"syndicates": len(out), "alerts": sum(1 for x in out if x["alert"]), "linked_cases": len(linked_case_ids), "total_cases": int(total["n"]),
+                        "waiting": waiting(client_id), "as_of": datetime.now(timezone.utc).isoformat(),
                         "in_play": round(sum(x["in_play"] for x in out), 2), "currency": next((x["currency"] for x in out if x["currency"]), None),
                         "fastest": {"name": fastest["name"], "recent_30d": fastest["recent_30d"], "id": fastest["id"]} if fastest else None},
             "patterns": [] if light else patterns(client_id)}
@@ -584,8 +618,8 @@ def syndicates(client_id: str, light: bool = False) -> dict:
 def patterns(client_id: str) -> list[dict]:
     """Emerging patterns: per modus, cases in the last 30 days against the 30 before."""
     now = datetime.now(timezone.utc)
-    rows = db.query("""select k.id, coalesce(k.reported_at, k.opened_at, k.created_at) as at, k.details->'_meta'->>'archetype' as archetype, k.disputed_total
-                         from cases k where k.client_id = %s and k.suite = 'fraud'""", (client_id,))
+    rows = db.query(f"""select k.id, coalesce(k.reported_at, k.opened_at, k.created_at) as at, k.details->'_meta'->>'archetype' as archetype, k.disputed_total
+                         from cases k where k.client_id = %s and k.suite = 'fraud' and {ready_sql('k')}""", (client_id,))
     out = []
     kinds = {}
     for r in rows:

@@ -1,0 +1,121 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "cd frontend && npm ci && npm --prefix cdd ci",
+  "buildCommand": "cd frontend && npm run build && npm --prefix cdd run build -- --base=/cdd-app/ && node scripts/vercel-out.mjs",
+  "outputDirectory": "frontend/vercel-out",
+  "regions": [
+    "hnd1"
+  ],
+  "functions": {
+    "api/index.py": {
+      "maxDuration": 300,
+      "includeFiles": "backend/{app,evidence}/**",
+      "excludeFiles": "{frontend/**,db/**,docs/**,backend/tests/**,backend/scripts/**,**/node_modules/**,**/.venv/**,**/__pycache__/**,**/.pytest_cache/**}"
+    },
+    "api/cdd.mjs": {
+      "maxDuration": 300,
+      "includeFiles": "frontend/cdd/{api,jsoninputs_l1}/**"
+    }
+  },
+  "crons": [
+    {
+      "path": "/api/internal/tick?sweep=true",
+      "schedule": "0 3 * * *"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/product-site",
+      "destination": "/login",
+      "permanent": false
+    },
+    {
+      "source": "/product-site/:path*",
+      "destination": "/login",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "has": [
+        {
+          "type": "header",
+          "key": "referer",
+          "value": ".*/cdd-app(/.*)?"
+        }
+      ],
+      "destination": "/api/cdd?route=:path*"
+    },
+    {
+      "source": "/api/:path*",
+      "destination": "/api/index"
+    },
+    {
+      "source": "/cdd-app",
+      "destination": "/cdd-app/index.html"
+    },
+    {
+      "source": "/cdd-app/:path*",
+      "destination": "/cdd-app/index.html"
+    },
+    {
+      "source": "/:path*",
+      "destination": "/app.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+        },
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin"
+        }
+      ]
+    },
+    {
+      "source": "/((?!cdd-app).*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'sha256-3UJM3P0Y6E8mUF35zk1xUursrgtNFp6z7xK6SL0eK3o=' 'sha256-bKElrjnCR4vdk6pXDfuRYk5iHTwASpwbiP7aCsztmtk='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self'; frame-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+        }
+      ]
+    },
+    {
+      "source": "/cdd-app(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "object-src 'none'; base-uri 'self'; frame-ancestors 'self'"
+        }
+      ]
+    }
+  ]
+}

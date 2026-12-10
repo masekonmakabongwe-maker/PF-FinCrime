@@ -22,7 +22,7 @@ from typing import Optional
 from fastapi import APIRouter, Depends, HTTPException, status
 from pydantic import BaseModel
 
-from ..deps.auth import Actor, current_membership, require
+from ..deps.auth import Actor, current_membership, require, guard_case
 from ..services import db, intel
 from .cases import _case_where
 
@@ -36,6 +36,7 @@ def _case(ref: str, actor: Actor) -> dict:
     row = db.one(f"select id, client_id, reference, status, stage, disputed_total, currency, details from cases k where {where} and k.client_id = %s", (param, actor.client_id))
     if not row:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Case not found")
+    guard_case(actor, row["id"])
     return row
 
 
@@ -43,6 +44,12 @@ def _type(t: str) -> str:
     if t not in TYPES:
         raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, f"party type must be one of {', '.join(TYPES)}")
     return t
+
+
+def _writer(actor: Actor) -> None:
+    """Security fix F16: a platform administrator browsing a bank is read-only here too."""
+    if actor.read_only or actor.membership is None:
+        raise HTTPException(status.HTTP_403_FORBIDDEN, "Read-only access: you cannot change this bank's data")
 
 
 def _senior(actor: Actor) -> None:
@@ -95,6 +102,7 @@ class LinkBody(BaseModel):
 
 @router.post("/api/intel/links/remove")
 def remove_link(body: LinkBody, actor: Actor = Depends(current_membership("fraud"))):
+    _writer(actor)
     _senior(actor)
     if not (body.reason or "").strip():
         raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "A reason is required to remove a link")
@@ -105,6 +113,7 @@ def remove_link(body: LinkBody, actor: Actor = Depends(current_membership("fraud
 
 @router.post("/api/intel/links/restore")
 def restore_link(body: LinkBody, actor: Actor = Depends(current_membership("fraud"))):
+    _writer(actor)
     _senior(actor)
     k = _case(body.case_reference, actor)
     intel.restore_link(actor.client_id, _type(body.party_type), body.party_key, k["id"], actor.user.id)
@@ -120,6 +129,7 @@ class ClusterBody(BaseModel):
 
 @router.post("/api/intel/clusters/{ptype}/{key}")
 def update_cluster(ptype: str, key: str, body: ClusterBody, actor: Actor = Depends(current_membership("fraud"))):
+    _writer(actor)
     fields = {k: v for k, v in body.model_dump().items() if v is not None}
     if not fields:
         raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "Nothing to change")
@@ -135,6 +145,7 @@ def update_cluster(ptype: str, key: str, body: ClusterBody, actor: Actor = Depen
 
 @router.post("/api/intel/clusters/{ptype}/{key}/refer")
 def refer(ptype: str, key: str, actor: Actor = Depends(current_membership("fraud"))):
+    _writer(actor)
     try:
         return intel.refer(actor.client_id, _type(ptype), key, actor.user.id, actor.role or "case_handler")
     except ValueError as e:

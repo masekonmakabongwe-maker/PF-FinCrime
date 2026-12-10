@@ -155,7 +155,7 @@ export default function RecoveryRace({ race, currency: fallbackCurrency, onOpenH
 export function HopSparkline({ curve, currency, width = 220, height = 44 }) {
     const key = Array.isArray(curve) && curve.some(p => p && num(p.expected) !== null) ? 'expected' : 'p';
     const pts = useMemo(() => cleanCurve(curve, key), [curve, key]);
-    if (pts.length < 2) return null;
+    if (key === 'p' || pts.length < 2) return null;   // a percentage-only curve is not shown (no source for it)
     const maxX = Math.max(72, ...pts.map(p => p.hours));
     const maxY = Math.max(1e-9, ...pts.map(p => p.v));
     const pad = 3;

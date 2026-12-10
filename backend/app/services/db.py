@@ -38,12 +38,15 @@ def _get_pool() -> psycopg2.pool.ThreadedConnectionPool:
                 dsn = get_settings().database_url
                 if not dsn:
                     raise RuntimeError("DATABASE_URL is not set (backend/.env)")
-                _pool = psycopg2.pool.ThreadedConnectionPool(1, 20, dsn=dsn, connect_timeout=15, sslmode="require")
+                # DB_POOL_MAX (default 20): the Supabase session pooler allows pool_size clients in all (15 on the free plan)
+                # and the Purple Fabric agents' database tool shares them, so a smaller pool here leaves room for the agents
+                size = max(1, int(get_settings().db_pool_max or 20))
+                _pool = psycopg2.pool.ThreadedConnectionPool(1, size, dsn=dsn, connect_timeout=15, sslmode="require")
                 # psycopg2 closes a returned connection whenever `minconn` are already idle, so with
                 # minconn=1 every parallel request opened a fresh connection to the pooler (about 2 s
                 # each, one at a time under the pool lock). Raising minconn after construction keeps
                 # every connection up to maxconn without opening 20 at startup.
-                _pool.minconn = 20
+                _pool.minconn = size
     return _pool
 
 

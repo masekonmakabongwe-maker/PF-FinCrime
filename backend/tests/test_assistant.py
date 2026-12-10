@@ -175,3 +175,20 @@ def test_conversational_agent_retries_once_on_an_expired_token_and_falls_back_wh
     monkeypatch.setattr(pf_conversation, "_token", None)
     down = assistant.ask(fake_actor(), "show escalated cases")
     assert down["mode"] == "built-in" and "pending" not in down and "Ayesha Khan" in down["answer"]
+
+
+def test_session_line_names_the_users_own_bank_when_two_banks_share_a_region():
+    """Knowledge Test Bank and ABC Bank are both APAC-IN: Vigil must be told the user's own bank,
+    because its queries filter on this name (it used to say ABC Bank Ltd for both)."""
+    from types import SimpleNamespace
+    from app.services import assistant
+    actor = SimpleNamespace(membership=SimpleNamespace(country_code="IN", client_name="Knowledge Test Bank"), role="client_admin")
+    assert assistant.session_line(actor, None).startswith("SESSION bank_name=Knowledge Test Bank; region_code=APAC-IN;")
+    abc = SimpleNamespace(membership=SimpleNamespace(country_code="IN", client_name="ABC Bank Ltd"), role="case_handler")
+    assert assistant.session_line(abc, None).startswith("SESSION bank_name=ABC Bank Ltd; region_code=APAC-IN;")
+
+
+def test_live_agent_inputs_name_the_users_own_bank():
+    from app.services import purple_fabric
+    assert purple_fabric.case_inputs("CASE-X-1", "APAC-IN", "Knowledge Test Bank")["bank_name"] == "Knowledge Test Bank"
+    assert purple_fabric.case_inputs("CASE-X-1", "APAC-IN")["bank_name"] == "ABC Bank Ltd"          # unknown bank: as before

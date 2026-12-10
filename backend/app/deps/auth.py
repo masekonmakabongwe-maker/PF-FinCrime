@@ -172,7 +172,8 @@ def current_user(request: Request) -> User:
         user = session_user(request.cookies.get(SESSION_COOKIE))
     except Exception as exc:
         log.warning("database error while resolving the session: %s", exc)
-        raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, f"Database unavailable: {str(exc).strip().splitlines()[-1][:160]}")
+        # Security fix F11: the database's own error text stays in the server log, never in the answer
+        raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, "The database is not reachable right now. Try again in a minute.")
     if not user:
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Sign in required")
     if user.status == "disabled":
@@ -304,3 +305,59 @@ def permissions(actor: Actor) -> dict[str, Any]:
         "platform": can(actor, "platform"),
         "case_runs_left": None if (m is None or m.case_run_limit is None) else max(0, m.case_run_limit - m.case_runs_used),
     }
+
+
+# ----------------------------------------------------------------------------- whose cases (F14, role-based access)
+# A case handler works only their own cases: the ones assigned to them, plus unassigned ones they can
+# pick up from the queue. A case they worked on (made a gate decision, escalated it, or started its
+# agents) but that someone else handles now stays readable for them, never changeable.
+# Senior case handlers, client admins and platform admins (read-only) see all of the bank's cases,
+# because they take escalations and sign gates. Intelligence still shows every linked case of the
+# bank, with who handles it, so a handler knows whom to contact.
+from contextvars import ContextVar
+
+# the current request's method and path, set by main.py, so guard_case can tell reading from changing
+REQUEST_LINE: ContextVar[tuple[str, str]] = ContextVar("request_line", default=("GET", ""))
+READ_ONLY_POSTS = ("/messages/read",)          # POSTs that only mark something as seen
+
+
+def own_cases_user(actor: Actor) -> Optional[str]:
+    """The user id a person is limited to, or None when they see every case of the bank."""
+    m = actor.membership
+    return actor.user.id if (m is not None and m.role == "case_handler") else None
+
+
+WORKED_ON_SQL = """(exists (select 1 from decisions wd where wd.case_id = {a}.id and wd.decided_by = %s)
+                    or exists (select 1 from agent_runs wr where wr.case_id = {a}.id and wr.triggered_by = %s))"""
+
+
+def own_cases_sql(actor: Actor, alias: str = "k") -> tuple[str, tuple]:
+    """(' and ...', params) to add to a query on cases: their own, unassigned, or worked-on cases.
+    Empty for people who see all cases."""
+    uid = own_cases_user(actor)
+    if not uid:
+        return "", ()
+    return (f" and ({alias}.assigned_to = %s or {alias}.assigned_to is null or {WORKED_ON_SQL.format(a=alias)})", (uid, uid, uid))
+
+
+def case_access(actor: Actor, case_id: Any) -> dict:
+    """{'view_only': bool, 'handled_by': name|None} for this person and case; raises 403 when they may not open it."""
+    uid = own_cases_user(actor)
+    if not uid or case_id is None:
+        return {"view_only": False, "handled_by": None}
+    row = db.one(f"""select k.assigned_to, p.display_name, {WORKED_ON_SQL.format(a='k')} as worked_on
+                       from cases k left join profiles p on p.user_id = k.assigned_to where k.id = %s""", (uid, uid, str(case_id)))
+    if not row or not row.get("assigned_to") or str(row["assigned_to"]) == str(uid):
+        return {"view_only": False, "handled_by": None}
+    who = row.get("display_name") or "another case handler"
+    if not row.get("worked_on"):
+        raise HTTPException(status.HTTP_403_FORBIDDEN, f"This case is handled by {who}. Ask {who} or a senior case handler if you need it.")
+    method, path = REQUEST_LINE.get()
+    if method not in ("GET", "HEAD") and not path.endswith(READ_ONLY_POSTS):
+        raise HTTPException(status.HTTP_403_FORBIDDEN, f"{who} handles this case now. You worked on it, so you can read it, but only {who} or a senior can change it.")
+    return {"view_only": True, "handled_by": who}
+
+
+def guard_case(actor: Actor, case_id: Any) -> None:
+    """403 when a case handler may not open (or, for a case they only worked on, change) this case."""
+    case_access(actor, case_id)

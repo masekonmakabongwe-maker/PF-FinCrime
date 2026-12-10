@@ -98,7 +98,9 @@ def finish_stage(case_id: str, rows: list[dict], *, whole_stage: bool = True) ->
     """
     stage = rows[0].get("stage") if rows else None
     if rows and rows[0].get("live"):
-        _finish_live(case_id, rows, whole_stage=whole_stage)
+        # live agents run in short steps (services/live_runner.py); this takes the first ones now
+        from . import live_runner
+        live_runner.advance(case_id)
         return
     try:
         for r in rows:
@@ -140,6 +142,7 @@ def with_login(case: dict, actor: Any) -> dict:
     """Stamp the case row with the region of the signed-in user's bank; the live inputs are built from it."""
     membership = getattr(actor, "membership", None)
     case["login_region"] = purple_fabric.region_for_login(getattr(membership, "country_code", None))
+    case["login_bank"] = getattr(membership, "client_name", None)
     return case
 
 
@@ -149,7 +152,7 @@ def live_inputs(case: dict) -> dict[str, str]:
     PipelineError(422) when the case cannot be sent.
     """
     try:
-        return purple_fabric.case_inputs(case.get("reference"), case.get("login_region"))
+        return purple_fabric.case_inputs(case.get("reference"), case.get("login_region"), case.get("login_bank"))
     except ValueError as exc:
         raise PipelineError(422, str(exc)) from exc
 
@@ -167,7 +170,9 @@ def _queue_live_row(case: dict, stage: int, agent_key: str, inputs: dict[str, st
 
 
 def _finish_live(case_id: str, rows: list[dict], *, whole_stage: bool = True) -> None:
-    """Background: call the queued live agents strictly one at a time, in chain order, and write each result.
+    """Superseded by services/live_runner.py (step runner, works on serverless hosts); kept for reference.
+
+    Background: call the queued live agents strictly one at a time, in chain order, and write each result.
 
     Each agent of a stage depends on the one before it (Recognition Check reads what
     Case Intake produced), so the next one starts only after the previous one has
@@ -258,8 +263,26 @@ def _latest_status(case_id: str, agent_key: str) -> str | None:
     return row["status"] if row else None
 
 
+def forget_runs(case_id: str, stage: int, agent_key: str) -> int:
+    """Before a rerun: delete every run row of the case for `agent_key` and for the agents after it in the same stage.
+
+    The Purple Fabric agents read each other's results from the runs table (and save their own rows there), so an
+    earlier attempt left behind could be read instead of the new one. The agents before `agent_key` keep their
+    rows: the rerun agent reads them. Both our call rows and the agents' own stored rows go. Returns the count.
+    """
+    keys = stages.agent_keys(stage)
+    if agent_key not in keys:
+        return 0
+    gone = keys[keys.index(agent_key):]
+    # matched by agent key only: the agents number their own rows differently from ours (their stage is one higher),
+    # and it is exactly their row that the next agent reads, so it must go with ours
+    return db.execute(f"delete from {RUNS} where case_id = %s and agent_key = any(%s) and status not in ('queued', 'running')", (case_id, gone))
+
+
 def _continue_live(row: dict) -> list[dict]:
-    """After a rerun: queue the later agents of the same stage that have not succeeded yet (they were waiting on this one)."""
+    """After a rerun: queue the later agents of the same stage that have not succeeded yet (they were waiting on this one).
+
+    Their earlier rows were removed by `forget_runs` when the rerun was queued, so every one of them is queued again."""
     case, stage = row.get("case"), row.get("stage")
     if not case or stage is None:
         return []
@@ -271,7 +294,7 @@ def _continue_live(row: dict) -> list[dict]:
         return []
     out = []
     for key in keys[keys.index(row["agent_key"]) + 1:]:
-        if _latest_status(case["id"], key) in ("succeeded", "queued", "running"):
+        if _latest_status(case["id"], key) in ("queued", "running"):
             continue
         prev = db.one(f"select coalesce(max(agent_version), 0) as v from {RUNS} where case_id = %s and agent_key = %s", (case["id"], key))
         out.append(_queue_live_row(case, int(stage), key, row["inputs"], row["user_id"], version=int(prev["v"]) + 1, rerun=True))
@@ -301,9 +324,13 @@ def _extract_parties(case_id: str) -> None:
 
 
 def fail_stale_live() -> int:
-    """Live rows left queued or running by a restart are marked failed, so they can be rerun. Returns the count."""
+    """Live rows stuck in `running` far past the agent time limit are marked failed, so they can be rerun.
+
+    The step runner (live_runner.py) keeps its state in the runs table, so queued rows simply wait their turn.
+    Returns the count.
+    """
     lost = db.query(f"""update {RUNS} set status = 'failed', ended_at = now(), error = 'lost while running; rerun the digital expert'
-                         where status in ('queued','running') and input->>'mode' = 'live' and started_at < now() - interval '{LIVE_STALE_MINUTES} minutes'
+                         where status = 'running' and input->>'mode' = 'live' and started_at < now() - interval '{LIVE_STALE_MINUTES} minutes'
                          returning case_id""")
     for case_id in {r["case_id"] for r in lost}:
         db.execute("update cases set stage_status = 'stopped' where id = %s and stage_status = 'running'", (case_id,))
@@ -434,7 +461,9 @@ def take(case: dict, actor: Any) -> dict:
 
 
 def rerun(case: dict, agent_key: str, user_id: str) -> dict:
-    """One more attempt of one agent from the same demo row. Returns {run_id, row} (row for the runner)."""
+    """One more attempt of one agent from the same demo row. Returns {run_id, row} (row for the runner).
+
+    The earlier attempts of this agent, and of the agents after it in the stage, are deleted first (`forget_runs`)."""
     stage = stages.stage_of(agent_key)
     if stage is None:
         raise PipelineError(404, f"Unknown digital expert {agent_key}")
@@ -452,9 +481,13 @@ def rerun(case: dict, agent_key: str, user_id: str) -> dict:
                 raise PipelineError(409, f"{stages.agent_title(agent_key)} depends on {stages.agent_title(earlier)}. Rerun {stages.agent_title(earlier)} first.")
     if db.one(f"select 1 from {RUNS} where case_id = %s and agent_key = %s and status in ('queued','running')", (case["id"], agent_key)):
         raise PipelineError(409, f"{agent_key} is already running")
+    forgotten = forget_runs(case["id"], stage, agent_key)
+    if forgotten:
+        log.info("rerun of %s on case %s: %d earlier run rows removed", agent_key, case["id"], forgotten)
     if live:
         prev = db.one(f"select coalesce(max(agent_version), 0) as v from {RUNS} where case_id = %s and agent_key = %s", (case["id"], agent_key))
         row = _queue_live_row(case, stage, agent_key, inputs, user_id, version=int(prev["v"]) + 1, rerun=True)
+        _continue_live(row)                                      # the later agents that were waiting on this one run after it
         if stage == int(case.get("stage") or 0) and case.get("stage_status") == "stopped":
             db.execute("update cases set stage_status = 'running' where id = %s and stage_status = 'stopped'", (case["id"],))
         return {"run_id": row["id"], "row": row}

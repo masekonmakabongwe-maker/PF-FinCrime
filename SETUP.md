@@ -41,7 +41,7 @@ Open http://localhost:5173. Vite proxies `/api` to port 8000.
 
 ## 3. Sign in
 
-Password for every seeded user: `Demo-2026!` (the login page lists the personas while `DEMO_PERSONAS=true`).
+Seeded users: sign in through the persona picker on the login page (while `DEMO_PERSONAS=true`). Their shared password is kept out of the repo; the platform administrator always needs it, so ask the team.
 
 | Bank | Email | Role | Suites |
 |---|---|---|---|
@@ -80,7 +80,9 @@ requests and replies (`counterparties`, `counterparty_requests`, `counterparty_u
 `db/001` to `db/011` are already applied, so you do not run any SQL. The only file the backend reads from disk is
 `db/mock/<persona>_counterparty_replies.json` for the money-trail desk simulator, and it is in this zip.
 
-Case-run limits are set to unlimited for every demo user while we test. If "Start case" is hidden, the banner says why.
+Case-run limits are set per bank by the platform administrator (Admin console > Banks & regions > Case runs per user): new members get the bank's number, a client admin can change one person on the Users page. Since 7 Dec 2026: PQR Bank (South Africa, testing) 50, ABC and XYZ 10, Knowledge Test Bank unlimited. If "Start case" is hidden, the banner says why.
+
+A case handler opens only their own cases (assigned to them, or unassigned in the queue), and can still read, not change, a case they worked on (decided at a gate, escalated, or started) that someone else handles now. Senior case handlers and client admins see every case of the bank. Intelligence shows every linked case of the bank with who handles it.
 
 Because the database is shared, what you do is what Milan sees: starting, resetting or replaying a case changes it for
 everyone. Use `load_personas.py --reset` to put a case back.
