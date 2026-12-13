@@ -10,6 +10,7 @@ caller's client_id, which deps/auth.py provides.
 from __future__ import annotations
 
 import json
+import os
 import sys
 import logging
 import threading
@@ -41,6 +42,13 @@ def _get_pool() -> psycopg2.pool.ThreadedConnectionPool:
                 # DB_POOL_MAX (default 20): the Supabase session pooler allows pool_size clients in all (15 on the free plan)
                 # and the Purple Fabric agents' database tool shares them, so a smaller pool here leaves room for the agents
                 size = max(1, int(get_settings().db_pool_max or 20))
+                if get_settings().on_vercel:
+                    # Several function instances are alive at once and each has its own pool. Without
+                    # these two defaults they used up the session pooler's 15 clients and the digital
+                    # experts' database tool failed with EMAXCONNSESSION (seen on 30 Nov 2026).
+                    if not os.environ.get("DB_POOL_MAX"):
+                        size = 3
+                    dsn = _transaction_pooler_dsn(dsn)
                 _pool = psycopg2.pool.ThreadedConnectionPool(1, size, dsn=dsn, connect_timeout=15, sslmode="require")
                 # psycopg2 closes a returned connection whenever `minconn` are already idle, so with
                 # minconn=1 every parallel request opened a fresh connection to the pooler (about 2 s
@@ -48,6 +56,26 @@ def _get_pool() -> psycopg2.pool.ThreadedConnectionPool:
                 # every connection up to maxconn without opening 20 at startup.
                 _pool.minconn = size
     return _pool
+
+
+def _transaction_pooler_dsn(dsn: str) -> str:
+    """On Vercel, use Supabase's transaction pooler (port 6543) instead of the session pooler (5432).
+
+    The session pooler allows 15 clients in all, shared with the Purple Fabric digital experts'
+    database tool. The transaction pooler has no such limit, and every statement here runs in
+    autocommit mode, which is what it needs. Only a Supabase pooler address on port 5432 is changed.
+    DB_SESSION_POOLER=true keeps the address exactly as given.
+    """
+    if (os.environ.get("DB_SESSION_POOLER") or "").strip().lower() in ("1", "true", "yes"):
+        return dsn
+    try:
+        parts = psycopg2.extensions.parse_dsn(dsn)
+    except psycopg2.Error:
+        return dsn
+    if not parts.get("host", "").endswith(".pooler.supabase.com") or str(parts.get("port") or "5432") != "5432":
+        return dsn
+    parts["port"] = "6543"
+    return psycopg2.extensions.make_dsn(**parts)
 
 
 @contextmanager
